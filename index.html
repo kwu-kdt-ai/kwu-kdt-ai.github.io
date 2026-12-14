@@ -1,70 +1,702 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>kwu-kdt-ai</title>
-  <meta name="description" content="kwu-kdt-ai 프로젝트 모음">
-  <style>
-    :root {
-      --bg: #f7f7f5; --fg: #1d1d1f; --muted: #6b6b70; --line: #e2e2de;
-      --card: #ffffff; --accent: #2f5bea;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kwu-kdt-ai — 프로젝트</title>
+<meta name="description" content="졸음 가드 · 따릉이 수요 예측 프로젝트 기록">
+<style>
+  :root{
+    --bg:#ffffff; --side:#f7f7f5; --fg:#37352f; --muted:#787774; --line:#e9e9e7; --hover:#efefed;
+    --callout:#f1f1ef; --code:#f2f1ee; --accent:#2383e2;
+    --pink:#fbecf2; --pink-fg:#ad1a72; --blue:#e7f3f8; --blue-fg:#0b6e99; --yellow:#fbf3db; --yellow-fg:#9f6b00;
+    --green:#edf3ec; --green-fg:#448361; --purple:#f4f0f7; --purple-fg:#6940a5; --red:#fdebec; --red-fg:#d44c47; --gray-tag:#e3e2e0;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#191919; --side:#202020; --fg:#e6e6e4; --muted:#9b9b9b; --line:#2f2f2f; --hover:#2a2a2a;
+      --callout:#252525; --code:#2a2a2a; --accent:#529cca;
+      --pink:#3a2430; --pink-fg:#e58ac0; --blue:#1f3440; --blue-fg:#6fb6dc; --yellow:#3b3220; --yellow-fg:#e0b456;
+      --green:#22332a; --green-fg:#7cc196; --purple:#2f2638; --purple-fg:#b897e0; --red:#3c2224; --red-fg:#f0807b; --gray-tag:#373737;
     }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: #141416; --fg: #ececee; --muted: #9a9aa2; --line: #2a2a2e; --card: #1c1c1f; --accent: #7c9bff; }
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; background: var(--bg); color: var(--fg);
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
-      line-height: 1.6;
-    }
-    main { max-width: 760px; margin: 0 auto; padding: 72px 24px 96px; }
-    header h1 { font-size: 2rem; margin: 0 0 8px; letter-spacing: -0.02em; }
-    header p { margin: 0; color: var(--muted); }
-    h2 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 56px 0 16px; font-weight: 600; }
-    .projects { display: grid; gap: 12px; }
-    .project {
-      display: block; background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-      padding: 20px 22px; color: inherit; text-decoration: none; transition: border-color .15s;
-    }
-    a.project:hover { border-color: var(--accent); }
-    .project-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .project h3 { margin: 0; font-size: 1.1rem; }
-    .project p { margin: 6px 0 0; color: var(--muted); font-size: 0.95rem; }
-    .badge { font-size: 0.75rem; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
-    footer { margin-top: 64px; font-size: 0.9rem; color: var(--muted); }
-    footer a { color: var(--accent); }
-  </style>
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .layout{display:flex;min-height:100vh}
+  /* sidebar */
+  aside{width:250px;flex:none;background:var(--side);border-right:1px solid var(--line);position:sticky;top:0;height:100vh;overflow-y:auto;padding:14px 8px 40px;font-size:14px}
+  .ws{display:flex;align-items:center;gap:8px;padding:6px 10px;font-weight:600;margin-bottom:10px;text-decoration:none}
+  .ws span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:4px;background:var(--fg);color:var(--bg);font-size:12px}
+  .side-label{color:var(--muted);font-size:12px;font-weight:600;padding:12px 10px 4px}
+  aside nav a{display:flex;gap:8px;align-items:center;padding:4px 10px;border-radius:5px;text-decoration:none;color:var(--muted)}
+  aside nav a:hover,aside nav a.on{background:var(--hover);color:var(--fg)}
+  aside nav a.sub{padding-left:28px}
+  /* main */
+  main{flex:1;min-width:0}
+  .cover{height:200px;background:linear-gradient(135deg,#1e2a44 0%,#33476d 45%,#c49a5b 100%);position:relative}
+  .cover::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 30%,rgba(255,226,150,.55) 0 22px,transparent 23px),radial-gradient(circle at 20% 80%,rgba(255,255,255,.08) 0 120px,transparent 121px)}
+  .page{max-width:900px;margin:0 auto;padding:0 56px 120px}
+  .icon{font-size:72px;line-height:1;margin-top:-42px;position:relative}
+  h1{font-size:38px;line-height:1.2;margin:16px 0 6px;letter-spacing:-.01em}
+  .props{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;font-size:14px;margin:18px 0 26px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+  .props dt{color:var(--muted)}
+  .props dd{margin:0}
+  h2{font-size:26px;margin:52px 0 10px;padding-top:10px;scroll-margin-top:16px}
+  h3{font-size:19px;margin:30px 0 6px;scroll-margin-top:16px}
+  p{margin:6px 0}
+  hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+  .callout{display:flex;gap:12px;background:var(--callout);border-radius:6px;padding:16px 18px;margin:12px 0}
+  .callout .ci{font-size:20px;line-height:1.4}
+  .callout.blue{background:var(--blue)} .callout.yellow{background:var(--yellow)} .callout.red{background:var(--red)} .callout.green{background:var(--green)}
+  code{background:var(--code);color:var(--red-fg);padding:.1em .35em;border-radius:4px;font-size:.88em;font-family:SFMono-Regular,Menlo,Consolas,monospace}
+  pre{background:var(--code);border-radius:6px;padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.55;font-family:SFMono-Regular,Menlo,Consolas,monospace}
+  pre code{background:none;color:inherit;padding:0}
+  ul{padding-left:22px;margin:6px 0} li{margin:3px 0}
+  .tag{display:inline-block;padding:0 7px;border-radius:4px;font-size:13px;line-height:21px;white-space:nowrap;background:var(--gray-tag)}
+  .t-pink{background:var(--pink);color:var(--pink-fg)} .t-blue{background:var(--blue);color:var(--blue-fg)} .t-yellow{background:var(--yellow);color:var(--yellow-fg)}
+  .t-green{background:var(--green);color:var(--green-fg)} .t-purple{background:var(--purple);color:var(--purple-fg)} .t-red{background:var(--red);color:var(--red-fg)}
+  .table-wrap{overflow-x:auto;margin:10px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:500;background:var(--side)}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  details{margin:4px 0;border-radius:5px}
+  summary{cursor:pointer;padding:4px 2px;list-style:none;font-weight:500}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"▸";display:inline-block;width:20px;color:var(--muted);transition:transform .15s}
+  details[open]>summary::before{transform:rotate(90deg)}
+  details>div{padding:2px 0 8px 20px}
+  /* columns / cards */
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+  .card{border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:14px}
+  .card b{display:block;font-size:15px;margin-bottom:6px}
+  .card ul{padding-left:18px}
+  /* gallery of members */
+  .members{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:14px 0}
+  .member{border:1px solid var(--line);border-radius:8px;padding:12px 14px;cursor:pointer;background:var(--bg);text-align:left;color:inherit;font:inherit}
+  .member:hover{background:var(--hover)}
+  .member.on{outline:2px solid var(--accent);outline-offset:-1px}
+  .member .nm{font-weight:600;font-size:15px}
+  .member .rl{font-size:13px;color:var(--muted);margin-top:2px}
+  .panel{display:none;border:1px solid var(--line);border-radius:8px;padding:6px 22px 18px;margin-top:6px}
+  .panel.on{display:block}
+  .panel h3{margin-top:16px}
+  .log{list-style:none;padding:0;margin:8px 0}
+  .log li{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .log li:last-child{border-bottom:0}
+  .log .d{color:var(--muted);font-variant-numeric:tabular-nums}
+  /* timeline */
+  .timeline{position:relative;margin:16px 0 0;padding-left:26px}
+  .timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .tl{position:relative;padding:0 0 20px}
+  .tl::before{content:"";position:absolute;left:-24px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+  .tl.exam::before{border-color:var(--muted)}
+  .tl.key::before{background:var(--accent)}
+  .tl .when{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .tl .what{font-weight:600}
+  .tl ul{font-size:14px}
+  /* kpi */
+  .kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:14px 0}
+  .kpi{border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+  .kpi .k{font-size:13px;color:var(--muted)}
+  .kpi .v{font-size:26px;font-weight:700;letter-spacing:-.01em;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+  .kpi .s{font-size:13px;color:var(--muted)}
+  .stages{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+  .stage{border-radius:6px;padding:10px 12px;font-size:13px}
+  .stage b{display:block;font-size:14px;margin-bottom:2px}
+  .s0{background:var(--green)} .s1{background:var(--yellow)} .s2{background:#fdecc8} .s3{background:var(--red)}
+  @media (prefers-color-scheme: dark){ .s2{background:#3d2e1c} }
+  footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+  .menu-btn{display:none}
+  @media (max-width:900px){
+    aside{position:fixed;left:-260px;z-index:10;transition:left .2s;box-shadow:0 0 0 100vmax transparent}
+    aside.open{left:0;box-shadow:0 0 0 100vmax rgba(0,0,0,.25)}
+    .menu-btn{display:block;position:fixed;top:12px;left:12px;z-index:11;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:6px;padding:4px 10px;font-size:18px}
+    .page{padding:0 20px 80px}
+    .cols,.stages{grid-template-columns:1fr 1fr}
+    .props{grid-template-columns:110px 1fr}
+    h1{font-size:30px}
+  }
+
+  .view{display:none} .view.on{display:block}
+  .home-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+  .pcard{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;color:inherit;transition:box-shadow .15s}
+  .pcard:hover{box-shadow:0 4px 16px rgba(0,0,0,.08)}
+  .pcard .pc-cover{height:110px}
+  .pcard .pc-body{padding:14px 16px 16px}
+  .pcard .pc-ic{font-size:34px;margin-top:-34px}
+  .pcard h3{margin:6px 0 4px;font-size:17px}
+  .pcard p{font-size:14px;color:var(--muted);margin:0 0 8px}
+  .cover.ttr{background:linear-gradient(135deg,#0f5132 0%,#2f8f5b 50%,#c8e6a0 100%)}
+  .cover.home{background:linear-gradient(135deg,#2b2d42 0%,#4a4e69 55%,#9a8c98 100%)}
+  aside nav .proj{color:var(--fg);font-weight:500}
+  @media (max-width:900px){.home-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-  <main>
-    <header>
-      <h1>kwu-kdt-ai</h1>
-      <p>프로젝트 모음 페이지입니다. 각 프로젝트는 설치 없이 브라우저에서 바로 볼 수 있습니다.</p>
-    </header>
+<button class="menu-btn" aria-label="목차 열기" onclick="document.querySelector('aside').classList.toggle('open')">☰</button>
+<div class="layout">
+<aside>
+  <a class="ws" href="#home"><span>K</span>kwu-kdt-ai</a>
+  <nav>
+    <a href="#home">🏠 홈</a>
+    <div class="side-label">프로젝트</div>
+    <a class="proj" href="#sleep-guard">🦉 졸음 가드</a>
+    <a class="sub" href="#sleep-guard/overview">개요</a>
+    <a class="sub" href="#sleep-guard/flow">서비스 흐름</a>
+    <a class="sub" href="#sleep-guard/tech">기술 · 데이터</a>
+    <a class="sub" href="#sleep-guard/team">팀원별 한 일</a>
+    <a class="sub" href="#sleep-guard/timeline">진행 과정</a>
+    <a class="sub" href="#sleep-guard/decisions">주요 결정</a>
+    <a class="sub" href="#sleep-guard/kpi">KPI 결과</a>
+    <a class="sub" href="#sleep-guard/rules">협업 방식</a>
+    <a class="sub" href="#sleep-guard/limits">한계와 대비책</a>
+    <a class="proj" href="#ttareungi">🚲 따릉이 수요 예측</a>
+    <a class="sub" href="#ttareungi/t-overview">개요</a>
+    <a class="sub" href="#ttareungi/t-data">데이터와 파이프라인</a>
+    <a class="sub" href="#ttareungi/t-ml">모델링</a>
+    <a class="sub" href="#ttareungi/t-team">팀원별 한 일</a>
+    <a class="sub" href="#ttareungi/t-timeline">진행 과정</a>
+    <div class="side-label">링크</div>
+    <a href="/sleep_detetcor/">📱 졸음 가드 웹 데모 (준비 중)</a>
+    <a href="https://github.com/kwu-kdt-ai">🐙 GitHub</a>
+  </nav>
+</aside>
+<main>
+<section class="view on" id="v-home">
+  <div class="cover home" role="img" aria-label="커버"></div>
+  <div class="page">
+    <div class="icon">📚</div>
+    <h1>프로젝트</h1>
+    <p style="color:var(--muted)">KDT 과정에서 진행한 팀 프로젝트의 기획, 진행 과정, 팀원별 역할, 결과를 정리한 페이지입니다.</p>
+    <div class="home-grid">
+      <a class="pcard" href="#sleep-guard"><div class="pc-cover cover" style="height:110px"></div><div class="pc-body"><div class="pc-ic">🦉</div><h3>졸음 가드</h3><p>AI 기반 상용차 운전자 졸음 감지 및 능동형 안전 대응 앱</p><span class="tag">2026.10 ~ 12</span> <span class="tag t-blue">Flutter</span> <span class="tag t-green">FastAPI</span> <span class="tag t-purple">CNN · RAG</span></div></a>
+      <a class="pcard" href="#ttareungi"><div class="pc-cover cover ttr" style="height:110px"></div><div class="pc-body"><div class="pc-ic">🚲</div><h3>따릉이 수요 예측</h3><p>서울시 따릉이 데이터 분석 및 대여소 배치 예측 웹 서비스</p><span class="tag">2026.07 ~ 08</span> <span class="tag t-yellow">LightGBM · 스태킹</span> <span class="tag t-green">MLflow</span> <span class="tag t-blue">FastAPI</span></div></a>
+    </div>
+  </div>
+</section>
+<section class="view" id="v-sleep-guard">
+<div class="cover" role="img" aria-label="커버"></div>
+<div class="page">
+<div class="icon">🦉</div>
+  <h1>AI 기반 상용차 운전자 졸음 감지 및 능동형 안전 대응 앱 — 졸음 가드</h1>
+  <dl class="props">
+    <dt>📌 팀명</dt><dd>인공지능</dd>
+    <dt>🎓 과정</dt><dd>메가스터디교육 · 빅데이터 기반 AI 활용 &amp; 웹 개발 풀스택 (2025.12.29 ~ 2026.12.07)</dd>
+    <dt>🗓️ 개발 기간</dt><dd>2026.10.12 ~ 2026.12.01 발표 <span class="tag">중간고사 기간 제외</span></dd>
+    <dt>👥 팀원</dt><dd><span class="tag t-pink">박은비</span> <span class="tag t-green">김세호</span> <span class="tag t-blue">장수연</span> <span class="tag t-purple">전지혜</span> <span class="tag t-yellow">권덕윤</span></dd>
+    <dt>🎯 팀 목표</dt><dd>정확한 졸음 감지와 능동적 대응을 통한 상용차 운전자 안전 확보</dd>
+    <dt>🔗 저장소</dt><dd><a href="https://github.com/eunbipark0223-max/sleep_detector">eunbipark0223-max/sleep_detector</a></dd>
+  </dl>
 
-    <h2>Projects</h2>
-    <section class="projects">
-      <a class="project" href="/sleep-guard/">
-        <div class="project-top">
-          <h3>🦉 졸음 가드</h3>
-          <span class="badge">프로젝트 기록</span>
-        </div>
-        <p>AI 기반 상용차 운전자 졸음 감지 및 능동형 안전 대응 앱 · Flutter · FastAPI · CNN · RAG</p>
-      </a>
-      <a class="project" href="/sleep_detetcor/">
-        <div class="project-top">
-          <h3>📱 졸음 가드 웹 데모</h3>
-          <span class="badge">준비 중</span>
-        </div>
-        <p>Flutter 앱을 브라우저에서 바로 실행</p>
-      </a>
-    </section>
+  <!-- 개요 -->
+  <h2 id="overview">💬 프로젝트 개요</h2>
+  <p>스마트폰 전면 카메라로 <b>폰 안에서(ML Kit)</b> 눈 감김을 판정하고, 졸음이 의심되는 순간에만 사진을 서버로 보내 한 번 더 확인합니다. 경고 단계와 음성은 <b>규칙이 바로</b> 정하고, LLM · RAG · Agent는 <b>응답 뒤에서 관리자 보고서</b>를 씁니다.</p>
+  <div class="callout blue"><div class="ci">💡</div><div><b>성공 기준</b> — “감지 → 경고 → 관리자 전송” 흐름 하나가 끝까지 도는 것<br>
+  <b>차별점</b> — 기존 DMS(Driver Monitoring System)는 졸음 순간의 경고에 집중합니다. 졸음 가드는 <b>졸기 전(예방) · 졸 때(감지) · 졸고 난 뒤(깨워 두기 · 쉬게 하기 · 관리자 대응)</b>를 모두 다룹니다.</div></div>
+  <div class="cols">
+    <div class="card"><b>🟢 졸기 전 · 예방</b><ul><li>출발 전 개인 눈 기준 측정</li><li>연속 2시간 운전 → 15분 휴게 알림</li><li>휴게 미준수 → 관리자 전송</li></ul></div>
+    <div class="card"><b>🟡 졸 때 · 감지</b><ul><li>폰 ML Kit 실시간 1차 판정</li><li>의심 순간 사진만 서버로</li><li>서버 CNN + EAR 재확인</li><li>규칙 단계로 바로 경고</li></ul></div>
+    <div class="card"><b>🔵 졸고 난 뒤 · 대응</b><ul><li>2단계 음성 퀴즈로 깨우기</li><li>가까운 졸음쉼터 안내</li><li>휴식 15분 → 1단계로 재출발</li><li>관리자 보고서 · [조치완료]</li></ul></div>
+  </div>
 
-    <footer>
-      <a href="https://github.com/kwu-kdt-ai">github.com/kwu-kdt-ai</a>
-    </footer>
-  </main>
+  <!-- 흐름 -->
+  <h2 id="flow">🧭 서비스 흐름</h2>
+<pre><code>출발 ─▶ 개인 눈 기준 측정 (5초)          연속 2시간 운전 → 휴게 알림 (RAG 규정 이름)
+          │  앱이 계속 눈을 봄 (사진은 폰 밖으로 안 나감) + 30초마다 ping
+          ▼
+[앱]   ML Kit 눈 뜸 확률 → 연속 감김 1.5초 / PERCLOS 15% / 고개 숙임 3초 → "졸음 의심"
+       → 그 순간 사진 + 숫자 → POST /detect
+[서버] CNN + EAR 확인 → 확실히 뜸이면 취소
+       졸음 확정 → 규칙 단계 → 저장 → (2단계) 음성 퀴즈 → ★ 바로 응답 (0.1초 미만)
+       2단계부터 응답 뒤에서: LLM 요약 → RAG 규정 → Agent 관리자 보고서
+[앱]   1단계: 알람 + "○○님, 졸음이 감지됐어요. 정신 차려 주세요."
+       2단계: 경고 화면 + "○○님, 쉼터에서 쉬어 가세요." → 음성 퀴즈 (필수)
+       3단계: 빨강 화면 + [깨어 있어요] 10초 + 30초마다 "○○님, 지금 바로 정차하세요."
+          ▼
+2단계: 퀴즈 통과 → [정차했어요] → 휴식 15분 → [운행 재개] → 1단계로 출발
+3단계: 관리자 [조치완료]로만 해제 → 0단계
+[운행 종료] → 운행 리포트</code></pre>
+
+  <h3>경고 단계</h3>
+  <p>단계는 <b>규칙만</b> 정하고(AI가 바꾸지 않음) <b>올라가기만</b> 합니다. 내려가는 길은 세 가지뿐입니다.</p>
+  <div class="stages">
+    <div class="stage s0"><b>0 정상</b>초록 테두리 + 부엉이 “안전 운전 중이에요”</div>
+    <div class="stage s1"><b>1 주의</b>10분 안 첫 졸음 · 화면 없이 알람 + 음성<br><i>10분 졸음 없으면 자동 해제</i></div>
+    <div class="stage s2"><b>2 휴식 권고</b>10분 안 2번 · 경고 화면 + 음성 퀴즈 필수<br><i>휴식 15분 뒤 1단계로</i></div>
+    <div class="stage s3"><b>3 긴급</b>10분 안 3번 · 퀴즈 2번 실패 · 2단계 뒤 10초 감음<br><i>관리자 [조치완료]로만 해제</i></div>
+  </div>
+  <details><summary>음성 퀴즈 원칙</summary><div>
+    <ul>
+      <li>2단계에 들어갈 때마다 반드시 1문제 — 쉼터까지 <b>깨워 두기</b> + 답하는지 확인</li>
+      <li>화면을 누르지 않고 말로만 답함 (“깨어 있는지 확인할게요. 크게 말하세요. 졸리면 쉬어 가겠습니다.”)</li>
+      <li>통과해도 단계는 그대로 — 퀴즈는 면죄부가 아니며, 경고는 쉬어야만 풀림</li>
+      <li>두 번 실패하면 단계 +1, 관리자에게 알림</li>
+      <li>출제 · 채점은 코드가 함 (LLM 안 씀: 지연 · 한도 · 계산 실수 방지)</li>
+    </ul></div></details>
+  <details><summary>왜 경고는 규칙이, 보고서는 AI가?</summary><div>
+    <p>AI를 기다리면 경고가 4.5 ~ 10.4초 늦고(503 · 시간 초과), 같은 상황에서 단계가 달라질 수 있었습니다. 그래서 11/16에 구조를 바꿔 <b>안전 판단은 늘 같은 답을 내는 규칙</b>에게, <b>설명 · 보고서는 AI</b>에게 맡겼습니다. API 키가 없어도 대체 응답으로 앱 전체 흐름이 돕니다. “프롬프트는 부탁, 코드는 보증” — AI 문장 속 숫자가 기록과 다르면 템플릿으로 교체합니다.</p></div></details>
+
+  <!-- 기술 -->
+  <h2 id="tech">🛠️ 기술 · 데이터</h2>
+  <div class="table-wrap"><table>
+    <tr><th>기술</th><th>프로젝트에서 맡은 일</th></tr>
+    <tr><td>Flutter · Google ML Kit (Face Detection)</td><td>앱 · 실시간 1차 판정 — 눈 뜸 확률, 고개 각도 (폰 안에서 동작, 비용 없음)</td></tr>
+    <tr><td>FastAPI · MySQL · JWT · Firebase Auth</td><td>서버 API · 경고 기록 · 로그인 · 관리자 토큰 검증</td></tr>
+    <tr><td>MediaPipe Face Landmarker</td><td>서버에서 눈 점 12개 → EAR 계산 · CNN 입력 자르기</td></tr>
+    <tr><td>EAR · PERCLOS</td><td>눈 세로 ÷ 가로 비율 / 최근 30초 중 눈 감은 비율</td></tr>
+    <tr><td>CNN (ResNet18, 직접 학습)</td><td>서버 확인 판정 — <code>eye_cnn_548.pt</code>, 감음 확률 기준 0.4</td></tr>
+    <tr><td>LLM (Gemini Flash-Lite)</td><td>2단계부터 상황 요약</td></tr>
+    <tr><td>RAG (Gemini 임베딩 + Chroma)</td><td>졸음운전 · 휴게시간 법령 근거 → 관리자 보고서 · 휴게 알림 · 규정 도우미</td></tr>
+    <tr><td>Agent (Function Calling)</td><td>최근 졸음 기록 · 규정 검색 도구를 골라 써서 관리자 보고서 작성</td></tr>
+    <tr><td>TTS / STT</td><td>경고 음성 · 음성 퀴즈 질문 / 퀴즈 답 듣기</td></tr>
+    <tr><td>W&amp;B</td><td>CNN 학습 · KPI 실험 기록</td></tr>
+    <tr><td>카카오맵 · 카카오모빌리티</td><td>졸음쉼터 지도 · 도로 거리</td></tr>
+  </table></div>
+  <div class="table-wrap"><table>
+    <tr><th>데이터</th><th>쓰는 곳</th></tr>
+    <tr><td>Kaggle MRL Eye Dataset</td><td>CNN 첫 학습 (적외선 흑백 눈 사진)</td></tr>
+    <tr><td>AI-Hub 「졸음운전 예방을 위한 운전자 상태 정보 영상」</td><td>CNN 미세조정 · 시험 (재배포 금지 — 숫자 · 모델만 공유)</td></tr>
+    <tr><td>AI-Hub 「안구 움직임 영상」</td><td>CNN 컬러 추가 학습 · 최종 시험 (255명)</td></tr>
+    <tr><td>팀원 눈 사진 · 영상 428장</td><td>판정 방식 비교 · 기준값 (학습에 안 씀, 본인 동의)</td></tr>
+    <tr><td>국가법령정보센터 법령 원문 + 공식 자료</td><td>RAG 지식 (도로교통법 제45조 등, 화물 · 여객 시행규칙)</td></tr>
+    <tr><td>전국졸음쉼터표준데이터 (253곳)</td><td>졸음쉼터 안내 · 지도</td></tr>
+  </table></div>
+
+  <!-- 팀 -->
+  <h2 id="team">👥 팀원별 한 일</h2>
+  <p>이름을 누르면 담당 영역, 주요 파일, 개발 일지가 보여요.</p>
+  <div class="members" role="tablist">
+    <button class="member on" data-m="s-eunbi" role="tab"><div class="nm">❤️ 박은비</div><div class="rl">팀장 · 서버 흐름 · 음성</div></button>
+    <button class="member" data-m="s-seho" role="tab"><div class="nm">💚 김세호</div><div class="rl">부팀장 · A · 눈 판정</div></button>
+    <button class="member" data-m="s-suyeon" role="tab"><div class="nm">💙 장수연</div><div class="rl">B · LLM · RAG · CNN</div></button>
+    <button class="member" data-m="s-jihye" role="tab"><div class="nm">💜 전지혜</div><div class="rl">C · 앱 화면 · 통신</div></button>
+    <button class="member" data-m="s-dukyoon" role="tab"><div class="nm">💛 권덕윤</div><div class="rl">D · DB · 관리자 웹</div></button>
+  </div>
+
+  <section class="panel on" id="p-s-eunbi">
+    <h3>❤️ 박은비 <span class="tag t-pink">팀장</span></h3>
+    <p>서버 전체 흐름(<code>/detect</code> → AI → Agent), 운행 · 퀴즈 API, TTS · STT 음성, 브랜치 합치기를 맡았습니다. <a href="https://github.com/eunbipark0223-max">GitHub</a></p>
+    <p><b>주요 파일</b> <code>detect.py</code> <code>agent_service.py</code> <code>quiz.py</code> <code>drive_timer.py</code> <code>voice_service.dart</code></p>
+    <ul>
+      <li><code>POST /detect</code> — 의심 사진 받기 → 확인 판정 → 규칙 단계 → 저장 → 음성 퀴즈 → 0.1초 안에 응답, 그 뒤 AI 보고서</li>
+      <li>운행 API (<code>/drive/start · ping · rest · resume · wake · end</code>), 연속 운전 시간 · 휴게 미준수 판단</li>
+      <li>Agent 관리자 보고서 (규정 고르기 · 쉬운 말 · 할 일 3가지), 경고는 규칙 · AI는 뒤에서로 구조 전환</li>
+      <li>STT 시험 도구로 안드로이드 음성인식 문제(끊김 · ‘바쁨’ 오류 · 늦은 결과) 해결 → 음성 퀴즈 방식 확정</li>
+      <li>KPI ③ 단계 전환 12/12, KPI ⑤ 음성 인식률, KPI ② 경고 지연 측정</li>
+    </ul>
+    <details><summary>개발 일지</summary><div><ul class="log">
+      <li><span class="d">10/13</span>기획 문서 전면 정리 및 프로젝트 현황 체크</li>
+      <li><span class="d">10/14</span>서버 코어 구현 · 협업 환경(GitHub) 구축 및 서버 동작 확인</li>
+      <li><span class="d">10/15</span>Firebase 구축 및 팀원 코드 검증</li>
+      <li><span class="d">10/27</span>졸음 감지 시스템 종합 정리 · 팀원 눈 촬영 가이드 및 검증 수칙</li>
+      <li><span class="d">10/28</span>CNN 채택 확정 및 시연 환경 구축</li>
+      <li><span class="d">10/29</span>STT 시험 → 음성 퀴즈(운전 중 말로 답하기) 확정</li>
+      <li><span class="d">11/02</span>STT 시험(조용한 장소) 정리 · 음성 담당 이어받음</li>
+      <li><span class="d">11/03</span>졸음 감지 및 눈 판정 시스템 종합 정리</li>
+      <li><span class="d">11/05</span>관리자 웹 고도화 · 보안 · 안정성 패치 검토, 접근성 · UI/UX 개선 요구사항</li>
+      <li><span class="d">11/09</span>기능 동결 전 최종 점검 및 병합</li>
+      <li><span class="d">11/10</span>최종 판정 실험 · 앱/서버 로직 병합, 사진 3장 전송 실험</li>
+      <li><span class="d">11/11</span>발표 준비 및 UI/UX 개편 병합</li>
+      <li><span class="d">11/12</span>UI 개편 및 시연 대비 최종 수정</li>
+      <li><span class="d">11/15</span>UI 디자인 수정, 앱 흐름 변경</li>
+      <li><span class="d">11/17</span>경고 단계별 화면 및 음성 안내 문구 정리</li>
+      <li><span class="d">11/18</span>Agent 수정 · 2단계 안 흐름 변경</li>
+      <li><span class="d">11/19</span>STT 최종 시험 (KPI ⑤)</li>
+      <li><span class="d">11/26</span>KPI ② 경고 지연 실험 (전지혜와)</li>
+    </ul></div></details>
+  </section>
+
+  <section class="panel" id="p-s-seho">
+    <h3>💚 김세호 <span class="tag t-green">부팀장 · A</span></h3>
+    <p>앱 ML Kit 1차 판정과 서버 EAR · CNN 확인, 졸음 단계 규칙, 정확도 측정을 맡았습니다. <a href="https://github.com/ccanna95168-hash">GitHub</a></p>
+    <p><b>주요 파일</b> <code>eye_monitor.dart</code> <code>config.dart</code> <code>face_service.py</code> <code>sleep_state.py</code></p>
+    <ul>
+      <li>ML Kit 동작 시험 → 폰에서 판정하는 방식 확정 (1초마다 사진을 보내면 2시간에 7,200장)</li>
+      <li>연속 감김 1.5초 · PERCLOS 30초 15% · 고개 숙임 6° 3초 · 얼굴 없음 3초 · 웃음 프레임 제외 규칙</li>
+      <li>서버 확인 판정 — CNN · EAR 둘 다 “확실히 뜸”일 때만 취소 (애매하면 경고 쪽으로)</li>
+      <li>KPI ① 팀 사진 · 영상 428장으로 ML Kit · 고정 EAR · 개인 기준 · CNN 비교 → 기준값 확정</li>
+      <li>마스크 · 선글라스 · 웃는 사진 조건 시험, 반쯤 감은 눈 확인, 경고 뒤 봐주기</li>
+    </ul>
+    <details><summary>개발 일지</summary><div><ul class="log">
+      <li><span class="d">10/13</span>ML Kit 조사 및 EAR 테스트</li>
+      <li><span class="d">10/19</span>ML Kit 임시 테스트</li>
+      <li><span class="d">10/27</span>ML Kit 동작 확인 / KPI 준비</li>
+      <li><span class="d">10/28</span>KPI ① 측정 테스트</li>
+      <li><span class="d">10/29</span>조건 사진(마스크 · 선글라스) 테스트 · 고개 숙임 1.5 → 3초</li>
+      <li><span class="d">11/02</span>눈 감김 기준 0.4로 재조정 · 서버 점검 실험</li>
+      <li><span class="d">11/03</span>KPI ① 최종 수정 및 경고 테스트 검증</li>
+      <li><span class="d">11/04</span>웃는 사진 촬영 가이드 · 거치 시험 · 오경고 수정</li>
+      <li><span class="d">11/05</span>재전송 테스트</li>
+      <li><span class="d">11/09</span>미세수면 상태별 측정</li>
+      <li><span class="d">11/10</span>반쯤 감은 눈 확인 및 경고 뒤 봐주기</li>
+      <li><span class="d">11/11</span>재시험 · 발표 자료 작업 정리</li>
+    </ul></div></details>
+  </section>
+
+  <section class="panel" id="p-s-suyeon">
+    <h3>💙 장수연 <span class="tag t-blue">B</span></h3>
+    <p>LLM · RAG, 음성 퀴즈 출제와 채점, CNN 학습과 실험, 규정 도우미 채팅, 졸음쉼터 지도를 맡았습니다. <a href="https://github.com/syeonris72">GitHub</a></p>
+    <p><b>주요 파일</b> <code>llm_service.py</code> <code>rag_service.py</code> <code>voice_quiz_service.py</code> <code>chat_service.py</code> <code>eye_cnn.ipynb</code> <code>map_screen.dart</code></p>
+    <ul>
+      <li>CNN 학습 — MRL로 첫 학습 → AI-Hub 운전자 영상 미세조정(처음 보는 운전자 93.8%, 10/28 채택) → AI-Hub 컬러 추가 학습(<code>eye_cnn_548.pt</code>)</li>
+      <li>사람 번호로 train/val/test 나누기, 결과 보기 전에 시험 규칙 커밋 → 후보 모델 탈락 판단 (뜬 눈 오경보 3.4% → 6.2%)</li>
+      <li>RAG — 법령 원문을 호 단위로 잘라 임베딩, 의무 · 금지는 법령으로만 답하게 해 지어낸 조문 0건</li>
+      <li>규정 도우미 — 일상어 질문(“버스 기사인데 2시간 넘게 운전하면?”) 처리, 자료 밖 질문은 모른다고 답하기</li>
+      <li>음성 퀴즈 출제 · 채점 (따라 말하기 유사도, 한글 숫자 → 정수), 안전 다짐 문장 100개</li>
+      <li>KPI ④ RAG 효과 본 시험, EDA 정리, 발표 PPT · 대본, 코드 해설 · 용어 풀이</li>
+    </ul>
+    <details><summary>개발 일지</summary><div><ul class="log">
+      <li><span class="d">10/13</span>Gemini API 연결 · RAG 흐름 테스트 및 규정 원문 확인</li>
+      <li><span class="d">10/14</span>RAG · LLM · 음성 퀴즈 서비스 구현 및 MRL 데이터 검증</li>
+      <li><span class="d">10/15</span>CNN 학습 · 규정 도우미 채팅 구현</li>
+      <li><span class="d">10/27</span>AI-Hub 미세 학습 · 규정 채팅 화면 · 팀 사진 평가 준비</li>
+      <li><span class="d">10/28</span>KPI ① CNN 확인 · 채택 결정 및 웹캠 도구 개선</li>
+      <li><span class="d">10/29</span>W&amp;B 실험 기록 · 졸음쉼터 지도 구현</li>
+      <li><span class="d">11/02</span>AI-Hub 컬러 시험 · RAG 규정 원문화 · 졸음쉼터 함수</li>
+      <li><span class="d">11/03</span>CNN 컬러 추가 학습 · 외부 데이터 검증</li>
+      <li><span class="d">11/04</span>CNN 중간 점검 반영 · RAG 임베딩 교체</li>
+      <li><span class="d">11/05</span>정규화 k-fold · 개인 기준 · 새 시험지 규칙</li>
+      <li><span class="d">11/07</span>시드 재확인 · 최종 시험 · 사진 규칙 변경 시험</li>
+      <li><span class="d">11/08</span>CNN 전체 과정 정리</li>
+      <li><span class="d">11/09</span>퀴즈 문장 · 졸음쉼터 시간 순 정렬 · 규정 도우미 수정</li>
+      <li><span class="d">11/11</span>EDA 전체 정리 · 발표 PPT 제작 · 예상 질문 정리</li>
+      <li><span class="d">11/18</span>규정 도우미 일상어 질문 개선</li>
+      <li><span class="d">11/19</span>KPI ④ 본 시험 (LLM만 vs LLM + RAG)</li>
+      <li><span class="d">11/20</span>발표 PPT 슬라이드 정리</li>
+      <li><span class="d">11/29</span>발표 대본 · 코드 해설 · 용어 풀이</li>
+    </ul></div></details>
+  </section>
+
+  <section class="panel" id="p-s-jihye">
+    <h3>💜 전지혜 <span class="tag t-purple">C</span></h3>
+    <p>앱 운행 화면 · 경고 화면 · 서버 통신 · 스플래시 · 로그인 화면을 맡았습니다. <a href="https://github.com/jihye-jeon2">GitHub</a></p>
+    <p><b>주요 파일</b> <code>drive_screen.dart</code> <code>warning_screen.dart</code> <code>api_service.dart</code> <code>splash_screen.dart</code> <code>login_screen.dart</code></p>
+    <ul>
+      <li>운행 화면 — 전면 카메라 → 눈 판정 → 의심이면 서버 전송 → 경고 화면을 운행 화면 위에 겹쳐 띄움 (카메라 · 판정이 멈추지 않게)</li>
+      <li>단계별 경고 화면, 사진 1장 테스트 화면 (발표 비상용)</li>
+      <li>얼굴 따라가기 · 화면 맞춤, 쉼터 안내 UI</li>
+      <li>UX 협의, 로고와 시그니처 부엉이, 앱 아이콘</li>
+      <li>시연 매뉴얼 · 시나리오, KPI ② 경고 지연 발표</li>
+    </ul>
+    <details><summary>개발 일지</summary><div><ul class="log">
+      <li><span class="d">10/13</span>앱 환경 구축</li>
+      <li><span class="d">10/14</span>작업 파일 작성</li>
+      <li><span class="d">10/15</span>로그인 화면</li>
+      <li><span class="d">10/27</span>사진 테스트 및 API</li>
+      <li><span class="d">10/28</span>경고 화면</li>
+      <li><span class="d">10/29</span>카메라 코드 추가</li>
+      <li><span class="d">11/02</span>화면 연결 및 지난 작업 보충 · 비상용 시연 가이드</li>
+      <li><span class="d">11/03</span>앱 테스트 및 모의 서버 수정</li>
+      <li><span class="d">11/04</span>기획안 반영 및 시연 폰 시험</li>
+      <li><span class="d">11/05</span>화면 맞춤 및 얼굴 따라가기</li>
+      <li><span class="d">11/09</span>UX 피드백 반영, 로고와 시그니처 부엉이</li>
+      <li><span class="d">11/10</span>UX 협의 &amp; 앱 아이콘</li>
+      <li><span class="d">11/11</span>쉼터 안내 마무리 및 UI 점검</li>
+      <li><span class="d">11/12</span>앱 시연 매뉴얼 및 시나리오</li>
+      <li><span class="d">11/19</span>모의 서버에서 앱 흐름 문제점 점검</li>
+      <li><span class="d">11/26</span>KPI ② 실험 정리 · 발표 대본</li>
+    </ul></div></details>
+  </section>
+
+  <section class="panel" id="p-s-dukyoon">
+    <h3>💛 권덕윤 <span class="tag t-yellow">D</span></h3>
+    <p>Database API, 관리자 웹, 측정 · 휴식 화면, 운행 기록, 앱 개발용 가짜(mock) 서버를 맡았습니다. <a href="https://github.com/dukyoon13">GitHub</a></p>
+    <p><b>주요 파일</b> <code>event.py</code> <code>admin.py</code> <code>admin.html</code> <code>mock_server.py</code> <code>rest_screen.dart</code> <code>calibration_screen.dart</code></p>
+    <ul>
+      <li>MySQL 연결, 경고 · 기사 DB 설계 (ERD), 경고 목록 · 처리 상태 API</li>
+      <li>mock 서버 — AI · DB 없이 API 모양대로 동작해 앱 개발이 서버를 기다리지 않게 함</li>
+      <li>관리자 웹 — 대시보드 · 경고 표 · 상세 창(사진 · 위치 · AI 보고서), 긴급 알림, [조치완료] · [전화 걸기]</li>
+      <li>출발 전 측정 화면, 휴식 화면(15분 카운트다운), 운행 기록 화면</li>
+      <li>Railway 배포, 발표 자료 정리, 메인 캐릭터 · 최종 아이콘 디자인</li>
+    </ul>
+    <details><summary>개발 일지</summary><div><ul class="log">
+      <li><span class="d">10/13</span>백엔드 환경 구축</li>
+      <li><span class="d">10/14</span>핵심 백엔드 구축 및 SQL 시작</li>
+      <li><span class="d">10/15</span>서버와 SQL 연결</li>
+      <li><span class="d">10/27</span>mock 서버와 앱 연결</li>
+      <li><span class="d">10/28</span>홈 버튼 및 서버 연결</li>
+      <li><span class="d">10/29</span>관리자 웹 및 기사 DB 재구성 (연락처 추가)</li>
+      <li><span class="d">11/02</span>전체 점검 및 개선 사항 적용</li>
+      <li><span class="d">11/03</span>관리자 웹 규칙 정렬 및 서버 흐름 확인, PPT 제작</li>
+      <li><span class="d">11/04</span>3단계 유지 및 Railway 배포</li>
+      <li><span class="d">11/09</span>발표 자료 정리 및 캡처</li>
+      <li><span class="d">11/10</span>기사 등록 일원화 및 관리자 웹 재검토</li>
+      <li><span class="d">11/11</span>ERD 및 DB 구조</li>
+      <li><span class="d">11/17</span>메인 캐릭터 디자인</li>
+      <li><span class="d">11/18</span>관리자 웹 정보 정리 및 브랜드 이미지</li>
+      <li><span class="d">11/23</span>최종 아이콘 디자인</li>
+    </ul></div></details>
+  </section>
+
+  <!-- 타임라인 -->
+  <h2 id="timeline">📆 진행 과정</h2>
+  <p>실제 개발은 중간고사 기간을 빼고 약 3주, 이후 마감 · 발표 준비로 진행했습니다.</p>
+  <div class="timeline">
+    <div class="tl key"><div class="when">10/12 ~ 10/15 · 1주차</div><div class="what">기획 확정 · 역할 분담 · 개발 환경</div>
+      <ul><li>기획안 여러 차례 수정 → 10/13 “판정은 폰(ML Kit)에서, 확인은 서버에서”로 확정</li><li>10/14 역할 분담 · GitHub 저장소 하나로 협업 시작 (zip 배포 중단)</li><li>서버 코어 · DB 연결 · Firebase · 로그인 화면 · RAG/LLM 첫 연결</li></ul></div>
+    <div class="tl exam"><div class="when">10/20 ~ 10/26</div><div class="what">중간고사 (개발 중단)</div>
+      <ul><li>팀 눈 사진 촬영만 진행 (정확도 측정용, 본인 동의)</li></ul></div>
+    <div class="tl key"><div class="when">10/27 ~ 10/29 · 2주차</div><div class="what">가짜 → 진짜 · 핵심 결정</div>
+      <ul><li>10/28 CNN 채택 (AI-Hub 미세조정 모델) · KPI ① 팀 사진 428장 측정</li><li>10/29 STT 시험 → 운전 중 음성 퀴즈 확정 · 관리자 웹 확정본 · 졸음쉼터 지도</li><li>mock 서버로 앱과 서버를 따로 개발</li></ul></div>
+    <div class="tl exam"><div class="when">10/31</div><div class="what">ADsP 시험</div></div>
+    <div class="tl key"><div class="when">11/02 ~ 11/05 · 3주차</div><div class="what">핵심 흐름 완성 · 정확도 다듬기</div>
+      <ul><li>컬러 CNN(<code>eye_cnn_548.pt</code>) 전환 · 눈 감김 기준 0.4 · 음성 담당 팀장으로 이동</li><li>Railway 배포 시험 · 관리자 웹 보안 점검 · CNN 중간 점검 2회</li><li>결과 보기 전 시험 규칙 커밋 → 후보 모델 탈락</li></ul></div>
+    <div class="tl key"><div class="when">11/07 ~ 11/12 · 4주차</div><div class="what">기능 동결 준비 · 디자인</div>
+      <ul><li>전체 구조도 · 11/09 동결 전 최종 점검 및 병합</li><li>반쯤 감은 눈 확인 · 깜빡임 무시 · 경고 뒤 봐주기</li><li>로고 · 시그니처 부엉이 · 앱 아이콘 · UX 중간 점검 · 발표 PPT 시작</li></ul></div>
+    <div class="tl key"><div class="when">11/15 ~ 11/19</div><div class="what">구조 전환 · 마지막 시험</div>
+      <ul><li>11/16 <b>경고는 규칙으로 바로, AI는 뒤에서 보고서만</b> · 관리자 웹 전면 교체</li><li>11/17 기사 음성 = 이름 + 할 일 하나 · 앱 화면 전면 개편</li><li>11/18 2단계 퀴즈 필수 · 11/19 덧셈 문제 제외(운전 중 화면을 보게 됨)</li><li>KPI ④ RAG 본 시험 · KPI ⑤ STT 최종 시험</li></ul></div>
+    <div class="tl"><div class="when">11/24 ~ 11/30</div><div class="what">산출물 · 발표 준비</div>
+      <ul><li>11/24 산출물 점검 · 11/26 제출 · KPI ② 경고 지연 측정</li><li>발표 대본 · 코드 해설 · 11/30 리허설</li></ul></div>
+    <div class="tl key"><div class="when">12/01</div><div class="what">🎤 프로젝트 발표</div></div>
+    <div class="tl"><div class="when">12/18</div><div class="what">최종 산출물 제출</div></div>
+  </div>
+
+  <!-- 결정 -->
+  <h2 id="decisions">🔁 주요 결정</h2>
+  <div class="table-wrap"><table>
+    <tr><th style="width:90px">날짜</th><th>결정</th></tr>
+    <tr><td class="num">10/13</td><td>눈 판정을 서버 → 폰(ML Kit)으로 · 거꾸로 말하기 · GPS 속도 · 복귀 퀴즈 제외 · 눈만 판단</td></tr>
+    <tr><td class="num">10/28</td><td>CNN 채택 (기준 0.4) · 서버 EAR 0.23 · 취소는 CNN · EAR 둘 다 뜸일 때만 · 고개 숙임 규칙 · 사진 없는 졸음 받기</td></tr>
+    <tr><td class="num">10/29</td><td>운전 중 음성 퀴즈 확정 · 듣기 10초 · 기사 연락처 칸 추가</td></tr>
+    <tr><td class="num">11/02</td><td>음성(TTS · STT) 팀장으로 이동 · 따라 말하기 기준 0.7 · 주행 소음 인식 27% → 75%</td></tr>
+    <tr><td class="num">11/03</td><td>서버 모델을 컬러 학습 모델(<code>eye_cnn_548.pt</code>)로</td></tr>
+    <tr><td class="num">11/05 ~ 07</td><td>결과 보기 전 시험 규칙 커밋 → 후보 탈락, 548 모델 유지</td></tr>
+    <tr><td class="num">11/10 ~ 12</td><td>반쯤 감은 눈 확인 · 0.3초 깜빡임 무시 · 경고 뒤 10초 봐주기 · 연락처 필수</td></tr>
+    <tr><td class="num">11/15</td><td>1단계 = 화면 없는 가벼운 알림 · 퀴즈는 2단계만 · 3단계 [깨어 있어요]</td></tr>
+    <tr><td class="num">11/16</td><td><b>경고는 규칙으로 바로 · AI는 뒤에서 보고서만</b> · 1단계 AI 없음 · 운행 리포트 · 관리자 웹 전면 교체</td></tr>
+    <tr><td class="num">11/17</td><td>기사 음성 = 이름 + 할 일 · 앱 화면 전면 개편</td></tr>
+    <tr><td class="num">11/18</td><td>2단계 퀴즈 필수 · [정차했어요]는 퀴즈 뒤 · Agent 보고서 정리 · 규정 도우미 일상어 · 해요체</td></tr>
+    <tr><td class="num">11/19</td><td>운전 중 퀴즈에서 덧셈 제외 → 따라 말하기(“크게 말하세요”)만</td></tr>
+  </table></div>
+
+  <!-- KPI -->
+  <h2 id="kpi">📊 KPI 결과</h2>
+  <div class="kpis">
+    <div class="kpi"><div class="k">① 눈 판정 정확도 (CNN)</div><div class="v">97.3%</div><div class="s">처음 보는 데이터 · 완전히 감은 눈 100% · 반쯤 감은 눈 포함 94.2%</div></div>
+    <div class="kpi"><div class="k">② 졸음 의심 → 경고 화면</div><div class="v">0.21초</div><div class="s">목표 0.5초 · 20/20 달성 · 최대 0.26초</div></div>
+    <div class="kpi"><div class="k">③ 단계 전환 시나리오</div><div class="v">12/12</div><div class="s">+ 보너스 20개 (서버 자동 시험)</div></div>
+    <div class="kpi"><div class="k">④ RAG 효과 · 규정 질문 정답률</div><div class="v">16% → 94%</div><div class="s">LLM만 → LLM + RAG · 지어낸 조항 16% → 0%</div></div>
+    <div class="kpi"><div class="k">⑤ 음성 퀴즈 인식률</div><div class="v">98% · 94%</div><div class="s">조용한 곳 · 주행 소음 (따라 말하기 100문장)</div></div>
+  </div>
+  <details><summary>측정 방법과 주의할 점</summary><div><ul>
+    <li>① 측정용 팀 사진은 학습에 쓰지 않음. 모델 · 기준을 고르는 시험은 결과를 보기 전에 규칙을 커밋</li>
+    <li>② 시연 폰이 밀리초 단위로 자동 기록. 앱 1차 판정(1.5초)은 빼고 사진 변환 + 서버 왕복(CNN · EAR) + 화면 표시를 잼. USB로 연결한 PC 서버 기준</li>
+    <li>④ 팀원 질문 53개 × 2조건 × 3번 = 답 318개, 조건을 가리고 채점. 자료에 없는 질문에 “모름” 답 38% → 74%</li>
+    <li>⑤ 1명 · 시연 폰 1대 · 주행 소음 65 ~ 70dB 영상. 실제 앱은 틀리면 한 번 더 기회를 줌</li>
+    <li>표본이 작은 실내 · 정차 시험이므로 발표 숫자에 몇 명 · 몇 장 · 몇 번 기준인지 같이 적음</li>
+  </ul></div></details>
+
+  <!-- 협업 -->
+  <h2 id="rules">🤝 협업 방식</h2>
+  <div class="table-wrap"><table>
+    <tr><th style="width:130px">규칙</th><th>내용</th></tr>
+    <tr><td>회의</td><td>주초 15분 (이번 주 할 일) / 주 중반 30분 (합쳐서 같이 돌려 보기)</td></tr>
+    <tr><td>1시간 규칙</td><td>혼자 1시간 막히면 바로 단톡에 공유</td></tr>
+    <tr><td>코드 공유</td><td>GitHub 저장소 하나 · 각자 개인 브랜치 → 팀장이 확인 후 main에 합침 · 각자 자기 파일만 고침</td></tr>
+    <tr><td>파일 경계</td><td>만나는 곳은 함수 이름만 약속 (<code>processFrame</code> · <code>onSuspect</code> · <code>speak</code> · <code>listen</code>)</td></tr>
+    <tr><td>우선순위</td><td>P0 꼭 / P1 차별점 / P2 여유 있으면 — 막히면 아래부터 버리고 P0는 줄이지 않음</td></tr>
+    <tr><td>가짜 버전 유지</td><td>진짜 AI가 고장 나도 대체 응답으로 돌아가야 함 → 발표 당일 보험</td></tr>
+    <tr><td>비밀 파일</td><td><code>.env</code> · API 키 · 얼굴 사진 · AI-Hub 원본은 GitHub에 올리지 않음</td></tr>
+    <tr><td>기록</td><td>개발 일지 · W&amp;B 실험 기록 · 기획안 버전 관리를 노션에서</td></tr>
+  </table></div>
+
+  <!-- 한계 -->
+  <h2 id="limits">⚠️ 한계와 대비책</h2>
+  <div class="table-wrap"><table>
+    <tr><th>한계</th><th>대비책</th></tr>
+    <tr><td>실내 · 정차 · 시연 폰 1대 · 표본 5명</td><td>한계로 먼저 밝히기 · 향후 실제 주행 · 표본 확대</td></tr>
+    <tr><td>폰 카메라에 적외선 없음 → 야간 · 역광</td><td>적외선용 CNN 모델 따로 보관</td></tr>
+    <tr><td>고개는 그대로 두고 눈만 내리깔기</td><td>고개 숙임 규칙의 한계로 발표</td></tr>
+    <tr><td>정차를 GPS로 확인하지 않음</td><td>서버 시각 검사 · 휴식 기록을 보고서에 · 쉬고 나서도 1단계로 감시</td></tr>
+    <tr><td>AI 느림 · 503 · 무료 한도</td><td>경고는 규칙으로 바로, AI는 뒤에서 · 실패하면 템플릿</td></tr>
+    <tr><td>아이폰 빌드 불가 (Mac 필요)</td><td>안드로이드 시연 폰 · Flutter라 같은 코드로 가능</td></tr>
+  </table></div>
+
+  
+</div>
+</section>
+<section class="view" id="v-ttareungi">
+<div class="cover ttr" role="img" aria-label="커버"></div>
+<div class="page">
+  <div class="icon">🚲</div>
+  <h1>서울시 따릉이 데이터 분석 및 대여소 배치 예측 웹 서비스</h1>
+  <dl class="props">
+    <dt>🗓️ 기간</dt><dd>2026.07.06 ~ 2026.08.02</dd>
+    <dt>👥 팀원</dt><dd><span class="tag t-blue">장수연</span> <span class="tag t-green">팀원 2</span> <span class="tag t-yellow">팀원 3</span> <span class="tag t-purple">팀원 4</span> <span class="tag t-pink">팀원 5</span></dd>
+    <dt>🎯 목표</dt><dd>서울시 따릉이 대여소별 향후 수요 예측 및 재배치 전략 최적화</dd>
+    <dt>📍 분석 범위</dt><dd>영등포구(여의도 포함) · 마포구 · 송파구 · 강서구(마곡지구) / 1인 이용권</dd>
+    <dt>🛠️ 스택</dt><dd>Python · MySQL · SQLAlchemy · Alembic · LightGBM · XGBoost · Optuna · MLflow · Supabase · FastAPI · Bootstrap · Chart.js · Kakao Maps</dd>
+  </dl>
+
+  <h2 id="t-overview">💬 프로젝트 개요</h2>
+  <p>서울시 공공데이터(따릉이 이력 · 기상 · 인구 · 주변 시설)를 모아 대여소별 · 시간별 <b>대여와 반납 수요를 예측</b>하고, 그 결과로 따릉이가 부족해질 대여소에 <b>재배치 지시서를 AI가 추천</b>하는 웹 서비스입니다.</p>
+  <div class="callout blue"><div class="ci">💡</div><div><b>세 가지 역할에 맞춘 화면</b> — 일반 이용자 / 통합 관리자 / 재배치 기사가 목적에 맞게 완전히 분리된 흐름을 씁니다. 모바일에서는 지도를 가리지 않는 하단 시트와 QR 카메라 스캐너로 앱처럼 동작합니다.</div></div>
+  <div class="cols">
+    <div class="card"><b>⚪ 일반 회원</b><ul><li>실시간 대여소 지도 · 검색 · 즐겨찾기</li><li>대여 · 반납 (QR 스캔 / ID 입력)</li><li>고장 신고</li><li>이용 이력 · 탄소 저감량</li></ul></div>
+    <div class="card"><b>🟢 통합 관리자</b><ul><li>관제 지도 · 지역 필터</li><li>재배치 지시서 (수동 · AI 추천 일괄 발송)</li><li>고장 신고 처리 · 수거 지시</li><li>예측 대시보드 (Sankey · 히트맵)</li></ul></div>
+    <div class="card"><b>🟠 재배치 기사</b><ul><li>배정된 지시서 확인 · 수행 시작/완료</li><li>QR 스캔으로 작업 완료</li><li>경로 지도 · 카카오내비 길 안내</li></ul></div>
+  </div>
+  <details><summary>상황별 시나리오</summary><div>
+    <p><b>A. 대여 · 반납</b> — [회원] 대여소 지도에서 대여소 선택 → 대여/반납 (QR 또는 ID) → 반납 완료 알림 → 이력 확인</p>
+    <p><b>B. 고장 따릉이</b> — [회원] 고장 신고 → [관리자] 고장 알림 · 수거 지시서 발송 → [기사] 지시서 수행 시작 → 카카오내비로 출동 · 수거 완료</p>
+    <p><b>C. 대여소 고갈</b> — [관리자] 관제 지도 · 분석에서 고갈(빨강) 확인 → AI 추천 재배치 지시서 일괄 발송 → [기사] 수거 · 배치 후 QR로 완료 → [관리자] 대시보드에서 재고 ‘적정’ 회복 확인</p>
+  </div></details>
+
+  <h2 id="t-data">🗂️ 데이터와 파이프라인</h2>
+  <div class="table-wrap"><table>
+    <tr><th style="width:110px">분류</th><th>데이터</th></tr>
+    <tr><td>따릉이</td><td>2024년 대여 · 반납 이력 (440만 건) · 대여소 마스터 · 실시간 대여/거치 현황</td></tr>
+    <tr><td>환경</td><td>시간별 기온 · 강수 · 적설 · 미세먼지 (기상청 · 에어코리아 · 서울시)</td></tr>
+    <tr><td>인구</td><td>자치구 유동인구 · 생활인구</td></tr>
+    <tr><td>인프라</td><td>지하철역 출입구 · 공원 · 하천 · 초중고 · 대학교 · 직장 위치</td></tr>
+    <tr><td>기타</td><td>대한민국 공휴일</td></tr>
+  </table></div>
+<pre><code>Raw 계층        rent_history · hourly_air/temp/precip/snow · pop_flow/living · infra_*
+   ▼  결측치 보간 (-9 → NaN → 선형 보간) · 좌표 보정 (14개 대여소)
+Domain Master   env_master_2024 · pop_master_2024 · infra_master (반경 300m/500m 시설 수 · 최단 거리)
+   ▼  시간(datetime_hr) × 대여소(station_id) 기준 결합
+Feature Master  demand_prediction_master_2024  — 440만 행 Wide Table (스타 스키마 중심)
+   ▼  야간 배치 · 챔피언 모델 추론
+Forecast        demand_prediction_forecast — 미래 수요 예측 캐시 → 웹 대시보드 · AI 재배치 추천</code></pre>
+  <ul>
+    <li>웹 트랜잭션 테이블(계정 · 대여 · 지시서)과 머신러닝 분석 테이블을 분리해 부하를 격리</li>
+    <li>SQLAlchemy ORM + Alembic 마이그레이션, Pydantic 스키마로 DB 구조와 API를 분리</li>
+    <li>440만 건은 10만 건씩 청크로 불러오고, 64-bit → 32-bit 다운캐스팅으로 메모리 절감</li>
+  </ul>
+
+  <h2 id="t-ml">🤖 모델링</h2>
+  <ul>
+    <li><b>평가 지표</b> — 비 오는 날과 맑은 주말의 편차가 커서 상대 오차를 보는 <b>RMSLE</b>를 주 지표로 (RMSE · MAE 보조)</li>
+    <li><b>타깃 변환</b> — 학습 시 <code>log1p</code>, 예측 후 <code>expm1</code> 역변환에서 0 미만을 잘라 음수 수요 방지</li>
+    <li><b>실험 관리</b> — Optuna로 8종 모델 튜닝, MLflow에 파라미터 · 지표 · 피처 중요도 그래프 기록, 산출물은 Supabase Storage(S3 호환)에 저장해 팀원과 공유</li>
+    <li><b>앙상블</b> — Voting을 기준선으로 두고, 시계열 누수를 막기 위해 <code>TimeSeriesSplit</code> 기반 수동 OOF 스태킹(메타 모델 Ridge)을 직접 구현</li>
+    <li><b>최종 검증</b> — 한 번도 쓰지 않은 마지막 20% 구간(882,241행)으로 딱 한 번 평가</li>
+  </ul>
+  <div class="kpis">
+    <div class="kpi"><div class="k">🚲 일반 대여 · Stacking</div><div class="v">0.4894</div><div class="s">최종 RMSLE</div></div>
+    <div class="kpi"><div class="k">🚲 일반 반납 · Stacking</div><div class="v">0.4706</div><div class="s">최종 RMSLE</div></div>
+    <div class="kpi"><div class="k">🌱 새싹 대여 · LightGBM</div><div class="v">0.1347</div><div class="s">최종 RMSLE</div></div>
+    <div class="kpi"><div class="k">🌱 새싹 반납 · RandomForest</div><div class="v">0.1357</div><div class="s">최종 RMSLE</div></div>
+  </div>
+  <details><summary>주요 파생 변수</summary><div><ul>
+    <li><code>subway_last_mile_synergy</code> — 심야(23 ~ 01시) × 반경 300m 지하철역 수 → 막차 귀가 수요</li>
+    <li><code>pop_spike_ratio</code> — 24시간 평균 대비 시간대 유동인구 비율 → 일시적 수요 폭증</li>
+    <li><code>population_dynamic_flux</code> — 1시간 전 대비 생활인구 차분 → 유입 · 유출</li>
+    <li>시간 · 월을 sin/cos로 변환해 주기성 반영</li>
+    <li>대여소 × 요일 × 시간 타깃 인코딩 (누수 방지를 위해 Train 구간에서만 계산)</li>
+  </ul></div></details>
+
+  <h2 id="t-team">👥 팀원별 한 일</h2>
+  <p>이름을 누르면 담당 영역과 작업 기록이 보여요.</p>
+  <div class="members" role="tablist">
+    <button class="member on" data-m="t1" role="tab"><div class="nm">💙 장수연</div><div class="rl">대여 이력 · MLflow · 앙상블 · 백엔드</div></button>
+    <button class="member" data-m="t2" role="tab"><div class="nm">💚 팀원 2</div><div class="rl">환경 · 인구 데이터 · 선형 모델</div></button>
+    <button class="member" data-m="t3" role="tab"><div class="nm">💛 팀원 3</div><div class="rl">대여소 · 인프라 데이터 · 헤더</div></button>
+    <button class="member" data-m="t4" role="tab"><div class="nm">💜 팀원 4</div><div class="rl">위치 데이터 · RF · 관리자 페이지</div></button>
+    <button class="member" data-m="t5" role="tab"><div class="nm">❤️ 팀원 5</div><div class="rl">인구 데이터 · 피처 · EDA</div></button>
+  </div>
+  <section class="panel on" id="p-t1">
+    <h3>💙 장수연</h3>
+    <ul>
+      <li>2024년 따릉이 대여 · 반납 이력(440만 건) · 공휴일 데이터 수집 · 전처리, 따릉이 · 인프라 · 전체 데이터 병합</li>
+      <li>Baseline 코드 작성 · 통합, MLflow 팀 서버 세팅과 Supabase Storage 연동</li>
+      <li>LightGBM · XGBoost · Ridge · Lasso · ElasticNet 튜닝, 피처 엔지니어링, 앙상블 파이프라인 구축</li>
+      <li>ERD 설계 · 역할별 접근 권한(RBAC) 합의, 일반 회원 · 관리자 · 기사 페이지 구현, 모의 데이터 통합</li>
+      <li>FastAPI 백엔드 · 모델 서빙 · 프론트-백엔드 연결 · 카카오맵 API, 디버깅, 발표 PPT · README</li>
+    </ul>
+    <details><summary>작업 기록</summary><div><ul class="log">
+      <li><span class="d">07/06</span>대여 · 반납 이력 · 공휴일 데이터 수집 및 ORM 구현</li>
+      <li><span class="d">07/07</span>전체 데이터 수집 및 ORM 코드 병합</li>
+      <li><span class="d">07/11</span>대여 이력 · 대여소 위치 전처리 · 따릉이 · 인프라 · 전체 데이터 병합</li>
+      <li><span class="d">07/13</span>X/y 분리 · Train/Val/Test 3분할 · 평가 지표 함수 · Baseline · MLflow 업로드 코드</li>
+      <li><span class="d">07/14</span>MLflow 팀 서버 세팅 · LightGBM · XGBoost 튜닝</li>
+      <li><span class="d">07/15</span>Ridge · Lasso · ElasticNet 튜닝 · 피처 엔지니어링</li>
+      <li><span class="d">07/16</span>중간 점검(1) 피드백 반영 Baseline 수정</li>
+      <li><span class="d">07/17</span>전체 Baseline 코드 통합 · Supabase Storage 연동</li>
+      <li><span class="d">07/18</span>LightGBM 튜닝 · DB 초기화</li>
+      <li><span class="d">07/20</span>ERD · RBAC 설계 · 앙상블 파이프라인 구축</li>
+      <li><span class="d">07/22</span>일반 회원 · 관리자 · 기사 페이지 구현 · 모의 데이터 통합</li>
+      <li><span class="d">07/23</span>중간 점검(2) 피드백 반영</li>
+      <li><span class="d">07/26</span>FastAPI 백엔드 · 모델 서빙 · 프론트-백 연결 · 카카오맵 API</li>
+      <li><span class="d">07/27 ~ 08/01</span>전체 웹 서비스 디버깅 및 사용성 개선</li>
+      <li><span class="d">08/02</span>발표 PPT · README 완성</li>
+    </ul></div></details>
+  </section>
+  <section class="panel" id="p-t2">
+    <h3>💚 팀원 2</h3>
+    <ul>
+      <li>실시간 · 2024년 환경 데이터, 대학교 위치 데이터 수집 및 ORM</li>
+      <li>유동인구 · 생활인구 전처리와 인구 데이터 병합</li>
+      <li>일반 따릉이 RandomForest · GradientBoosting 튜닝, Ridge · Lasso · ElasticNet 튜닝</li>
+      <li>피처 중요도 기반 삭제 피처 관리, 앙상블 파이프라인 (공동)</li>
+      <li>기사(driver) 페이지 구현, README 작성</li>
+    </ul>
+  </section>
+  <section class="panel" id="p-t3">
+    <h3>💛 팀원 3</h3>
+    <ul>
+      <li>따릉이 대여소 위치 · 실시간 거치 현황 · 학교 · 하천 공간 데이터 수집 및 ORM</li>
+      <li>직장 · 공원 · 대학교 · 학교 위치 전처리, 인프라 데이터 병합</li>
+      <li>새싹 · 일반 따릉이 RandomForest · GradientBoosting 튜닝, XGBoost 튜닝</li>
+      <li>ERD · RBAC 설계 (공동), 전체 헤더 구현, 웹 디버깅</li>
+      <li>발표 PPT 화면 · 기능 정리, 시연 동영상 촬영 및 제작</li>
+    </ul>
+  </section>
+  <section class="panel" id="p-t4">
+    <h3>💜 팀원 4</h3>
+    <ul>
+      <li>직장 · 공원 위치, 2024년 환경 데이터, 지하철역 출입구 데이터 수집 및 ORM</li>
+      <li>중간 점검 피드백 반영 Baseline 수정, RandomForest 튜닝</li>
+      <li>ERD · RBAC 설계 (공동), 관리자(admin) 페이지 구현, 웹 디버깅</li>
+      <li>발표 PPT 데이터베이스 · API 설계 정리, README</li>
+    </ul>
+  </section>
+  <section class="panel" id="p-t5">
+    <h3>❤️ 팀원 5</h3>
+    <ul>
+      <li>2024년 유동인구 · 생활인구 데이터 수집 및 ORM</li>
+      <li>반납 데이터 LightGBM · XGBoost 튜닝, MLflow 설정</li>
+      <li>피처 엔지니어링, 피처 엔지니어링 기반 트러블슈팅 및 EDA</li>
+    </ul>
+  </section>
+
+  <h2 id="t-timeline">📆 진행 과정</h2>
+  <div class="timeline">
+    <div class="tl key"><div class="when">07/06 ~ 07/09</div><div class="what">데이터 수집 · ORM</div><ul><li>따릉이 · 환경 · 인구 · 인프라 데이터를 각자 나눠 수집하고 MySQL 테이블로 적재</li></ul></div>
+    <div class="tl key"><div class="when">07/08 ~ 07/11</div><div class="what">전처리 · 병합</div><ul><li>결측치 보간 · 좌표 보정 → 도메인 마스터 → 최종 피처 테이블</li></ul></div>
+    <div class="tl key"><div class="when">07/13 ~ 07/19</div><div class="what">Baseline · 튜닝 · 실험 관리</div><ul><li>데이터 3분할 · 평가 지표 · Baseline, MLflow 팀 서버 + Supabase</li><li>모델별 하이퍼파라미터 튜닝 · 피처 엔지니어링</li><li>07/16 중간 점검(1) 피드백 반영</li></ul></div>
+    <div class="tl key"><div class="when">07/20</div><div class="what">앙상블 · 웹 설계</div><ul><li>스태킹 앙상블 파이프라인 · ERD · 역할별 권한 설계 · GitHub 브랜치</li></ul></div>
+    <div class="tl key"><div class="when">07/22 ~ 07/26</div><div class="what">웹 서비스 구현</div><ul><li>회원 · 관리자 · 기사 페이지, 헤더 · 07/23 중간 점검(2) 피드백 반영</li><li>FastAPI 백엔드 · 모델 서빙 · 카카오맵 연결</li></ul></div>
+    <div class="tl"><div class="when">07/27 ~ 08/01</div><div class="what">디버깅 · 문서</div><ul><li>사용성 개선 · README · 발표 자료</li></ul></div>
+    <div class="tl key"><div class="when">08/02</div><div class="what">🎤 시연 영상 · 발표 자료 완성</div></div>
+  </div>
+
+</div>
+</section>
+<div class="page"><footer>노션 프로젝트 기록을 바탕으로 정리한 페이지입니다 · 마지막 정리 2026-12-14</footer></div>
+</main>
+</div>
+<script>
+  const aside=document.querySelector('aside');
+  function pick(scope,id){
+    scope.querySelectorAll('.member').forEach(b=>b.classList.toggle('on',b.dataset.m===id));
+    scope.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));
+  }
+  document.querySelectorAll('.member').forEach(b=>b.addEventListener('click',()=>pick(b.closest('.view'),b.dataset.m)));
+  function route(){
+    const h=decodeURIComponent(location.hash.slice(1))||'home';
+    const [view,sec]=h.split('/');
+    const v=document.getElementById('v-'+view)?view:'home';
+    document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+    document.querySelectorAll('aside nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
+    const t=sec&&document.getElementById(sec);
+    if(t)t.scrollIntoView(); else window.scrollTo(0,0);
+    aside.classList.remove('open');
+  }
+  window.addEventListener('hashchange',route); route();
+</script>
 </body>
 </html>
