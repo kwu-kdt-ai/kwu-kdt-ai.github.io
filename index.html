@@ -58,7 +58,7 @@ h1,h2,h3{margin:0;letter-spacing:-.015em}
 
 /* hero */
 .hero{padding:110px 22px 90px;text-align:center}
-.hero .emoji{font-size:64px;line-height:1;margin-bottom:22px}
+.hero .appicon{width:96px;height:96px;border-radius:22px;display:block;margin:0 auto 26px;box-shadow:0 4px 18px rgba(0,0,0,.12)}
 .hero .meta{margin-top:26px;font-size:14px;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
 .chip{font-size:13px;padding:5px 12px;border-radius:980px;background:var(--alt);color:var(--fg)}
@@ -77,14 +77,13 @@ h1,h2,h3{margin:0;letter-spacing:-.015em}
 .tile p,.tile li{color:var(--muted);font-size:17px}
 .tile ul{margin:0;padding-left:18px}
 .tile li{margin:4px 0}
-.tile .ic{font-size:32px}
 
 /* home project cards */
 .pcard{display:block;border-radius:22px;overflow:hidden;color:var(--fg);background:var(--alt);transition:transform .3s ease}
 .pcard:hover{text-decoration:none;transform:scale(1.01)}
-.pcard .art{height:220px;display:grid;place-items:center;font-size:84px}
-.art.sd{background:radial-gradient(circle at 70% 30%,#f6d48a 0 24px,transparent 25px),linear-gradient(160deg,#141b2d,#2c3e66)}
-.art.sb{background:radial-gradient(circle at 75% 28%,#fff6 0 26px,transparent 27px),linear-gradient(160deg,#0d5c3a,#5fb37d)}
+.pcard .art{height:240px;display:grid;place-items:center;background:var(--alt)}
+.pcard .art img{width:120px;height:120px;border-radius:27px;box-shadow:0 6px 24px rgba(0,0,0,.12);transition:transform .3s}
+.pcard:hover .art img{transform:scale(1.04)}
 .pcard .body{padding:26px 28px 30px}
 .pcard h3{font-size:28px;font-weight:700}
 .pcard p{color:var(--muted);margin:8px 0 14px}
@@ -216,12 +215,12 @@ pre.flow{background:var(--alt);border-radius:18px;padding:22px 24px;overflow-x:a
   <section class="sec" style="padding-top:0">
     <div class="wrap grid g2" style="margin-top:0">
       <a class="pcard" href="#sleep_detector">
-        <div class="art sd">🦉</div>
+        <div class="art"><img src="/assets/sleep_detector.png" alt="졸음 가드 아이콘"></div>
         <div class="body"><div class="eyebrow">sleep_detector</div><h3>졸음 가드</h3>
           <p>AI 기반 상용차 운전자 졸음 감지 및 능동형 안전 대응 앱(App) 서비스</p><span class="more">자세히 보기 ›</span></div>
       </a>
       <a class="pcard" href="#seoul_bike">
-        <div class="art sb">🚲</div>
+        <div class="art"><img src="/assets/seoul_bike.png" alt="따릉이 아이콘"></div>
         <div class="body"><div class="eyebrow">seoul_bike</div><h3>따릉이</h3>
           <p>서울시 따릉이 데이터 분석 및 대여소 배치 예측 웹 서비스</p><span class="more">자세히 보기 ›</span></div>
       </a>
@@ -247,7 +246,7 @@ pre.flow{background:var(--alt);border-radius:18px;padding:22px 24px;overflow-x:a
 
   <section class="hero">
     <div class="wrap">
-      <div class="emoji">🦉</div>
+      <img class="appicon" src="/assets/sleep_detector.png" alt="졸음 가드 아이콘">
       <h1 class="h-l">AI 기반 상용차 운전자 졸음 감지 및<br>능동형 안전 대응 앱(App) 서비스</h1>
       <p class="lead" style="margin-left:auto;margin-right:auto">졸음 가드 (sleep_detector)</p>
       <dl class="props">
@@ -266,14 +265,14 @@ pre.flow{background:var(--alt);border-radius:18px;padding:22px 24px;overflow-x:a
       <h2 class="h-m">스마트폰 전면 카메라로 폰 안에서(ML Kit) 눈 감김을 판정하고, 졸음이 의심되는 순간에만 사진을 서버로 보내 한 번 더 확인합니다.</h2>
       <p class="lead">경고 단계와 음성은 <b>규칙이 바로</b> 정하고, LLM · RAG · Agent는 <b>응답 뒤에서 관리자 보고서</b>를 씁니다.</p>
       <div class="note">
-        <p style="margin:0 0 10px"><b>📌 한 줄 요약</b><br>앱 ML Kit 눈 뜸 확률 → 오래 감김(미세수면) · 자주 감김(PERCLOS) · 고개 숙임 → 그 순간 사진만 서버로 → 서버 CNN · EAR 확인 → 규칙 단계로 바로 경고 (약 0.1초) → 1단계 “정신 차려 주세요” / 2단계 “쉼터에서 쉬어 가세요” + 음성 퀴즈 필수 → 통과 뒤 [정차했어요] → 휴식 15분 → 1단계로 재출발 / 3단계 [깨어 있어요] 10초 + 30초마다 “지금 바로 정차하세요” → 관리자 [조치완료] · 2단계부터 뒤에서 AI가 관리자 보고서 작성 · [운행 종료] 때 운행 리포트</p>
+        <p style="margin:0 0 10px"><b>한 줄 요약</b><br>앱 ML Kit 눈 뜸 확률 → 오래 감김(미세수면) · 자주 감김(PERCLOS) · 고개 숙임 → 그 순간 사진만 서버로 → 서버 CNN · EAR 확인 → 규칙 단계로 바로 경고 (약 0.1초) → 1단계 “정신 차려 주세요” / 2단계 “쉼터에서 쉬어 가세요” + 음성 퀴즈 필수 → 통과 뒤 [정차했어요] → 휴식 15분 → 1단계로 재출발 / 3단계 [깨어 있어요] 10초 + 30초마다 “지금 바로 정차하세요” → 관리자 [조치완료] · 2단계부터 뒤에서 AI가 관리자 보고서 작성 · [운행 종료] 때 운행 리포트</p>
         <p style="margin:0 0 10px"><b>성공 기준</b> “감지 → 경고 → 관리자 전송” 흐름 하나가 끝까지 도는 것</p>
         <p style="margin:0"><b>차별점</b> 기존 DMS(Driver Monitoring System)는 졸음 순간의 경고에 집중합니다. 우리는 졸기 전(예방) · 졸 때(감지) · 졸고 난 뒤(깨워 두기 · 쉬게 하기 · 관리자 대응)를 모두 다룹니다.</p>
       </div>
       <div class="grid g3">
-        <div class="tile"><div class="ic">🟢</div><h3>졸기 전 · 예방</h3><ul><li>출발 전 개인 눈 기준 측정</li><li>연속 2시간 운전 → 15분 휴게 알림</li><li>휴게 미준수 → 관리자 전송</li></ul></div>
-        <div class="tile"><div class="ic">🟡</div><h3>졸 때 · 감지</h3><ul><li>폰 ML Kit 실시간 1차 판정</li><li>의심 순간 사진만 서버로</li><li>서버 CNN + EAR 재확인</li><li>규칙 단계로 바로 경고</li></ul></div>
-        <div class="tile"><div class="ic">🔵</div><h3>졸고 난 뒤 · 대응</h3><ul><li>2단계 음성 퀴즈로 깨우기</li><li>빨리 도착하는 졸음쉼터 안내</li><li>휴식 15분 → 1단계로 재출발</li><li>관리자 보고서 · [조치완료]</li></ul></div>
+        <div class="tile"><h3>졸기 전 · 예방</h3><ul><li>출발 전 개인 눈 기준 측정</li><li>연속 2시간 운전 → 15분 휴게 알림</li><li>휴게 미준수 → 관리자 전송</li></ul></div>
+        <div class="tile"><h3>졸 때 · 감지</h3><ul><li>폰 ML Kit 실시간 1차 판정</li><li>의심 순간 사진만 서버로</li><li>서버 CNN + EAR 재확인</li><li>규칙 단계로 바로 경고</li></ul></div>
+        <div class="tile"><h3>졸고 난 뒤 · 대응</h3><ul><li>2단계 음성 퀴즈로 깨우기</li><li>빨리 도착하는 졸음쉼터 안내</li><li>휴식 15분 → 1단계로 재출발</li><li>관리자 보고서 · [조치완료]</li></ul></div>
       </div>
     </div>
   </section>
@@ -292,7 +291,7 @@ pre.flow{background:var(--alt);border-radius:18px;padding:22px 24px;overflow-x:a
        │ [앱]  ML Kit 눈 뜸 확률 → 연속 감김 1.5초 / PERCLOS 15% / 고개 숙임 3초 → "졸음 의심"
        │       → 그 순간 사진 + 숫자 → POST /detect
        │ [서버] CNN + EAR 확인 → 확실히 뜸이면 취소
-       │        졸음 확정 → 규칙 단계 → 저장 → (2단계) 음성 퀴즈 → ★ 바로 응답 (0.1초 미만)
+       │        졸음 확정 → 규칙 단계 → 저장 → (2단계) 음성 퀴즈 → 바로 응답 (0.1초 미만)
        │        2단계부터 응답 뒤에서: LLM 요약 → RAG 규정 → Agent 관리자 보고서 → 같은 기록에 채움
        │ [앱]  1단계: 알람 + "○○님, 졸음이 감지됐어요. 정신 차려 주세요." (화면 없음)
        │       2단계: 경고 화면 + "○○님, 쉼터에서 쉬어 가세요." → 음성 퀴즈 (필수)
@@ -315,10 +314,10 @@ pre.flow{background:var(--alt);border-radius:18px;padding:22px 24px;overflow-x:a
         <tr><td>PERCLOS</td><td>최근 30초 중 감김 15% 이상</td><td>사진 1장</td></tr>
         <tr><td>고개 숙임</td><td>평소 각도(최근 60초 중간값)보다 6° 이상 · 3초</td><td>사진 1장 (얼굴이 밖이면 사진 없이)</td></tr>
         <tr><td>반쯤 감은 눈</td><td>눈 뜬 동안 10초마다 사진 → 서버 EAR 확인 (4번 중 3번)</td><td>사진 1장</td></tr>
-        <tr><td>얼굴 없음 · 모름</td><td>3초 이상</td><td>🔊 “카메라를 확인하세요”</td></tr>
+        <tr><td>얼굴 없음 · 모름</td><td>3초 이상</td><td>음성 “카메라를 확인하세요”</td></tr>
         <tr><td>웃음</td><td>웃음 확률 0.8 이상 프레임 제외</td><td>—</td></tr>
       </table>
-      <div class="note">🔴 <b>애매하면 경고 쪽으로</b> — 놓치는 쪽이 더 위험. 서버는 CNN 0.3 미만 + EAR 0.26 이상, 둘 다 “확실히 뜸”일 때만 취소합니다. 서버 모델: <code>eye_cnn_548.pt</code> (ResNet18, AI-Hub 548 컬러 추가 학습, 기준 0.4).</div>
+      <div class="note"><b>애매하면 경고 쪽으로</b> — 놓치는 쪽이 더 위험. 서버는 CNN 0.3 미만 + EAR 0.26 이상, 둘 다 “확실히 뜸”일 때만 취소합니다. 서버 모델: <code>eye_cnn_548.pt</code> (ResNet18, AI-Hub 548 컬러 추가 학습, 기준 0.4).</div>
     </div>
   </section>
 
@@ -329,7 +328,7 @@ pre.flow{background:var(--alt);border-radius:18px;padding:22px 24px;overflow-x:a
       <p class="lead">AI가 바꾸지 않습니다. 내려가는 길은 3가지뿐입니다.</p>
       <div class="stages">
         <div class="stage st0"><div class="lv">0</div><b>정상</b><p>초록 테두리 + 부엉이 “안전 운전 중이에요”</p></div>
-        <div class="stage st1"><div class="lv">1</div><b>주의</b><p>10분 안 첫 졸음 · 경고 화면 없음 — 🔔 + 🔊 “○○님, 졸음이 감지됐어요. 정신 차려 주세요.”</p></div>
+        <div class="stage st1"><div class="lv">1</div><b>주의</b><p>10분 안 첫 졸음 · 경고 화면 없음 — 알람 + 음성 “○○님, 졸음이 감지됐어요. 정신 차려 주세요.”</p></div>
         <div class="stage st2"><div class="lv">2</div><b>휴식 권고</b><p>10분 안 2번 · 1단계에서 또 졸음 — 경고 화면 + “쉼터에서 쉬어 가세요.” → 음성 퀴즈 필수</p></div>
         <div class="stage st3"><div class="lv">3</div><b>긴급</b><p>10분 안 3번 이상 · 퀴즈 2번 실패 · 2단계 뒤 10초 계속 감음 — 빨강 화면, [깨어 있어요] 10초</p></div>
       </div>
@@ -346,7 +345,7 @@ pre.flow{background:var(--alt);border-radius:18px;padding:22px 24px;overflow-x:a
           <li><b>방식</b> 음성으로 묻고 말로 답함 + 화면에 문제를 크게 (터치 입력 없음)</li>
           <li><b>통과</b> 단계 그대로 → [정차했어요] 켜짐 · <b>실패</b> 한 번 더 → 또 실패 = 단계 +1 · 관리자 알림</li>
           <li><b>출제 · 채점</b> 코드가 — LLM 안 씀 (지연 · 한도 · 계산 실수 방지)</li>
-          <li>퀴즈 = 면죄부 ❌, 경고는 쉬어야만 풀림</li>
+          <li>퀴즈는 면죄부가 아님, 경고는 쉬어야만 풀림</li>
           <li>11/19 덧셈 문제는 숫자를 기억해 계산하느라 폰 화면을 보게 돼 제외 → 따라 말하기(“크게 말하세요”)만</li>
         </ul></div></details>
         <details><summary>기사가 듣는 말 (TTS)</summary><div class="dc"><ul>
@@ -774,7 +773,7 @@ pre.flow{background:var(--alt);border-radius:18px;padding:22px 24px;overflow-x:a
 
   <section class="hero">
     <div class="wrap">
-      <div class="emoji">🚲</div>
+      <img class="appicon" src="/assets/seoul_bike.png" alt="따릉이 아이콘">
       <h1 class="h-l">서울시 따릉이 데이터 분석 및<br>대여소 배치 예측 웹 서비스</h1>
       <p class="lead" style="margin-left:auto;margin-right:auto">seoul_bike</p>
       <dl class="props">
@@ -835,15 +834,15 @@ pre.flow{background:var(--alt);border-radius:18px;padding:22px 24px;overflow-x:a
       <div class="eyebrow">프론트엔드</div>
       <h2 class="h-l">주요 기능</h2>
       <div class="grid g3">
-        <div class="tile"><div class="ic">⚪</div><h3>일반 회원 (User)<br><span style="font-size:15px;color:var(--muted);font-weight:500">대여·반납 및 현장 신고</span></h3><ul>
+        <div class="tile"><h3>일반 회원 (User)<br><span style="font-size:15px;color:var(--muted);font-weight:500">대여·반납 및 현장 신고</span></h3><ul>
           <li><b>[대여소 지도]</b> 맵핀 · 사이드 목록(거리순 / 여유순) · 자치구, 행정동별 검색 · 대여/반납 · 고장 신고(QR 스캔 또는 ID 입력) · 즐겨찾기</li>
           <li><b>[대여·반납 이력]</b> 전체 대여/반납 이력 조회 · 탄소 저감량 수치</li></ul></div>
-        <div class="tile"><div class="ic">🟢</div><h3>통합 관리자 (Admin)<br><span style="font-size:15px;color:var(--muted);font-weight:500">현황 관제 및 지시·분석</span></h3><ul>
+        <div class="tile"><h3>통합 관리자 (Admin)<br><span style="font-size:15px;color:var(--muted);font-weight:500">현황 관제 및 지시·분석</span></h3><ul>
           <li><b>[관제 지도]</b> 지역 필터 · 맵핀 · 사이드 목록 · 맵핀 클릭 → 즉시 지시</li>
           <li><b>[지시서 관리]</b> 상태별 조회(대기 / 수행 중 / 완료) · 수동 재배치 지시 · AI 추천 기반 “긴급” 지시서 일괄 발송</li>
           <li><b>[고장 신고 관리]</b> 상태별 조회 · 수동 수거 지시</li>
           <li><b>[데이터 분석]</b> Chart.js 대시보드 (Sankey, 콤보, 히트맵)</li></ul></div>
-        <div class="tile"><div class="ic">🟠</div><h3>재배치 기사 (Driver)<br><span style="font-size:15px;color:var(--muted);font-weight:500">현장 작업 및 길 안내</span></h3><ul>
+        <div class="tile"><h3>재배치 기사 (Driver)<br><span style="font-size:15px;color:var(--muted);font-weight:500">현장 작업 및 길 안내</span></h3><ul>
           <li><b>[지시서 목록]</b> 배정된 지시서 조회 · 수행 시작/완료 · QR 스캔 또는 ID 입력으로 완료 처리</li>
           <li><b>[경로 지도]</b> 수거 및 배치 위치 시각화 · 맵핀 클릭 → 카카오내비 길 안내</li></ul></div>
       </div>
@@ -871,10 +870,10 @@ pre.flow{background:var(--alt);border-radius:18px;padding:22px 24px;overflow-x:a
       <h2 class="h-l">최종 평가</h2>
       <p class="lead">검증셋 과적합을 방지하기 위해 파이프라인에서 단 한 번도 노출되지 않은 마지막 20% 구간(<code>X_test</code>, 882,241행)으로 최종 챔피언 모델을 딱 한 번 평가했습니다.</p>
       <div class="grid g4 keep2">
-        <div class="tile stat"><div class="n g">0.4894</div><div class="k">🚲 일반 대여</div><div class="s">Stacking 앙상블 · RMSLE</div></div>
-        <div class="tile stat"><div class="n g">0.4706</div><div class="k">🚲 일반 반납</div><div class="s">Stacking 앙상블 · RMSLE</div></div>
-        <div class="tile stat"><div class="n g">0.1347</div><div class="k">🌱 새싹 대여</div><div class="s">LightGBM 단일 · RMSLE</div></div>
-        <div class="tile stat"><div class="n g">0.1357</div><div class="k">🌱 새싹 반납</div><div class="s">RandomForest 단일 · RMSLE</div></div>
+        <div class="tile stat"><div class="n g">0.4894</div><div class="k">일반 대여</div><div class="s">Stacking 앙상블 · RMSLE</div></div>
+        <div class="tile stat"><div class="n g">0.4706</div><div class="k">일반 반납</div><div class="s">Stacking 앙상블 · RMSLE</div></div>
+        <div class="tile stat"><div class="n g">0.1347</div><div class="k">새싹 대여</div><div class="s">LightGBM 단일 · RMSLE</div></div>
+        <div class="tile stat"><div class="n g">0.1357</div><div class="k">새싹 반납</div><div class="s">RandomForest 단일 · RMSLE</div></div>
       </div>
       <div class="faq">
         <details><summary>1. ORM 구조 설계</summary><div class="dc"><ul>
@@ -900,7 +899,7 @@ pre.flow{background:var(--alt);border-radius:18px;padding:22px 24px;overflow-x:a
         <details><summary>6. 앙상블 학습</summary><div class="dc"><ul>
           <li>LightGBM + XGBoost <code>VotingRegressor</code>를 비교 기준선으로</li>
           <li>일반 K-Fold 스태킹은 시계열에서 미래 데이터가 섞이는 누수 발생 → <code>TimeSeriesSplit(n_splits=5)</code>로 OOF 예측하는 <code>ManualStackingRegressor</code> 직접 구현, 메타 모델 Ridge</li></ul></div></details>
-        <details><summary>💡 피처 엔지니어링 및 변수 최적화</summary><div class="dc"><ul>
+        <details><summary>7. 피처 엔지니어링 및 변수 최적화</summary><div class="dc"><ul>
           <li><code>subway_last_mile_synergy</code> — 심야(23 ~ 01시) × 반경 300m 지하철역 개수, 막차 귀가 수요</li>
           <li><code>pop_spike_ratio</code> — 24시간 이동평균 대비 시간대 유동인구 비율, 일시적 수요 폭증</li>
           <li><code>population_dynamic_flux</code> — 1시간 전 생활인구와의 차분, 유입/유출</li>
@@ -965,8 +964,8 @@ pre.flow{background:var(--alt);border-radius:18px;padding:22px 24px;overflow-x:a
 <li><span class="dt">07/22</span>관리자(admin) 페이지 구현 <span class="with">(함께: 권덕윤)</span></li>
 <li><span class="dt">07/22</span>기사(driver) 페이지 구현 <span class="with">(함께: 김세호)</span></li>
 <li><span class="dt">07/22</span>일반 회원(user) 페이지 구현</li>
-<li><span class="dt">07/23</span>📢 중간 점검(2) 피드백 반영 관리자(admin) 페이지 구현 <span class="with">(함께: 권덕윤)</span></li>
-<li><span class="dt">07/23</span>📢 중간 점검(2) 피드백 반영 일반 회원(user) 페이지 구현</li>
+<li><span class="dt">07/23</span>중간 점검(2) 피드백 반영 관리자(admin) 페이지 구현 <span class="with">(함께: 권덕윤)</span></li>
+<li><span class="dt">07/23</span>중간 점검(2) 피드백 반영 일반 회원(user) 페이지 구현</li>
 <li><span class="dt">07/26</span>Fast API 기반 백엔드</li>
 <li><span class="dt">07/26</span>모델 서빙</li>
 <li><span class="dt">07/26</span>프론트 - 백엔드 연결</li>
@@ -1010,7 +1009,7 @@ pre.flow{background:var(--alt);border-radius:18px;padding:22px 24px;overflow-x:a
 <li><span class="dt">07/20</span>데이터 테이블 필드 설계(ERD) <span class="with">(함께: 장수연, 권덕윤)</span></li>
 <li><span class="dt">07/20</span>인증 구조 설정 및 역할별 접근 권한(RBAC) 합의 <span class="with">(함께: 장수연, 권덕윤)</span></li>
 <li><span class="dt">07/22</span>전체 헤더(header) 구현</li>
-<li><span class="dt">07/23</span>📢 중간 점검(2) 피드백 반영 전체 헤더(header) 구현</li>
+<li><span class="dt">07/23</span>중간 점검(2) 피드백 반영 전체 헤더(header) 구현</li>
 <li><span class="dt">07/27 – 07/29</span>전체 웹 서비스 디버깅 및 사용성 개선 <span class="with">(함께: 장수연, 권덕윤)</span></li>
 <li><span class="dt">07/28 – 07/29</span>발표 PPT 화면 및 기능 구현 내용 정리</li>
 <li><span class="dt">07/30</span>README.md 파일 작성 <span class="with">(함께: 김세호, 권덕윤)</span></li>
@@ -1063,7 +1062,7 @@ pre.flow{background:var(--alt);border-radius:18px;padding:22px 24px;overflow-x:a
 <li><span class="dt">07/19</span>모델 하이퍼파라미터 튜닝(2) 정리 <span class="with">(함께: 장수연, 박은비, 권덕윤)</span></li>
 <li><span class="dt">07/20</span>Github 브랜치 생성 <span class="with">(함께: 장수연, 박은비, 권덕윤, 전지혜)</span></li>
 <li><span class="dt">07/22</span>기사(driver) 페이지 구현 <span class="with">(함께: 장수연)</span></li>
-<li><span class="dt">07/23</span>📢 중간 점검(2) 피드백 반영 기사(driver) 페이지 구현</li>
+<li><span class="dt">07/23</span>중간 점검(2) 피드백 반영 기사(driver) 페이지 구현</li>
 <li><span class="dt">07/27 – 07/29</span>README.md 파일 작성</li>
 <li><span class="dt">07/30</span>README.md 파일 작성 <span class="with">(함께: 박은비, 권덕윤)</span></li>
           </ul></div></details>
@@ -1088,7 +1087,7 @@ pre.flow{background:var(--alt);border-radius:18px;padding:22px 24px;overflow-x:a
 <li><span class="dt">07/20</span>데이터 테이블 필드 설계(ERD) <span class="with">(함께: 장수연, 박은비)</span></li>
 <li><span class="dt">07/20</span>인증 구조 설정 및 역할별 접근 권한(RBAC) 합의 <span class="with">(함께: 장수연, 박은비)</span></li>
 <li><span class="dt">07/22</span>관리자(admin) 페이지 구현 <span class="with">(함께: 장수연)</span></li>
-<li><span class="dt">07/23</span>📢 중간 점검(2) 피드백 반영 관리자(admin) 페이지 구현 <span class="with">(함께: 장수연)</span></li>
+<li><span class="dt">07/23</span>중간 점검(2) 피드백 반영 관리자(admin) 페이지 구현 <span class="with">(함께: 장수연)</span></li>
 <li><span class="dt">07/27 – 07/29</span>전체 웹 서비스 디버깅 및 사용성 개선 <span class="with">(함께: 장수연, 박은비)</span></li>
 <li><span class="dt">07/28 – 07/29</span>발표 PPT 데이터베이스 및 API 설계 내용 정리</li>
 <li><span class="dt">07/30</span>README.md 파일 작성 <span class="with">(함께: 김세호, 박은비)</span></li>
@@ -1186,10 +1185,10 @@ pre.flow{background:var(--alt);border-radius:18px;padding:22px 24px;overflow-x:a
 <tr data-w="장수연|김세호"><td>07/22</td><td>기사(driver) 페이지 구현</td><td><span class="chip">장수연</span> <span class="chip">김세호</span></td></tr>
 <tr data-w="박은비"><td>07/22</td><td>전체 헤더(header) 구현</td><td><span class="chip">박은비</span></td></tr>
 <tr data-w="장수연"><td>07/22</td><td>일반 회원(user) 페이지 구현</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="장수연|권덕윤"><td>07/23</td><td>📢 중간 점검(2) 피드백 반영 관리자(admin) 페이지 구현</td><td><span class="chip">장수연</span> <span class="chip">권덕윤</span></td></tr>
-<tr data-w="김세호"><td>07/23</td><td>📢 중간 점검(2) 피드백 반영 기사(driver) 페이지 구현</td><td><span class="chip">김세호</span></td></tr>
-<tr data-w="박은비"><td>07/23</td><td>📢 중간 점검(2) 피드백 반영 전체 헤더(header) 구현</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="장수연"><td>07/23</td><td>📢 중간 점검(2) 피드백 반영 일반 회원(user) 페이지 구현</td><td><span class="chip">장수연</span></td></tr>
+<tr data-w="장수연|권덕윤"><td>07/23</td><td>중간 점검(2) 피드백 반영 관리자(admin) 페이지 구현</td><td><span class="chip">장수연</span> <span class="chip">권덕윤</span></td></tr>
+<tr data-w="김세호"><td>07/23</td><td>중간 점검(2) 피드백 반영 기사(driver) 페이지 구현</td><td><span class="chip">김세호</span></td></tr>
+<tr data-w="박은비"><td>07/23</td><td>중간 점검(2) 피드백 반영 전체 헤더(header) 구현</td><td><span class="chip">박은비</span></td></tr>
+<tr data-w="장수연"><td>07/23</td><td>중간 점검(2) 피드백 반영 일반 회원(user) 페이지 구현</td><td><span class="chip">장수연</span></td></tr>
 <tr data-w="장수연"><td>07/26</td><td>Fast API 기반 백엔드</td><td><span class="chip">장수연</span></td></tr>
 <tr data-w="장수연"><td>07/26</td><td>모델 서빙</td><td><span class="chip">장수연</span></td></tr>
 <tr data-w="장수연"><td>07/26</td><td>프론트 - 백엔드 연결</td><td><span class="chip">장수연</span></td></tr>
