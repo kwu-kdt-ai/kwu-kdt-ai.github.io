@@ -1,1242 +1,439 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>kwu-kdt-ai</title>
-<meta name="description" content="졸음 가드 · 따릉이 수요 예측 프로젝트">
+<meta name="description" content="졸음 가드 · 따릉이 프로젝트 기록">
+<link rel="icon" href="/assets/sleep_detector.png">
 <style>
-
-:root{
-  --bg:#ffffff; --alt:#f5f5f7; --fg:#1d1d1f; --muted:#6e6e73; --line:#d2d2d7; --card:#ffffff;
-  --blue:#0071e3; --link:#0066cc; --nav:rgba(255,255,255,.72);
-}
-@media (prefers-color-scheme: dark){
-  :root{ --bg:#000000; --alt:#101012; --fg:#f5f5f7; --muted:#a1a1a6; --line:#3a3a3c; --card:#1c1c1e;
-    --blue:#2997ff; --link:#2997ff; --nav:rgba(22,22,23,.72); }
-}
+:root{--bg:#fff;--soft:#f5f5f7;--fg:#1d1d1f;--muted:#6e6e73;--faint:#86868b;--line:#e8e8ed;--blue:#0071e3;--link:#0066cc;--nav:rgba(255,255,255,.82);--side:#fbfbfd}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--soft:#161618;--fg:#f5f5f7;--muted:#a1a1a6;--faint:#86868b;--line:#2c2c2e;--blue:#2997ff;--link:#2997ff;--nav:rgba(0,0,0,.78);--side:#0b0b0c}}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);
-  font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo","Pretendard","Noto Sans KR","Helvetica Neue",sans-serif;
-  letter-spacing:-.022em;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo",Pretendard,"Noto Sans KR","Helvetica Neue",sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
 a{color:var(--link);text-decoration:none}
 a:hover{text-decoration:underline}
-code{font-family:"SF Mono",SFMono-Regular,Menlo,monospace;font-size:.86em;background:var(--alt);padding:.1em .4em;border-radius:6px}
+img{max-width:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+button{font:inherit;color:inherit}
 
 /* global nav */
-.gnav{position:sticky;top:0;z-index:20;height:48px;background:var(--nav);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
-@media (prefers-color-scheme: dark){.gnav{border-bottom-color:rgba(255,255,255,.08)}}
-.gnav-in{max-width:1000px;margin:0 auto;height:100%;display:flex;align-items:center;gap:28px;padding:0 22px;font-size:12px}
-.gnav a{color:var(--fg);opacity:.8}
+.gnav{position:sticky;top:0;z-index:40;background:var(--nav);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.gnav .wrap{height:52px;display:flex;align-items:center;gap:22px;font-size:14px}
+.gnav a{color:var(--fg);opacity:.72;display:flex;align-items:center;gap:8px}
 .gnav a:hover{opacity:1;text-decoration:none}
-.gnav .logo{font-weight:600;font-size:14px;opacity:1;margin-right:auto}
 .gnav a.on{opacity:1;font-weight:600}
+.gnav .logo{margin-right:auto;font-weight:650;opacity:1;letter-spacing:-.02em}
+.gnav img{width:22px;height:22px;border-radius:6px}
 
-/* local nav */
-.lnav{position:sticky;top:48px;z-index:15;background:var(--nav);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
-.lnav-in{max-width:1000px;margin:0 auto;padding:0 22px;height:52px;display:flex;align-items:center;gap:22px;overflow-x:auto;scrollbar-width:none}
-.lnav-in::-webkit-scrollbar{display:none}
-.lnav .ttl{font-size:21px;font-weight:600;margin-right:auto;white-space:nowrap;letter-spacing:.011em}
-.lnav a{font-size:12px;color:var(--fg);opacity:.8;white-space:nowrap}
-.lnav a:hover{opacity:1;text-decoration:none}
-.lnav a.cta{background:var(--blue);color:#fff;opacity:1;padding:4px 12px;border-radius:980px}
-
-/* sections */
 .view{display:none}.view.on{display:block}
-section.sec{padding:96px 22px;scroll-margin-top:100px}
-section.sec.alt{background:var(--alt)}
-.wrap{max-width:980px;margin:0 auto}
-.eyebrow{font-size:17px;font-weight:600;color:var(--muted);margin:0 0 8px}
-h1,h2,h3{margin:0;letter-spacing:-.015em}
-.h-xl{font-size:clamp(40px,7vw,80px);line-height:1.05;font-weight:700;letter-spacing:-.025em}
-.h-l{font-size:clamp(32px,5vw,56px);line-height:1.07;font-weight:700}
-.h-m{font-size:clamp(24px,3vw,32px);line-height:1.125;font-weight:600}
-.lead{font-size:clamp(19px,2.2vw,24px);line-height:1.4;color:var(--muted);font-weight:500;max-width:760px;margin:18px 0 0}
-.lead b{color:var(--fg);font-weight:600}
-.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
 
-/* hero */
-.hero{padding:110px 22px 90px;text-align:center}
-.hero .appicon{width:96px;height:96px;border-radius:22px;display:block;margin:0 auto 26px;box-shadow:0 4px 18px rgba(0,0,0,.12)}
-.hero .meta{margin-top:26px;font-size:14px;color:var(--muted)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
-.chip{font-size:13px;padding:5px 12px;border-radius:980px;background:var(--alt);color:var(--fg)}
-.alt .chip{background:var(--card)}
-.btns{display:flex;gap:16px;justify-content:center;margin-top:30px;flex-wrap:wrap}
-.btn{display:inline-block;padding:11px 22px;border-radius:980px;font-size:17px;background:var(--blue);color:#fff}
+/* home */
+.hero{text-align:center;padding:104px 0 56px}
+.hero h1{font-size:clamp(40px,6vw,60px);letter-spacing:-.035em;margin:0;font-weight:700;line-height:1.1}
+.hero p{color:var(--muted);font-size:20px;margin:12px 0 0}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;padding-bottom:96px}
+@media (max-width:720px){.cards{grid-template-columns:1fr}}
+.pcard{display:block;border-radius:22px;background:var(--soft);color:var(--fg);padding:40px 32px 32px;transition:transform .25s ease}
+.pcard:hover{text-decoration:none;transform:translateY(-3px)}
+.pcard img{width:96px;height:96px;border-radius:22px;box-shadow:0 6px 22px rgba(0,0,0,.12);display:block;margin-bottom:28px}
+.pcard .k{font-size:13px;color:var(--faint);font-weight:600}
+.pcard h2{margin:4px 0 0;font-size:28px;letter-spacing:-.025em}
+.pcard p{color:var(--muted);margin:8px 0 18px;font-size:15px}
+.pcard .more{color:var(--link);font-size:15px}
+
+/* project header */
+.phead{padding:56px 0 0;text-align:center}
+.phead img{width:80px;height:80px;border-radius:18px;box-shadow:0 4px 16px rgba(0,0,0,.12)}
+.phead h1{font-size:clamp(26px,4vw,40px);line-height:1.2;letter-spacing:-.03em;margin:20px auto 0;max-width:760px;font-weight:700}
+.phead .sub{color:var(--muted);margin-top:10px;font-size:16px}
+.btns{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-block;background:var(--blue);color:#fff;border-radius:980px;padding:8px 18px;font-size:14px;font-weight:500}
 .btn:hover{text-decoration:none;filter:brightness(1.08)}
-.btn.ghost{background:transparent;color:var(--link);border:1px solid var(--link)}
+.btn.ghost{background:transparent;color:var(--link);box-shadow:inset 0 0 0 1px var(--line)}
 
-/* grids & tiles */
-.grid{display:grid;gap:20px;margin-top:48px}
-.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
-.tile{background:var(--card);border-radius:18px;padding:32px 30px}
-.sec:not(.alt) .tile{background:var(--alt)}
-.tile h3{font-size:24px;font-weight:600;margin:10px 0 10px;line-height:1.2}
-.tile p,.tile li{color:var(--muted);font-size:17px}
-.tile ul{margin:0;padding-left:18px}
-.tile li{margin:4px 0}
+.tabs{position:sticky;top:52px;z-index:30;background:var(--nav);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line);margin-top:40px}
+.tabs .wrap{display:flex;justify-content:center;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tabs a{padding:13px 12px 11px;font-size:14px;color:var(--muted);white-space:nowrap;border-bottom:2px solid transparent}
+.tabs a:hover{color:var(--fg);text-decoration:none}
+.tabs a.on{color:var(--fg);font-weight:600;border-bottom-color:var(--fg)}
+.panel{display:none;padding:48px 0 96px}.panel[data-t="n"]{padding-top:0}.panel.on{display:block}
+.loading{color:var(--faint);font-size:14px;padding:40px 0;text-align:center}
 
-/* home project cards */
-.pcard{display:block;border-radius:22px;overflow:hidden;color:var(--fg);background:var(--alt);transition:transform .3s ease}
-.pcard:hover{text-decoration:none;transform:scale(1.01)}
-.pcard .art{height:240px;display:grid;place-items:center;background:var(--alt)}
-.pcard .art img{width:120px;height:120px;border-radius:27px;box-shadow:0 6px 24px rgba(0,0,0,.12);transition:transform .3s}
-.pcard:hover .art img{transform:scale(1.04)}
-.pcard .body{padding:26px 28px 30px}
-.pcard h3{font-size:28px;font-weight:700}
-.pcard p{color:var(--muted);margin:8px 0 14px}
-.pcard .more{color:var(--link);font-size:17px}
+/* README */
+.md{max-width:860px;margin:0 auto;font-size:15.5px;line-height:1.7}
+.md h1{font-size:30px;letter-spacing:-.025em;line-height:1.25;margin:.4em 0 .4em}
+.md h2{font-size:23px;letter-spacing:-.02em;margin:2.2em 0 .7em;padding-bottom:.35em;border-bottom:1px solid var(--line)}
+.md h3{font-size:18px;margin:1.8em 0 .5em}
+.md h4{font-size:16px;margin:1.4em 0 .4em}
+.md p{margin:.6em 0}
+.md ul,.md ol{padding-left:1.4em}
+.md blockquote{margin:1em 0;padding:.2em 0 .2em 16px;border-left:3px solid var(--line);color:var(--muted)}
+.md code{font-family:"SF Mono",SFMono-Regular,Menlo,monospace;font-size:.86em;background:var(--soft);padding:.12em .4em;border-radius:5px}
+.md pre{background:var(--soft);border-radius:12px;padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.55}
+.md pre code{background:none;padding:0}
+.md pre.mermaid{background:transparent;text-align:center}
+.md table{border-collapse:collapse;font-size:14px;margin:1em 0;display:block;overflow-x:auto;max-width:100%}
+.md th,.md td{border:1px solid var(--line);padding:7px 12px;text-align:left;vertical-align:top}
+.md th{background:var(--soft);font-weight:600}
+.md img{border-radius:10px;vertical-align:middle}
+.md img[src*="shields.io"]{border-radius:0;display:inline}
+.md hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+.md details{margin:.6em 0}
+.md summary{cursor:pointer;font-weight:600}
+.md div[align="center"]{text-align:center}
+.md p[align="center"]{text-align:center}
 
-/* stats */
-.stat{text-align:left}
-.stat .n{font-size:clamp(40px,5vw,64px);font-weight:700;letter-spacing:-.03em;line-height:1.05;
-  background:linear-gradient(90deg,#0071e3,#7b5cff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.stat .n.g{background-image:linear-gradient(90deg,#1a9a5a,#7cc96b)}
-.stat .k{font-size:19px;font-weight:600;margin-top:8px}
-.stat .s{font-size:14px;color:var(--muted);margin-top:4px}
-
-/* steps */
-.steps{counter-reset:s;display:grid;gap:14px;margin-top:44px}
-.step{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start;background:var(--card);border-radius:18px;padding:24px 26px}
-.sec:not(.alt) .step{background:var(--alt)}
-.step::before{counter-increment:s;content:counter(s);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:600;background:var(--fg);color:var(--bg)}
-.step b{font-size:19px;display:block;margin-bottom:2px}
-.step span{color:var(--muted)}
-
-/* stage bar */
-.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:44px}
-.stage{border-radius:18px;padding:24px 22px;color:#1d1d1f}
-.stage .lv{font-size:13px;font-weight:600;opacity:.6}
-.stage b{display:block;font-size:22px;margin:2px 0 8px}
-.stage p{margin:0;font-size:15px;opacity:.8}
-.st0{background:#d9f2e1}.st1{background:#fff1bf}.st2{background:#ffd9a8}.st3{background:#ffc9c6}
-
-/* segmented control + team */
-.seg{display:inline-flex;gap:2px;background:var(--alt);padding:3px;border-radius:12px;margin-top:40px;flex-wrap:wrap}
-.alt .seg{background:var(--card)}
-.seg button{border:0;background:transparent;color:var(--fg);font:inherit;font-size:15px;padding:8px 18px;border-radius:9px;cursor:pointer}
-.seg button.on{background:var(--bg);box-shadow:0 1px 4px rgba(0,0,0,.12);font-weight:600}
-.alt .seg button.on{background:var(--alt)}
-.person{display:none;margin-top:28px;background:var(--card);border-radius:22px;padding:40px}
-.sec:not(.alt) .person{background:var(--alt)}
-.person.on{display:grid;grid-template-columns:260px 1fr;gap:40px}
-.person .who .nm{font-size:32px;font-weight:700}
-.person .who .rl{color:var(--muted);margin-top:6px}
-.person .who .files{margin-top:18px;display:flex;flex-wrap:wrap;gap:6px}
-.person .who .files code{background:var(--bg)}
-.person ul{margin:0;padding-left:20px}
-.person li{margin:6px 0}
-.person details{margin-top:18px}
-
-/* timeline */
-.tl{margin-top:44px;border-left:2px solid var(--line);padding-left:28px}
-.tl .it{position:relative;padding-bottom:30px}
-.tl .it::before{content:"";position:absolute;left:-36px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--muted)}
-.tl .it.k::before{background:var(--blue);border-color:var(--blue)}
-.tl .d{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
-.tl .t{font-size:21px;font-weight:600;margin:2px 0 4px}
-.tl .x{color:var(--muted)}
-
-/* table & details */
-.tbl{width:100%;border-collapse:collapse;margin-top:36px;font-size:16px}
-.tbl td,.tbl th{padding:14px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.tbl th{font-size:13px;color:var(--muted);font-weight:500}
-.tbl td:first-child{font-weight:600;white-space:nowrap;padding-right:24px}
-details{border-top:1px solid var(--line)}
-details:last-of-type{border-bottom:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;padding:18px 0;font-size:19px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-weight:300;font-size:26px;color:var(--muted);transition:transform .2s}
-details[open] summary::after{transform:rotate(45deg)}
-details .dc{padding:0 0 22px;color:var(--muted)}
-details .dc li{margin:5px 0}
-.faq{margin-top:40px}
-.log{list-style:none;padding:0;margin:0}
-.log li{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:6px 0;font-size:15px}
-.log .dt{color:var(--muted);font-variant-numeric:tabular-nums}
-.person details{border:0}
-.person summary{font-size:15px;padding:8px 0;color:var(--link);font-weight:500;justify-content:flex-start;gap:6px}
-.person summary::after{font-size:18px;color:var(--link)}
-
-footer{background:var(--alt);color:var(--muted);font-size:12px;padding:20px 22px 40px}
-footer .wrap{border-top:1px solid var(--line);padding-top:16px}
-
-@media (max-width:820px){
-  .g2,.g3,.g4,.stages{grid-template-columns:1fr}
-  .g4.keep2{grid-template-columns:1fr 1fr}
-  section.sec{padding:72px 20px}
-  .person.on{grid-template-columns:1fr;gap:20px;padding:28px}
-  .gnav-in{gap:18px}
-  .lnav .ttl{font-size:17px}
+/* Notion layout */
+.nlay{display:grid;grid-template-columns:270px minmax(0,1fr);gap:0;border-top:1px solid var(--line)}
+.nside{position:sticky;top:101px;align-self:start;max-height:calc(100vh - 101px);overflow-y:auto;padding:18px 10px 40px;border-right:1px solid var(--line);background:var(--side);font-size:14px}
+.nside .find{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:7px 10px;font:inherit;font-size:13px;margin-bottom:10px;color:var(--fg)}
+.tree,.tree ul{list-style:none;margin:0;padding:0}
+.tree ul{padding-left:14px}
+.tree li{margin:0}
+.tree .row{display:flex;align-items:flex-start;gap:2px;border-radius:6px}
+.tree .row:hover{background:var(--soft)}
+.tree .row.on{background:var(--soft)}
+.tree .row.on a{font-weight:600;color:var(--fg)}
+.tree .tg{flex:none;width:20px;height:28px;border:0;background:none;cursor:pointer;display:grid;place-items:center;color:var(--faint);padding:0}
+.tree .tg::before{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+.tree li.open>.row .tg::before{transform:rotate(45deg)}
+.tree .tg.leaf{visibility:hidden}
+.tree .dbg>.row a{color:var(--faint);font-size:12.5px;font-weight:600}
+.tree a{flex:1;min-width:0;color:var(--muted);padding:4px 6px 4px 0;line-height:1.45;font-size:13.5px}
+.tree a:hover{text-decoration:none;color:var(--fg)}
+.tree li>ul{display:none}
+.tree li.open>ul{display:block}
+.tree .cnt{color:var(--faint);font-size:11.5px;padding:5px 6px 0 4px}
+.nmain{padding:28px 0 0 48px;min-width:0}
+.crumb{font-size:13px;color:var(--faint);display:flex;flex-wrap:wrap;gap:4px 6px;margin-bottom:18px}
+.crumb a{color:var(--faint)}
+.crumb span.sep{opacity:.6}
+.ntitle{font-size:32px;line-height:1.25;letter-spacing:-.025em;font-weight:700;margin:0 0 14px}
+.nprops{display:grid;grid-template-columns:90px 1fr;gap:6px 14px;font-size:14px;margin:0 0 18px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.nprops dt{color:var(--faint)}.nprops dd{margin:0}
+.nempty{color:var(--faint);font-size:14px;padding:12px 0}
+.nmenu{display:none}
+@media (max-width:860px){
+  .nlay{grid-template-columns:1fr;border-top:0}
+  .nside{display:none;position:static;max-height:none;border:1px solid var(--line);border-radius:12px;margin-bottom:16px}
+  .nlay.side .nside{display:block}
+  .nmain{padding:8px 0 0}
+  .nmenu{display:inline-block;border:1px solid var(--line);background:var(--bg);border-radius:980px;padding:6px 14px;font-size:13px;margin:16px 0 6px;cursor:pointer}
 }
 
-.props{display:grid;grid-template-columns:120px 1fr;gap:10px 20px;max-width:760px;margin:40px auto 0;text-align:left;font-size:15px}
-.props dt{color:var(--muted)} .props dd{margin:0}
-.tbl td:first-child{white-space:normal}
-.tbl.plain td:first-child{font-weight:400}
-.tbl th:first-child{white-space:nowrap}
-.note{background:var(--card);border-radius:18px;padding:24px 28px;margin-top:28px;font-size:17px}
-.sec:not(.alt) .note{background:var(--alt)}
-.note b{color:var(--fg)}
-.sub-h{font-size:24px;font-weight:600;margin:56px 0 0}
-.src{margin:14px 0 0;padding-left:20px;color:var(--muted)} .src li{margin:6px 0} .src b{color:var(--fg)}
-pre.flow{background:var(--alt);border-radius:18px;padding:22px 24px;overflow-x:auto;font:13px/1.6 "SF Mono",SFMono-Regular,Menlo,monospace;margin-top:28px}
-.alt pre.flow{background:var(--card)}
+/* status + chips */
+.chip{display:inline-block;font-size:12px;padding:1px 8px;border-radius:980px;background:var(--soft);margin:1px 3px 1px 0;white-space:nowrap}
+.st{display:inline-block;font-size:12px;padding:1px 8px;border-radius:5px;background:var(--soft);white-space:nowrap}
+.st.done{background:rgba(52,199,89,.15);color:#1e7e34}
+.st.doing{background:rgba(0,113,227,.12);color:var(--link)}
+@media (prefers-color-scheme:dark){.st.done{color:#34c759}}
 
-.seg.filt{margin-top:28px}
-.tbl.sched{margin-top:20px;font-size:15px}
-.tbl.sched td:first-child{color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
-.tbl.sched tr.ms td{font-weight:600;color:var(--fg)}
-.chip{display:inline-block;font-size:12px;padding:2px 9px;border-radius:980px;background:var(--alt);color:var(--fg);margin:1px 2px 1px 0;white-space:nowrap}
-.alt .chip{background:var(--card)}
-.log .with{grid-column:2;color:var(--muted);font-size:14px;margin-top:-6px}
-@media (max-width:640px){.tbl.sched td:first-child{white-space:normal}}
+/* DB table */
+.dbt{width:100%;border-collapse:collapse;font-size:14px}
+.dbt th{font-size:12px;font-weight:600;color:var(--faint);text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+.dbt td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.dbt td.d{color:var(--faint);white-space:nowrap;font-variant-numeric:tabular-nums;width:1%}
+.dbt td.t a{color:var(--fg)}
+.dbt td.t a:hover{color:var(--link)}
+.dbt td.t span{color:var(--muted)}
+.dbw{overflow-x:auto}
+.seg{display:inline-flex;flex-wrap:wrap;gap:2px;background:var(--soft);padding:3px;border-radius:10px;margin:0 0 20px}
+.seg button{border:0;background:transparent;font-size:13.5px;padding:5px 13px;border-radius:8px;cursor:pointer}
+.seg button.on{background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:600}
+@media (prefers-color-scheme:dark){.seg button.on{background:#2c2c2e}}
+.sec-h{font-size:24px;letter-spacing:-.02em;margin:0 0 6px}
+.sec-d{color:var(--muted);margin:0 0 22px;font-size:15px}
+
+/* live */
+.browser{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg);box-shadow:0 12px 40px rgba(0,0,0,.08);margin-bottom:40px}
+.browser .bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:var(--soft);border-bottom:1px solid var(--line)}
+.browser .dot{width:11px;height:11px;border-radius:50%;background:#d1d1d6}
+.browser .url{flex:1;margin-left:10px;font-size:12px;color:var(--muted);background:var(--bg);border-radius:7px;padding:4px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.browser .open{font-size:12px;white-space:nowrap}
+.browser iframe{display:block;width:100%;height:760px;border:0;background:#fff}
+@media (max-width:640px){.browser iframe{height:560px}}
+
+footer{border-top:1px solid var(--line);color:var(--faint);font-size:12px;padding:22px 0 40px}
+</style>
+<style>
+.notion{font-size:15.5px;line-height:1.65;color:var(--fg,#1d1d1f)}
+.notion h1,.notion h2,.notion h3,.notion h4{line-height:1.3;margin:1.6em 0 .5em;font-weight:650}
+.notion h1{font-size:1.6em}.notion h2{font-size:1.35em}.notion h3{font-size:1.15em}.notion h4{font-size:1em}
+.notion p{margin:.35em 0}
+.notion ul,.notion ol{padding-left:1.5em;margin:.3em 0}
+.notion li{margin:.15em 0}
+.notion li>p{margin:0}
+.notion hr{border:0;border-top:1px solid var(--line,#e5e5ea);margin:.8em 0}
+.notion code{font-family:"SF Mono",SFMono-Regular,Menlo,monospace;font-size:.85em;background:rgba(135,131,120,.15);color:#c4554d;padding:.1em .35em;border-radius:4px}
+.notion pre{background:var(--soft,#f7f6f3);border-radius:8px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.55}
+.notion pre code{background:none;color:inherit;padding:0}
+.notion blockquote,.notion .n-quote{border-left:3px solid currentColor;margin:.6em 0;padding:.1em 0 .1em 14px}
+.notion .n-callout{display:flex;gap:10px;border-radius:8px;padding:14px 16px;margin:.6em 0}
+.notion .n-ci{font-size:1.15em;line-height:1.4}
+.notion .n-cb{flex:1;min-width:0}
+.notion .n-cb>:first-child,.notion .n-col>:first-child,.notion .n-tb>:first-child,.notion td>:first-child,.notion th>:first-child{margin-top:0}
+.notion .n-cb>:last-child,.notion td>:last-child,.notion th>:last-child{margin-bottom:0}
+.notion .n-cols{display:flex;gap:16px;margin:.4em 0}
+.notion .n-col{flex:1;min-width:0}
+@media (max-width:720px){.notion .n-cols{flex-direction:column;gap:0}}
+.notion .n-tw{overflow-x:auto;margin:.6em 0}
+.notion table{border-collapse:collapse;font-size:14px;width:auto;min-width:50%}
+.notion td,.notion th{border:1px solid var(--line,#e5e5ea);padding:7px 10px;vertical-align:top;text-align:left;font-weight:400;white-space:normal}
+.notion th{background:var(--soft,#f7f6f3);font-weight:600;color:inherit;font-size:14px;letter-spacing:0}
+.notion td:first-child{font-weight:400;white-space:normal}
+.notion td p,.notion th p{margin:.2em 0}
+.notion .n-toggle{border:0;margin:.2em 0}
+.notion .n-toggle>summary{cursor:pointer;padding:4px 0;font-weight:400;display:list-item;list-style:disclosure-closed}
+.notion .n-toggle[open]>summary{list-style:disclosure-open}
+.notion .n-toggle>summary::after{display:none}
+.notion .n-tb{padding:2px 0 4px 20px}
+.notion .n-tabs{margin:.8em 0;border:1px solid var(--line,#e5e5ea);border-radius:10px;overflow:hidden}
+.notion .n-tabbar{display:flex;flex-wrap:wrap;gap:2px;background:var(--soft,#f7f6f3);padding:6px;border-bottom:1px solid var(--line,#e5e5ea)}
+.notion .n-tabbar button{border:0;background:transparent;font:inherit;font-size:13px;padding:5px 10px;border-radius:6px;cursor:pointer;color:var(--muted,#6e6e73)}
+.notion .n-tabbar button.on{background:var(--bg,#fff);color:var(--fg,#1d1d1f);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.notion .n-tab{display:none;padding:14px 18px}
+.notion .n-tab.on{display:block}
+.notion .n-page{display:flex;align-items:center;gap:6px;padding:3px 2px;color:inherit;text-decoration:underline;text-decoration-color:rgba(0,0,0,.25);text-underline-offset:3px;margin:2px 0}
+.notion .n-page::before{content:"";width:16px;height:18px;flex:none;opacity:.55;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 18%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.4%27%3E%3Cpath d=%27M3 1.5h6.5L13 5v11.5H3z%27/%3E%3Cpath d=%27M9.5 1.5V5H13M5.5 9h5M5.5 12h5%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 18%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.4%27%3E%3Cpath d=%27M3 1.5h6.5L13 5v11.5H3z%27/%3E%3Cpath d=%27M9.5 1.5V5H13M5.5 9h5M5.5 12h5%27/%3E%3C/svg%3E") center/contain no-repeat}
+.notion .n-page.off{text-decoration:none;opacity:.7}
+.notion .n-link{text-decoration:underline;text-underline-offset:3px}
+.notion .n-mention{font-weight:500;opacity:.85}
+.notion .n-db{display:inline-block;padding:4px 10px;border:1px dashed var(--line,#e5e5ea);border-radius:6px;font-size:13px;color:var(--muted,#6e6e73);margin:4px 0}
+.notion .n-file{display:inline-block;padding:4px 10px;background:var(--soft,#f7f6f3);border-radius:6px;font-size:13px;margin:4px 0}
+.notion .n-file::before{content:"첨부 · ";opacity:.6}
+.notion .n-bookmark{display:inline-block;word-break:break-all;font-size:14px}
+.notion .n-img{margin:.8em 0}
+.notion .n-img img{max-width:100%;border-radius:6px;border:1px solid var(--line,#e5e5ea)}
+
+.notion .n-imgph{display:flex;align-items:center;justify-content:center;min-height:64px;margin:.6em 0;border:1px dashed var(--line);border-radius:8px;color:var(--faint);font-size:12.5px;background:var(--soft)}
+.notion .n-cap{font-size:12.5px;color:var(--faint);margin:-.3em 0 .6em}
+.notion .n-dbbox{margin:1em 0}
+.notion .n-cols:has(.n-dbbox){flex-direction:column;gap:0}
+.notion table.dbt{width:100%;min-width:0}.notion .dbt td,.notion .dbt th{border:0;border-bottom:1px solid var(--line);padding:8px 12px 8px 0;background:none}.notion .dbt th{font-size:12px;color:var(--faint)}.notion .dbt td.d{white-space:nowrap}
+.notion .n-dbh{font-weight:650;font-size:15px;margin:0 0 6px}
+.notion .n-db{display:block}
+.notion .n-page{display:flex}
 
 </style>
 </head>
 <body>
-<nav class="gnav"><div class="gnav-in">
+<nav class="gnav"><div class="wrap">
   <a class="logo" href="#">kwu-kdt-ai</a>
-  <a href="#sleep_detector" data-v="sleep_detector">졸음 가드</a>
-  <a href="#seoul_bike" data-v="seoul_bike">따릉이</a>
-  <a href="https://github.com/kwu-kdt-ai">GitHub</a>
+  <a href="#sleep_detector" data-p="sleep_detector"><img src="/assets/sleep_detector.png" alt="">졸음 가드</a>
+  <a href="#seoul_bike" data-p="seoul_bike"><img src="/assets/seoul_bike.png" alt="">따릉이</a>
 </div></nav>
 
-<!-- ================= HOME ================= -->
 <main class="view" id="v-home">
-  <section class="hero">
-    <div class="wrap">
-      <h1 class="h-xl">kwu-kdt-ai</h1>
-      <p class="lead" style="margin-left:auto;margin-right:auto">프로젝트 모음</p>
+  <div class="wrap">
+    <section class="hero"><h1>kwu-kdt-ai</h1><p>프로젝트 모음</p></section>
+    <div class="cards">
+      <a class="pcard" href="#sleep_detector"><img src="/assets/sleep_detector.png" alt="졸음 가드 아이콘">
+        <div class="k">sleep_detector</div><h2>졸음 가드</h2>
+        <p>AI 기반 상용차 운전자 졸음 감지 및 능동형 안전 대응 앱(App) 서비스</p><span class="more">자세히 보기 ›</span></a>
+      <a class="pcard" href="#seoul_bike"><img src="/assets/seoul_bike.png" alt="따릉이 아이콘">
+        <div class="k">seoul_bike</div><h2>따릉이</h2>
+        <p>서울시 따릉이 데이터 분석 및 대여소 배치 예측 웹 서비스</p><span class="more">자세히 보기 ›</span></a>
     </div>
-  </section>
-  <section class="sec" style="padding-top:0">
-    <div class="wrap grid g2" style="margin-top:0">
-      <a class="pcard" href="#sleep_detector">
-        <div class="art"><img src="/assets/sleep_detector.png" alt="졸음 가드 아이콘"></div>
-        <div class="body"><div class="eyebrow">sleep_detector</div><h3>졸음 가드</h3>
-          <p>AI 기반 상용차 운전자 졸음 감지 및 능동형 안전 대응 앱(App) 서비스</p><span class="more">자세히 보기 ›</span></div>
-      </a>
-      <a class="pcard" href="#seoul_bike">
-        <div class="art"><img src="/assets/seoul_bike.png" alt="따릉이 아이콘"></div>
-        <div class="body"><div class="eyebrow">seoul_bike</div><h3>따릉이</h3>
-          <p>서울시 따릉이 데이터 분석 및 대여소 배치 예측 웹 서비스</p><span class="more">자세히 보기 ›</span></div>
-      </a>
-    </div>
-  </section>
+  </div>
 </main>
 
-<!-- ================= SLEEP DETECTOR ================= -->
-<main class="view" id="v-sleep_detector">
-  <nav class="lnav"><div class="lnav-in">
-    <span class="ttl">졸음 가드</span>
-    <a href="#sleep_detector/overview">개요</a>
-    <a href="#sleep_detector/flow">전체 흐름</a>
-    <a href="#sleep_detector/stage">경고 단계</a>
-    <a href="#sleep_detector/ai">AI</a>
-    <a href="#sleep_detector/kpi">KPI</a>
-    <a href="#sleep_detector/team">팀</a>
-    <a href="#sleep_detector/log">일정</a>
-    <a href="#sleep_detector/tech">기술과 데이터</a>
-    <a href="#sleep_detector/limits">한계</a>
-    <a class="cta" href="/sleep_detector/">앱 데모</a>
+<main class="view" id="v-sleep_detector" data-p="sleep_detector">
+  <header class="phead"><div class="wrap">
+    <img src="/assets/sleep_detector.png" alt="졸음 가드 아이콘">
+    <h1>AI 기반 상용차 운전자 졸음 감지 및 능동형 안전 대응 앱(App) 서비스</h1>
+    <div class="sub">졸음 가드 · sleep_detector</div>
+    <div class="btns">
+      <a class="btn" href="/sleep_detector/">앱 데모</a>
+      <a class="btn ghost" href="https://sleepdetector-production-aecd7971.up.railway.app" target="_blank" rel="noopener">배포 사이트</a>
+      <a class="btn ghost" href="https://sleepdetector-production-aecd7971.up.railway.app/docs" target="_blank" rel="noopener">API 문서</a>
+      <a class="btn ghost" href="https://github.com/eunbipark0223-max/sleep_detector" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div></header>
+  <nav class="tabs"><div class="wrap">
+    <a href="#sleep_detector" data-t="readme">README</a>
+    <a href="#sleep_detector/n" data-t="n">노션 기록</a>
+    <a href="#sleep_detector/tasks" data-t="tasks">업무 일지</a>
+    <a href="#sleep_detector/sched" data-t="sched">프로젝트 일정</a>
+    <a href="#sleep_detector/live" data-t="live">배포 사이트</a>
   </div></nav>
-
-  <section class="hero">
-    <div class="wrap">
-      <img class="appicon" src="/assets/sleep_detector.png" alt="졸음 가드 아이콘">
-      <h1 class="h-l">AI 기반 상용차 운전자 졸음 감지 및<br>능동형 안전 대응 앱(App) 서비스</h1>
-      <p class="lead" style="margin-left:auto;margin-right:auto">졸음 가드 (sleep_detector)</p>
-      <dl class="props">
-        <dt>팀명</dt><dd>인공지능</dd>
-        <dt>과정명</dt><dd>메가스터디 교육 그룹의 빅데이터 기반 AI 활용 &amp; 웹 개발 풀스택 (2025.12.29 ~ 2026.12.07)</dd>
-        <dt>팀 목표</dt><dd>정확한 졸음 감지와 능동적 대응을 통한 상용차 운전자 안전 확보</dd>
-        <dt>GitHub</dt><dd><a href="https://github.com/eunbipark0223-max/sleep_detector">eunbipark0223-max/sleep_detector</a></dd>
-      </dl>
-      <div class="btns"><a class="btn" href="/sleep_detector/">앱 데모 (준비 중)</a><a class="btn ghost" href="https://github.com/eunbipark0223-max/sleep_detector">GitHub</a></div>
-    </div>
-  </section>
-
-  <section class="sec alt" id="sd-overview">
-    <div class="wrap">
-      <div class="eyebrow">개요</div>
-      <h2 class="h-m">스마트폰 전면 카메라로 폰 안에서(ML Kit) 눈 감김을 판정하고, 졸음이 의심되는 순간에만 사진을 서버로 보내 한 번 더 확인합니다.</h2>
-      <p class="lead">경고 단계와 음성은 <b>규칙이 바로</b> 정하고, LLM · RAG · Agent는 <b>응답 뒤에서 관리자 보고서</b>를 씁니다.</p>
-      <div class="note">
-        <p style="margin:0 0 10px"><b>한 줄 요약</b><br>앱 ML Kit 눈 뜸 확률 → 오래 감김(미세수면) · 자주 감김(PERCLOS) · 고개 숙임 → 그 순간 사진만 서버로 → 서버 CNN · EAR 확인 → 규칙 단계로 바로 경고 (약 0.1초) → 1단계 “정신 차려 주세요” / 2단계 “쉼터에서 쉬어 가세요” + 음성 퀴즈 필수 → 통과 뒤 [정차했어요] → 휴식 15분 → 1단계로 재출발 / 3단계 [깨어 있어요] 10초 + 30초마다 “지금 바로 정차하세요” → 관리자 [조치완료] · 2단계부터 뒤에서 AI가 관리자 보고서 작성 · [운행 종료] 때 운행 리포트</p>
-        <p style="margin:0 0 10px"><b>성공 기준</b> “감지 → 경고 → 관리자 전송” 흐름 하나가 끝까지 도는 것</p>
-        <p style="margin:0"><b>차별점</b> 기존 DMS(Driver Monitoring System)는 졸음 순간의 경고에 집중합니다. 우리는 졸기 전(예방) · 졸 때(감지) · 졸고 난 뒤(깨워 두기 · 쉬게 하기 · 관리자 대응)를 모두 다룹니다.</p>
-      </div>
-      <div class="grid g3">
-        <div class="tile"><h3>졸기 전 · 예방</h3><ul><li>출발 전 개인 눈 기준 측정</li><li>연속 2시간 운전 → 15분 휴게 알림</li><li>휴게 미준수 → 관리자 전송</li></ul></div>
-        <div class="tile"><h3>졸 때 · 감지</h3><ul><li>폰 ML Kit 실시간 1차 판정</li><li>의심 순간 사진만 서버로</li><li>서버 CNN + EAR 재확인</li><li>규칙 단계로 바로 경고</li></ul></div>
-        <div class="tile"><h3>졸고 난 뒤 · 대응</h3><ul><li>2단계 음성 퀴즈로 깨우기</li><li>빨리 도착하는 졸음쉼터 안내</li><li>휴식 15분 → 1단계로 재출발</li><li>관리자 보고서 · [조치완료]</li></ul></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="sd-flow">
-    <div class="wrap">
-      <div class="eyebrow">전체 흐름</div>
-      <h2 class="h-l">판단은 ML Kit(폰) → CNN · EAR(서버) 두 겹으로.</h2>
-      <p class="lead">실시간 경고는 AI를 기다리지 않습니다.</p>
-<pre class="flow">       ┌──────────── 졸기 전 ────────────┐
-출발 ──▶ 개인 눈 기준 측정 (5초)            연속 2시간 운전 → 휴게 알림 (RAG 규정 이름)
-       └─────────────────────────────────┘
-                     │  앱이 계속 눈을 봄 (사진은 폰 밖으로 안 나감) + 30초마다 ping
-                     ▼
-       ┌──────────── 졸 때 ──────────────┐
-       │ [앱]  ML Kit 눈 뜸 확률 → 연속 감김 1.5초 / PERCLOS 15% / 고개 숙임 3초 → "졸음 의심"
-       │       → 그 순간 사진 + 숫자 → POST /detect
-       │ [서버] CNN + EAR 확인 → 확실히 뜸이면 취소
-       │        졸음 확정 → 규칙 단계 → 저장 → (2단계) 음성 퀴즈 → 바로 응답 (0.1초 미만)
-       │        2단계부터 응답 뒤에서: LLM 요약 → RAG 규정 → Agent 관리자 보고서 → 같은 기록에 채움
-       │ [앱]  1단계: 알람 + "○○님, 졸음이 감지됐어요. 정신 차려 주세요." (화면 없음)
-       │       2단계: 경고 화면 + "○○님, 쉼터에서 쉬어 가세요." → 음성 퀴즈 (필수)
-       │       3단계: 빨강 화면 + [깨어 있어요] 10초 + 30초마다 "○○님, 지금 바로 정차하세요."
-       └─────────────────────────────────┘
-                     ▼
-       ┌──────────── 졸고 나서 ──────────┐
-       │ 2단계: 퀴즈 통과 → [정차했어요] → 휴식 15분 → [운행 재개] → 1단계로 출발
-       │ 3단계: 관리자 [조치완료]로만 해제 → 0단계
-       └─────────────────────────────────┘
-                     ▼
-       [운행 종료] → 운행 리포트 (숫자 템플릿 바로 → AI 요약 · 조언은 뒤에서)</pre>
-
-      <h3 class="sub-h">눈 감김 판정 — 앱 ML Kit(1차) + 서버 CNN · EAR(확인)</h3>
-      <p class="lead" style="font-size:19px">왜 폰에서 판정하나: 1초마다 사진을 보내면 2시간에 <b>7,200장</b>. 그래서 판정은 폰에서, 확인과 AI는 서버에서.</p>
-      <table class="tbl">
-        <tr><th>규칙</th><th>기준</th><th>보내는 것</th></tr>
-        <tr><td>감김</td><td>두 눈 평균 눈 뜸 확률 &lt; 0.4 · 확률 없음 = “모름”(감김으로 안 셈)</td><td>—</td></tr>
-        <tr><td>미세수면</td><td>감김 1.5초 연속 (0.3초 미만으로 잠깐 뜬 것은 무시)</td><td>사진 3장 (판정은 마지막 1장)</td></tr>
-        <tr><td>PERCLOS</td><td>최근 30초 중 감김 15% 이상</td><td>사진 1장</td></tr>
-        <tr><td>고개 숙임</td><td>평소 각도(최근 60초 중간값)보다 6° 이상 · 3초</td><td>사진 1장 (얼굴이 밖이면 사진 없이)</td></tr>
-        <tr><td>반쯤 감은 눈</td><td>눈 뜬 동안 10초마다 사진 → 서버 EAR 확인 (4번 중 3번)</td><td>사진 1장</td></tr>
-        <tr><td>얼굴 없음 · 모름</td><td>3초 이상</td><td>음성 “카메라를 확인하세요”</td></tr>
-        <tr><td>웃음</td><td>웃음 확률 0.8 이상 프레임 제외</td><td>—</td></tr>
-      </table>
-      <div class="note"><b>애매하면 경고 쪽으로</b> — 놓치는 쪽이 더 위험. 서버는 CNN 0.3 미만 + EAR 0.26 이상, 둘 다 “확실히 뜸”일 때만 취소합니다. 서버 모델: <code>eye_cnn_548.pt</code> (ResNet18, AI-Hub 548 컬러 추가 학습, 기준 0.4).</div>
-    </div>
-  </section>
-
-  <section class="sec alt" id="sd-stage">
-    <div class="wrap">
-      <div class="eyebrow">경고 단계와 해제</div>
-      <h2 class="h-l">단계는 규칙만 정하고,<br>올라가기만 합니다.</h2>
-      <p class="lead">AI가 바꾸지 않습니다. 내려가는 길은 3가지뿐입니다.</p>
-      <div class="stages">
-        <div class="stage st0"><div class="lv">0</div><b>정상</b><p>초록 테두리 + 부엉이 “안전 운전 중이에요”</p></div>
-        <div class="stage st1"><div class="lv">1</div><b>주의</b><p>10분 안 첫 졸음 · 경고 화면 없음 — 알람 + 음성 “○○님, 졸음이 감지됐어요. 정신 차려 주세요.”</p></div>
-        <div class="stage st2"><div class="lv">2</div><b>휴식 권고</b><p>10분 안 2번 · 1단계에서 또 졸음 — 경고 화면 + “쉼터에서 쉬어 가세요.” → 음성 퀴즈 필수</p></div>
-        <div class="stage st3"><div class="lv">3</div><b>긴급</b><p>10분 안 3번 이상 · 퀴즈 2번 실패 · 2단계 뒤 10초 계속 감음 — 빨강 화면, [깨어 있어요] 10초</p></div>
-      </div>
-      <table class="tbl">
-        <tr><th>해제</th><th>누가 / 어떻게</th><th>해제되면</th></tr>
-        <tr><td>1단계</td><td>자동 — 10분 졸음 없음 (서버 판단, 앱은 ping으로 받음)</td><td>0단계</td></tr>
-        <tr><td>2단계</td><td>기사 — 퀴즈 통과 → [정차했어요] → 휴식 15분(서버 시각 검사) → [운행 재개]</td><td>1단계 (방금 졸았던 사람 = 한동안 주의) · 상태 “휴식완료”</td></tr>
-        <tr><td>3단계</td><td>관리자만 — [조치완료] (같은 기사 미처리 긴급 한꺼번에)</td><td>0단계 · 상태 “조치완료”</td></tr>
-      </table>
-      <div class="faq">
-        <details><summary>운전 중 음성 퀴즈 (2단계)</summary><div class="dc"><ul>
-          <li><b>언제</b> 2단계에 들어갈 때마다 반드시 1문제</li>
-          <li><b>목적</b> 쉼터까지 깨워 두기 + 답하는지 확인 (2단계 = 이미 졸음이 쌓인 상태)</li>
-          <li><b>방식</b> 음성으로 묻고 말로 답함 + 화면에 문제를 크게 (터치 입력 없음)</li>
-          <li><b>통과</b> 단계 그대로 → [정차했어요] 켜짐 · <b>실패</b> 한 번 더 → 또 실패 = 단계 +1 · 관리자 알림</li>
-          <li><b>출제 · 채점</b> 코드가 — LLM 안 씀 (지연 · 한도 · 계산 실수 방지)</li>
-          <li>퀴즈는 면죄부가 아님, 경고는 쉬어야만 풀림</li>
-          <li>11/19 덧셈 문제는 숫자를 기억해 계산하느라 폰 화면을 보게 돼 제외 → 따라 말하기(“크게 말하세요”)만</li>
-        </ul></div></details>
-        <details><summary>기사가 듣는 말 (TTS)</summary><div class="dc"><ul>
-          <li>1단계 “○○님, 졸음이 감지됐어요. 정신 차려 주세요.”</li>
-          <li>2단계 “○○님, 쉼터에서 쉬어 가세요.” → 음성 퀴즈</li>
-          <li>퀴즈 “깨어 있는지 확인할게요. 크게 말하세요. …” → 정답 “확인했어요. 쉼터까지 조심히 가세요.”</li>
-          <li>3단계 “○○님, 지금 바로 정차하세요.” 30초마다 (조치완료 전까지)</li>
-          <li>이름 + 할 일 하나만 — 숫자가 든 긴 문장은 운전 중에 끝까지 듣기 어려움 → 숫자는 관리자 보고서 · 운행 기록에</li>
-        </ul></div></details>
-        <details><summary>휴식으로 2단계 해제</summary><div class="dc"><ul>
-          <li>2단계 → 퀴즈 통과 → [정차했어요] → 휴식 화면 카운트다운 (눈 판정 멈춤 · ping 계속) · [관련 규정 보기]</li>
-          <li>시간이 지나야 [운행 재개] → 서버 시각으로 다시 검사 → 1단계로 운행 화면</li>
-          <li>정차 판단은 GPS가 아니라 기사의 확인 + 서버 시각 (한계로 발표)</li>
-        </ul></div></details>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="sd-ai">
-    <div class="wrap">
-      <div class="eyebrow">AI — LLM · RAG · Agent</div>
-      <h2 class="h-l">경고는 규칙이 바로,<br>AI는 뒤에서.</h2>
-      <p class="lead">AI를 기다리면 경고가 4.5 ~ 10.4초 늦고(503 · 시간 초과), 같은 상황에서 단계가 달라질 수 있음 → 안전 판단은 늘 같은 답을 내는 규칙에게, 설명 · 보고서는 AI에게.</p>
-      <table class="tbl">
-        <tr><th>구분</th><th>누가</th><th>언제</th></tr>
-        <tr><td>단계 · 기사 음성 · 퀴즈</td><td>규칙 · 코드 (<code>sleep_state</code> · <code>rule_response</code> · <code>voice_quiz_service</code>)</td><td>바로 (응답 0.1초 미만)</td></tr>
-        <tr><td>상황 요약 · 근거 규정 · 관리자 보고서</td><td>LLM → RAG → Agent</td><td>응답 뒤에서 (2단계부터, 약 3 ~ 6초)</td></tr>
-        <tr><td>운행 리포트 문장</td><td>Agent</td><td>[운행 종료] 뒤에서</td></tr>
-        <tr><td>규정 도우미 답</td><td>LLM + RAG (<code>chat_service</code>)</td><td>기사가 물을 때 (쉬는 시간 · 운행 전)</td></tr>
-      </table>
-      <div class="grid g3">
-        <div class="tile"><h3>LLM — 상황 요약</h3><p>사진 + 판정 숫자 → 관리자용 한두 문장 (해요체). 대기 5초, 실패하면 숫자 템플릿 그대로.</p></div>
-        <div class="tile"><h3>RAG — 규정 근거</h3><p>법령 원문 · 공식 자료 → 호 단위 자르기 → <code>gemini-embedding-2</code> → Chroma. 의무 · 금지는 법령으로만 · 지어낸 조문 0건.</p></div>
-        <div class="tile"><h3>Agent — 관리자 보고서</h3><p>최근 졸음 기록 조회 · 규정 검색 도구를 스스로 골라 씀. 상황 · 단계 이유 · 근거 규정 · 권장 조치 4칸.</p></div>
-      </div>
-      <div class="note">AI 없이도 도는 구조 — <code>USE_REAL_AI</code> · <code>FALLBACK_ON_ERROR</code> · <code>_normalize</code> → API 키가 없어도 앱 전체 흐름이 돎. <b>“프롬프트는 부탁, 코드는 보증”</b> — AI 문장 속 숫자가 기록과 다르면 템플릿으로 교체.</div>
-    </div>
-  </section>
-
-  <section class="sec alt" id="sd-kpi">
-    <div class="wrap">
-      <div class="eyebrow">KPI (성과 측정)</div>
-      <h2 class="h-l">결과</h2>
-      <div class="grid g3">
-        <div class="tile stat"><div class="n">0.21초</div><div class="k">② 경고까지 시간</div><div class="s">목표 0.5초 · 20/20 달성 · 최대 0.26초</div></div>
-        <div class="tile stat"><div class="n">16→94%</div><div class="k">④ RAG 효과</div><div class="s">자료로 답할 질문 정답률 · 지어낸 조항 16% → 0%</div></div>
-        <div class="tile stat"><div class="n">98 · 94%</div><div class="k">⑤ 음성 퀴즈 인식률</div><div class="s">조용한 곳 · 주행 소음 (따라 말하기 100문장)</div></div>
-      </div>
-      <table class="tbl">
-        <tr><th>KPI</th><th>재는 방법</th><th>결과</th><th>담당</th></tr>
-        <tr><td>① 눈 판정 정확도</td><td>팀 사진 · 영상 428장 · 판정 방식 비교</td><td>완전히 감은 눈 CNN 100% · 반쯤 포함 94.2% · 처음 보는 데이터 97.3%</td><td>A · B</td></tr>
-        <tr><td>② 경고까지 시간</td><td>1차 판정 후 → 경고 화면, 20번 (폰 밀리초 자동 기록)</td><td>목표 0.5초 → 평균 0.21초 · 20/20</td><td>팀장 · C</td></tr>
-        <tr><td>③ 단계 전환</td><td>시나리오 12개 자동 시험</td><td>12/12 + 보너스 20개</td><td>팀장</td></tr>
-        <tr><td>④ RAG 효과</td><td>LLM만 vs LLM + RAG · 팀원 질문 53개 × 3번</td><td>정답률 16% → 94% · 지어낸 조항 16% → 0% · 자료 밖 “모름” 38% → 74%</td><td>B</td></tr>
-        <tr><td>⑤ 음성 퀴즈 인식률</td><td>조용한 곳 / 주행 소음</td><td>따라 말하기 100문장 98% / 94%</td><td>팀장 · B</td></tr>
-      </table>
-      <p style="color:var(--muted);font-size:14px;margin-top:18px">측정용 팀 사진은 학습에 쓰지 않음 · 모델 · 기준 고르는 시험은 결과 보기 전에 규칙 커밋 · 발표 숫자는 몇 명 · 몇 장 · 몇 번 기준인지 같이 적기</p>
-    </div>
-  </section>
-
-  <section class="sec" id="sd-team">
-    <div class="wrap">
-      <div class="eyebrow">팀원 소개</div>
-      <h2 class="h-l">역할 분담</h2>
-      <div class="seg">
-        <button class="on" data-p="sd-eunbi">박은비</button><button data-p="sd-seho">김세호</button><button data-p="sd-suyeon">장수연</button><button data-p="sd-jihye">전지혜</button><button data-p="sd-dukyoon">권덕윤</button>
-      </div>
-
-      <div class="person on" id="sd-eunbi">
-        <div class="who"><div class="nm">박은비</div><div class="rl">팀장</div>
-          <div class="files"><code>detect.py</code><code>agent_service.py</code><code>quiz.py</code><code>drive_timer.py</code><code>voice_service.dart</code></div>
-          <p><a href="https://github.com/eunbipark0223-max">GitHub ›</a></p></div>
-        <div>
-          <p style="margin-top:0"><b>서버 전체 흐름(/detect → AI → Agent 단계 판단), 운행 · 퀴즈 API, TTS와 STT</b></p>
-          <p style="color:var(--muted)">서버 흐름 · Agent · 운행 API(ping · 휴식) · 퀴즈 채점 API · 합치기 · 앱 패키지 설정(ML Kit · minSdk) · 음성(TTS · STT) (11/02 C에서 이동)</p>
-          <details open><summary>개발 일지</summary><div class="dc"><ul class="log">
-            <li><span class="dt">10/13</span>기획 문서 전면 정리 및 프로젝트 현황 체크</li>
-            <li><span class="dt">10/14</span>서버 코어 구현 · 협업 환경 구축 및 서버 동작 확인</li>
-            <li><span class="dt">10/15</span>Firebase 구축 및 팀원 코드 검증</li>
-            <li><span class="dt">10/27</span>졸음 감지 시스템 종합 정리 · 팀원 눈 촬영 가이드 및 검증 수칙</li>
-            <li><span class="dt">10/28</span>CNN 채택 확정 및 시연 환경 구축 완료</li>
-            <li><span class="dt">11/02</span>STT 시험(조용한 장소) 정리</li>
-            <li><span class="dt">11/03</span>졸음 감지 및 눈 판정 시스템 종합 정리</li>
-            <li><span class="dt">11/05</span>관리자 웹 고도화 / 보안 / 안정성 패치 검토 · 관리자 웹 접근성 및 UI/UX 개선 요구사항</li>
-            <li><span class="dt">11/09</span>프로젝트 동결 전 최종 점검 및 병합 내역</li>
-            <li><span class="dt">11/10</span>최종 판정 실험 및 앱/서버 로직 병합 내역 · 앱 3장 → 서버로 3장 보내기 실험</li>
-            <li><span class="dt">11/11</span>프로젝트 발표 준비 및 UI/UX 개편 병합 내역</li>
-            <li><span class="dt">11/12</span>UI 개편 및 시연 대비 최종 수정 내역</li>
-            <li><span class="dt">11/15</span>UI 디자인 수정, 앱 흐름 변경</li>
-            <li><span class="dt">11/17</span>경고 단계별 화면 및 음성 안내 문구 정리</li>
-            <li><span class="dt">11/18</span>AI — Agent 수정 · “2단계” 안에서의 흐름 변경</li>
-            <li><span class="dt">11/19</span>STT 최종 시험 (KPI ⑤)</li>
-            <li><span class="dt">11/26</span>KPI ② 실험 정리 및 발표 자료</li>
-          </ul></div></details>
-        </div>
-      </div>
-
-      <div class="person" id="sd-seho">
-        <div class="who"><div class="nm">김세호</div><div class="rl">부팀장 · A 담당</div>
-          <div class="files"><code>eye_monitor.dart</code><code>face_service.py</code><code>sleep_state.py</code></div>
-          <p><a href="https://github.com/ccanna95168-hash">GitHub ›</a></p></div>
-        <div>
-          <p style="margin-top:0"><b>앱(App) ML Kit 판정, 서버 EAR과 CNN 확인 및 정확도 측정, 졸음 단계 규칙</b></p>
-          <p style="color:var(--muted)">눈 판정 전부 — 앱 ML Kit 1차 판정 + 서버 EAR 확인 + 졸음 규칙 + 정확도 측정</p>
-          <details open><summary>개발 일지</summary><div class="dc"><ul class="log">
-            <li><span class="dt">10/13</span>ML Kit 조사 및 EAR 테스트</li>
-            <li><span class="dt">10/19</span>ML Kit 임시 테스트</li>
-            <li><span class="dt">10/27</span>ML kit 동작 확인 / KPI 준비</li>
-            <li><span class="dt">10/28</span>KPI ① 측정 테스트</li>
-            <li><span class="dt">10/29</span>조건 사진 테스트</li>
-            <li><span class="dt">11/02</span>눈 감김 규칙 재조정 0.4 / 서버 점검 실험</li>
-            <li><span class="dt">11/03</span>KPI ① 최종 수정 및 경고 테스트 검증</li>
-            <li><span class="dt">11/04</span>웃는 사진 촬영 가이드 및 검증 수칙 · 거치 시험 · 오경고 수정 · 테스트 · KPI ④ 질문</li>
-            <li><span class="dt">11/05</span>재전송 테스트</li>
-            <li><span class="dt">11/09</span>미세수면 상태별 측정</li>
-            <li><span class="dt">11/10</span>반쯤 감은 눈 확인 및 경고 뒤 봐주기</li>
-            <li><span class="dt">11/11</span>재시험 · 발표 자료 작업 정리</li>
-          </ul></div></details>
-        </div>
-      </div>
-
-      <div class="person" id="sd-suyeon">
-        <div class="who"><div class="nm">장수연</div><div class="rl">B 담당</div>
-          <div class="files"><code>llm_service.py</code><code>rag_service.py</code><code>voice_quiz_service.py</code><code>chat_service.py</code><code>eye_cnn.ipynb</code></div>
-          <p><a href="https://github.com/syeonris72">GitHub ›</a></p></div>
-        <div>
-          <p style="margin-top:0"><b>LLM, RAG, 음성 퀴즈 출제 및 채점, CNN 학습 및 실험, 규정 채팅, 졸음 쉼터 지도</b></p>
-          <p style="color:var(--muted)">LLM · RAG · 음성 퀴즈 출제/채점 · CNN 학습 · 규정 채팅 · 졸음쉼터 지도</p>
-          <details open><summary>개발 일지</summary><div class="dc"><ul class="log">
-            <li><span class="dt">10/13</span>Gemini API 연결 · RAG 흐름 테스트 및 규정 원문 확인</li>
-            <li><span class="dt">10/14</span>RAG · LLM · 음성 퀴즈 서비스 구현 및 MRL 데이터 검증</li>
-            <li><span class="dt">10/15</span>CNN 학습 · 규정 도우미 채팅 구현</li>
-            <li><span class="dt">10/27</span>AI-Hub 미세 학습 · 규정 채팅 화면 및 팀 사진 평가 준비</li>
-            <li><span class="dt">10/28</span>KPI ① CNN 확인 · 채택 결정 및 웹캠 도구 개선</li>
-            <li><span class="dt">10/29</span>W&amp;B 실험 기록 · 졸음쉼터 지도 구현</li>
-            <li><span class="dt">11/02</span>AI-Hub 548 컬러 시험 · RAG 규정 원문화 · 졸음쉼터 함수</li>
-            <li><span class="dt">11/03</span>CNN 컬러 추가 학습 · 외부 데이터 검증</li>
-            <li><span class="dt">11/04</span>CNN 중간 점검 반영 · 세로 누르기 실험 · RAG 임베딩 교체</li>
-            <li><span class="dt">11/05</span>정규화 k-fold · 개인 기준 · 새 시험지 규칙</li>
-            <li><span class="dt">11/07</span>시드 재확인 · 최종 시험 · 사진 규칙 변경 시험</li>
-            <li><span class="dt">11/08</span>CNN 전체 과정</li>
-            <li><span class="dt">11/09</span>퀴즈 문장 · 졸음쉼터 시간 순 정렬 · 규정 도우미 수정 · 발표 자료 정리</li>
-            <li><span class="dt">11/11</span>EDA 전체 정리 · 발표 PPT 제작 · 예상 질문 정리</li>
-            <li><span class="dt">11/12 – 20</span>발표 PPT 제작 · 슬라이드 정리</li>
-            <li><span class="dt">11/18</span>규정 도우미 일상어 질문 개선</li>
-            <li><span class="dt">11/19</span>KPI ④ 본 시험 (LLM만 vs LLM + RAG)</li>
-            <li><span class="dt">11/26 – 30</span>발표 대본 · 코드 해설 · 용어 풀이</li>
-          </ul></div></details>
-        </div>
-      </div>
-
-      <div class="person" id="sd-jihye">
-        <div class="who"><div class="nm">전지혜</div><div class="rl">C 담당</div>
-          <div class="files"><code>drive_screen.dart</code><code>warning_screen.dart</code><code>api_service.dart</code><code>splash_screen.dart</code><code>login_screen.dart</code></div>
-          <p><a href="https://github.com/jihye-jeon2">GitHub ›</a></p></div>
-        <div>
-          <p style="margin-top:0"><b>앱(App) 운행 화면, 경고 화면, 서버 통신, 스플래시 화면, 로그인 화면</b></p>
-          <p style="color:var(--muted)">앱 운행 화면 · 경고 화면 · 서버 통신 · 스플래시 · 로그인 · 화면에서 음성 부르기</p>
-          <details open><summary>개발 일지</summary><div class="dc"><ul class="log">
-            <li><span class="dt">10/13</span>앱 환경 구축</li>
-            <li><span class="dt">10/14</span>기타 작업 파일 작성</li>
-            <li><span class="dt">10/15</span>로그인 화면</li>
-            <li><span class="dt">10/27</span>사진 테스트 및 API</li>
-            <li><span class="dt">10/28</span>경고 화면</li>
-            <li><span class="dt">10/29</span>카메라 코드 추가</li>
-            <li><span class="dt">11/02</span>화면 연결 및 지난 작업 보충 · 비상용 시연 가이드</li>
-            <li><span class="dt">11/03</span>어플 테스트 및 모의 서버 수정</li>
-            <li><span class="dt">11/04</span>기획안 반영 및 시연 폰 시험</li>
-            <li><span class="dt">11/05</span>화면 맞춤 및 얼굴 따라가기</li>
-            <li><span class="dt">11/09</span>UX 팀장님과 상의 &amp; 피드백 반영, 로고와 시그니처 부엉이</li>
-            <li><span class="dt">11/10</span>UX 협의 &amp; 앱 아이콘</li>
-            <li><span class="dt">11/11</span>쉼터 안내 마무리 및 UI 점검</li>
-            <li><span class="dt">11/12</span>앱(App) 시연 매뉴얼 및 시나리오</li>
-            <li><span class="dt">11/18</span>발표자료 준비 (KPI 성과 2번, 7번)</li>
-            <li><span class="dt">11/19</span>앱 흐름 문제점 (mock 서버에서)</li>
-            <li><span class="dt">11/26 – 30</span>KPI ② 실험 정리 · 발표 대본</li>
-          </ul></div></details>
-        </div>
-      </div>
-
-      <div class="person" id="sd-dukyoon">
-        <div class="who"><div class="nm">권덕윤</div><div class="rl">D 담당</div>
-          <div class="files"><code>event.py</code><code>admin.html</code><code>calibration_screen.dart</code><code>rest_screen.dart</code><code>mock_server.py</code></div>
-          <p><a href="https://github.com/dukyoon13">GitHub ›</a></p></div>
-        <div>
-          <p style="margin-top:0"><b>Database API, 관리자 웹, 측정, 휴식 화면, 운행 기록, 앱(App) 개발용 가짜 서버</b></p>
-          <p style="color:var(--muted)">DB API · 관리자 웹 · 측정 · 휴식 · 보조 화면 · C 연결용 mock 서버</p>
-          <details open><summary>개발 일지</summary><div class="dc"><ul class="log">
-            <li><span class="dt">10/13</span>백엔드 환경 구축</li>
-            <li><span class="dt">10/14</span>핵심 백엔드 구축 및 SQL 시작</li>
-            <li><span class="dt">10/15</span>서버와 SQL 연결</li>
-            <li><span class="dt">10/27</span>mock 서버와 앱 연결</li>
-            <li><span class="dt">10/28</span>홈 버튼 및 서버 연결</li>
-            <li><span class="dt">10/29</span>관리자 웹 및 기사 DB 재구성</li>
-            <li><span class="dt">11/02</span>전체 점검 및 개선 사항 적용</li>
-            <li><span class="dt">11/03</span>관리자 웹 규칙 정렬 및 서버 흐름 확인, PPT 제작</li>
-            <li><span class="dt">11/04</span>3단계 유지 및 Railway 배포</li>
-            <li><span class="dt">11/09</span>발표 자료 정리 및 캡처</li>
-            <li><span class="dt">11/10</span>기사 등록 일원화 및 관리자 웹 재검토</li>
-            <li><span class="dt">11/11</span>ERD 및 DB 구조</li>
-            <li><span class="dt">11/17</span>NEW 메인 캐릭터 디자인</li>
-            <li><span class="dt">11/18</span>관리자 웹 정보 정리 및 브랜드 이미지</li>
-            <li><span class="dt">11/23</span>최종 아이콘 디자인</li>
-          </ul></div></details>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec alt" id="sd-log">
-    <div class="wrap">
-      <div class="eyebrow">업무 DB</div>
-      <h2 class="h-l">프로젝트 일정</h2>
-<div class="seg filt" data-t="sd-sched"><button class="on" data-w="">전체</button><button data-w="박은비">박은비</button><button data-w="김세호">김세호</button><button data-w="장수연">장수연</button><button data-w="전지혜">전지혜</button><button data-w="권덕윤">권덕윤</button></div>
-<table class="tbl sched" id="sd-sched"><tr><th>날짜</th><th>업무</th><th>담당자</th></tr>
-<tr class="ms" data-w="*"><td>10/12</td><td colspan="2">프로젝트 시작</td></tr>
-<tr data-w="전체"><td>10/12</td><td>회의 및 환경 설정</td><td><span class="chip">전체</span></td></tr>
-<tr data-w="전지혜"><td>10/13</td><td>앱 환경 구축</td><td><span class="chip">전지혜</span></td></tr>
-<tr data-w="장수연"><td>10/13</td><td>Gemini API 연결 · RAG 흐름 테스트 및 규정 원문 확인</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="박은비"><td>10/13</td><td>기획 문서 전면 정리 및 프로젝트 현황 체크</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="권덕윤"><td>10/13</td><td>백엔드 환경 구축</td><td><span class="chip">권덕윤</span></td></tr>
-<tr data-w="김세호"><td>10/13</td><td>ML Kit 조사 및 EAR 테스트</td><td><span class="chip">김세호</span></td></tr>
-<tr data-w="박은비"><td>10/14</td><td>서버 코어 구현</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="권덕윤"><td>10/14</td><td>핵심 백엔드 구축 및 SQL 시작</td><td><span class="chip">권덕윤</span></td></tr>
-<tr data-w="장수연"><td>10/14</td><td>RAG · LLM · 음성 퀴즈 서비스 구현 및 MRL 데이터 검증</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="박은비"><td>10/14</td><td>협업 환경 구축 및 서버 동작 확인</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="전지혜"><td>10/14</td><td>기타 작업 파일 작성</td><td><span class="chip">전지혜</span></td></tr>
-<tr data-w="장수연"><td>10/15</td><td>CNN 학습 · 규정 도우미 채팅 구현</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="박은비"><td>10/15</td><td>Firebase 구축 및 팀원 코드 검증</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="전지혜"><td>10/15</td><td>로그인 화면</td><td><span class="chip">전지혜</span></td></tr>
-<tr data-w="권덕윤"><td>10/15</td><td>서버와 SQL 연결</td><td><span class="chip">권덕윤</span></td></tr>
-<tr data-w="김세호"><td>10/19</td><td>ML Kit 임시 테스트</td><td><span class="chip">김세호</span></td></tr>
-<tr class="ms" data-w="*"><td>10/20</td><td colspan="2">중간고사 시작</td></tr>
-<tr class="ms" data-w="*"><td>10/26</td><td colspan="2">중간고사 끝</td></tr>
-<tr data-w="전지혜"><td>10/27</td><td>사진 테스트 및 API</td><td><span class="chip">전지혜</span></td></tr>
-<tr data-w="장수연"><td>10/27</td><td>AI-Hub 미세 학습 · 규정 채팅 화면 및 팀 사진 평가 준비</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="김세호"><td>10/27</td><td>ML kit 동작 확인 / KPI 준비</td><td><span class="chip">김세호</span></td></tr>
-<tr data-w="박은비"><td>10/27</td><td>졸음 감지 시스템 종합 정리</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="권덕윤"><td>10/27</td><td>mock 서버와 앱 연결</td><td><span class="chip">권덕윤</span></td></tr>
-<tr data-w="전체|박은비"><td>10/27</td><td>팀원 눈 촬영 가이드 및 검증 수칙</td><td><span class="chip">전체</span> <span class="chip">박은비</span></td></tr>
-<tr data-w="박은비"><td>10/28</td><td>CNN 채택 확정 및 시연 환경 구축 완료</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="김세호"><td>10/28</td><td>KPI ① 측정 테스트</td><td><span class="chip">김세호</span></td></tr>
-<tr data-w="권덕윤"><td>10/28</td><td>홈 버튼 및 서버 연결</td><td><span class="chip">권덕윤</span></td></tr>
-<tr data-w="전지혜"><td>10/28</td><td>경고 화면</td><td><span class="chip">전지혜</span></td></tr>
-<tr data-w="장수연"><td>10/28</td><td>KPI ① CNN 확인 · 채택 결정 및 웹캠 도구 개선</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="장수연"><td>10/29</td><td>W&amp;B 실험 기록 · 졸음쉼터 지도 구현</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="전체"><td>10/29</td><td>메인 로고 아이디어</td><td><span class="chip">전체</span></td></tr>
-<tr data-w="김세호"><td>10/29</td><td>조건 사진 테스트</td><td><span class="chip">김세호</span></td></tr>
-<tr data-w="권덕윤"><td>10/29</td><td>관리자 웹 및 기사 DB 재구성</td><td><span class="chip">권덕윤</span></td></tr>
-<tr data-w="전지혜"><td>10/29</td><td>카메라 코드 추가</td><td><span class="chip">전지혜</span></td></tr>
-<tr class="ms" data-w="*"><td>10/31</td><td colspan="2">ADsP 시험</td></tr>
-<tr data-w="장수연"><td>11/02</td><td>AI-Hub 548 컬러 시험 · RAG 규정 원문화 · 졸음쉼터 함수</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="박은비"><td>11/02</td><td>STT 시험(조용한 장소) 정리</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="전체|전지혜"><td>11/02</td><td>비상용 시연 가이드</td><td><span class="chip">전체</span> <span class="chip">전지혜</span></td></tr>
-<tr data-w="권덕윤"><td>11/02</td><td>전체 점검 및 개선 사항 적용</td><td><span class="chip">권덕윤</span></td></tr>
-<tr data-w="김세호"><td>11/02</td><td>눈 감김 규칙 재조정 0.4/서버 점검 실험</td><td><span class="chip">김세호</span></td></tr>
-<tr data-w="전지혜"><td>11/02</td><td>화면 연결 및 지난 작업 보충</td><td><span class="chip">전지혜</span></td></tr>
-<tr data-w="김세호"><td>11/03</td><td>KPI ① 최종 수정 및 경고 테스트 검증</td><td><span class="chip">김세호</span></td></tr>
-<tr data-w="박은비"><td>11/03</td><td>졸음 감지 및 눈 판정 시스템 종합 정리</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="전체"><td>11/03</td><td>CNN 중간 점검(1)</td><td><span class="chip">전체</span></td></tr>
-<tr data-w="권덕윤"><td>11/03</td><td>관리자 웹 규칙 정렬 및 서버 흐름 확인, PPT 제작</td><td><span class="chip">권덕윤</span></td></tr>
-<tr data-w="전지혜"><td>11/03</td><td>어플 테스트 및 모의 서버 수정</td><td><span class="chip">전지혜</span></td></tr>
-<tr data-w="장수연"><td>11/03</td><td>CNN 컬러 추가 학습 · 외부 데이터 검증</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="전지혜"><td>11/04</td><td>기획안 반영 및 시연 폰 시험</td><td><span class="chip">전지혜</span></td></tr>
-<tr data-w="전체|김세호"><td>11/04</td><td>웃는 사진 촬영 가이드 및 검증 수칙</td><td><span class="chip">전체</span> <span class="chip">김세호</span></td></tr>
-<tr data-w="전체"><td>11/04</td><td>CNN 중간 점검(2)</td><td><span class="chip">전체</span></td></tr>
-<tr data-w="장수연"><td>11/04</td><td>CNN 중간 점검 반영 · 세로 누르기 실험 · RAG 임베딩 교체</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="권덕윤"><td>11/04</td><td>3단계 유지 및 Railway 배포</td><td><span class="chip">권덕윤</span></td></tr>
-<tr data-w="김세호"><td>11/04</td><td>거치 시험 · 오경고 수정 · 테스트 · KPI ④ 질문</td><td><span class="chip">김세호</span></td></tr>
-<tr data-w="전지혜"><td>11/05</td><td>화면 맞춤 및 얼굴 따라가기</td><td><span class="chip">전지혜</span></td></tr>
-<tr data-w="장수연"><td>11/05</td><td>정규화 k-fold · 개인 기준 · 새 시험지 규칙</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="김세호"><td>11/05</td><td>재전송 테스트</td><td><span class="chip">김세호</span></td></tr>
-<tr data-w="박은비"><td>11/05</td><td>관리자 웹 고도화 / 보안 / 안정성 패치 검토</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="전체|박은비"><td>11/05</td><td>관리자 웹 접근성 및 UI/UX 개선 요구사항</td><td><span class="chip">전체</span> <span class="chip">박은비</span></td></tr>
-<tr data-w="전체"><td>11/07</td><td>전체 구조도(1)</td><td><span class="chip">전체</span></td></tr>
-<tr data-w="장수연"><td>11/07</td><td>시드 재확인 · 최종 시험 · 사진 규칙 변경 시험</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="장수연"><td>11/08</td><td>CNN 전체 과정</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="박은비"><td>11/09</td><td>프로젝트 동결 전 최종 점검 및 병합 내역</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="권덕윤"><td>11/09</td><td>발표 자료 정리 및 캡처</td><td><span class="chip">권덕윤</span></td></tr>
-<tr data-w="김세호"><td>11/09</td><td>미세수면 상태별 측정</td><td><span class="chip">김세호</span></td></tr>
-<tr data-w="장수연"><td>11/09</td><td>퀴즈 문장 · 졸음쉼터 시간 순 정렬 · 규정 도우미 수정 · 발표 자료 정리</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="전지혜"><td>11/09</td><td>UX 팀장님과 상의&amp;피드백 반영, 로고와 시그니처 부엉이</td><td><span class="chip">전지혜</span></td></tr>
-<tr data-w="박은비"><td>11/10</td><td>최종 판정 실험 및 앱/서버 로직 병합 내역</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="김세호"><td>11/10</td><td>반쯤 감은 눈 확인 및 경고 뒤 봐주기</td><td><span class="chip">김세호</span></td></tr>
-<tr data-w="전지혜"><td>11/10</td><td>UX 협의 &amp; 앱 아이콘</td><td><span class="chip">전지혜</span></td></tr>
-<tr data-w="권덕윤"><td>11/10</td><td>기사 등록 일원화 및 관리자 웹 재검토</td><td><span class="chip">권덕윤</span></td></tr>
-<tr data-w="박은비"><td>11/10</td><td>앱 3장 → 서버로 3장 보내기 실험 (현재 1장만 서버로 보냄)</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="박은비"><td>11/11</td><td>프로젝트 발표 준비 및 UI/UX 개편 병합 내역</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="전체"><td>11/11</td><td>[NEW] 메인 캐릭터 디자인</td><td><span class="chip">전체</span></td></tr>
-<tr data-w="전지혜"><td>11/11</td><td>쉼터 안내 마무리 및 UI 점검</td><td><span class="chip">전지혜</span></td></tr>
-<tr data-w="장수연"><td>11/11</td><td>EDA 전체 정리 · 발표 PPT 제작 · 예상 질문 정리</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="권덕윤"><td>11/11</td><td>ERD 및 DB 구조</td><td><span class="chip">권덕윤</span></td></tr>
-<tr data-w="김세호"><td>11/11</td><td>재시험 · 발표 자료 작업 정리</td><td><span class="chip">김세호</span></td></tr>
-<tr data-w="박은비"><td>11/12</td><td>UI 개편 및 시연 대비 최종 수정 내역</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="장수연"><td>11/12</td><td>발표 PPT 제작(1)</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="박은비"><td>11/12</td><td>UI 전체 디자인 수정</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="전체"><td>11/12</td><td>UX/UI 중간 점검</td><td><span class="chip">전체</span></td></tr>
-<tr data-w="전체|전지혜"><td>11/12</td><td>앱(App) 시연 매뉴얼 및 시나리오</td><td><span class="chip">전체</span> <span class="chip">전지혜</span></td></tr>
-<tr data-w="장수연"><td>11/14</td><td>발표 PPT 제작(2)</td><td><span class="chip">장수연</span></td></tr>
-<tr class="ms" data-w="*"><td>11/15 – 11/22</td><td colspan="2">발표 자료(PPT) 마무리</td></tr>
-<tr data-w="박은비"><td>11/15</td><td>UI 디자인 수정, 앱 흐름 변경</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="전체"><td>11/16</td><td>시연 및 중간 점검(3)</td><td><span class="chip">전체</span></td></tr>
-<tr data-w="박은비"><td>11/17</td><td>경고 단계별 화면 및 음성 안내 문구 정리</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="권덕윤"><td>11/17</td><td>NEW 메인 캐릭터 디자인</td><td><span class="chip">권덕윤</span></td></tr>
-<tr data-w="박은비"><td>11/18</td><td>AI — Agent 수정</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="박은비"><td>11/18</td><td>“2단계” 안에서의 흐름 변경</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="권덕윤"><td>11/18</td><td>관리자 웹 정보 정리 및 브랜드 이미지</td><td><span class="chip">권덕윤</span></td></tr>
-<tr data-w="장수연"><td>11/18</td><td>규정 도우미 일상어 질문 개선</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="전지혜"><td>11/18</td><td>발표자료 준비(KPI 성과 2번, 7번)</td><td><span class="chip">전지혜</span></td></tr>
-<tr data-w="박은비"><td>11/19</td><td>STT 최종 시험 (KPI ⑤)</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="전지혜"><td>11/19</td><td>앱 흐름 문제점 mock서버에서</td><td><span class="chip">전지혜</span></td></tr>
-<tr data-w="장수연"><td>11/19</td><td>KPI ④ 본 시험 (LLM만 vs LLM + RAG)</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="장수연"><td>11/20</td><td>발표 자료(PPT) 슬라이드 정리</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="권덕윤"><td>11/23</td><td>최종 아이콘 디자인</td><td><span class="chip">권덕윤</span></td></tr>
-<tr data-w="전체"><td>11/24</td><td>산출물 담당자 정리 및 확인</td><td><span class="chip">전체</span></td></tr>
-<tr class="ms" data-w="*"><td>11/24</td><td colspan="2">전체 산출물 점검일</td></tr>
-<tr data-w="전지혜"><td>11/26</td><td>발표 대본 틀</td><td><span class="chip">전지혜</span></td></tr>
-<tr data-w="박은비|전지혜"><td>11/26</td><td>KPI ② 실험 정리 및 발표 자료 (목표 0.5초 수정본)</td><td><span class="chip">박은비</span> <span class="chip">전지혜</span></td></tr>
-<tr data-w="장수연"><td>11/26</td><td>발표 대본 틀</td><td><span class="chip">장수연</span></td></tr>
-<tr class="ms" data-w="*"><td>11/26</td><td colspan="2">전체 산출물 제출일</td></tr>
-<tr data-w="전지혜"><td>11/27 – 11/29</td><td>발표 대본</td><td><span class="chip">전지혜</span></td></tr>
-<tr data-w="장수연"><td>11/29 – 11/30</td><td>발표 대본</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="장수연"><td>11/29</td><td>코드 해설 · 용어 풀이</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="전지혜"><td>11/30</td><td>발표대본</td><td><span class="chip">전지혜</span></td></tr>
-<tr class="ms" data-w="*"><td>11/30</td><td colspan="2">프로젝트 발표 리허설</td></tr>
-<tr class="ms" data-w="*"><td>12/01</td><td colspan="2">프로젝트 발표</td></tr>
-<tr class="ms" data-w="*"><td>12/18</td><td colspan="2">최종 산출물 제출일</td></tr>
-</table>
-      <h3 class="sub-h">변경 이력 (프로젝트 기획안)</h3>
-      <div class="tl">
-        <div class="it k"><div class="d">10/12</div><div class="t">프로젝트 시작</div><div class="x">회의 및 환경 설정</div></div>
-        <div class="it k"><div class="d">10/13</div><div class="t">눈 판정 서버 → 폰(ML Kit)</div><div class="x">거꾸로 말하기 · GPS 속도 · 복귀 퀴즈 제외 · 눈만 판단</div></div>
-        <div class="it"><div class="d">10/20 – 10/26</div><div class="t">중간고사</div></div>
-        <div class="it k"><div class="d">10/28</div><div class="t">CNN 채택</div><div class="x">AI-Hub 미세조정, 0.4 · 서버 EAR 0.23 · 취소는 CNN · EAR 둘 다 · 고개 숙임 규칙 · 사진 없는 졸음 받기</div></div>
-        <div class="it k"><div class="d">10/29</div><div class="t">퀴즈 부품 A(운전 중 음성 퀴즈) 확정</div><div class="x">듣기 10초 · 연락처 칸 2개</div></div>
-        <div class="it"><div class="d">10/31</div><div class="t">ADsP 시험</div></div>
-        <div class="it k"><div class="d">11/02</div><div class="t">음성(voice_service) 팀장으로</div><div class="x">따라 말하기 0.7 · 주행 소음 27% → 75%</div></div>
-        <div class="it k"><div class="d">11/03</div><div class="t">서버 모델 eye_cnn_548.pt (컬러)</div></div>
-        <div class="it"><div class="d">11/05 – 11/07</div><div class="t">결과 보기 전 시험 규칙 커밋</div><div class="x">후보 탈락, 548 유지</div></div>
-        <div class="it"><div class="d">11/10 – 11/12</div><div class="t">반쯤 감은 눈 확인</div><div class="x">0.3초 깜빡 무시 · 경고 뒤 10초 봐주기 · 연락처 필수 · 휴식 시간 설정</div></div>
-        <div class="it k"><div class="d">11/15</div><div class="t">1단계 = 화면 없는 가벼운 알림</div><div class="x">퀴즈는 2단계만 · 3단계 [깨어 있어요] · 예비 경고 끔</div></div>
-        <div class="it k"><div class="d">11/16</div><div class="t">경고는 규칙으로 바로 · AI는 뒤에서 보고서만</div><div class="x">1단계 AI 없음 · 2단계 뒤 10초 감음 → 3단계 · 운행 리포트 · 경고 기록 상세 · 관리자 웹 전면 교체</div></div>
-        <div class="it"><div class="d">11/17</div><div class="t">기사 음성 = 이름 + 할 일</div><div class="x">앱 화면 전면 개편 · 사번 가입 (모의)</div></div>
-        <div class="it k"><div class="d">11/18</div><div class="t">2단계 퀴즈 필수</div><div class="x">[정차했어요]는 퀴즈 뒤 · 경고 화면 규정 버튼 모두 뺌 → 휴식 화면 · Agent 보고서 정리 · 운행 리포트 템플릿 먼저 · 규정 도우미 일상어 · 해요체</div></div>
-        <div class="it"><div class="d">11/19</div><div class="t">운전 중 퀴즈 덧셈 제외</div><div class="x">따라 말하기만 · ‘따라 말하세요’ → ‘크게 말하세요’</div></div>
-        <div class="it"><div class="d">11/24 · 11/26</div><div class="t">전체 산출물 점검 · 제출</div></div>
-        <div class="it"><div class="d">11/30</div><div class="t">프로젝트 발표 리허설</div></div>
-        <div class="it k"><div class="d">12/01</div><div class="t">프로젝트 발표</div></div>
-        <div class="it"><div class="d">12/18</div><div class="t">최종 산출물 제출일</div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="sd-tech">
-    <div class="wrap">
-      <div class="eyebrow">기술과 데이터</div>
-      <h2 class="h-l">대표 기술</h2>
-      <table class="tbl">
-        <tr><th>기술</th><th>우리 프로젝트에서 맡은 일</th></tr>
-        <tr><td>Google ML Kit (Face Detection)</td><td>실시간 1차 판정 — 왼눈 · 오른눈 뜸 확률, 고개 위아래 각도</td></tr>
-        <tr><td>MediaPipe Face Landmarker 1.1.0</td><td>서버에서 의심 사진의 눈 점 12개 → EAR · CNN 입력 자르기</td></tr>
-        <tr><td>EAR</td><td>서버 확인 판정(CNN과 함께), 사진 1장 테스트, 비교 기준선</td></tr>
-        <tr><td>CNN (ResNet18)</td><td>서버 확인 판정 — <code>eye_cnn_548.pt</code>, 감음 확률 기준 0.4</td></tr>
-        <tr><td>PERCLOS</td><td>피로 누적 판단 (앱)</td></tr>
-        <tr><td>LLM (Gemini 3.5 Flash-Lite)</td><td>상황 요약 (2단계부터, 응답 뒤에서)</td></tr>
-        <tr><td>RAG</td><td>졸음운전 · 휴게시간 법령 근거 → 관리자 보고서 · 휴게 알림 · 규정 도우미</td></tr>
-        <tr><td>Agent</td><td>관리자 보고서 · 운행 리포트 문장 (단계 · 기사 음성은 규칙)</td></tr>
-        <tr><td>TTS / STT</td><td>경고 음성 · 음성 퀴즈 질문 / 퀴즈 답 듣기</td></tr>
-        <tr><td>JWT · MySQL · Firebase Auth</td><td>기사 구분 · 경고 기록 · 관리자 토큰 검증</td></tr>
-      </table>
-      <h3 class="sub-h">데이터</h3>
-      <table class="tbl">
-        <tr><th>데이터</th><th>쓰는 곳</th><th>비고</th></tr>
-        <tr><td>Kaggle MRL Eye Dataset</td><td>CNN 첫 학습</td><td>적외선 흑백 눈 사진</td></tr>
-        <tr><td>AI-Hub 173 「졸음운전 예방을 위한 운전자 상태 정보 영상」</td><td>CNN 미세조정 · 시험</td><td>한국인 실제 도로 운전자 · 재배포 금지</td></tr>
-        <tr><td>AI-Hub 548 「안구 움직임 영상」</td><td>CNN 컬러 추가 학습 · 최종 시험 (255명)</td><td>한국인 · 웹캠 컬러 · 재배포 금지</td></tr>
-        <tr><td>팀원 눈 사진 · 영상 428장 + 조건 사진</td><td>KPI ① 판정 방식 비교 · 기준값</td><td>학습에 안 씀, 본인 동의</td></tr>
-        <tr><td>법령 원문 (국가법령정보센터) + 공식 자료</td><td>RAG</td><td>도로교통법 제45조 · 제49조 · 제154조 등</td></tr>
-        <tr><td>공공데이터 전국졸음쉼터표준데이터 (253곳)</td><td>졸음쉼터 안내 · 지도</td><td>카카오모빌리티 도로 거리</td></tr>
-      </table>
-      <div class="faq">
-        <details><summary>팀 규칙</summary><div class="dc"><ul>
-          <li><b>회의 2번</b> 주초 15분 (이번 주 할 일) / 주 중반 30분 (합쳐서 같이 돌려 보기)</li>
-          <li><b>1시간 규칙</b> 혼자 1시간 막히면 바로 단톡에 공유</li>
-          <li><b>코드 공유</b> 각자 개인 브랜치에서 작업 → push → 팀장이 확인 후 main에 합침, 각자 자기 파일만 고침</li>
-          <li><b>파일 경계</b> 만나는 곳은 함수 이름만 약속하고 서로 파일을 고치지 않음</li>
-          <li><b>가짜 버전 유지</b> 진짜 AI가 고장 나도 가짜로 돌아가야 함 → 발표 당일 보험</li>
-          <li><b>우선순위</b> P0 꼭 / P1 차별점 / P2 여유 있으면 — 막히면 아래부터 버린다</li>
-        </ul></div></details>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec alt" id="sd-limits">
-    <div class="wrap">
-      <div class="eyebrow">한계와 대비책</div>
-      <h2 class="h-l">발표에서 말할 것</h2>
-      <table class="tbl">
-        <tr><th>한계</th><th>대비책</th></tr>
-        <tr><td>실내 · 정차 · 시연 폰 1대 · 표본 5명</td><td>한계로 먼저 말하기 · 향후 실제 주행 · 표본 확대</td></tr>
-        <tr><td>폰 카메라 적외선 없음 → 야간 · 역광</td><td>적외선용 <code>eye_cnn_aihub.pt</code> 보관</td></tr>
-        <tr><td>고개는 그대로 두고 눈만 내리깔기 · 내비를 3초 넘게 보기</td><td>고개 숙임 규칙의 한계</td></tr>
-        <tr><td>반쯤 감은 눈을 서버가 취소</td><td>취소는 CNN · EAR 둘 다 확실히 뜸일 때만 · PERCLOS · 반쯤 감은 눈 확인이 보완</td></tr>
-        <tr><td>처음부터 길게 감아도 첫 졸음은 1단계</td><td>향후 “한 번이라도 N초 이상 감으면 바로 2단계” 검토</td></tr>
-        <tr><td>정차를 GPS로 확인 안 함</td><td>서버 시각 검사 · 휴식 기록이 보고서에 · 쉬고 나서도 1단계로 감시</td></tr>
-        <tr><td>AI 느림 · 503 · 무료 한도</td><td>경고는 규칙으로 바로, AI는 뒤에서 · 실패하면 템플릿</td></tr>
-        <tr><td>Agent가 없는 기능을 시킴</td><td>할 일 3가지로 제한 → 6번 중 0번</td></tr>
-        <tr><td>아이폰 빌드 불가 (Mac 필요)</td><td>안드로이드 시연 폰 · “Flutter라 같은 코드로 가능”</td></tr>
-      </table>
-    </div>
-  </section>
+  <section class="panel" data-t="readme"><div class="wrap"><article class="md" data-readme="sleep_detector"><div class="loading">불러오는 중…</div></article></div></section>
+  <section class="panel" data-t="n"><div class="wrap"><div class="nlay"></div></div></section>
+  <section class="panel" data-t="tasks"><div class="wrap">
+    <h2 class="sec-h">업무 일지</h2><p class="sec-d">노션 개발 일지의 업무 DB 그대로입니다. 업무 이름을 누르면 노션에 기록한 본문이 열립니다.</p>
+    <div data-dbview="68d8f1a411a48350962587a2298e3db8"></div></div></section>
+  <section class="panel" data-t="sched"><div class="wrap">
+    <h2 class="sec-h">프로젝트 일정</h2><p class="sec-d">노션 메인 페이지의 프로젝트 일정 DB입니다.</p>
+    <div data-dbview="4328f1a411a483b7bdcb8747d7181fdf"></div></div></section>
+  <section class="panel" data-t="live"><div class="wrap">
+    <div class="browser"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      <span class="url">sleepdetector-production-aecd7971.up.railway.app</span>
+      <a class="open" href="https://sleepdetector-production-aecd7971.up.railway.app" target="_blank" rel="noopener">새 창으로 열기 ↗</a></div>
+      <iframe data-src="https://sleepdetector-production-aecd7971.up.railway.app" title="졸음 가드 배포 사이트" loading="lazy"></iframe></div>
+  </div></section>
 </main>
 
-<!-- ================= SEOUL BIKE ================= -->
-<main class="view" id="v-seoul_bike">
-  <nav class="lnav"><div class="lnav-in">
-    <span class="ttl">따릉이</span>
-    <a href="#seoul_bike/topic">프로젝트 주제</a>
-    <a href="#seoul_bike/data">데이터 수집</a>
-    <a href="#seoul_bike/front">프론트엔드</a>
-    <a href="#seoul_bike/ml">머신러닝</a>
-    <a href="#seoul_bike/team">팀</a>
-    <a href="#seoul_bike/schedule">일정</a>
+<main class="view" id="v-seoul_bike" data-p="seoul_bike">
+  <header class="phead"><div class="wrap">
+    <img src="/assets/seoul_bike.png" alt="따릉이 아이콘">
+    <h1>서울시 따릉이 데이터 분석 및 대여소 배치 예측 웹 서비스</h1>
+    <div class="sub">따릉이 · seoul_bike</div>
+    <div class="btns">
+      <a class="btn" href="https://168-110-15-196.sslip.io" target="_blank" rel="noopener">배포 사이트</a>
+      <a class="btn ghost" href="https://168-110-15-196.sslip.io/docs" target="_blank" rel="noopener">API 문서</a>
+      <a class="btn ghost" href="https://github.com/kwu-kdt-ai/seoul_bike" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn ghost" href="https://github.com/kwu-kdt-ai/seoul_bike/releases/tag/v1.0" target="_blank" rel="noopener">발표 자료</a>
+    </div>
+  </div></header>
+  <nav class="tabs"><div class="wrap">
+    <a href="#seoul_bike" data-t="readme">README</a>
+    <a href="#seoul_bike/live" data-t="live">배포 사이트</a>
+    <a href="#seoul_bike/n" data-t="n">노션 기록</a>
+    <a href="#seoul_bike/sched" data-t="sched">프로젝트 일정</a>
   </div></nav>
-
-  <section class="hero">
-    <div class="wrap">
-      <img class="appicon" src="/assets/seoul_bike.png" alt="따릉이 아이콘">
-      <h1 class="h-l">서울시 따릉이 데이터 분석 및<br>대여소 배치 예측 웹 서비스</h1>
-      <p class="lead" style="margin-left:auto;margin-right:auto">seoul_bike</p>
-      <dl class="props">
-        <dt>목표</dt><dd>서울시 전역의 따릉이 대여소별 향후 수요 예측 및 따릉이 재배치 전략 최적화</dd>
-        <dt>분석 범위</dt><dd>영등포구(여의도 포함), 마포구, 송파구, 강서구(마곡지구) / 1인 이용권</dd>
-        <dt>기간</dt><dd>2026.07.06 ~ 2026.08.02</dd>
-      </dl>
-    </div>
-  </section>
-
-  <section class="sec alt" id="sb-topic">
-    <div class="wrap">
-      <div class="eyebrow">프로젝트 주제</div>
-      <h2 class="h-m">서울시 따릉이 데이터 분석 및 대여소 배치 예측에 대한 웹서비스</h2>
-      <div class="note">
-        <p style="margin:0 0 10px"><b>라이브러리</b> Bootstrap 5.3.3 / Chart.js / Kakao Maps API</p>
-        <p style="margin:0 0 10px"><b>3가지 역할 기반 맞춤형 UX</b> 일반 이용자 / 통합 관리자 / 따릉이 재배치 기사 — 역할에 따른 목적에 맞게 완전히 분리된 3가지 워크플로우</p>
-        <p style="margin:0"><b>반응형웹</b> 모바일 화면에서 지도 가림을 최소화하는 ‘하단 바텀 시트’와 ‘카메라 스캐너’를 띄워 마치 네이티브 앱을 쓰는 듯한 경험을 제공함</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="sb-data">
-    <div class="wrap">
-      <div class="eyebrow">데이터 수집</div>
-      <h2 class="h-l">데이터 소스</h2>
-      <div class="grid g2">
-        <div class="tile"><h3>따릉이 데이터</h3><ul>
-          <li>따릉이 대여 및 반납 이력 — <a href="https://data.seoul.go.kr/dataList/OA-15182/F/1/datasetView.do">서울시 공공자전거 따릉이 대여이력 정보</a></li>
-          <li>대여 위치 정보 — <a href="https://data.seoul.go.kr/dataList/OA-21235/S/1/datasetView.do">따릉이 대여소 마스터 정보</a></li>
-          <li>실시간 대여 및 거치 정보 — <a href="https://data.seoul.go.kr/dataList/OA-15493/A/1/datasetView.do">따릉이 실시간 대여정보</a></li></ul></div>
-        <div class="tile"><h3>환경 데이터</h3><ul>
-          <li>실시간 미세먼지 — <a href="https://data.seoul.go.kr/dataList/OA-1200/S/1/datasetView.do">서울시 실시간 자치구별 대기환경 현황</a></li>
-          <li>시간별 미세먼지 — <a href="https://data.kma.go.kr/data/climate/selectDustRltmList.do?pgmNo=68">기상자료개방포털 황사관측(PM10)</a></li>
-          <li>실시간 기상 — <a href="https://www.airkorea.or.kr/web/">에어코리아</a>, <a href="https://data.kma.go.kr/data/grnd/selectAsosRltmList.do">종관기상관측(ASOS)</a></li>
-          <li>시간별 기상 — <a href="https://apihub.kma.go.kr/">기상청 API허브</a></li></ul></div>
-        <div class="tile"><h3>인구 데이터</h3><ul>
-          <li>유동 인구 — <a href="https://data.seoul.go.kr/dataList/OA-22179/S/1/datasetView.do">서울시 상권분석서비스(길단위인구-자치구)</a></li>
-          <li>생활 인구 — <a href="https://data.seoul.go.kr/dataList/OA-15439/S/1/datasetView.do">자치구 단위 서울 생활인구(내국인)</a></li></ul></div>
-        <div class="tile"><h3>인프라 데이터</h3><ul>
-          <li>공원 위치 — <a href="https://data.seoul.go.kr/dataList/OA-394/S/1/datasetView.do">서울시 주요 공원현황</a></li>
-          <li>하천 위치 — <a href="https://www.vworld.kr/dtmk/dtmk_ntads_s002.do?dsId=30603">vworld</a></li>
-          <li>학교(초, 중, 고) 위치 — <a href="https://www.data.go.kr/data/15152021/fileData.do">공공데이터포털</a></li>
-          <li>대학교 위치 — <a href="https://data.seoul.go.kr/dataList/OA-12974/S/1/datasetView.do">서울시 대학 및 전문대학 DB 정보</a></li>
-          <li>직장 위치 — <a href="https://data.seoul.go.kr/dataList/OA-22243/F/1/datasetView.do">서울시 정보통신 사업체 등록 현황</a></li>
-          <li>지하철 역 출입구 위치 — <a href="https://data.seoul.go.kr/dataList/OA-21232/S/1/datasetView.do?tab=A">서울시 역사마스터 정보</a></li></ul></div>
-      </div>
-      <h3 class="sub-h">데이터 병합 및 전처리</h3>
-      <div class="grid g2">
-        <div class="tile"><h3>주요 데이터 병합</h3><ul><li>실시간 대여소 통합 데이터</li><li>2024년 대여 이력 통합 데이터</li></ul></div>
-        <div class="tile"><h3>외부 요인 데이터 병합</h3><ul><li>환경 통합 데이터</li><li>인구 통합 데이터</li><li>인프라 통합 데이터</li><li>최종 통합 데이터</li></ul></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec alt" id="sb-front">
-    <div class="wrap">
-      <div class="eyebrow">프론트엔드</div>
-      <h2 class="h-l">주요 기능</h2>
-      <div class="grid g3">
-        <div class="tile"><h3>일반 회원 (User)<br><span style="font-size:15px;color:var(--muted);font-weight:500">대여·반납 및 현장 신고</span></h3><ul>
-          <li><b>[대여소 지도]</b> 맵핀 · 사이드 목록(거리순 / 여유순) · 자치구, 행정동별 검색 · 대여/반납 · 고장 신고(QR 스캔 또는 ID 입력) · 즐겨찾기</li>
-          <li><b>[대여·반납 이력]</b> 전체 대여/반납 이력 조회 · 탄소 저감량 수치</li></ul></div>
-        <div class="tile"><h3>통합 관리자 (Admin)<br><span style="font-size:15px;color:var(--muted);font-weight:500">현황 관제 및 지시·분석</span></h3><ul>
-          <li><b>[관제 지도]</b> 지역 필터 · 맵핀 · 사이드 목록 · 맵핀 클릭 → 즉시 지시</li>
-          <li><b>[지시서 관리]</b> 상태별 조회(대기 / 수행 중 / 완료) · 수동 재배치 지시 · AI 추천 기반 “긴급” 지시서 일괄 발송</li>
-          <li><b>[고장 신고 관리]</b> 상태별 조회 · 수동 수거 지시</li>
-          <li><b>[데이터 분석]</b> Chart.js 대시보드 (Sankey, 콤보, 히트맵)</li></ul></div>
-        <div class="tile"><h3>재배치 기사 (Driver)<br><span style="font-size:15px;color:var(--muted);font-weight:500">현장 작업 및 길 안내</span></h3><ul>
-          <li><b>[지시서 목록]</b> 배정된 지시서 조회 · 수행 시작/완료 · QR 스캔 또는 ID 입력으로 완료 처리</li>
-          <li><b>[경로 지도]</b> 수거 및 배치 위치 시각화 · 맵핀 클릭 → 카카오내비 길 안내</li></ul></div>
-      </div>
-      <div class="note"><b>[공통 헤더]</b> 날씨(기온 / 강수량 / 미세먼지 & 전 시간 대비 변화량) · 알림(회원: 반납 완료 / 관리자: 긴급·고장 따릉이 / 기사: 요청된 모든 지시) · 프로필 및 설정</div>
-      <h3 class="sub-h">상황별 시나리오</h3>
-      <div class="faq">
-        <details open><summary>A. 따릉이 대여 및 반납 (일반 이용 흐름)</summary><div class="dc"><ul>
-          <li>[회원] 대여·반납: [대여소 지도] 대여소 검색/선택 → 대여/반납하기 (QR 스캔 or ID 입력)</li>
-          <li>[회원] 이력 확인: 반납 완료 알림 수신 → [대여/반납 이력] 상세 내역 조회</li></ul></div></details>
-        <details><summary>B. 고장 따릉이 발생 (신고 연동 흐름)</summary><div class="dc"><ul>
-          <li>[회원] 고장 신고: [대여소 지도] 고장 대여소 선택 → 신고 접수 (QR 스캔 or ID 입력)</li>
-          <li>[관리자] 지시 발송: 고장 알림 수신 → [고장 신고 관리] 내역 조회 → 수거 지시서 발송</li>
-          <li>[기사] 현장 수거: 고장 알림 수신 → [지시서 목록] 수행 시작 → [경로 지도] 카카오내비 출동 및 완료</li></ul></div></details>
-        <details><summary>C. 특정 대여소 고갈 발생 (데이터 기반 흐름)</summary><div class="dc"><ul>
-          <li>[관리자] AI 지시: [관제 지도]/[데이터 분석] 고갈(빨강) 확인 → [지시서 관리] AI 자동 추천 일괄 발송 (수동 가능)</li>
-          <li>[기사] 현장 배치: 긴급 알림 수신 → [지시서 목록] 수행 시작 → 자전거 이동 및 배치 완료 (QR 스캔 or ID 입력)</li>
-          <li>[관리자] 상태 확인: [데이터 분석] ML 대시보드 → 대여소 재고 ‘적정’ 회복 실시간 확인</li></ul></div></details>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="sb-ml">
-    <div class="wrap">
-      <div class="eyebrow">머신러닝</div>
-      <h2 class="h-l">최종 평가</h2>
-      <p class="lead">검증셋 과적합을 방지하기 위해 파이프라인에서 단 한 번도 노출되지 않은 마지막 20% 구간(<code>X_test</code>, 882,241행)으로 최종 챔피언 모델을 딱 한 번 평가했습니다.</p>
-      <div class="grid g4 keep2">
-        <div class="tile stat"><div class="n g">0.4894</div><div class="k">일반 대여</div><div class="s">Stacking 앙상블 · RMSLE</div></div>
-        <div class="tile stat"><div class="n g">0.4706</div><div class="k">일반 반납</div><div class="s">Stacking 앙상블 · RMSLE</div></div>
-        <div class="tile stat"><div class="n g">0.1347</div><div class="k">새싹 대여</div><div class="s">LightGBM 단일 · RMSLE</div></div>
-        <div class="tile stat"><div class="n g">0.1357</div><div class="k">새싹 반납</div><div class="s">RandomForest 단일 · RMSLE</div></div>
-      </div>
-      <div class="faq">
-        <details><summary>1. ORM 구조 설계</summary><div class="dc"><ul>
-          <li>FastAPI와 MySQL 간 통신을 위해 SQLAlchemy ORM 도입 (DB Driver PyMySQL · Migration Alembic)</li>
-          <li><code>.env</code> 자격 증명 분리 · <code>db_connection.py</code> 세션 관리 · <code>models/</code> 테이블 정의 · <code>schema/</code> Pydantic DTO 검증</li>
-          <li>웹 실시간 트랜잭션 테이블과 머신러닝용 대용량 분석 테이블을 분리 (OLAP 격리)</li>
-          <li>Raw Data → Domain Master(<code>env_master_2024</code> · <code>pop_master_2024</code> · <code>infra_master</code>) → Feature Master(<code>demand_prediction_master_2024</code>, 440만 건 Wide Table) → Forecast — 스타 스키마 ERD</li></ul></div></details>
-        <details><summary>2. 데이터 수집 및 로드</summary><div class="dc"><ul>
-          <li>기상 데이터 비정상 측정값 <code>-9</code>를 결측치로 변환 후 선형 보간, 남은 결측은 평균 / 0으로 대체</li>
-          <li>좌표가 부정확한 14개 대여소 위경도 수동 보정</li>
-          <li>440만 건 대여 이력은 <code>chunksize=100000</code>으로 분할 로드 (OOM 방지)</li>
-          <li><code>downcast_numeric</code>으로 64-bit → 32-bit 다운캐스팅해 메모리 절감</li></ul></div></details>
-        <details><summary>3. 클라우드 스토리지 연동</summary><div class="dc"><ul>
-          <li>MLflow 산출물(모델 pkl, 피처 중요도 이미지) 저장 · 공유를 위해 S3 호환 Supabase Storage 채택</li>
-          <li>튜닝에서 나온 <code>best_params.json</code>을 아티팩트로 저장하고 앙상블 학습 때 <code>mlflow.artifacts.load_dict()</code>로 내려받아 휴먼 에러 방지</li></ul></div></details>
-        <details><summary>4. MLflow 실험 추적</summary><div class="dc"><ul>
-          <li>LightGBM, XGBoost 등 8종 알고리즘을 Optuna로 튜닝, 파라미터와 RMSLE · RMSE · MAE 자동 기록</li>
-          <li>피처 중요도 Top 10 / Bottom 10 그래프 자동 업로드, <code>cloudpickle</code>로 파이프라인 저장</li>
-          <li>타깃별 챔피언 모델은 <code>Champion_Summary</code> Run으로 관리</li></ul></div></details>
-        <details><summary>5. 평가 지표 및 타깃 변환</summary><div class="dc"><ul>
-          <li>비 오는 날과 맑은 주말 간 편차가 극심해 상대적 비율 오차에 집중하는 RMSLE를 최우선 지표로</li>
-          <li>학습 시 <code>log1p</code> 변환, 예측 후 <code>expm1</code> 복원 시 하한 0 (<code>inverse_log_clip</code>)</li></ul></div></details>
-        <details><summary>6. 앙상블 학습</summary><div class="dc"><ul>
-          <li>LightGBM + XGBoost <code>VotingRegressor</code>를 비교 기준선으로</li>
-          <li>일반 K-Fold 스태킹은 시계열에서 미래 데이터가 섞이는 누수 발생 → <code>TimeSeriesSplit(n_splits=5)</code>로 OOF 예측하는 <code>ManualStackingRegressor</code> 직접 구현, 메타 모델 Ridge</li></ul></div></details>
-        <details><summary>7. 피처 엔지니어링 및 변수 최적화</summary><div class="dc"><ul>
-          <li><code>subway_last_mile_synergy</code> — 심야(23 ~ 01시) × 반경 300m 지하철역 개수, 막차 귀가 수요</li>
-          <li><code>pop_spike_ratio</code> — 24시간 이동평균 대비 시간대 유동인구 비율, 일시적 수요 폭증</li>
-          <li><code>population_dynamic_flux</code> — 1시간 전 생활인구와의 차분, 유입/유출</li>
-          <li>시간 · 월 sin / cos 변환으로 주기성 반영</li>
-          <li>대여소 · 요일 · 시간 타깃 인코딩 — 누수 방지를 위해 Train 구간에서만 산출</li></ul></div></details>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec alt" id="sb-team">
-    <div class="wrap">
-      <div class="eyebrow">팀원 및 역할</div>
-      <h2 class="h-l">담당 업무</h2>
-      <div class="seg">
-<button class="on" data-p="sb-1">장수연</button><button data-p="sb-2">박은비</button><button data-p="sb-3">전지혜</button><button data-p="sb-4">김세호</button><button data-p="sb-5">권덕윤</button></div>
-      <div class="person on" id="sb-1">
-        <div class="who"><div class="nm">장수연</div><div class="rl">팀장</div><p><a href="https://github.com/syeonris72">GitHub ›</a></p></div>
-        <div>
-          <p style="margin-top:0;color:var(--muted)">전체 총괄 및 일정 관리 · GitHub 형상 관리 · ORM 데이터베이스 설계 · 데이터 수집/전처리 · ML 베이스라인 구축 · 하이퍼파라미터 튜닝 · 앙상블 모델링 · 백엔드 전체 구축(FastAPI) · Kakao Maps API 연동 · ML 모델 서빙 · UI/UX 디자인 및 구현 · 프론트엔드-백엔드 연동 · 전체 시스템 통합 및 배포</p>
-          <details open><summary>프로젝트 일정 (노션)</summary><div class="dc"><ul class="log">
-<li><span class="dt">07/06</span>전체 프로젝트 폴더 및 DataBase 생성</li>
-<li><span class="dt">07/06</span>2024년 따릉이 대여 및 반납 이력 데이터 수집 및 ORM 구현</li>
-<li><span class="dt">07/06</span>대한민국 공휴일 데이터 수집 및 ORM 구현</li>
-<li><span class="dt">07/06 – 07/07</span>전체 데이터 수집 및 ORM 구현 코드 병합</li>
-<li><span class="dt">07/07</span>2024년 환경 데이터 수집 및 ORM 구현</li>
-<li><span class="dt">07/08 – 07/11</span>2024년 따릉이 대여 및 반납 이력 데이터 전처리</li>
-<li><span class="dt">07/08</span>대한민국 공휴일 데이터 전처리</li>
-<li><span class="dt">07/08 – 07/11</span>따릉이 대여소 위치 데이터 전처리</li>
-<li><span class="dt">07/08 – 07/11</span>전체 데이터 병합</li>
-<li><span class="dt">07/11</span>2024년 따릉이 대여 및 반납 이력 데이터 수집</li>
-<li><span class="dt">07/11</span>따릉이 데이터 병합</li>
-<li><span class="dt">07/11</span>인프라 데이터 병합</li>
-<li><span class="dt">07/13</span>피처(x), 타깃(y) 분리</li>
-<li><span class="dt">07/13</span>Train, Validation, Test 데이터 3분할</li>
-<li><span class="dt">07/13</span>평가 지표 함수 설정 및 기본 모델 학습 코드 작성</li>
-<li><span class="dt">07/13</span>2024년 따릉이 대여 및 반납 이력 데이터 데이터베이스 적재</li>
-<li><span class="dt">07/13</span>MLflow 업로드 코드 작성</li>
-<li><span class="dt">07/13</span>전체 Baseline 코드 작성</li>
-<li><span class="dt">07/14</span>MLflow 설정</li>
-<li><span class="dt">07/14</span>MLflow 팀서버 세팅</li>
-<li><span class="dt">07/14</span>따릉이 대여 데이터 LightGBM 모델 하이퍼파라미터 튜닝</li>
-<li><span class="dt">07/14</span>따릉이 대여 데이터 XGBoost 모델 하이퍼파라미터 튜닝</li>
-<li><span class="dt">07/14 – 07/15</span>따릉이 데이터 Ridge 모델 하이퍼파라미터 튜닝</li>
-<li><span class="dt">07/14 – 07/15</span>따릉이 데이터 Lasso 모델 하이퍼파라미터 튜닝</li>
-<li><span class="dt">07/14 – 07/15</span>따릉이 데이터 ElasticNet 모델 하이퍼파라미터 튜닝</li>
-<li><span class="dt">07/14</span>피처 엔지니어링</li>
-<li><span class="dt">07/15</span>피처 엔지니어링</li>
-<li><span class="dt">07/16</span>중간 점검(1) 피드백 1, 2, 3, 4번 반영 Baseline 코드 수정</li>
-<li><span class="dt">07/17</span>전체 Baseline 코드 통합</li>
-<li><span class="dt">07/17</span>2024년 따릉이 대여 이력 데이터 데이터베이스 재적재</li>
-<li><span class="dt">07/17</span>Supabase Storage 연동</li>
-<li><span class="dt">07/17</span>Baseline 코드 기본 모델 MLflow 업로드</li>
-<li><span class="dt">07/18</span>데이터 베이스 초기화</li>
-<li><span class="dt">07/18</span>LightGBM 모델 하이퍼파라미터 튜닝</li>
-<li><span class="dt">07/18</span>앙상블 파이프라인 구축</li>
-<li><span class="dt">07/19</span>모델 하이퍼파라미터 튜닝(2) 정리</li>
-<li><span class="dt">07/20</span>Github 브랜치 생성</li>
-<li><span class="dt">07/20</span>데이터 테이블 필드 설계(ERD)</li>
-<li><span class="dt">07/20</span>인증 구조 설정 및 역할별 접근 권한(RBAC) 합의</li>
-<li><span class="dt">07/20</span>앙상블 파이프라인 구축</li>
-<li><span class="dt">07/22</span>전체 페이지 모의 데이터 연결 및 통합</li>
-<li><span class="dt">07/22</span>관리자(admin) 페이지 구현</li>
-<li><span class="dt">07/22</span>기사(driver) 페이지 구현</li>
-<li><span class="dt">07/22</span>일반 회원(user) 페이지 구현</li>
-<li><span class="dt">07/23</span>중간 점검(2) 피드백 반영 관리자(admin) 페이지 구현</li>
-<li><span class="dt">07/23</span>중간 점검(2) 피드백 반영 일반 회원(user) 페이지 구현</li>
-<li><span class="dt">07/26</span>Fast API 기반 백엔드</li>
-<li><span class="dt">07/26</span>모델 서빙</li>
-<li><span class="dt">07/26</span>프론트 - 백엔드 연결</li>
-<li><span class="dt">07/26</span>카카오 맵 API 연결</li>
-<li><span class="dt">07/27 – 07/29</span>전체 웹 서비스 디버깅 및 사용성 개선</li>
-<li><span class="dt">07/28 – 08/02</span>발표 PPT 제작</li>
-<li><span class="dt">08/01</span>전체 웹 서비스 디버깅 및 사용성 개선</li>
-<li><span class="dt">08/02</span>README.md 파일 작성</li>
-          </ul></div></details>
-        </div>
-      </div>
-      <div class="person" id="sb-2">
-        <div class="who"><div class="nm">박은비</div><div class="rl">팀원</div><p><a href="https://github.com/eunbipark0223-max">GitHub ›</a></p></div>
-        <div>
-          <p style="margin-top:0;color:var(--muted)">팀장 부재 시 팀 리딩 및 일정 관리 지원 · 인프라 데이터 수집/전처리 · 하천/공원 공간 데이터 전처리 · 인프라 데이터 통합 · ML 베이스라인 구축 지원 · 피처 엔지니어링 · 하이퍼파라미터 튜닝 · UI/UX 디자인 및 구현 · 디버깅 및 사용성 개선 지원</p>
-          <details open><summary>프로젝트 일정 (노션)</summary><div class="dc"><ul class="log">
-<li><span class="dt">07/06</span>전체 프로젝트 폴더 및 DataBase 생성</li>
-<li><span class="dt">07/06</span>따릉이 대여소 위치 데이터 수집 및 ORM 구현</li>
-<li><span class="dt">07/06</span>실시간 따릉이 대여소별 거치 데이터 수집 및 ORM 구현</li>
-<li><span class="dt">07/06</span>학교(초, 중, 고) 위치 데이터 수집 및 ORM 구현</li>
-<li><span class="dt">07/07</span>하천 공간 데이터 수집 및 ORM 구현</li>
-<li><span class="dt">07/08</span>직장 위치 데이터 전처리</li>
-<li><span class="dt">07/08 – 07/09</span>공원 위치 데이터 전처리</li>
-<li><span class="dt">07/08</span>대학교 위치 데이터 전처리</li>
-<li><span class="dt">07/08 – 07/09</span>학교(초, 중, 고) 위치 데이터 전처리</li>
-<li><span class="dt">07/08 – 07/09</span>인프라 데이터 병합</li>
-<li><span class="dt">07/13</span>피처(x), 타깃(y) 분리</li>
-<li><span class="dt">07/13</span>Train, Validation, Test 데이터 3분할</li>
-<li><span class="dt">07/13</span>평가 지표 함수 설정 및 기본 모델 학습 코드 작성</li>
-<li><span class="dt">07/14</span>MLflow 설정</li>
-<li><span class="dt">07/14 – 07/15</span>새싹 따릉이 대여 및 반납 데이터 RandomForest 모델 하이퍼파라미터 튜닝</li>
-<li><span class="dt">07/14 – 07/15</span>새싹 따릉이 대여 및 반납 데이터 GradientBoosting 모델 하이퍼파라미터 튜닝</li>
-<li><span class="dt">07/15</span>일반 따릉이 대여 및 반납 데이터 RandomForest 모델 하이퍼파라미터 튜닝</li>
-<li><span class="dt">07/15</span>일반 따릉이 대여 및 반납 데이터 GradientBoosting 모델 하이퍼파라미터 튜닝</li>
-<li><span class="dt">07/16</span>피처 엔지니어링</li>
-<li><span class="dt">07/16</span>중간 점검(1) 피드백 6번 반영 Baseline 코드 수정</li>
-<li><span class="dt">07/18</span>데이터 베이스 초기화</li>
-<li><span class="dt">07/18</span>XGBoost 모델 하이퍼파라미터 튜닝</li>
-<li><span class="dt">07/19</span>모델 하이퍼파라미터 튜닝(2) 정리</li>
-<li><span class="dt">07/20</span>Github 브랜치 생성</li>
-<li><span class="dt">07/20</span>데이터 테이블 필드 설계(ERD)</li>
-<li><span class="dt">07/20</span>인증 구조 설정 및 역할별 접근 권한(RBAC) 합의</li>
-<li><span class="dt">07/22</span>전체 헤더(header) 구현</li>
-<li><span class="dt">07/23</span>중간 점검(2) 피드백 반영 전체 헤더(header) 구현</li>
-<li><span class="dt">07/27 – 07/29</span>전체 웹 서비스 디버깅 및 사용성 개선</li>
-<li><span class="dt">07/28 – 07/29</span>발표 PPT 화면 및 기능 구현 내용 정리</li>
-<li><span class="dt">07/30</span>README.md 파일 작성</li>
-<li><span class="dt">08/01</span>전체 웹 서비스 디버깅 및 사용성 개선</li>
-<li><span class="dt">08/02</span>프로젝트 시연 동영상 촬영 및 제작</li>
-          </ul></div></details>
-        </div>
-      </div>
-      <div class="person" id="sb-3">
-        <div class="who"><div class="nm">전지혜</div><div class="rl">팀원</div><p><a href="https://github.com/jihye-jeon2">GitHub ›</a></p></div>
-        <div>
-          <p style="margin-top:0;color:var(--muted)">인구 데이터 수집/전처리 · 인구 데이터 통합 · ML 베이스라인 구축 지원 · 피처 엔지니어링 · 데이터 탐색 및 시각화 · 주요 변수 상관관계 분석 · UI/UX 디자인 및 구현</p>
-          <details open><summary>프로젝트 일정 (노션)</summary><div class="dc"><ul class="log">
-<li><span class="dt">07/06</span>전체 프로젝트 폴더 및 DataBase 생성</li>
-<li><span class="dt">07/06</span>2024년 유동인구 데이터 수집 및 ORM 구현</li>
-<li><span class="dt">07/06 – 07/07</span>2024년 생활인구 데이터 수집 및 ORM 구현</li>
-<li><span class="dt">07/14</span>MLflow 설정</li>
-<li><span class="dt">07/14</span>따릉이 반납 데이터 LightGBM 모델 하이퍼파라미터 튜닝</li>
-<li><span class="dt">07/14</span>따릉이 반납 데이터 XGBoost 모델 하이퍼파라미터 튜닝</li>
-<li><span class="dt">07/14</span>피처 엔지니어링</li>
-<li><span class="dt">07/15 – 07/29</span>피처 엔지니어링 기반 트러블 슈팅 및 EDA</li>
-<li><span class="dt">07/20</span>Github 브랜치 생성</li>
-          </ul></div></details>
-        </div>
-      </div>
-      <div class="person" id="sb-4">
-        <div class="who"><div class="nm">김세호</div><div class="rl">팀원</div><p><a href="https://github.com/ccanna95168-hash">GitHub ›</a></p></div>
-        <div>
-          <p style="margin-top:0;color:var(--muted)">환경 데이터 수집/전처리 · 환경 데이터 통합 · ML 베이스라인 구축 지원 · 피처 엔지니어링 · 하이퍼파라미터 튜닝 · 앙상블 모델링 지원 · UI/UX 디자인 및 구현</p>
-          <details open><summary>프로젝트 일정 (노션)</summary><div class="dc"><ul class="log">
-<li><span class="dt">07/06</span>전체 프로젝트 폴더 및 DataBase 생성</li>
-<li><span class="dt">07/06</span>실시간 환경 데이터 수집 및 ORM 구현</li>
-<li><span class="dt">07/06</span>2024년 환경 데이터 수집 및 ORM 구현</li>
-<li><span class="dt">07/06</span>대학교 위치 데이터 수집 및 ORM 구현</li>
-<li><span class="dt">07/07</span>2024년 환경 데이터 수집 및 ORM 구현</li>
-<li><span class="dt">07/08</span>2024년 유동인구 데이터 전처리</li>
-<li><span class="dt">07/08</span>2024년 생활인구 데이터 전처리</li>
-<li><span class="dt">07/08</span>2024년 인구 데이터 병합</li>
-<li><span class="dt">07/13</span>피처(x), 타깃(y) 분리</li>
-<li><span class="dt">07/13</span>Train, Validation, Test 데이터 3분할</li>
-<li><span class="dt">07/13</span>평가 지표 함수 설정 및 기본 모델 학습 코드 작성</li>
-<li><span class="dt">07/14</span>MLflow 설정</li>
-<li><span class="dt">07/14</span>일반 따릉이 대여 및 반납 데이터 RandomForest 모델 하이퍼파라미터 튜닝</li>
-<li><span class="dt">07/14</span>일반 따릉이 대여 및 반납 데이터 GradientBoosting 모델 하이퍼파라미터 튜닝</li>
-<li><span class="dt">07/16</span>피처 엔지니어링</li>
-<li><span class="dt">07/16</span>피처 중요도 기반 삭제 피처 관리</li>
-<li><span class="dt">07/18</span>데이터 베이스 초기화</li>
-<li><span class="dt">07/18</span>Ridge, Lasso, ElasticNet 모델 하이퍼파라미터 튜닝</li>
-<li><span class="dt">07/18</span>앙상블 파이프라인 구축</li>
-<li><span class="dt">07/19</span>모델 하이퍼파라미터 튜닝(2) 정리</li>
-<li><span class="dt">07/20</span>Github 브랜치 생성</li>
-<li><span class="dt">07/22</span>기사(driver) 페이지 구현</li>
-<li><span class="dt">07/23</span>중간 점검(2) 피드백 반영 기사(driver) 페이지 구현</li>
-<li><span class="dt">07/27 – 07/29</span>README.md 파일 작성</li>
-<li><span class="dt">07/30</span>README.md 파일 작성</li>
-          </ul></div></details>
-        </div>
-      </div>
-      <div class="person" id="sb-5">
-        <div class="who"><div class="nm">권덕윤</div><div class="rl">팀원</div><p><a href="https://github.com/dukyoon13">GitHub ›</a></p></div>
-        <div>
-          <p style="margin-top:0;color:var(--muted)">인프라 데이터 수집 · 환경 데이터 수집/전처리 · ML 베이스라인 구축 지원 · 피처 엔지니어링 · 하이퍼파라미터 튜닝 · 백엔드 구축(FastAPI) 보조 · UI/UX 디자인 및 구현 · 디버깅 및 사용성 개선 지원</p>
-          <details open><summary>프로젝트 일정 (노션)</summary><div class="dc"><ul class="log">
-<li><span class="dt">07/06</span>전체 프로젝트 폴더 및 DataBase 생성</li>
-<li><span class="dt">07/06 – 07/07</span>직장 위치 데이터 수집 및 ORM 구현</li>
-<li><span class="dt">07/06</span>공원 위치 데이터 수집 및 ORM 구현</li>
-<li><span class="dt">07/08</span>2024년 환경 데이터 수집 및 ORM 구현</li>
-<li><span class="dt">07/09</span>지하철 역 출입구 위치 데이터 수집 및 ORM 구현</li>
-<li><span class="dt">07/16</span>피처 엔지니어링</li>
-<li><span class="dt">07/16</span>중간 점검(1) 피드백 5번 반영 Baseline 코드 수정</li>
-<li><span class="dt">07/18</span>데이터 베이스 초기화</li>
-<li><span class="dt">07/18</span>RandomForest 모델 하이퍼파라미터 튜닝</li>
-<li><span class="dt">07/19</span>모델 하이퍼파라미터 튜닝(2) 정리</li>
-<li><span class="dt">07/20</span>Github 브랜치 생성</li>
-<li><span class="dt">07/20</span>데이터 테이블 필드 설계(ERD)</li>
-<li><span class="dt">07/20</span>인증 구조 설정 및 역할별 접근 권한(RBAC) 합의</li>
-<li><span class="dt">07/22</span>관리자(admin) 페이지 구현</li>
-<li><span class="dt">07/23</span>중간 점검(2) 피드백 반영 관리자(admin) 페이지 구현</li>
-<li><span class="dt">07/27 – 07/29</span>전체 웹 서비스 디버깅 및 사용성 개선</li>
-<li><span class="dt">07/28 – 07/29</span>발표 PPT 데이터베이스 및 API 설계 내용 정리</li>
-<li><span class="dt">07/30</span>README.md 파일 작성</li>
-          </ul></div></details>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="sb-schedule">
-    <div class="wrap">
-      <div class="eyebrow">프로젝트 일정</div>
-      <h2 class="h-l">프로젝트 일정</h2>
-<div class="seg filt" data-t="sb-sched"><button class="on" data-w="">전체</button><button data-w="장수연">장수연</button><button data-w="박은비">박은비</button><button data-w="전지혜">전지혜</button><button data-w="김세호">김세호</button><button data-w="권덕윤">권덕윤</button></div>
-<table class="tbl sched" id="sb-sched"><tr><th>날짜</th><th>업무</th><th>담당자</th></tr>
-<tr data-w="장수연|김세호|박은비|권덕윤|전지혜"><td>07/06</td><td>전체 프로젝트 폴더 및 DataBase 생성</td><td><span class="chip">장수연</span> <span class="chip">김세호</span> <span class="chip">박은비</span> <span class="chip">권덕윤</span> <span class="chip">전지혜</span></td></tr>
-<tr data-w="권덕윤"><td>07/06 – 07/07</td><td>직장 위치 데이터 수집 및 ORM 구현</td><td><span class="chip">권덕윤</span></td></tr>
-<tr data-w="권덕윤"><td>07/06</td><td>공원 위치 데이터 수집 및 ORM 구현</td><td><span class="chip">권덕윤</span></td></tr>
-<tr data-w="김세호"><td>07/06</td><td>실시간 환경 데이터 수집 및 ORM 구현</td><td><span class="chip">김세호</span></td></tr>
-<tr data-w="김세호"><td>07/06</td><td>2024년 환경 데이터 수집 및 ORM 구현</td><td><span class="chip">김세호</span></td></tr>
-<tr data-w="김세호"><td>07/06</td><td>대학교 위치 데이터 수집 및 ORM 구현</td><td><span class="chip">김세호</span></td></tr>
-<tr data-w="박은비"><td>07/06</td><td>따릉이 대여소 위치 데이터 수집 및 ORM 구현</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="박은비"><td>07/06</td><td>실시간 따릉이 대여소별 거치 데이터 수집 및 ORM 구현</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="박은비"><td>07/06</td><td>학교(초, 중, 고) 위치 데이터 수집 및 ORM 구현</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="장수연"><td>07/06</td><td>2024년 따릉이 대여 및 반납 이력 데이터 수집 및 ORM 구현</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="장수연"><td>07/06</td><td>대한민국 공휴일 데이터 수집 및 ORM 구현</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="전지혜"><td>07/06</td><td>2024년 유동인구 데이터 수집 및 ORM 구현</td><td><span class="chip">전지혜</span></td></tr>
-<tr data-w="전지혜"><td>07/06 – 07/07</td><td>2024년 생활인구 데이터 수집 및 ORM 구현</td><td><span class="chip">전지혜</span></td></tr>
-<tr data-w="장수연"><td>07/06 – 07/07</td><td>전체 데이터 수집 및 ORM 구현 코드 병합</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="장수연|김세호"><td>07/07</td><td>2024년 환경 데이터 수집 및 ORM 구현</td><td><span class="chip">장수연</span> <span class="chip">김세호</span></td></tr>
-<tr data-w="박은비"><td>07/07</td><td>하천 공간 데이터 수집 및 ORM 구현</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="권덕윤"><td>07/08</td><td>2024년 환경 데이터 수집 및 ORM 구현</td><td><span class="chip">권덕윤</span></td></tr>
-<tr data-w="김세호"><td>07/08</td><td>2024년 유동인구 데이터 전처리</td><td><span class="chip">김세호</span></td></tr>
-<tr data-w="김세호"><td>07/08</td><td>2024년 생활인구 데이터 전처리</td><td><span class="chip">김세호</span></td></tr>
-<tr data-w="김세호"><td>07/08</td><td>2024년 인구 데이터 병합</td><td><span class="chip">김세호</span></td></tr>
-<tr data-w="박은비"><td>07/08</td><td>직장 위치 데이터 전처리</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="박은비"><td>07/08 – 07/09</td><td>공원 위치 데이터 전처리</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="박은비"><td>07/08</td><td>대학교 위치 데이터 전처리</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="박은비"><td>07/08 – 07/09</td><td>학교(초, 중, 고) 위치 데이터 전처리</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="박은비"><td>07/08 – 07/09</td><td>인프라 데이터 병합</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="장수연"><td>07/08 – 07/11</td><td>2024년 따릉이 대여 및 반납 이력 데이터 전처리</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="장수연"><td>07/08</td><td>대한민국 공휴일 데이터 전처리</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="장수연"><td>07/08 – 07/11</td><td>따릉이 대여소 위치 데이터 전처리</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="장수연"><td>07/08 – 07/11</td><td>전체 데이터 병합</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="권덕윤"><td>07/09</td><td>지하철 역 출입구 위치 데이터 수집 및 ORM 구현</td><td><span class="chip">권덕윤</span></td></tr>
-<tr data-w="장수연"><td>07/11</td><td>2024년 따릉이 대여 및 반납 이력 데이터 수집</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="장수연"><td>07/11</td><td>따릉이 데이터 병합</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="장수연"><td>07/11</td><td>인프라 데이터 병합</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="장수연|김세호|박은비"><td>07/13</td><td>피처(x), 타깃(y) 분리</td><td><span class="chip">장수연</span> <span class="chip">김세호</span> <span class="chip">박은비</span></td></tr>
-<tr data-w="장수연|김세호|박은비"><td>07/13</td><td>Train, Validation, Test 데이터 3분할</td><td><span class="chip">장수연</span> <span class="chip">김세호</span> <span class="chip">박은비</span></td></tr>
-<tr data-w="장수연|김세호|박은비"><td>07/13</td><td>평가 지표 함수 설정 및 기본 모델 학습 코드 작성</td><td><span class="chip">장수연</span> <span class="chip">김세호</span> <span class="chip">박은비</span></td></tr>
-<tr data-w="장수연"><td>07/13</td><td>2024년 따릉이 대여 및 반납 이력 데이터 데이터베이스 적재</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="장수연"><td>07/13</td><td>MLflow 업로드 코드 작성</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="장수연"><td>07/13</td><td>전체 Baseline 코드 작성</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="장수연|김세호|박은비|전지혜"><td>07/14</td><td>MLflow 설정</td><td><span class="chip">장수연</span> <span class="chip">김세호</span> <span class="chip">박은비</span> <span class="chip">전지혜</span></td></tr>
-<tr data-w="김세호"><td>07/14</td><td>일반 따릉이 대여 및 반납 데이터 RandomForest 모델 하이퍼파라미터 튜닝</td><td><span class="chip">김세호</span></td></tr>
-<tr data-w="김세호"><td>07/14</td><td>일반 따릉이 대여 및 반납 데이터 GradientBoosting 모델 하이퍼파라미터 튜닝</td><td><span class="chip">김세호</span></td></tr>
-<tr data-w="박은비"><td>07/14 – 07/15</td><td>새싹 따릉이 대여 및 반납 데이터 RandomForest 모델 하이퍼파라미터 튜닝</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="박은비"><td>07/14 – 07/15</td><td>새싹 따릉이 대여 및 반납 데이터 GradientBoosting 모델 하이퍼파라미터 튜닝</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="장수연"><td>07/14</td><td>MLflow 팀서버 세팅</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="장수연"><td>07/14</td><td>따릉이 대여 데이터 LightGBM 모델 하이퍼파라미터 튜닝</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="장수연"><td>07/14</td><td>따릉이 대여 데이터 XGBoost 모델 하이퍼파라미터 튜닝</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="장수연"><td>07/14 – 07/15</td><td>따릉이 데이터 Ridge 모델 하이퍼파라미터 튜닝</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="장수연"><td>07/14 – 07/15</td><td>따릉이 데이터 Lasso 모델 하이퍼파라미터 튜닝</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="장수연"><td>07/14 – 07/15</td><td>따릉이 데이터 ElasticNet 모델 하이퍼파라미터 튜닝</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="전지혜"><td>07/14</td><td>따릉이 반납 데이터 LightGBM 모델 하이퍼파라미터 튜닝</td><td><span class="chip">전지혜</span></td></tr>
-<tr data-w="전지혜"><td>07/14</td><td>따릉이 반납 데이터 XGBoost 모델 하이퍼파라미터 튜닝</td><td><span class="chip">전지혜</span></td></tr>
-<tr data-w="장수연|전지혜"><td>07/14</td><td>피처 엔지니어링</td><td><span class="chip">장수연</span> <span class="chip">전지혜</span></td></tr>
-<tr data-w="박은비"><td>07/15</td><td>일반 따릉이 대여 및 반납 데이터 RandomForest 모델 하이퍼파라미터 튜닝</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="박은비"><td>07/15</td><td>일반 따릉이 대여 및 반납 데이터 GradientBoosting 모델 하이퍼파라미터 튜닝</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="장수연"><td>07/15</td><td>피처 엔지니어링</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="전지혜"><td>07/15 – 07/29</td><td>피처 엔지니어링 기반 트러블 슈팅 및 EDA</td><td><span class="chip">전지혜</span></td></tr>
-<tr data-w="김세호|박은비|권덕윤"><td>07/16</td><td>피처 엔지니어링</td><td><span class="chip">김세호</span> <span class="chip">박은비</span> <span class="chip">권덕윤</span></td></tr>
-<tr data-w="김세호"><td>07/16</td><td>피처 중요도 기반 삭제 피처 관리</td><td><span class="chip">김세호</span></td></tr>
-<tr data-w="권덕윤"><td>07/16</td><td>중간 점검(1) 피드백 5번 반영 Baseline 코드 수정</td><td><span class="chip">권덕윤</span></td></tr>
-<tr data-w="박은비"><td>07/16</td><td>중간 점검(1) 피드백 6번 반영 Baseline 코드 수정</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="장수연"><td>07/16</td><td>중간 점검(1) 피드백 1, 2, 3, 4번 반영 Baseline 코드 수정</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="장수연"><td>07/17</td><td>전체 Baseline 코드 통합</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="장수연"><td>07/17</td><td>2024년 따릉이 대여 이력 데이터 데이터베이스 재적재</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="장수연"><td>07/17</td><td>Supabase Storage 연동</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="장수연"><td>07/17</td><td>Baseline 코드 기본 모델 MLflow 업로드</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="장수연|김세호|박은비|권덕윤"><td>07/18</td><td>데이터 베이스 초기화</td><td><span class="chip">장수연</span> <span class="chip">김세호</span> <span class="chip">박은비</span> <span class="chip">권덕윤</span></td></tr>
-<tr data-w="권덕윤"><td>07/18</td><td>RandomForest 모델 하이퍼파라미터 튜닝</td><td><span class="chip">권덕윤</span></td></tr>
-<tr data-w="김세호"><td>07/18</td><td>Ridge, Lasso, ElasticNet 모델 하이퍼파라미터 튜닝</td><td><span class="chip">김세호</span></td></tr>
-<tr data-w="박은비"><td>07/18</td><td>XGBoost 모델 하이퍼파라미터 튜닝</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="장수연"><td>07/18</td><td>LightGBM 모델 하이퍼파라미터 튜닝</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="장수연|김세호"><td>07/18</td><td>앙상블 파이프라인 구축</td><td><span class="chip">장수연</span> <span class="chip">김세호</span></td></tr>
-<tr data-w="장수연|김세호|박은비|권덕윤"><td>07/19</td><td>모델 하이퍼파라미터 튜닝(2) 정리</td><td><span class="chip">장수연</span> <span class="chip">김세호</span> <span class="chip">박은비</span> <span class="chip">권덕윤</span></td></tr>
-<tr data-w="장수연|김세호|박은비|권덕윤|전지혜"><td>07/20</td><td>Github 브랜치 생성</td><td><span class="chip">장수연</span> <span class="chip">김세호</span> <span class="chip">박은비</span> <span class="chip">권덕윤</span> <span class="chip">전지혜</span></td></tr>
-<tr data-w="장수연|박은비|권덕윤"><td>07/20</td><td>데이터 테이블 필드 설계(ERD)</td><td><span class="chip">장수연</span> <span class="chip">박은비</span> <span class="chip">권덕윤</span></td></tr>
-<tr data-w="장수연|박은비|권덕윤"><td>07/20</td><td>인증 구조 설정 및 역할별 접근 권한(RBAC) 합의</td><td><span class="chip">장수연</span> <span class="chip">박은비</span> <span class="chip">권덕윤</span></td></tr>
-<tr data-w="장수연"><td>07/20</td><td>앙상블 파이프라인 구축</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="장수연"><td>07/22</td><td>전체 페이지 모의 데이터 연결 및 통합</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="장수연|권덕윤"><td>07/22</td><td>관리자(admin) 페이지 구현</td><td><span class="chip">장수연</span> <span class="chip">권덕윤</span></td></tr>
-<tr data-w="장수연|김세호"><td>07/22</td><td>기사(driver) 페이지 구현</td><td><span class="chip">장수연</span> <span class="chip">김세호</span></td></tr>
-<tr data-w="박은비"><td>07/22</td><td>전체 헤더(header) 구현</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="장수연"><td>07/22</td><td>일반 회원(user) 페이지 구현</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="장수연|권덕윤"><td>07/23</td><td>중간 점검(2) 피드백 반영 관리자(admin) 페이지 구현</td><td><span class="chip">장수연</span> <span class="chip">권덕윤</span></td></tr>
-<tr data-w="김세호"><td>07/23</td><td>중간 점검(2) 피드백 반영 기사(driver) 페이지 구현</td><td><span class="chip">김세호</span></td></tr>
-<tr data-w="박은비"><td>07/23</td><td>중간 점검(2) 피드백 반영 전체 헤더(header) 구현</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="장수연"><td>07/23</td><td>중간 점검(2) 피드백 반영 일반 회원(user) 페이지 구현</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="장수연"><td>07/26</td><td>Fast API 기반 백엔드</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="장수연"><td>07/26</td><td>모델 서빙</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="장수연"><td>07/26</td><td>프론트 - 백엔드 연결</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="장수연"><td>07/26</td><td>카카오 맵 API 연결</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="장수연|박은비|권덕윤"><td>07/27 – 07/29</td><td>전체 웹 서비스 디버깅 및 사용성 개선</td><td><span class="chip">장수연</span> <span class="chip">박은비</span> <span class="chip">권덕윤</span></td></tr>
-<tr data-w="김세호"><td>07/27 – 07/29</td><td>README.md 파일 작성</td><td><span class="chip">김세호</span></td></tr>
-<tr data-w="권덕윤"><td>07/28 – 07/29</td><td>발표 PPT 데이터베이스 및 API 설계 내용 정리</td><td><span class="chip">권덕윤</span></td></tr>
-<tr data-w="박은비"><td>07/28 – 07/29</td><td>발표 PPT 화면 및 기능 구현 내용 정리</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="장수연"><td>07/28 – 08/02</td><td>발표 PPT 제작</td><td><span class="chip">장수연</span></td></tr>
-<tr data-w="김세호|박은비|권덕윤"><td>07/30</td><td>README.md 파일 작성</td><td><span class="chip">김세호</span> <span class="chip">박은비</span> <span class="chip">권덕윤</span></td></tr>
-<tr data-w="장수연|박은비"><td>08/01</td><td>전체 웹 서비스 디버깅 및 사용성 개선</td><td><span class="chip">장수연</span> <span class="chip">박은비</span></td></tr>
-<tr data-w="박은비"><td>08/02</td><td>프로젝트 시연 동영상 촬영 및 제작</td><td><span class="chip">박은비</span></td></tr>
-<tr data-w="장수연"><td>08/02</td><td>README.md 파일 작성</td><td><span class="chip">장수연</span></td></tr>
-</table>
-    </div>
-  </section>
+  <section class="panel" data-t="readme"><div class="wrap"><article class="md" data-readme="seoul_bike"><div class="loading">불러오는 중…</div></article></div></section>
+  <section class="panel" data-t="live"><div class="wrap">
+    <div class="browser"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      <span class="url">168-110-15-196.sslip.io</span>
+      <a class="open" href="https://168-110-15-196.sslip.io" target="_blank" rel="noopener">새 창으로 열기 ↗</a></div>
+      <iframe data-src="https://168-110-15-196.sslip.io" title="따릉이 배포 사이트" loading="lazy"></iframe></div>
+  </div></section>
+  <section class="panel" data-t="n"><div class="wrap"><div class="nlay"></div></div></section>
+  <section class="panel" data-t="sched"><div class="wrap">
+    <h2 class="sec-h">프로젝트 일정</h2><p class="sec-d">노션 프로젝트 일정 및 문서 DB 그대로입니다.</p>
+    <div data-dbview="3288f1a411a48081a4b7000b01a12b4d"></div>
+    <h2 class="sec-h" style="margin-top:56px">프로젝트 문서</h2><p class="sec-d">같은 DB의 프로젝트 문서 보기입니다.</p>
+    <div data-dbview="3b28f1a411a480ff8a56000baa97007d"></div></div></section>
 </main>
 
-<footer><div class="wrap">kwu-kdt-ai · 노션 프로젝트 기록을 바탕으로 정리했습니다.</div></footer>
+<footer><div class="wrap">kwu-kdt-ai · 노션 기록과 각 저장소 README를 그대로 옮겼습니다. 연락처 등 개인정보와 내부 주소는 가렸습니다.</div></footer>
 
 <script>
-document.querySelectorAll('.seg.filt').forEach(seg=>{
-  seg.addEventListener('click',e=>{
-    const b=e.target.closest('button'); if(!b) return;
-    seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
-    const w=b.dataset.w;
-    document.querySelectorAll('#'+seg.dataset.t+' tr[data-w]').forEach(r=>{r.hidden=!!w&&r.dataset.w!=='*'&&!r.dataset.w.split('|').includes(w)});
-  });
-});
-document.querySelectorAll('.seg:not(.filt)').forEach(seg=>{
-  seg.addEventListener('click',e=>{
-    const b=e.target.closest('button'); if(!b) return;
-    seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
-    seg.closest('section').querySelectorAll('.person').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));
-  });
-});
-const prefix={sleep_detector:'sd',seoul_bike:'sb'};
-function route(){
-  const h=decodeURIComponent(location.hash.slice(1));
-  const [v,s]=h.split('/');
-  const view=prefix[v]?v:'home';
-  document.querySelectorAll('.view').forEach(m=>m.classList.toggle('on',m.id==='v-'+view));
-  document.querySelectorAll('.gnav a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===view));
-  const t=s&&document.getElementById(prefix[view]+'-'+s);
-  if(t) t.scrollIntoView({behavior:'smooth'}); else window.scrollTo(0,0);
-}
-addEventListener('hashchange',route); route();
-</script>
+(function(){
+var ROOT={sleep_detector:'5758f1a411a483edb971017795de5808',seoul_bike:'3288f1a411a480cea1bce63bf223a52c'};
+var DSALIAS={'3288f1a411a480e68f31000b8f657eb6':[['3348f1a411a48010ae12000bd984b513','프로젝트 정보 및 규칙']],'3288f1a411a48081a4b7000b01a12b4d':[['3288f1a411a48081a4b7000b01a12b4d','프로젝트 일정'],['3b28f1a411a480ff8a56000baa97007d','프로젝트 문서']]};
+var DSNAME={'68d8f1a411a48350962587a2298e3db8':'업무 DB','4328f1a411a483b7bdcb8747d7181fdf':'프로젝트 일정','8ae8f1a411a4820cbaf98715c50acea4':'W&B 실험 관리 기록','3348f1a411a48010ae12000bd984b513':'프로젝트 정보 및 규칙','3288f1a411a48081a4b7000b01a12b4d':'프로젝트 일정','3b28f1a411a480ff8a56000baa97007d':'프로젝트 문서'};
+var IX=null,KIDS={},ixP=null,cache={};
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function get(u){if(!cache[u])cache[u]=fetch(u).then(function(r){if(!r.ok)throw r.status;return r.text()});return cache[u]}
+function loadIx(){if(!ixP)ixP=get('/notion/index.json').then(function(t){IX=JSON.parse(t);
+  Object.keys(IX).forEach(function(k){var p=IX[k].parent;if(p){(KIDS[p]=KIDS[p]||[]).push(k)}});
+  Object.keys(KIDS).forEach(function(k){KIDS[k].sort(function(a,b){var A=IX[a],B=IX[b];
+    if(A.ds||B.ds)return rowCmp(a,b);return A.o-B.o})});return IX});return ixP}
+function rowCmp(a,b){var A=IX[a],B=IX[b];return (A.d||'9').localeCompare(B.d||'9')||(A.o-B.o)||A.t.localeCompare(B.t)}
+function fmtD(e){if(!e.d)return '';var s=e.d.slice(0,10).replace(/-/g,'.');if(e.e&&e.e.slice(0,10)!==e.d.slice(0,10))s+=' → '+e.e.slice(5,10).replace('-','.');return s}
+function stCls(s){return /완료|Done/.test(s)?'st done':/진행/.test(s)?'st doing':'st'}
+function plink(p,id){return '#'+p+'/n/'+id}
 
+/* ---------- DB table ---------- */
+function dbTable(ds,proj,filter){
+  var rows=Object.keys(IX).filter(function(k){return IX[k].ds===ds});
+  rows.sort(rowCmp);
+  if(filter)rows=rows.filter(function(k){return IX[k].w.indexOf(filter)>=0||IX[k].w.indexOf('전체')>=0});
+  var hasW=rows.some(function(k){return IX[k].w.length}),hasS=rows.some(function(k){return IX[k].s}),hasD=rows.some(function(k){return IX[k].d});
+  var h='<div class="dbw"><table class="dbt"><thead><tr>'+(hasD?'<th>날짜</th>':'')+'<th>이름</th>'+(hasW?'<th>담당자</th>':'')+(hasS?'<th>상태</th>':'')+'</tr></thead><tbody>';
+  rows.forEach(function(k){var e=IX[k];
+    h+='<tr>'+(hasD?'<td class="d">'+fmtD(e)+'</td>':'')+'<td class="t">'+(e.n?'<a href="'+plink(e.p,k)+'">'+esc(e.t)+'</a>':'<span>'+esc(e.t)+'</span>')+'</td>'+
+      (hasW?'<td>'+e.w.map(function(w){return '<span class="chip">'+esc(w)+'</span>'}).join('')+'</td>':'')+
+      (hasS?'<td>'+(e.s?'<span class="'+stCls(e.s)+'">'+esc(e.s)+'</span>':'')+'</td>':'')+'</tr>'});
+  return h+'</tbody></table></div>'+(rows.length?'':'<div class="nempty">항목 없음</div>');
+}
+function dbView(el,proj){
+  var ds=el.getAttribute('data-dbview').replace(/\s/g,'');
+  loadIx().then(function(){
+    var ppl={};Object.keys(IX).forEach(function(k){if(IX[k].ds===ds)IX[k].w.forEach(function(w){if(w!=='전체')ppl[w]=1})});
+    var names=Object.keys(ppl).sort();var cur='';
+    function draw(){el.innerHTML=(names.length?'<div class="seg">'+['전체'].concat(names).map(function(n){return '<button data-w="'+esc(n)+'" class="'+((cur||'전체')===n?'on':'')+'">'+esc(n)+'</button>'}).join('')+'</div>':'')+dbTable(ds,proj,cur);
+      $$('.seg button',el).forEach(function(b){b.onclick=function(){cur=b.getAttribute('data-w');if(cur==='전체')cur='';draw()}})}
+    draw();
+  });
+}
+
+/* ---------- Notion viewer ---------- */
+function liHTML(k,proj){var e=IX[k],n=(KIDS[k]||[]).length;
+  return '<li data-id="'+k+'"><div class="row"><button class="tg'+(n?'':' leaf')+'" aria-label="펼치기"></button><a href="'+plink(proj,k)+'">'+esc(e.t||'제목 없음')+'</a></div>'+treeHTML(k,proj)+'</li>'}
+function treeHTML(id,proj){
+  var kids=KIDS[id]||[];if(!kids.length)return '';
+  var pages=kids.filter(function(k){return !IX[k].ds}),groups={},order=[];
+  kids.forEach(function(k){var d=IX[k].ds;if(d){if(!groups[d]){groups[d]=[];order.push(d)}groups[d].push(k)}});
+  return '<ul>'+pages.map(function(k){return liHTML(k,proj)}).join('')+order.map(function(d){
+    return '<li class="dbg"><div class="row"><button class="tg" aria-label="펼치기"></button><a href="#" class="dbn">'+esc(DSNAME[d]||'데이터베이스')+'</a><span class="cnt">'+groups[d].length+'</span></div><ul>'+groups[d].map(function(k){return liHTML(k,proj)}).join('')+'</ul></li>'}).join('')+'</ul>';
+}
+function buildSide(lay,proj){
+  var root=ROOT[proj];
+  lay.innerHTML='<aside class="nside"><input class="find" type="search" placeholder="페이지 검색"><ul class="tree"><li class="open" data-id="'+root+'"><div class="row"><button class="tg leaf"></button><a href="'+plink(proj,root)+'">'+esc(IX[root].t)+'</a></div>'+treeHTML(root,proj)+'</li></ul></aside><div class="nmain"><button class="nmenu">페이지 목록</button><div class="nbody"></div></div>';
+  $('.nmenu',lay).onclick=function(){lay.classList.toggle('side')};
+  lay.addEventListener('click',function(ev){var t=ev.target;if(t.classList&&t.classList.contains('dbn'))t=t.parentNode.firstChild;if(t.classList&&t.classList.contains('tg')){t.closest('li').classList.toggle('open');ev.preventDefault()}});
+  var f=$('.find',lay);f.oninput=function(){var q=f.value.trim().toLowerCase();
+    $$('.tree li',lay).forEach(function(li){var e=IX[li.getAttribute('data-id')];var hit=!q||(e&&e.t.toLowerCase().indexOf(q)>=0);li.style.display=hit?'':'none';if(q&&hit){var p=li.parentNode.closest('li');while(p){p.style.display='';p.classList.add('open');p=p.parentNode.closest('li')}}})};
+  lay.setAttribute('data-built',proj);
+}
+function showPage(proj,id){
+  var panel=$('#v-'+proj+' .panel[data-t="n"]'),lay=$('.nlay',panel);
+  loadIx().then(function(){
+    if(lay.getAttribute('data-built')!==proj)buildSide(lay,proj);
+    if(!id||!IX[id])id=ROOT[proj];
+    var e=IX[id],main=$('.nbody',lay);
+    $$('.tree .row.on',lay).forEach(function(r){r.classList.remove('on')});
+    var li=null,q=id;while(q&&IX[q]&&!(li=$('.tree li[data-id="'+q+'"]',lay)))q=IX[q].parent;
+    if(li){$('.row',li).classList.add('on');var p=li;while(p){p.classList.add('open');p=p.parentNode.closest('li')}
+      var side=$('.nside',lay),r=li.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top||r.bottom>sr.bottom)side.scrollTop+=r.top-sr.top-120}
+    lay.classList.remove('side');
+    var chain=[],c=IX[id].parent;while(c&&IX[c]&&chain.length<8){chain.unshift(c);c=IX[c].parent}
+    var crumb=chain.map(function(k){return '<a href="'+plink(proj,k)+'">'+esc(IX[k].t)+'</a><span class="sep">/</span>'}).join('');
+    var props='';if(e.d)props+='<dt>날짜</dt><dd>'+fmtD(e)+'</dd>';
+    if(e.w.length)props+='<dt>담당자</dt><dd>'+e.w.map(function(w){return '<span class="chip">'+esc(w)+'</span>'}).join('')+'</dd>';
+    if(e.s)props+='<dt>상태</dt><dd><span class="'+stCls(e.s)+'">'+esc(e.s)+'</span></dd>';
+    main.innerHTML=(crumb?'<div class="crumb">'+crumb+'</div>':'')+'<h1 class="ntitle">'+esc(e.t)+'</h1>'+(props?'<dl class="nprops">'+props+'</dl>':'')+'<div class="notion"><div class="loading">불러오는 중…</div></div>';
+    var body=$('.notion',main);
+    if(!e.n){body.innerHTML=(KIDS[id]||[]).length?'':'<div class="nempty">노션에 본문 없이 속성만 기록된 항목입니다.</div>';appendKids(body,proj,id);return}
+    get('/notion/'+id+'.html').then(function(h){if(location.hash.indexOf(id)<0&&id!==ROOT[proj]&&location.hash!=='#'+proj+'/n')return;body.innerHTML=h;enhance(body,proj)}).catch(function(){body.innerHTML='<div class="nempty">페이지를 불러오지 못했습니다.</div>'});
+  });
+}
+function appendKids(body,proj,id){var k=KIDS[id]||[];if(!k.length||IX[k[0]].ds)return;
+  body.insertAdjacentHTML('beforeend',k.map(function(c){return '<a class="n-page" href="'+plink(proj,c)+'">'+esc(IX[c].t)+'</a>'}).join(''))}
+function enhance(body,proj){
+  $$('.n-tabs',body).forEach(function(tb){var bs=$$('.n-tabbar button',tb),ps=$$(':scope>.n-tab',tb);
+    bs.forEach(function(b,i){b.onclick=function(){bs.forEach(function(x){x.classList.remove('on')});ps.forEach(function(x){x.classList.remove('on')});b.classList.add('on');if(ps[i])ps[i].classList.add('on')}})});
+  $$('.n-db[data-ds]',body).forEach(function(d){var ds=d.getAttribute('data-ds');
+    var t=d.querySelector('.n-db-t'),ttl=t?t.textContent.trim():'';
+    var list=(DSALIAS[ds]||[[ds,ttl]]).filter(function(x){return Object.keys(IX).some(function(k){return IX[k].ds===x[0]})});
+    if(list.length)d.outerHTML=list.map(function(x){return '<div class="n-dbbox">'+(x[1]?'<div class="n-dbh">'+esc(x[1])+'</div>':'')+dbTable(x[0],proj,'')+'</div>'}).join('')});
+}
+
+/* ---------- README ---------- */
+var mermaidP=null;
+function loadReadme(el){if(el.getAttribute('data-done'))return;el.setAttribute('data-done',1);
+  get('/readme/'+el.getAttribute('data-readme')+'.html').then(function(h){el.innerHTML=h;
+    $$('a[href^="http"]',el).forEach(function(a){a.target='_blank';a.rel='noopener'});
+    if($('.mermaid',el)){if(!mermaidP)mermaidP=import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs').then(function(m){var dark=matchMedia('(prefers-color-scheme: dark)').matches;m.default.initialize({startOnLoad:false,theme:dark?'dark':'neutral',securityLevel:'strict',fontFamily:'inherit'});return m.default});
+      mermaidP.then(function(m){m.run({nodes:$$('.mermaid',el)})}).catch(function(){})}
+  }).catch(function(){el.innerHTML='<div class="loading">README를 불러오지 못했습니다.</div>'})}
+
+/* ---------- router ---------- */
+function route(){
+  var h=decodeURIComponent(location.hash.replace(/^#\/?/,'')),parts=h.split('/'),proj=parts[0];
+  if(!ROOT[proj])proj='';
+  $$('.view').forEach(function(v){v.classList.toggle('on',v.id===(proj?'v-'+proj:'v-home'))});
+  $$('.gnav a[data-p]').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-p')===proj)});
+  document.title=proj?($('#v-'+proj+' .sub').textContent.split(' · ')[0]+' · kwu-kdt-ai'):'kwu-kdt-ai';
+  if(!proj){window.scrollTo(0,0);return}
+  var v=$('#v-'+proj),tab=parts[1]||'readme';if(!$('.panel[data-t="'+tab+'"]',v))tab='readme';
+  $$('.tabs a',v).forEach(function(a){a.classList.toggle('on',a.getAttribute('data-t')===tab)});
+  $$('.panel',v).forEach(function(p){p.classList.toggle('on',p.getAttribute('data-t')===tab)});
+  var panel=$('.panel[data-t="'+tab+'"]',v);
+  if(tab==='readme')loadReadme($('[data-readme]',panel));
+  if(tab==='n')showPage(proj,parts[2]);
+  if(tab==='live')$$('iframe[data-src]',panel).forEach(function(f){if(!f.src)f.src=f.getAttribute('data-src')});
+  $$('[data-dbview]',panel).forEach(function(d){if(!d.getAttribute('data-done')){d.setAttribute('data-done',1);dbView(d,proj)}});
+  var tabs=$('.tabs',v),top=tabs.offsetTop-52;
+  if(window.scrollY>top||tab==='n'&&parts[2])window.scrollTo(0,top);
+}
+window.addEventListener('hashchange',route);route();
+})();
+</script>
 </body>
 </html>

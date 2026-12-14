@@ -1,0 +1,109 @@
+<h1>1. ORM (Object-Relational Mapping) 구조 설계</h1>
+<h2><b>1.1. 개요 및 기술 스택</b></h2>
+<p>파이썬 애플리케이션(FastAPI)과 MySQL 데이터베이스 간의 통신을 위해 SQLAlchemy ORM을 도입했습니다. 데이터베이스의 물리적 테이블을 파이썬 객체(Class)로 매핑하여 SQL 쿼리 의존도를 낮추고, 객체 지향적인 데이터 조작을 통해 코드의 가독성과 유지보수성을 극대화했습니다.</p>
+<ul>
+<li><b>Database:</b> MySQL</li>
+<li><b>ORM Framework:</b> SQLAlchemy</li>
+<li><b>DB Driver:</b> PyMySQL</li>
+<li><b>Migration Tool:</b> Alembic</li>
+</ul>
+<h2><b>1.2. 폴더 구조 및 역할 분리</b></h2>
+<p>백엔드 아키텍처 패턴을 적용하여, 데이터베이스 연결, 엔티티(Entity) 정의, 데이터 검증(Validation)의 책임을 명확히 분리했습니다.</p>
+<ul>
+<li><code>.env</code>: DB 접속에 필요한 민감한 자격 증명을 코드가 아닌 환경 변수로 분리하여 보안을 강화했습니다.</li>
+<li><code>database/db_connection.py</code>: 환경 변수를 로드하여 데이터베이스와의 통신을 담당하는 Engine과 Session을 생성합니다. FastAPI의 의존성 주입(Dependency Injection)과 결합하여, API 요청이 발생할 때만 세션을 열고 요청이 끝나면 안전하게 반환하도록 커넥션을 관리합니다.</li>
+<li><code>database/orm.py</code> 및 <code>models/</code>: 물리적인 데이터베이스의 테이블 스키마를 파이썬 클래스 형태로 정의하는 계층입니다. 테이블 간의 관계 및 제약 조건을 선언하여 데이터베이스 구조를 코드로 형상 관리합니다.</li>
+<li><code>schema/</code> (Pydantic): API를 통해 클라이언트와 주고받는 DTO(Data Transfer Object) 데이터를 검증합니다. DB 모델과 API 스키마를 완전히 분리함으로써 데이터베이스 구조가 클라이언트에 직접 노출되는 것을 막고 무결성을 보장합니다.</li>
+</ul>
+<h2><b>1.3. 핵심 개발 주안점</b></h2>
+<ul>
+<li><b>마이그레이션 자동화:</b> Alembic을 도입하여 파이썬 모델 클래스 구조가 변경될 때마다 데이터베이스 스키마 변경 이력을 버전으로 관리하고, 안전하게 동기화할 수 있는 인프라를 구축했습니다.</li>
+</ul>
+<h2>1.4. 머신러닝전용 데이터 마트 및 ERD 설계 (OLAP 격리)</h2>
+<p>웹 프론트엔드에서 사용하는 실시간 트랜잭션 테이블(<code>Account</code>, <code>Rental</code>, <code>Dispatch</code> 등)과 머신러닝용 대용량 분석 테이블을 분리하여 시스템 부하를 격리하고 분석 효율을 높였습니다.</p>
+<ul>
+<li>단계별 머신러닝 테이블 (Data Lineage):
+<ol>
+<li><b>Raw Data 계층:</b> <code>rent_history_2023/2024</code>(대여 이력), <code>hourly_air/temp/precip/snow</code>(기상), <code>pop_flow/living</code>(인구), <code>infra_park/school/subway</code> 등 외부 수집 원천 데이터.</li>
+<li><b>Domain Master 계층:</b> 원천 데이터를 도메인별로 1차 정제 및 병합한 <code>env_master_2024</code>, <code>pop_master_2024</code>, <code>infra_master</code> 테이블.</li>
+<li><b>Feature Master 계층 (Fact Table):</b> <code>demand_prediction_master_2024</code>. 모든 도메인 데이터가 시간(<code>datetime_hr</code>)과 공간(<code>station_id</code>)을 기준으로 결합된 최종 440만 건 규모의 Wide Table(피처 테이블)입니다. 빠른 시계열 조회를 위해 복합 인덱스(<code>ix_demand_prediction_master_2024_station_dt</code>)를 적용했습니다.</li>
+<li><b>Forecast 계층:</b> <code>demand_prediction_forecast</code>. 야간 배치(Batch)로 실행된 타깃별 챔피언 모델의 미래 수요 예측 결과(백테스트 포함)를 캐싱하는 테이블입니다.</li>
+</ol>
+</li>
+<li>ERD 아키텍처 (Star Schema 설계):
+<ul>
+<li>거대한 사실 테이블(Fact Table)인 <code>demand_prediction_master_2024</code>를 중앙에 배치하고, 이를 설명하는 차원 테이블(Dimension Table)인 <code>station_loc</code>(대여소 정보)와 <code>infra_master</code>(인프라 정보)가 외래키(<code>ForeignKey</code>)로 1:N 관계를 맺도록 전형적인 데이터 웨어하우스의 <b>스타 스키마(Star Schema)</b> 형태로 ERD를 설계했습니다.<br />(머신러닝 테이블 한정 ERD 그림)</li>
+</ul>
+</li>
+</ul>
+<div class="n-imgph">이미지 (노션 원본에 있음)</div>
+<ol><li><p>[ ⛅ 기상 도메인 마스터 ] <code>env_master_2024</code> 테이블</p>
+<ul><li><p><b>결합 원천:</b> 시간당 기온, 강수량, 적설량, 미세먼지(PM10) 개별 테이블</p>
+</li><li><p><b>통합 기준:</b> 측정 일시(<code>measure_date</code>)와 지역명(<code>region_name</code>) 기준으로 결측치 보간 후 통합</p>
+</li></ul></li><li><p><b>[ 👥 인구 도메인 마스터 </b>] <code>pop_master_2024</code> 테이블</p>
+<ul><li><p><b>결합 원천:</b> 서울시 유동인구(<code>pop_flow</code>) 및 생활인구(<code>pop_living</code>) API 테이블</p>
+</li><li><p><b>통합 기준:</b> 기준 일시(<code>datetime</code>)와 자치구(<code>district_name</code>) 기준으로 연령대별 인구수 병합</p>
+</li></ul></li><li><p>[ 🏢 공간/인프라 마스터 ] <code>infra_master</code> 테이블</p>
+<ul><li><p><b>결합 원천:</b> 대여소 위치(<code>station_loc</code>) + 지하철, 공원, 학교, 직장, 하천 등 위치 데이터 테이블</p>
+</li><li><p><b>통합 기준:</b> 대여소 반경(300m/500m) 내 시설 개수 및 최단 거리(m) 공간 연산 수행</p>
+</li></ul></li><li><p>[ 🎯 최종 학습 Feature Master ] <code>demand_prediction_master_2024</code> 테이블</p>
+<ul><li><p><b>결합 원천:</b> 3대 도메인 마스터 + 따릉이 대여 이력 440만 건(<code>rent_history</code>) + 공휴일 정보(<code>korea_holidays</code>)</p>
+</li><li><p><b>통합 기준:</b> 시간(<code>datetime_hr</code>)과 대여소(<code>station_id</code>) 복합키 기준으로 모든 파생 변수 최종 병합 완료</p>
+</li></ul></li></ol><h1>2. 데이터 수집 및 로드 (Data Collection &amp; Loading)</h1>
+<h2>2.1. 데이터 수집 출처 및 순차적 정제 파이프라인</h2>
+<ul><li><p><b>데이터 출처:</b> 기상청/공공데이터포털(기온, 강수, PM10 등), 서울 열린데이터광장(대여소, 지하철/공원 인프라, 440만 건의 따릉이 대여 이력), 서울시 생활/유동인구 API 데이터를 수집했습니다.</p>
+</li><li><p><b>결측치 정밀 보간:</b> 기상 데이터 내 비정상 측정값인 <code>-9</code>, <code>-9.0</code>을 결측치(NaN)로 변환한 후, 시간에 따른 선형 보간법(<code>interpolate(method='linear')</code>)을 적용했습니다. 보간 후에도 남은 기온/미세먼지 결측치는 전체 평균(mean)으로, 강수량 및 적설량은 0으로 대체했습니다.</p>
+</li><li><p><b>위치 데이터 수기 보정:</b> <code>station_loc</code> 데이터 중 좌표가 부정확한 14개 대여소(ST-1066 등)의 위경도 좌표를 하드코딩하여 수동으로 정확히 보정했습니다.</p>
+</li></ul><h2>2.2. 대용량 데이터 청크(Chunk) 로드</h2>
+<p>440만 건이 넘는 따릉이 대여 이력 데이터를 한 번에 불러올 경우 발생하는 메모리 초과(OOM) 병목을 방지하기 위해 분할 로드 방식을 적용했습니다.</p>
+<ul><li><p><b>적용 기법:</b> Pandas의 <code>read_sql_table</code> 함수에 <code>chunksize=100000</code> 옵션을 부여했습니다.</p>
+</li><li><p>DB에서 10만 건씩 데이터를 잘라서 제너레이터(Generator)를 통해 순차적으로 메모리에 적재한 뒤 병합하는 파이프라인을 구축했습니다.</p>
+</li></ul><h2>2.3. 메모리 최적화 (Memory Downcasting)</h2>
+<p>다양한 외부 요인 데이터를 병합하면서 기하급수적으로 늘어나는 데이터프레임 크기를 관리하기 위해 커스텀 함수(<code>downcast_numeric</code>)를 구현했습니다</p>
+<ul>
+<li>값의 손실이 없는 선에서 64-bit 자료형을 32-bit(<code>float32</code>, <code>int32</code>)로 다운캐스팅하여 Data Mart의 메모리 점유율을 획기적으로 낮추었습니다.</li>
+</ul>
+<h1>3. 클라우드 스토리지 연동</h1>
+<h2>3.1. 도입 배경 및 목적</h2>
+<p>MLflow 실험 과정에서 기록되는 무거운 산출물(Trained Model pkl, Feature Importance 시각화 이미지 등)을 로컬에 보관할 경우 발생하는 저장 공간 한계 및 팀원 간 공유의 어려움을 해결하기 위해 스토리지를 분리했습니다. </p><h2>3.2.Supabase의 S3 호환 API 활용</h2>
+<ul><li><p>초기 인프라 구축 비용을 낮추기 위해 AWS S3 프로토콜과 호환되는 Supabase Storage(<code>mlflow-artifacts</code> 버킷)를 채택했습니다.</p>
+</li><li><p><code>.env</code>에 관리되는 Supabase의 Endpoint 및 Access Key를 파이썬 실행 시 <code>AWS_ACCESS_KEY_ID</code> 등의 표준 환경 변수로 매핑하여, <code>boto3</code> 라이브러리가 클라우드와 통신하도록 구현했습니다.</p>
+</li></ul><h2>3.3. 파이프라인 자동화 및 협업 최적화</h2>
+<ul><li><p>튜닝 단계에서 도출된 최적 파라미터(<code>best_params.json</code>)를 Supabase 아티팩트로 저장했습니다.</p>
+</li><li><p>이후 앙상블 학습을 수행할 때 파라미터를 수동으로 입력하지 않고, <code>mlflow.artifacts.load_dict()</code> API를 호출해 Supabase에 저장된 최신 파라미터를 동적으로 내려받아(Fetch) 사용함으로써 휴먼 에러를 방지했습니다.</p>
+</li></ul><h1>4. MLflow 실험 추적 및 로깅 (Experiment Tracking)</h1>
+<h2>4.1. 도입 배경</h2>
+<p>다양한 파생 변수 조합과 여러 알고리즘(LightGBM, XGBoost 등 8종)의 하이퍼파라미터를 <code>Optuna</code>로 튜닝하는 과정에서 발생하는 방대한 실험 결과를 체계적으로 비교하고 재현성을 확보하기 위해 도입했습니다.</p>
+<h2>4.2. 모델별 주요 로깅(Logging) 내용</h2>
+<ul><li><p><b>Parameters &amp; Metrics:</b> Optuna 탐색된 파라미터(max_depth, n_estimators 등)와 평가 지표(RMSLE, RMSE, MAE)를 자동으로 기록했습니다.</p>
+</li><li><p><b>Artifacts (산출물):</b> 피처 중요도(Feature Importances)의 Top 10 / Bottom 10을 시각화한 그래프(PNG)를 자동 생성하여 업로드했습니다.</p>
+</li><li><p><b>직렬화(Serialization) 최적화:</b> 커스텀 역변환 함수(<code>inverse_log_clip</code>)가 포함된 복잡한 파이프라인 객체의 로드 에러를 방지하기 위해 <code>serialization_format=&quot;cloudpickle&quot;</code> 옵션을 명시하여 안전하게 모델을 저장했습니다.</p>
+</li></ul><h2>4.3. 챔피언 모델 요약 관리</h2>
+<p>타깃별 최고 성능을 낸 챔피언 모델은 <code>run_name=&quot;Champion_Summary&quot;</code>라는 별도의 통합 Run으로 MLflow에 로깅하여, 추론(Serving) 단계에서 즉각적으로 식별할 수 있는 체계를 마련했습니다.</p>
+<h1>5\. 평가 지표 및 타깃 변환 </h1><h2>5.1. 핵심 지표로 RMSLE 선정</h2>
+<p>따릉이 수요는 비 오는 날과 맑은 주말 간의 값 편차가 극심합니다. 수요 폭증 시 발생하는 이상치 페널티를 완화하고, 절대적 오차가 아닌 <b>상대적 비율 오차</b>에 집중하기 위해 RMSLE를 최우선 평가 지표로 채택했습니다. (RMSE, MAE는 보조 지표로 로깅)</p>
+<h2>5.2. 타깃 데이터 변환 로직</h2>
+<ul><li><p><b>학습 시 로그 변환:</b> <code>TransformedTargetRegressor</code>를 활용하여 훈련 타깃 값에 <code>np.log1p</code> 변환을 적용, 오른쪽으로 꼬리가 긴 비대칭(Long-tail) 수요 분포를 정규화했습니다.</p>
+</li><li><p><b>예측 후 역변환:</b> 자전거 수요량이 음수로 예측되는 것을 물리적으로 방지하기 위해, <code>np.expm1</code> 복원 시 하한선을 0으로 고정하는 커스텀 역변환 함수(<code>inverse_log_clip</code>)를 구현했습니다.</p>
+</li></ul><h1>6. 앙상블 학습 및 최종 평가 (Ensemble &amp; Final Test)</h1>
+<h2>6.1. 보팅 앙상블 (Voting Regressor)</h2>
+<ul>
+<li>성능 향상 폭을 측정하기 위한 튼튼한 비교 기준선(Baseline)으로, LightGBM과 XGBoost의 예측 결과를 결합하는 <code>VotingRegressor</code>를 적용했습니다.</li>
+</ul>
+<h2>6.2. 시계열 맞춤형 수동 OOF 스태킹</h2>
+<ul><li><p><b>[Problem]</b> 일반 K-Fold 기반의 기본 StackingRegressor를 시계열 데이터에 적용하면, 미래 데이터가 과거 학습에 끼어드는 데이터 누수(Leakage) 및 파티션 분할 에러가 발생합니다.</p>
+</li><li><p><b>[Solution]</b> 이를 해결하기 위해 <code>TimeSeriesSplit(n_splits=5)</code> 폴드를 직접 순회하며 OOF 예측을 수행하는 <code>ManualStackingRegressor</code>를 밑바닥부터 구현했습니다. Base 모델들의 예측값을 피처로 삼아 <code>Ridge</code> 메타 모델을 학습시켜 예측 성능을 극대화했습니다.</p>
+</li></ul><h2>6.3. 타깃별 챔피언 선정 및 격리 환경(X_test) 최종 검증</h2>
+<p>검증셋(Val Set) 과적합을 방지하기 위해 파이프라인에서 단 한 번도 노출되지 않은 절대 격리된 전체 데이터의 마지막 20% 구간(<code>X_test</code>, 882,241행)으로 최종 챔피언 모델을 딱 한 번 평가했습니다. </p><ul>
+<li>🚲 <b>일반 대여 (</b><b><code>general_rent_cnt</code></b><b>)</b>: <code>Stacking</code> 앙상블 채택 ➔ <b>최종 RMSLE: 0.4894</b></li>
+<li>🚲 <b>일반 반납 (</b><b><code>general_rtn_cnt</code></b><b>)</b>: <code>Stacking</code> 앙상블 채택 ➔ <b>최종 RMSLE: 0.4706</b></li>
+<li>🌱 <b>새싹 대여 (</b><b><code>sprout_rent_cnt</code></b><b>)</b>: <code>LightGBM</code> 단일 모델 채택 ➔ <b>최종 RMSLE: 0.1347</b></li>
+<li>🌱 <b>새싹 반납 (</b><b><code>sprout_rtn_cnt</code></b><b>)</b>: <code>RandomForest</code> 단일 모델 채택 ➔ <b>최종 RMSLE: 0.1357</b></li>
+</ul>
+<h1>💡포인트. 피처 엔지니어링 및 변수 최적화 </h1><p>단순 원본 데이터를 넘어, 시계열적 특성과 공간 인프라 간의 시너지를 반영한 파생 변수를 창출하여 모델의 설명력을 높였습니다</p>
+<ul><li><p><b>지하철 라스트마일 시너지 (</b><b><code>subway_last_mile_synergy</code></b><b>):</b> 심야 시간대(23시~01시)와 반경 300m 이내 지하철역 개수를 연산하여 막차 귀가 수요 패턴 포착.</p>
+</li><li><p><b>유동인구 급증 비율 (</b><b><code>pop_spike_ratio</code></b><b>):</b> 24시간 이동평균(일평균) 유동인구 대비 특정 시간대의 인구 비율을 산출하여 일시적 수요 폭증(Spike) 수치화.</p>
+</li><li><p><b>생활인구 순 이동량 (</b><b><code>population_dynamic_flux</code></b><b>):</b> 1시간 전 생활인구와의 차분값(Diff)을 계산하여 인구의 유입/유출 동적 변화 반영.</p>
+</li><li><p><b>시간 주기성 반영:</b> 시간(<code>hour</code>) 및 월(<code>month</code>) 데이터를 <code>sin</code>, <code>cos</code> 삼각함수로 변환하여 연속적인 시간의 흐름(주기성)을 모델이 인식하도록 처리.</p>
+</li><li><p><b>타깃 인코딩 (Target Encoding):</b> 대여소, 요일, 시간대(<code>station_id</code>, <code>day_of_week</code>, <code>hour</code>)를 그룹화하여 타깃 평균값을 계산. 누수 방지를 위해 <b>오직 Train 데이터 구간에서만 산출</b>한 후 전체 데이터에 매핑.</p>
+</li></ul>

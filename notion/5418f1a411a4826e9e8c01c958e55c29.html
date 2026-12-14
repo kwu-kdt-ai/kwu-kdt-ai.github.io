@@ -1,0 +1,655 @@
+<p><b><span style="background:rgba(212,76,71,.13);">📢 KDT 수업 노션 [개발환경 설치 가이드, Flutter 6일차] 기준</span></b></p>
+<div class="n-tw"><table class="n-table"><tr><th><b>무엇을</b></th><th><b>어떤 도구로</b></th><th><b>어디서</b></th><th><b>비고</b></th></tr><tr><td>기사 앱</td><td><b>Flutter 3.44.6</b> + <b>Android Studio</b></td><td>각자 PC</td><td>버전 올리지 않기</td></tr><tr><td>서버(API)</td><td><b>Python 3.11</b> + <b>PyCharm</b> + FastAPI</td><td>각자 PC (4주차에 Railway 시험, P2)</td><td>수업 서버와 같은 버전</td></tr><tr><td>DB</td><td><b>MySQL 8.0</b> (+ Workbench)</td><td>각자 PC에 같은 이름의 DB <code>sleep_detector</code></td><td>테이블은 서버가 자동 생성</td></tr><tr><td>관리자 웹</td><td>서버 안의 <code>static/admin.html</code></td><td>서버와 같이 실행</td><td>따로 설치할 것 없음</td></tr><tr><td>CNN 학습</td><td><b>Google Colab</b> (GPU)</td><td>클라우드</td><td>학습만 Colab, 사용은 서버</td></tr><tr><td>LLM·RAG·Agent</td><td>Gemini API (OpenAI 호환 주소)</td><td>서버 안</td><td>API 키 필요</td></tr><tr><td>코드 공유</td><td>Git + GitHub</td><td><ul>
+<li></li>
+</ul>
+</td><td><code>.env</code> 올리지 않기</td></tr></table></div><pre><code class="language-txt">[[Colab]  MRL 데이터로 CNN 학습 ──→ eye_cnn.pt 파일 1개
+                                        │ (다운로드해서 복사)
+                                        ▼
+[PyCharm] sleep_detector_api ── ml_models/eye_cnn.pt 를 읽어서 판정만 함
+               │   ▲
+     MySQL ◀──┘   │ 사진 1장/초
+                   │
+[Android Studio] sleep_detector_app (Flutter)
+</code></pre>
+<div class="n-tw"><table class="n-table"><tr><th><b>항목</b></th><th><b>상태</b></th></tr><tr><td>팀장 PC 전체 설치 (Flutter·Android Studio·SDK·에뮬레이터·Python·MySQL)</td><td>✅ 빌드 + 에뮬레이터 실행 확인</td></tr><tr><td>서버 복사, DB <code>sleep_detector</code>, <code>users</code>·<code>sleep_events</code> 테이블</td><td>✅</td></tr><tr><td>가짜(mock) 버전 <code>/detect</code> — 사진을 올리면 졸음 JSON이 나옴</td><td>✅ 테스트 통과</td></tr><tr><td>팀원 4명 PC 설치</td><td>✅</td></tr><tr><td>GitHub 저장소 + 첫 커밋</td><td>✅</td></tr></table></div><h2><b>1. 설치 방법</b></h2>
+<h3><b><span style="background:rgba(120,120,120,.12);">방법(1)</span></b><b> Claude Code에게 자동 설치 맡기기</b></h3>
+<p>같은 폴더의 <b>「팀원 PC 자동 설치 지시서 (Claude Code용).md」</b> 파일을 본인 PC의 Claude Code에게 주고 “이 지시서대로 설치해 줘”라고 하면 됩니다. 팀장 PC에서 실제로 성공한 순서 그대로입니다.</p>
+<ul>
+<li>중간에 <b>Windows 설정 2가지</b>(아래 1-2)는 Claude가 마음대로 바꾸지 않고 <b>본인에게 물어봅니다.</b> 직접 결정하세요.</li>
+<li>비밀번호(MySQL root 등)는 Claude에게 보내지 말고 <b>본인이 직접 입력</b>하세요.</li>
+</ul>
+<h3><b><span style="background:rgba(120,120,120,.12);">방법(2)</span></b><b> KDT 수업 노션 가이드대로 직접 설치</b></h3>
+<p><b><span style="background:rgba(212,76,71,.13);">📢 KDT 수업「개발환경 설치 가이드」순서대로 하되, 아래 1-1 버전과 1-2 설정, 11장 문제 해결을 같이 확인</span></b></p>
+<h3>1-1. 설치 목록과 버전</h3>
+<table>
+<thead>
+<tr>
+<th><b>프로그램</b></th>
+<th><b>버전</b></th>
+<th><b>확인 명령</b></th>
+<th><b>비고</b></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Git</td>
+<td>최신</td>
+<td><code>git --version</code></td>
+<td><b>Flutter보다 먼저</b> 설치 (Flutter가 Git을 씀)</td>
+</tr>
+<tr>
+<td>Flutter SDK</td>
+<td><b>3.44.6</b> (고정, Dart 3.12.2)</td>
+<td><code>flutter --version</code></td>
+<td><code>D:\src\flutter</code></td>
+</tr>
+<tr>
+<td>Android Studio</td>
+<td><b>2026.2.1 “Rabbit”</b></td>
+<td>-</td>
+<td>수업 앱(AGP 9.0.1)은 예전 Hedgehog로는 빌드가 안 됨. JDK는 Android Studio에 들어 있는 것 사용</td>
+</tr>
+<tr>
+<td>Android SDK</td>
+<td>platform <b>android-36</b>, build-tools <b>36.0.0</b>, platform-tools, emulator</td>
+<td><code>flutter doctor</code></td>
+<td><code>D:\src\Android\Sdk</code>. NDK·CMake는 첫 빌드 때 자동 설치</td>
+</tr>
+<tr>
+<td>에뮬레이터 이미지</td>
+<td><b>API 34, Google Play, x86_64</b></td>
+<td>-</td>
+<td>구글 로그인 때문에 <b>Google Play</b> 이미지 필수. AVD 이름 <code>Pixel_7_API_34</code></td>
+</tr>
+<tr>
+<td>Python</td>
+<td><b>3.11.x</b></td>
+<td><code>python --version</code></td>
+<td>3.13 이상 금지 (MediaPipe·torch 지원 문제)</td>
+</tr>
+<tr>
+<td>PyCharm</td>
+<td>Community</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td>MySQL Server</td>
+<td><b>8.0.x</b></td>
+<td>서비스 <code>MySQL80</code> 실행 중</td>
+<td>팀 안에서 같은 버전</td>
+</tr>
+<tr>
+<td>MySQL Workbench</td>
+<td>8.x</td>
+<td>-</td>
+<td>DB 확인용 (쓰고 나면 닫기, 메모리 많이 씀)</td>
+</tr>
+<tr>
+<td>Chrome</td>
+<td>최신</td>
+<td>-</td>
+<td>관리자 웹, <code>/docs</code> 확인</td>
+</tr>
+</tbody>
+</table>
+<p><b>한글 사용자 명인 팀원</b>(<code>echo %USERNAME%</code> 결과가 한글)은 수업 가이드 6번처럼 <code>PUB_CACHE=D:\pubcache</code>, <code>ANDROID_AVD_HOME</code>을 설정해야 함 (자동 설치 지시서에 포함)</p>
+<h3><b><span style="background:rgba(203,145,47,.15);">1-2. 꼭 필요한 Windows 설정 ⭐</span></b></h3>
+<p><b><span style="background:rgba(212,76,71,.13);">📢 설정 부분은 본인이 직접 결정</span></b></p>
+<div class="n-tw"><table class="n-table"><tr><th><b>설정</b></th><th><b>왜 필요한가</b></th><th><b>어디서</b></th></tr><tr><td><b>개발자 모드 켜기</b></td><td>Flutter가 플러그인을 연결할 때 바로가기(symlink)를 만드는데, 이 모드가 꺼져 있으면 빌드가 실패</td><td>설정 → 시스템 → 고급(개발자용) → 개발자 모드</td></tr><tr><td><b>스마트 앱 컨트롤 끄기</b></td><td>Windows 11 보안 기능이 Flutter 도구(<code>impellerc.exe</code>)를 막아서 빌드가 “애플리케이션 제어 정책에서 이 파일을 차단했습니다”로 실패</td><td>Windows 보안 → 앱 및 브라우저 컨트롤 → 스마트 앱 컨트롤 → 끄기</td></tr></table></div><blockquote>
+<p>⚠️ 스마트 앱 컨트롤은 <b><span style="background:rgba(212,76,71,.13);">한 번 끄면 Windows를 다시 설치하기 전에는 켤 수 없음</span></b><b><br /></b>본인 PC이니 직접 판단, 이미<b> [꺼짐]</b>이면 할 것 없음</p>
+</blockquote>
+<hr />
+<h2><b>2. 딥러닝 학습 및 추론 위치</b></h2>
+<h3><b>⇒ </b><b><span style="background:rgba(212,76,71,.13);">학습</span></b><b>은 </b><b><span style="background:rgba(212,76,71,.13);">Colab</span></b><b>, </b><b><span style="background:rgba(203,145,47,.15);">사용(추론)</span></b><b>은 </b><b><span style="background:rgba(203,145,47,.15);">PyCharm</span></b><b> 서버</b></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><b>학습 (Training)</b></th>
+<th><b>사용 (Inference)</b></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>하는 일</td>
+<td>눈 사진 수만 장으로 CNN을 <b>가르치기</b></td>
+<td>학습된 CNN에 눈 사진 <b>1장 넣고 결과 받기</b></td>
+</tr>
+<tr>
+<td>필요한 힘</td>
+<td>큼 (GPU가 있으면 수십 배 빠름)</td>
+<td>작음 (CPU로 1장에 수 ms)</td>
+</tr>
+<tr>
+<td>장소</td>
+<td><b>Google Colab</b> (무료 T4 GPU)</td>
+<td><b>PyCharm 서버</b> (<code>face_service.py</code>)</td>
+</tr>
+<tr>
+<td>결과물</td>
+<td><code>eye_cnn.pt</code> 파일 1개</td>
+<td><code>/detect</code> 응답의 <code>eye_closed_prob</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><b>내 PC에서 학습하지 않는 이유</b>
+<ul>
+<li>대부분 노트북은 NVIDIA GPU가 없거나 설정이 어렵고, CPU로 MRL(약 8.5만 장)을 학습하면 몇 시간 동안 PC 사용 불가</li>
+<li>KDT 수업 딥러닝도 전부 Colab ⇒ <b>[14차시 전이 학습 노트북]을 복사</b>하는 게 가장 빠름</li>
+</ul>
+</li>
+<li><b>CNN은 P2,</b> 학습 후 채택은 EAR과 비교해 결정</li>
+</ul>
+<h3><b>서버에서 딥러닝이 하는 일</b></h3>
+<div class="n-tw"><table class="n-table"><tr><th><b>무엇</b></th><th><b>어디서</b></th><th><b>설치</b></th></tr><tr><td>MediaPipe 얼굴 점 → EAR</td><td><code>face_service.py</code></td><td><code>pip install mediapipe</code> (이미 학습된 모델, 학습 없음)</td></tr><tr><td>CNN 눈 감김 판정 (CNN 스위치 켰을 때만)</td><td><code>face_service.py</code></td><td><code>pip install torch torchvision --index-url <a href="https://download.pytorch.org/whl/cpu">https://download.pytorch.org/whl/cpu</a></code> (<b>CPU 버전</b>)</td></tr></table></div><h3><b>Colab → 서버로 모델 옮기는 규칙 (B ↔ A 약속)</b></h3>
+<ol>
+<li><b>Colab에서 저장:</b> <code>torch.save(model.state_dict(), &quot;eye_cnn.pt&quot;)</code> → Google Drive → 다운로드</li>
+<li><b>서버에 두기:</b> <code>sleep_detector_api/ml_models/eye_cnn.pt</code></li>
+<li><b>서버에서 읽기:</b> 모델 구조 코드를 <b>노트북과 똑같이</b> 만든 뒤 <code>model.load_state_dict(torch.load(&quot;ml_models/eye_cnn.pt&quot;, map_location=&quot;cpu&quot;))</code></li>
+<li><b>전처리를 똑같이</b>
+<ul>
+<li>흑백</li>
+<li><b>64×64</b></li>
+<li>정규화 값까지 노트북과 동일하게 (하나라도 다르면 정확도가 크게 떨어짐 → 노트북 맨 아래에 <b>전처리 코드 셀을 따로</b> 두고 A가 그대로 복사)</li>
+</ul>
+</li>
+<li>모델 파일이 작으면(수 MB) <b>GitHub에 같이 올리기</b>(배포 서버에도 필요), <b>50MB가 넘을 때만</b> <code>.gitignore</code>에 추가</li>
+</ol>
+<h3><b>Colab 사용 팁</b></h3>
+<ul>
+<li>런타임 → 런타임 유형 변경 → <b>T4 GPU</b></li>
+<li>데이터와 중간 저장은 <b>Google Drive에</b> (90분 방치 또는 12시간이면 연결이 끊기고 지워짐)</li>
+<li>MRL은 Kaggle API로 Colab에 바로 받기. <code>kaggle.json</code>은 <b>본인 Drive에만</b>, GitHub 금지</li>
+<li>받자마자 <b>파일 이름에 사람 번호(예: </b><b><code>s0001_...</code></b><b>)가 있는지 확인</b> → 없으면 MRL 공식 사이트 원본 사용 (사람 단위 분할 때문)</li>
+</ul>
+<hr />
+<h2><b>3. 폴더 규칙</b></h2>
+<p><b><span style="background:rgba(212,76,71,.13);">📢 경로에 한글이나 공백 금지</span></b></p>
+<pre><code class="language-txt">D:\src\                         ← 개발 도구
+├── flutter\                       Flutter SDK 3.44.6
+└── Android\Sdk\                   안드로이드 SDK
+
+D:\projects\
+└── sleep_detector\             ← 🔴 GitHub 저장소 (git clone 한 폴더)
+    ├── sleep_detector_app\        Android Studio 로 이 폴더를 연다
+    ├── sleep_detector_api\        PyCharm 으로 이 폴더를 연다
+    ├── notebooks\                 Colab 노트북(.ipynb) 보관 (CNN 학습, KPI 측정)
+    └── README.md
+
+D:\pubcache\                    ← (한글 사용자명인 사람만) Flutter 패키지 캐시
+</code></pre>
+<blockquote>
+<p>🔴 <b>Android Studio는 </b><b><code>sleep_detector_app</code></b><b>, PyCharm은 </b><b><code>sleep_detector_api</code></b> 폴더를 각각 엽니다. 상위 <code>sleep_detector</code> 폴더를 열면 Flutter·가상환경 인식이 꼬입니다.</p>
+</blockquote>
+<hr />
+<h2><b>4. 계정 및 키 준비</b></h2>
+<table>
+<thead>
+<tr>
+<th><b>항목</b></th>
+<th><b>누가</b></th>
+<th><b>어디에 넣나</b></th>
+<th><b>주의</b></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GitHub 비공개 저장소 <code>sleep_detector</code></td>
+<td><b>팀장</b>이 만들고 4명 초대</td>
+<td>-</td>
+<td>반드시 Private</td>
+</tr>
+<tr>
+<td>Gemini API 키</td>
+<td><b>각자 1개</b> (무료)</td>
+<td>서버 <code>.env</code>의 <code>GEMINI_API_KEY</code></td>
+<td>무료 한도를 나눠 쓰지 않도록 각자 발급</td>
+</tr>
+<tr>
+<td>Kakao 키 (지도 JS 키, REST 키)</td>
+<td>팀장 1개 공유 또는 수업 키</td>
+<td>앱 <code>api_service.dart</code>, 서버 <code>.env</code></td>
+<td>저장소가 비공개여야 함</td>
+</tr>
+<tr>
+<td>Firebase 프로젝트 (구글 로그인)</td>
+<td><b>팀장</b>이 만들고 팀원 초대</td>
+<td>앱 <code>android/app/google-services.json</code></td>
+<td>🔴 <b>5명 PC의 debug SHA-1을 모두 등록</b>해야 각자 PC에서 구글 로그인이 됨</td>
+</tr>
+<tr>
+<td>Kaggle 계정 (MRL 다운로드)</td>
+<td><b>B</b></td>
+<td>Colab</td>
+<td><code>kaggle.json</code> 공유 금지</td>
+</tr>
+<tr>
+<td>Railway (배포)</td>
+<td><b>D</b></td>
+<td>-</td>
+<td>4주차, P2</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>💡 <b>SHA-1 확인:</b> 앱 폴더에서 <code>cd android</code> → <code>.\gradlew signingReport</code> → <code>Variant: debug</code>의 <code>SHA1</code> 값을 팀장에게 보내면 Firebase 콘솔에 추가합니다. (수업 Flutter 8일차와 같음)</p>
+</blockquote>
+<blockquote>
+<p>💡 <b>수업 서버 코드는 OpenAI(</b><b><code>gpt-4o</code></b><b>) 모델명으로 되어 있습니다.</b> 우리는 Gemini를 쓰므로 <code>llm_service</code>·<code>agent_service</code>·<code>chat_service</code>·<code>rag_service</code>의 <code>OpenAI(...)</code> 부분에서 <b>주소(base_url)와 모델명만</b> Gemini로 바꿉니다. 값은 <code>config.py</code> 한 곳에 모읍니다. (B가 2주차에 1개 서비스로 먼저 확인)</p>
+</blockquote>
+<hr />
+<h2><b>5. MySQL</b></h2>
+<h3><b>5-1. DB는 각자, 설계도는 하나</b></h3>
+<pre><code class="language-txt">models/models.py (설계도, GitHub 에 1개)  ──  ✅ 팀장이 완성
+      │
+      │ 서버 실행 시 Base.metadata.create_all()
+      ▼
+각자 PC의 MySQL 에 sleep_detector  ──  5명이 각자 같은 이름으로 &quot;빈 DB&quot;만 만든다
+      └─ users, sleep_events 테이블이 자동으로 생긴다
+</code></pre>
+<ul>
+<li><b>테이블을 SQL로 직접 만들지 않습니다.</b> <code>models.py</code>만 고치면 서버가 만들어 줍니다.</li>
+<li>데이터는 각자 PC에만 있습니다.</li>
+<li>🔴 <code>create_all</code>은 <b>없는 테이블만 만들고, 이미 있는 테이블에 칸을 추가하지는 않습니다.</b> 칸이 바뀌면 DB를 지우고 다시 만듭니다 (5-4).</li>
+<li>테이블 칸 설명은 <b>기획안 9장</b>을 보세요.</li>
+</ul>
+<h3><b>5-2. MySQL 설치</b></h3>
+<pre><code class="language-txt">https://dev.mysql.com/downloads/installer/
+→ MySQL Installer for Windows → Server + Workbench 선택 설치
+→ Port 3306 (기본값)
+→ root 비밀번호 설정 (잊어버리지 않게! → .env 의 DB_PASSWORD)
+→ &quot;Start the MySQL Server at System Startup&quot; 체크
+</code></pre>
+<blockquote>
+<p>💡 <code>requirements.txt</code>의 <code>cryptography</code>는 MySQL 8 로그인 방식을 처리하는 데 필요(빼지 말기)</p>
+</blockquote>
+<h3><b>5-3. 빈 DB 만들기</b></h3>
+<p>Workbench 또는 터미널 <code>mysql -u root -p</code></p>
+<pre><code class="language-sql">CREATE DATABASE sleep_detector
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+SHOW DATABASES;   -- sleep_detector 가 보이면 성공
+</code></pre>
+<blockquote>
+<p>“Error Code: 1007 … database exists”가 나오면 <b>이미 만들어져 있는 것</b>이니 그대로 쓰면 됨</p>
+</blockquote>
+<h3><b>5-4. 확인과 관리자 계정</b></h3>
+<ol>
+<li>
+<p>서버 실행 → 콘솔에 <code>✅ DB 테이블 자동 생성 완료</code></p>
+</li>
+<li>
+<p>Workbench에서</p>
+<pre><code class="language-sql">USE sleep_detector;
+SHOW TABLES;              -- users, sleep_events
+DESCRIBE sleep_events;    -- 칸 16개
+</code></pre>
+</li>
+<li>
+<p><code>/docs</code>에서 회원가입(<code>POST /users/signup</code>) 후 관리자로 바꾸기</p>
+<pre><code class="language-sql">UPDATE users SET role = 'admin' WHERE email = '관리자로_쓸_이메일';
+</code></pre>
+<blockquote>
+<p>🔴 수업 노션에 <code>UPDATE user ...</code>라고 적힌 곳이 있지만 <b>실제 테이블 이름은 </b><b><code>users</code></b><b><br /> </b>💡 비밀번호는 <b>대문자를 포함</b>해야 회원가입이 됩니다 (없으면 422 오류)</p>
+</blockquote>
+</li>
+<li>
+<p><b>개발 중 칸이 바뀌었을 때</b></p>
+<pre><code class="language-sql">DROP DATABASE sleep_detector;
+CREATE DATABASE sleep_detector CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+</code></pre>
+</li>
+</ol>
+<p>→ 서버 재시작 → 관리자 계정 <code>UPDATE</code> 다시. 칸 변경은 <b>팀장이 GitHub에 올리고 단톡에 공지</b> → 5명이 같이 DB를 다시 만들기</p><hr />
+<h2><b>6. 서버(PyCharm) 세팅</b></h2>
+<h3><b>6-1. 순서</b></h3>
+<pre><code class="language-txt">① git clone 한 폴더의 sleep_detector_api 를 PyCharm 으로 Open
+② 가상환경:  python -m venv venv  →  venv\Scripts\activate   (앞에 (venv) 확인)
+③ pip install -r requirements.txt
+④ .env.example 을 복사해서 .env 만들고 본인 값 입력 (6-3)
+⑤ python main.py
+⑥ http://127.0.0.1:8000/docs  열리면 성공
+</code></pre>
+<blockquote>
+<p>🔴 PyCharm 오른쪽 아래 <b>Python Interpreter가 </b><b><code>venv</code></b> 인지 확인<br />⇒ 시스템 Python이면 <code>ModuleNotFoundError</code></p>
+</blockquote>
+<h3><b>6-2. 가짜(mock) 버전으로 동작 확인</b></h3>
+<p>지금 서버는 진짜 AI 대신 <b>파일 이름으로 결과를 정하는 가짜 버전</b>입니다. 진짜 AI가 없어도 전체 흐름을 시험할 수 있습니다.</p>
+<pre><code class="language-txt">1. /docs → POST /users/signup → POST /users/login → 받은 토큰으로 [Authorize]
+2. POST /drive/start           → 단계 0으로 시작
+3. POST /detect 에 사진 올리기 (파일 이름이 결과를 정함)
+     open.jpg    → 눈 뜸
+     closed.jpg  → 눈 감음 (2번 연속 올리면 졸음 → 1단계)
+     noface.jpg  → 얼굴 없음 (3번 연속이면 &quot;check_camera&quot;)
+</code></pre>
+<h3><b>6-3. </b><b><code>.env</code></b><b> 양식 (</b><b><code>.env.example</code></b><b>은 빈 칸으로 GitHub에 올림)</b></h3>
+<pre><code class="language-bash"># DB
+DB_USER=root
+DB_PASSWORD=
+DB_HOST=localhost
+DB_PORT=3306
+DB_NAME=sleep_detector
+
+# JWT 서명 키 (각자 아무 긴 문자열. 비어 있으면 로그인 때 &quot;HMAC key must not be empty&quot; 오류)
+SECRET_KEY=
+
+# LLM (각자 발급)
+GEMINI_API_KEY=
+
+# 카카오 REST 키 (관리자 웹 주소 변환)
+KAKAO_API_KEY=
+
+# 구글 로그인 검증
+FIREBASE_VERIFY=false
+</code></pre>
+<blockquote>
+<p>💡 <code>SECRET_KEY</code> 만들기: <code>python -c &quot;import secrets; print(secrets.token_urlsafe(48))&quot;</code> 결과를 붙여 넣기</p>
+</blockquote>
+<h3><b>6-4. </b><b><code>requirements.txt</code></b><b> 추가분</b></h3>
+<p>수업 목록은 그대로 두고 아래를 추가합니다. <b>버전은 담당자가 설치해서 되는 버전을 </b><b><code>pip freeze</code></b><b>로 확인해 </b><b><code>==</code></b><b>로 고정</b>하고, 팀원은 그 파일로만 설치합니다.</p>
+<pre><code class="language-txt">
+
+# ── 얼굴·눈 (A, 1주차) ──
+mediapipe
+opencv-python-headless   # 이미지 읽기·자르기 (화면 없는 서버용)
+numpy
+
+# ── LLM·RAG·Agent (B, 2주차) ──
+openai                   # Gemini 를 OpenAI 호환 주소로 호출
+langchain-core
+langchain-chroma
+langchain-openai
+langchain-text-splitters
+pypdf                    # 규정 PDF 읽기
+
+# ── CNN (채택 시만, P2) ──
+# pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+</code></pre>
+<blockquote>
+<p>⚠️ <b>MediaPipe 확인 (A, 1주차):</b> 버전에 따라 예전 방식(<code>mp.solutions.face_mesh</code>)이 없고 새 방식(<code>FaceLandmarker</code> + <code>.task</code> 모델 파일)만 있을 수 있습니다. 둘 다 <b>눈 점 번호(33·160·158·133·153·144 / 362·385·387·263·373·380)는 같아서</b> EAR 공식은 그대로입니다. 되는 방식으로 정해서 팀에 공유하세요. <b>먼저 사진 위에 점을 그려서 눈에 찍히는지 확인</b>합니다.</p>
+</blockquote>
+<h3><b>6-5. </b><b><code>.gitignore</code></b><b> (✅ 적용됨)</b></h3>
+<pre><code class="language-txt">.env
+venv/
+.venv/
+__pycache__/
+*.pyc
+.idea/
+*.log
+*.sql
+mlruns/
+uploads/
+	chroma_db/
+</code></pre>
+<ul>
+<li><code>.env.example</code>(빈 양식)은 <b>올립니다.</b> 팀원이 어떤 값을 넣을지 알아야 하니까요.</li>
+<li><code>uploads/</code>(운전자 얼굴 사진)는 <b>절대 올리지 않습니다.</b> 개인정보입니다.</li>
+<li><code>chroma_db/</code>는 각자 서버에서 <code>knowledge/</code> 문서로 다시 만들어지므로 올리지 않습니다.</li>
+</ul>
+<hr />
+<h2><b>7. 앱 (Android Studio) 세팅</b></h2>
+<h3><b>7-1. 순서</b></h3>
+<pre><code class="language-txt">① Android Studio 설정 확인 (처음 1번)
+   - Settings → Languages &amp; Frameworks → Android SDK → 위치가 D:\src\Android\Sdk 인지
+   - Settings → Plugins → &quot;Flutter&quot; 설치 (Dart 같이 설치됨) → 재시작
+② sleep_detector_app 폴더를 Open
+③ flutter pub get
+④ android/app/google-services.json 확인 (팀장이 따로 전달)
+⑤ 에뮬레이터 Pixel_7_API_34 실행 → Run
+</code></pre>
+<blockquote>
+<p>⚠️ Android Studio 첫 실행 마법사가 <code>C:\Users(사용자)\AppData\Local\Android\Sdk</code>에 <b>SDK를 하나 더</b> 설치하는 경우가 있습니다 (약 4GB). ①에서 위치를 <code>D:\src\Android\Sdk</code>로 맞추고, C: 쪽은 확인 후 지워도 됩니다.</p>
+</blockquote>
+<h3><b>7-2. </b><b><code>pubspec.yaml</code></b><b> 추가 패키지 (C, 1주차)</b></h3>
+<pre><code class="language-yaml">camera:          # 전면 카메라 1초마다 촬영
+wakelock_plus:   # 운행 중 화면 꺼짐 방지
+flutter_tts:     # 음성 경고 (P2)
+</code></pre>
+<ul>
+<li>위치 패키지 <b><code>geolocator</code></b><b>는 수업 앱에 이미 있습니다.</b> GPS 속도도 여기서 바로 받을 수 있습니다.</li>
+<li>C가 <code>flutter pub add camera wakelock_plus flutter_tts</code>로 추가한 뒤 <b><code>pubspec.lock</code></b><b>도 같이 커밋</b>합니다 (5명 같은 버전).</li>
+<li>🔴 수업 앱은 <code>chat_screen.dart</code>에서 쓰는 <code>ApiService.sendChat</code>이 <b>빠져 있어 빌드 오류</b>가 납니다. C가 1주차에 먼저 추가합니다.</li>
+</ul>
+<h3><b>7-3. 카메라 테스트 — 에뮬레이터 vs 실제 폰</b></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><b>에뮬레이터</b></th>
+<th><b>실제 안드로이드 폰</b></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>전면 카메라</td>
+<td>Device Manager → AVD 편집 → Show Advanced Settings → <b>Front camera: Webcam0</b> (노트북 웹캠 연결)</td>
+<td>그대로</td>
+</tr>
+<tr>
+<td>서버 주소 (<code>baseUrl</code>)</td>
+<td><code><a href="http://10.0.2.2:8000">http://10.0.2.2:8000</a></code></td>
+<td><code><a href="http://xn--PCIP-9d8p000i:8000">http://내PC의IP:8000</a></code> (같은 Wi-Fi) + 서버를 <code>host=&quot;0.0.0.0&quot;</code>으로 실행</td>
+</tr>
+<tr>
+<td>GPS 속도</td>
+<td>Extended Controls → Location → <b>경로(Routes) 재생</b>으로 이동 흉내</td>
+<td>실제 이동</td>
+</tr>
+<tr>
+<td>용도</td>
+<td>평소 개발</td>
+<td><b>시연은 실제 폰 권장</b> (에뮬레이터 웹캠은 느리고 끊김)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>💡 Windows 방화벽이 8000번 포트를 막으면 폰에서 접속이 안 됩니다. 처음 실행할 때 뜨는 방화벽 창에서 <b>허용</b>을 누르세요.</p>
+</blockquote>
+<hr />
+<h2><b>8. GitHub 협업 기본</b></h2>
+<h3><b>8-1. 저장소 구조와 브랜치</b></h3>
+<p><b><span style="background:rgba(212,76,71,.13);">📢 </span></b><span style="background:rgba(212,76,71,.13);">파일별 담당은 </span><b><span style="background:rgba(212,76,71,.13);">기획안 10장</span></b><span style="background:rgba(212,76,71,.13);"> 표 기준</span></p>
+<pre><code class="language-txt">sleep_detector (Private)
+├── main         ← 팀장만 합침(merge). 항상 돌아가는 상태
+├── leader       ← 팀장 (detect, agent_service, quiz, drive_timer, config, models)
+├── a-face       ← A (face_service, sleep_state, KPI, map_screen)
+├── b-llm        ← B (llm, rag, chat, knowledge/, notebooks/CNN, chat_screen)
+├── c-app        ← C (drive_screen, warning_screen, upload_screen, api_service, tts)
+└── d-admin      ← D (schema, event, admin, admin.html, quiz_screen, calibration_screen, history)
+</code></pre>
+<h3><b>8-2. 매일 하는 순서</b></h3>
+<pre><code class="language-bash">git checkout a-face            # 내 브랜치로
+git pull origin main           # 시작할 때: 최신 main 받기
+# ... 작업 ...
+git add 내가_고친_파일들        # 🔴 git add . 쓰지 말고 파일 지정 (.env 실수 방지)
+git commit -m &quot;face_service: EAR 계산 추가&quot;
+git push origin a-face         # 끝날 때: 올리고 GitHub 에서 Pull Request
+</code></pre>
+<blockquote>
+<p>🔴 <b>각자 자기 파일만 고칩니다.</b> 남의 파일을 고쳐야 하면 단톡에 먼저 말하기. 이것만 지켜도 충돌의 대부분이 사라집니다. <br />💡 <b>합치는 날:</b> 매주 중반 회의 때 팀장이 PR을 합치고 다 같이 돌려 봅니다.</p>
+</blockquote>
+<hr />
+<h2><b>10. 일정</b></h2>
+<p>자세한 할 일은 <b>기획안 12장</b>이 기준입니다.</p>
+<table>
+<thead>
+<tr>
+<th><b>주차</b></th>
+<th><b>목표</b></th>
+<th><b>완료 기준</b></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1주차 (시험 준비 병행)</td>
+<td>설치·준비</td>
+<td>5명 PC에서 서버·앱이 돌고 가짜 졸음 JSON이 나옴</td>
+</tr>
+<tr>
+<td>🔴 시험 기간</td>
+<td>개발 없음</td>
+<td>-</td>
+</tr>
+<tr>
+<td>2주차</td>
+<td>가짜 → 진짜 (주말 CNN 학습)</td>
+<td>사진 1장 → 앱 → 서버 → 관리자 웹 한 바퀴</td>
+</tr>
+<tr>
+<td>3주차</td>
+<td>핵심 흐름 + 퀴즈 (수요일 CNN 채택 결정)</td>
+<td>P0 완성</td>
+</tr>
+<tr>
+<td>4주차</td>
+<td>차별점(P1) + 목요일 기능 동결</td>
+<td>KPI 숫자 3개</td>
+</tr>
+<tr>
+<td>5주차</td>
+<td>발표 준비, 리허설 2번</td>
+<td>처음부터 끝까지 시연 성공</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2><b>11. 자주 나는 문제</b></h2>
+<h3><b>11-1. 설치할 때</b></h3>
+<table>
+<thead>
+<tr>
+<th><b>증상</b></th>
+<th><b>원인</b></th>
+<th><b>해결</b></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flutter 설치 중 Git 관련 오류</td>
+<td>Git이 없음</td>
+<td>Git 먼저 설치 후 터미널 새로 열기</td>
+</tr>
+<tr>
+<td>빌드 중 “애플리케이션 제어 정책에서 이 파일을 차단했습니다” (<code>impellerc.exe</code>)</td>
+<td>스마트 앱 컨트롤</td>
+<td>1-2 참고 (본인 결정)</td>
+</tr>
+<tr>
+<td>빌드 중 symlink 관련 오류</td>
+<td>개발자 모드 꺼짐</td>
+<td>1-2 참고</td>
+</tr>
+<tr>
+<td><code>sdkmanager</code>로 설치했는데 아무것도 안 깔림</td>
+<td>새 cmdline-tools(23.0)에서 <code>sdkmanager</code>가 바뀜 (<code>;</code> 들어간 이름을 조용히 건너뜀)</td>
+<td><code>android.exe --sdk=D:\src\Android\Sdk sdk install &quot;platforms/android-36&quot;</code>처럼 <b><code>/</code></b><b> 이름</b>으로 설치 (자동 설치 지시서 참고)</td>
+</tr>
+<tr>
+<td><code>flutter doctor</code>에 “license status unknown”</td>
+<td>표시 문제</td>
+<td>무시. 첫 빌드 때 자동으로 처리됨</td>
+</tr>
+<tr>
+<td>Android Studio에 Flutter 메뉴가 없음</td>
+<td>Flutter 플러그인 미설치</td>
+<td>7-1 ①</td>
+</tr>
+<tr>
+<td>C: 드라이브 용량이 갑자기 4GB 줄어듦</td>
+<td>마법사가 SDK를 C:에 하나 더 설치</td>
+<td>7-1 ⚠️</td>
+</tr>
+</tbody>
+</table>
+<h3><b>11-2. 개발할 때</b></h3>
+<table>
+<thead>
+<tr>
+<th><b>증상</b></th>
+<th><b>원인</b></th>
+<th><b>해결</b></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Can't connect to MySQL server</code></td>
+<td>MySQL 서비스 꺼짐</td>
+<td>Windows 검색 → 서비스 → MySQL80 시작</td>
+</tr>
+<tr>
+<td><code>Access denied for user 'root'</code></td>
+<td><code>.env</code> 비밀번호 틀림</td>
+<td><code>.env</code>의 <code>DB_PASSWORD</code> 확인</td>
+</tr>
+<tr>
+<td><code>Unknown database 'sleep_detector'</code></td>
+<td>DB 안 만듦</td>
+<td>5-3</td>
+</tr>
+<tr>
+<td><code>Unknown column ...</code></td>
+<td>models.py가 바뀌었는데 DB는 옛날 것</td>
+<td>5-4의 4번</td>
+</tr>
+<tr>
+<td>회원가입 422 오류</td>
+<td>비밀번호 규칙 (대문자 필요)</td>
+<td>대문자 포함</td>
+</tr>
+<tr>
+<td>로그인 때 <code>HMAC key must not be empty</code></td>
+<td><code>.env</code>의 <code>SECRET_KEY</code>가 빈 칸</td>
+<td>6-3 💡로 만들어 넣기</td>
+</tr>
+<tr>
+<td><code>ModuleNotFoundError: mediapipe</code></td>
+<td>venv 아닌 Python으로 실행</td>
+<td>PyCharm Interpreter를 venv로</td>
+</tr>
+<tr>
+<td><code>No module named 'mediapipe.solutions'</code> 류</td>
+<td>MediaPipe 새 버전</td>
+<td>6-4 ⚠️, A가 정한 방식 사용</td>
+</tr>
+<tr>
+<td>PowerShell에서 한글 JSON이 깨져 보임</td>
+<td>터미널 표시 문제</td>
+<td>실제 데이터는 정상. <code>/docs</code>나 브라우저로 확인</td>
+</tr>
+<tr>
+<td>폰에서 서버 접속 안 됨</td>
+<td>127.0.0.1로 실행 / 방화벽</td>
+<td><code>host=&quot;0.0.0.0&quot;</code>, 방화벽 허용, 같은 Wi-Fi</td>
+</tr>
+<tr>
+<td>구글 로그인만 내 PC에서 안 됨</td>
+<td>내 SHA-1 미등록</td>
+<td>팀장에게 SHA-1 전달</td>
+</tr>
+<tr>
+<td>Colab 학습 중 끊김</td>
+<td>시간 제한</td>
+<td>Drive에 중간 저장, 이어서 학습</td>
+</tr>
+<tr>
+<td>CNN 정확도가 Colab보다 서버에서 낮음</td>
+<td>전처리 불일치</td>
+<td>2장 규칙 4번 (크기·흑백·정규화 똑같이)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2><b>🔐 절대 GitHub에 올리지 않는 것</b></h2>
+<pre><code class="language-txt">.env                    (DB 비밀번호, SECRET_KEY, GEMINI_API_KEY)
+kaggle.json
+google-services.json    (단톡으로 따로 전달)
+uploads/                (운전자 얼굴 사진)
+팀 촬영 사진, AI-Hub 원본 데이터
+</code></pre>
+<ul>
+<li>저장소는 <b>반드시 비공개.</b> 공개로 바꾸는 순간 키와 설정이 노출됩니다.</li>
+<li>비밀번호·키는 <b>단톡에도 그대로 붙여 넣지 말고</b> 각자 발급하거나 직접 전달합니다.</li>
+</ul>

@@ -1,0 +1,105 @@
+<h1>앱 기준 0.4 확정 · 윤곽 점 끄기 (11.02)</h1>
+<blockquote>
+<p>담당: A<br />대상: <code>lib/config.dart</code> · <code>lib/services/eye_monitor.dart</code> · <code>lib/tools/eye_live_main.dart</code> · <code>notebooks/kpi_eye_accuracy.ipynb</code></p>
+</blockquote>
+<h2>1. 앱 눈 기준 0.4 확정</h2>
+<ul>
+<li>개인 기준 공식은 평소 뜸 확률 × 0.5 (0.2~0.4) → 뜬 눈 확률이 0.993~0.997 이라 <b>5명 모두 상한 0.4</b></li>
+<li>실제 앱은 <code>운행 시작 → 내 눈 기준 측정 → 운행 화면</code> 순서 → 측정에 성공하면 회의에서 정한 0.25 가 아니라 0.4 로 돌아갔음</li>
+<li>기본값도 <b>0.4 로 통일</b> → 측정 성공 · 실패와 상관없이 같은 기준</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>앱 기준</th>
+<th>감은 눈 놓침 (기본)</th>
+<th>뜬 눈 오탐 (기본)</th>
+<th>반쯤 감음 잡음</th>
+<th>선글라스 감은 눈 놓침</th>
+<th>마스크 감은 눈 놓침</th>
+<th>고개 돌림 오탐</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.25</td>
+<td>0/159</td>
+<td>0/160</td>
+<td>42/109</td>
+<td>10/10</td>
+<td>3/20</td>
+<td>0/20</td>
+</tr>
+<tr>
+<td><b>0.4</b></td>
+<td>0/159</td>
+<td>0/160</td>
+<td>49/109</td>
+<td>8/10</td>
+<td>2/20</td>
+<td>1/20</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>마스크 감은 눈 20장 중 5장은 값 없음 (위 놓침 수와 별도)</li>
+<li>늘어난 고개 돌림 오탐 1장 (뜸 확률 0.384) 은 서버가 취소함 (CNN 0.004 · EAR 0.287)</li>
+</ul>
+<h2>2. 개인 기준 — 발표 내용 수정 필요</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>앱 (ML Kit)</td>
+<td>5명 모두 0.4 → <b>사람마다 달라지지 않음</b> (확률이 양 끝으로 갈림)</td>
+</tr>
+<tr>
+<td>서버 (EAR)</td>
+<td>0.206~0.232 (고정 0.23) → 감은 눈 취소 0/159 · 뜬 눈 걸러 냄 160/160 같음, 반쯤 감음 취소 29 → 31/109</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>기획안 870행 “기준을 개인에 맞춥니다” 는 앱 쪽에서는 사실이 아님 → 발표에서 뺄 것</li>
+</ul>
+<h2>3. 윤곽 점 계산 끄기 (<code>contourEarOn = false</code>)</h2>
+<ul>
+<li>폰 EAR (<code>useContourEar</code>) 을 안 쓰기로 해서 계산만 남아 있었음</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>처리 시간</th>
+<th>fps</th>
+<th>뜸 확률 중간값</th>
+<th>고개 각도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>윤곽 점 켬</td>
+<td>86ms</td>
+<td>9.5</td>
+<td>1.00</td>
+<td>106/106</td>
+</tr>
+<tr>
+<td><b>윤곽 점 끔</b></td>
+<td><b>76ms</b></td>
+<td><b>10.1</b></td>
+<td>0.99</td>
+<td>95/95</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>같은 자리에서 <b>각 1번씩</b> 잰 값 → 정확한 개선 폭으로 쓰기는 어려움</li>
+<li>영향: 측정 앱 <code>phone_ear</code> 칸이 비어서 나옴 (다시 재려면 <code>true</code>). 운행 · 사진 1장 화면의 EAR 은 서버 값이라 영향 없음</li>
+</ul>
+<p />

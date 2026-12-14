@@ -1,0 +1,99 @@
+<h2>🚨 전체 감지 및 판정 프로세스</h2>
+<hr />
+<p><b>(1) 스마트폰 온디바이스 판정 (ML Kit)</b>
+
+- <b>조건</b>
+  - 눈 뜸 확률 <code>&lt; 0.4</code> 상태가 1.5초 이상 지속
+  - 30초 누적 감김 비율(PERCLOS) <code>15%</code> 이상
+  - 고개 숙임 감지 <code>3초</code> 이상
+- <b>동작:</b> 의심 상황 발생 시 사진 1장을 추출하여 서버로 전송 (<code>POST /detect</code>)</p><p><b>(2) 서버 정밀 검증 및 취소 판정 (</b><b><code>face_service</code></b><b>)</b>
+
+- MediaPipe 478개 랜드마크 추출
+- 눈 점 6개 기반 EAR(Eye Aspect Ratio) 산출
+- 눈 영역 크롭 후 CNN 기반 감음 확률 계산
+- 판정 규칙 적용 후 <b>졸음 확정(경고)</b> 또는 <b>오경보 취소</b> 결정</p><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb"><p><b>핵심 아키텍처</b></p>
+<hr />
+<ul>
+<li>스마트폰 = 가볍고 빠른 1차 감지 담당</li>
+<li>서버 = 해당 감지가 오경보인지 검증하여 <b>취소 여부만 정밀하게 판단</b></li>
+</ul>
+</div></div><h2>🤖 CNN 모델 구조 및 전처리</h2>
+<hr />
+<ul>
+<li>
+<p><b>모델 파일:</b> <code>ml_models/eye_cnn_548.pt</code></p>
+</li>
+<li>
+<p><b>아키텍처:</b> ResNet18 기반, 최종 출력층을 Sigmoid 기반 감음 확률(1개)로 개조</p>
+</li>
+<li>
+<p><b>학습 파이프라인</b></p>
+<ol>
+<li><code>MRL</code> (외국인 적외선 눈 크롭 데이터)</li>
+<li><code>AI-Hub 173</code> (한국인 운전자 적외선 데이터 미세조정)</li>
+<li><code>AI-Hub 548</code> (한국인 웹캠 컬러 데이터 추가 학습)</li>
+</ol>
+<ul>
+<li>팀원 사진<i>:</i> 학습에 0장 반영 (평가 및 임계값 튜닝 전용)</li>
+</ul>
+</li>
+<li>
+<p><b>모델 채택 사유:</b> 모바일 앱 카메라가 컬러 환경이므로, 컬러 데이터로 최적화된 모델을 최종 선정</p>
+</li>
+<li>
+<p><b>전처리 파이프라인 (</b><b><code>eye_preprocess.py</code></b><b>)</b></p>
+<ol>
+<li>MediaPipe 눈 좌표 기준 <code>눈 폭 × 1.5</code> 크기 정사각형 크롭 (중심을 한 변의 3% 상단 배치)</li>
+<li>잘린 영역이 8px 미만일 경우 CNN 스킵 ⇒ EAR 판정으로 자동 전환</li>
+<li>Grayscale 변환 후 <code>64×64</code> 리사이징</li>
+<li>밝기 편차 감소를 위한 사진별 정규화 (Mean 0, Std 1)</li>
+<li>1채널을 3채널 복사 후 ResNet18 입력 (양 눈 확률의 평균값 사용)</li>
+</ol>
+</li>
+</ul>
+<h2>👨‍🔬 EAR 산출 및 튜닝</h2>
+<hr />
+<ul>
+<li>
+<p><b>산출식</b></p>
+<ul>
+<li><i>(픽셀 좌표계 기준 눈 높이 ÷ 눈 폭)</i></li>
+</ul>
+<p>$$<br />
+EAR = \frac{\vert{}p_2 - p_6\vert{} + \vert{}p_3 - p_5\vert{}}{2 \times \vert{}p_1 - p_4\vert{}}<br />
+$$</p>
+</li>
+<li>
+<p>기본 임계값 <code>0.23</code></p>
+<ul>
+<li><b>개인 맞춤 기준:</b> 출발 전 정면 5장의 EAR 중간값$\times 0.7$ (유효 범주: <code>0.15 ~ 0.25</code>)</li>
+</ul>
+</li>
+</ul>
+<h2>📝 서버 판정 규칙 (<code>_normalize</code>)</h2>
+<hr />
+<h3>기준 임계값</h3>
+<ul>
+<li><b>CNN 감음:</b> 감음 확률 $\ge 0.4$</li>
+<li><b>CNN 확실히 뜸:</b> 감음 확률 $&lt; 0.3$</li>
+<li><b>EAR 확실히 뜸:</b> EAR $\ge \text{기준값} + 0.03$ (기본 <code>0.26</code>)</li>
+</ul>
+<div class="n-tw"><table class="n-table"><tr><th><b>조건 및 예외 상황</b></th><th><b>최종 결과</b></th><th><b>사유 및 처리 방식</b></th></tr><tr><td>CNN 확실히 뜸 AND EAR 확실히 뜸</td><td>취소</td><td><b>둘 다 교차 검증</b>되었을 때만 오경보 취소</td></tr><tr><td>애매한 구간 (CNN 0.3 ~ 0.4)</td><td>졸음 확정</td><td>미취소 처리 (안전성 최우선 적용)</td></tr><tr><td>얼굴 미감지 / 사진 누락</td><td>졸음 확정</td><td>고개 숙임으로 화면 탈출 가능성 간주</td></tr><tr><td>PERCLOS 의심 건</td><td>졸음 확정</td><td>30초 누적 데이터이므로 단일 사진으로 뒤집지 않음</td></tr><tr><td>CNN 사용 불가 (Torch/파일 없음, 눈 소형)</td><td>EAR 판정</td><td>EAR <code>&lt; 기준</code> 감음, <code>기준 + 0.03</code> 이상 시 취소</td></tr></table></div><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb"><p><b>설계 철학</b></p>
+<hr />
+<ul>
+<li>졸음 누락이 오경보 발생보다 치명적이므로 취소 요건을 엄격하게 강화</li>
+<li>CNN 분류 임계값 역시 0.5가 아닌 <code>0.4</code>로 설정하여 경고 유지</li>
+</ul>
+</div></div><h2>📊 CNN 모델 성능 벤치마크</h2>
+<hr />
+<div class="n-tw"><table class="n-table"><tr><th><b>평가 지표 및 시험 항목</b></th><th><b>이전 모델</b></th><th><b>548 모델</b></th><th><b>주요 해석 및 특이사항</b></th></tr><tr><td>AI-Hub 548 Validation (151명 컬러)</td><td>83.1%</td><td>99.4%</td><td>동일 환경 셋 (사람 미중복, 데이터 누수 검증)</td></tr><tr><td>팀원 사진 감은 눈 포착</td><td>159/159</td><td>159/159</td><td>100% 감지 성공</td></tr><tr><td>팀원 사진 뜬 눈 오판</td><td>0/160</td><td>0/160</td><td>뜬 눈 오경보 0건</td></tr><tr><td>팀원 사진 반쯤 감은 눈 → 감음</td><td>50/109</td><td>78/109</td><td>반쯤 감긴 눈 감지 성능 대폭 향상</td></tr><tr><td>팀원 사진 반쯤 감은 눈 취소율</td><td>26.6%</td><td>22.9%</td><td>25/109건 취소 처리</td></tr><tr><td>마스크 착용 (40장)</td><td>동일</td><td>동일</td><td>얼굴 감지 38/40, 감음 19/19, 뜬 눈 오판 1/19</td></tr><tr><td>고개 숙임/돌림 뜬 눈 오판</td><td>8/30</td><td>9/30</td><td>고개 각도 예외 지속 관리 필요</td></tr><tr><td>선글라스 뜬 눈 → 감음 판정</td><td>0/10</td><td><span style="background:rgba(203,145,47,.15);">⚠️ 4/10</span></td><td>선글라스 착용 시 차단 현상 감지</td></tr><tr><td>AI-Hub 173 (적외선)</td><td>94.1%</td><td><span style="background:rgba(203,145,47,.15);">⚠️ 83.0%</span></td><td>적외선 성능 감소 (모바일 컬러 앱 성능 영향 없음)</td></tr></table></div><h2>🔐 시스템 안정성 및 개인정보 보호</h2>
+<hr />
+<ul>
+<li><b>모델 워밍업:</b> 서버 기동 시 모델을 메모리에 로드(약 3초 소요)하여 첫 퀴즈/경고 딜레이 예방</li>
+<li><b>서버 폴백(Fallback):</b> 모델 로드 실패 시 서버 다운 없이 EAR 전용 모드로 유연하게 전환</li>
+<li><b>예외 처리:</b> 시스템 에러 발생 시 앱의 판단을 수용하여 졸음 상태 확정 (<code>FALLBACK_ON_ERROR</code>)</li>
+<li><b>개인정보 이력 관리:</b> 경고 확정 건을 제외한 오경보 취소 사진은 즉시 메모리 및 서버에서 파기</li>
+</ul>
+<h2>⚠️ 한계점 및 대응 로드맵</h2>
+<hr />
+<div class="n-tw"><table class="n-table"><tr><th><b>한계점 및 약점</b></th><th><b>개선 대책</b></th><th><b>담당</b></th></tr><tr><td><b>큰 웃음 시 감음으로 오판</b></td><td>ML Kit 웃음 확률 $\ge 0.8$ 시 감음 카운팅 제외</td><td>A</td></tr><tr><td><b>반쯤 감은 눈 폰 미감지 (49/109)</b></td><td>PERCLOS(피로 누적) 보완 및 ML Kit 중간 구간 재검증</td><td>A</td></tr><tr><td><b>개인별 눈 크기 편차</b></td><td>평소 뜬 눈 값 기반 CNN 개인 임계값 튜닝</td><td>B</td></tr><tr><td><b>선글라스 인식 한계</b></td><td>적외선 카메라 대체 필요성에 대해 발표 한계사항으로 정립</td><td>전체</td></tr></table></div>

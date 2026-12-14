@@ -1,0 +1,508 @@
+<p>졸음 가드 서버(sleep_detector_api)의 <code>models/models.py</code> 기준이다. DB는 MySQL(<code>sleep_detector</code>, utf8mb4)이고, 표는 서버가 시작할 때 SQLAlchemy <code>create_all()</code> 로 자동으로 만든다. (main 브랜치 79f78d4 기준, 2026-11-24 확인)</p>
+<h2>한눈에 보기</h2>
+<table>
+<thead>
+<tr>
+<th>표</th>
+<th>역할</th>
+<th>한 줄 단위</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>users</td>
+<td>기사 · 관리자 계정</td>
+<td>사람 1명</td>
+</tr>
+<tr>
+<td>sleep_events</td>
+<td>졸음 · 휴식 · 퀴즈 경고 기록</td>
+<td>경고 1건</td>
+</tr>
+<tr>
+<td>employees</td>
+<td>회사 사번 명단 (앱 회원가입 때 확인)</td>
+<td>사번 1개</td>
+</tr>
+</tbody>
+</table>
+<h2>ERD</h2>
+<pre><code class="language-mermaid">erDiagram
+    users |o--o{ sleep_events : &quot;1 : N (user_id)&quot;
+    employees |o..o| users : &quot;사번 일치 (논리 연결, FK 없음)&quot;
+
+    users {
+        int id PK
+        varchar(255) email UK &quot;로그인 이메일&quot;
+        varchar(255) hashed_password &quot;argon2 해시, 구글 계정은 NULL&quot;
+        varchar(50) name &quot;이름&quot;
+        varchar(10) role &quot;user / admin&quot;
+        varchar(20) provider &quot;email / google&quot;
+        varchar(128) firebase_uid UK &quot;구글 로그인 식별자, NULL 허용&quot;
+        varchar(255) photo_url &quot;프로필 사진 파일명&quot;
+        varchar(20) phone &quot;기사 연락처, 선택&quot;
+        varchar(20) vehicle_no &quot;차량번호, 선택&quot;
+        varchar(20) emp_no UK &quot;사번, NULL 허용&quot;
+        datetime created_at &quot;기본값 now()&quot;
+    }
+
+    sleep_events {
+        int id PK
+        int user_id FK &quot;NULL 허용, 인덱스&quot;
+        int stage &quot;1~3, 인덱스&quot;
+        float ear &quot;서버가 계산한 EAR&quot;
+        float eye_closed_prob &quot;CNN 감김 확률&quot;
+        varchar(10) method &quot;ear / cnn / mlkit&quot;
+        varchar(20) reason &quot;microsleep / perclos / rest_overdue / no_response&quot;
+        float perclos &quot;앱이 계산한 PERCLOS, 0~1&quot;
+        varchar(255) summary &quot;상황 요약&quot;
+        varchar(255) guidance &quot;기사에게 전달한 안내&quot;
+        text report &quot;관리자 보고서 JSON 문자열&quot;
+        varchar(255) photo_path &quot;uploads/events/파일명&quot;
+        numeric latitude &quot;NUMERIC(10,7)&quot;
+        numeric longitude &quot;NUMERIC(10,7)&quot;
+        varchar(20) status &quot;미확인 / 확인 / 조치완료 / 휴식완료&quot;
+        datetime created_at &quot;인덱스, 기본값 now()&quot;
+    }
+
+    employees {
+        varchar(20) emp_no PK &quot;사번&quot;
+        varchar(50) name &quot;이름, NULL 허용&quot;
+        datetime created_at &quot;기본값 now()&quot;
+    }
+</code></pre>
+<p>기사(users) 1명이 졸음 경고(sleep_events) 여러 건을 가진다 (1 : N). <code>sleep_events.user_id</code> 는 DB 상 NULL 을 허용하지만 코드는 항상 기사 번호를 넣는다. <code>employees</code> 의 사번과 <code>users.emp_no</code> 는 같은 값으로 이어지는 논리 연결이고 외래키는 없다. 관리자 계정의 사번은 이 명단이 아니라 서버 설정(ADMIN_EMPLOYEE_NOS)으로 확인한다.</p>
+<h2>테이블 정의: users (기사 · 관리자 계정)</h2>
+<table>
+<thead>
+<tr>
+<th>컬럼</th>
+<th>타입</th>
+<th>NULL</th>
+<th>제약</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id</td>
+<td>INT</td>
+<td>N</td>
+<td>PK, AUTO_INCREMENT</td>
+<td>회원 번호</td>
+</tr>
+<tr>
+<td>email</td>
+<td>VARCHAR(255)</td>
+<td>N</td>
+<td>UNIQUE (ix_users_email)</td>
+<td>로그인 이메일</td>
+</tr>
+<tr>
+<td>hashed_password</td>
+<td>VARCHAR(255)</td>
+<td>Y</td>
+<td></td>
+<td>argon2 해시. 구글 계정은 NULL</td>
+</tr>
+<tr>
+<td>name</td>
+<td>VARCHAR(50)</td>
+<td>N</td>
+<td></td>
+<td>이름</td>
+</tr>
+<tr>
+<td>role</td>
+<td>VARCHAR(10)</td>
+<td>N</td>
+<td>기본값 user (코드에서 지정)</td>
+<td>user / admin</td>
+</tr>
+<tr>
+<td>provider</td>
+<td>VARCHAR(20)</td>
+<td>N</td>
+<td>기본값 email (코드에서 지정)</td>
+<td>email / google</td>
+</tr>
+<tr>
+<td>firebase_uid</td>
+<td>VARCHAR(128)</td>
+<td>Y</td>
+<td>UNIQUE</td>
+<td>구글(Firebase) 로그인 식별자</td>
+</tr>
+<tr>
+<td>photo_url</td>
+<td>VARCHAR(255)</td>
+<td>Y</td>
+<td></td>
+<td>프로필 사진 파일명 (uploads/profiles/)</td>
+</tr>
+<tr>
+<td>phone</td>
+<td>VARCHAR(20)</td>
+<td>Y</td>
+<td></td>
+<td>기사 연락처. 010-1234-5678 형식으로 저장</td>
+</tr>
+<tr>
+<td>vehicle_no</td>
+<td>VARCHAR(20)</td>
+<td>Y</td>
+<td></td>
+<td>차량번호. 12가 3456 · 서울 12가 3456 형식으로 저장</td>
+</tr>
+<tr>
+<td>emp_no</td>
+<td>VARCHAR(20)</td>
+<td>Y</td>
+<td>UNIQUE</td>
+<td>사번. 기사 앱 가입과 관리자 웹 가입에 쓴 사번</td>
+</tr>
+<tr>
+<td>created_at</td>
+<td>DATETIME</td>
+<td>N</td>
+<td>DEFAULT now()</td>
+<td>가입 시각</td>
+</tr>
+</tbody>
+</table>
+<h2>테이블 정의: sleep_events (졸음 경고 1건)</h2>
+<table>
+<thead>
+<tr>
+<th>컬럼</th>
+<th>타입</th>
+<th>NULL</th>
+<th>제약</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id</td>
+<td>INT</td>
+<td>N</td>
+<td>PK, AUTO_INCREMENT</td>
+<td>경고 번호</td>
+</tr>
+<tr>
+<td>user_id</td>
+<td>INT</td>
+<td>Y</td>
+<td>FK → <a href="http://users.id/">users.id</a>, 인덱스</td>
+<td>경고가 난 기사. 코드는 항상 기사 번호를 넣는다</td>
+</tr>
+<tr>
+<td>stage</td>
+<td>INT</td>
+<td>N</td>
+<td>인덱스</td>
+<td>경고 단계 1~3 (0 정상은 기록하지 않는다)</td>
+</tr>
+<tr>
+<td>ear</td>
+<td>FLOAT</td>
+<td>Y</td>
+<td></td>
+<td>서버가 계산한 눈 비율 EAR. 얼굴이 없으면 NULL</td>
+</tr>
+<tr>
+<td>eye_closed_prob</td>
+<td>FLOAT</td>
+<td>Y</td>
+<td></td>
+<td>CNN이 계산한 눈 감김 확률. CNN을 쓰지 않으면 NULL</td>
+</tr>
+<tr>
+<td>method</td>
+<td>VARCHAR(10)</td>
+<td>Y</td>
+<td></td>
+<td>판정 방식: ear / cnn / mlkit</td>
+</tr>
+<tr>
+<td>reason</td>
+<td>VARCHAR(20)</td>
+<td>N</td>
+<td>인덱스</td>
+<td>경고 이유: microsleep / perclos / rest_overdue / no_response</td>
+</tr>
+<tr>
+<td>perclos</td>
+<td>FLOAT</td>
+<td>Y</td>
+<td></td>
+<td>앱이 계산한 PERCLOS (눈 감김 비율, 0~1). 기록용</td>
+</tr>
+<tr>
+<td>summary</td>
+<td>VARCHAR(255)</td>
+<td>Y</td>
+<td></td>
+<td>상황 요약. 처음에는 규칙 문장, 2단계 이상은 AI 요약으로 바뀔 수 있다</td>
+</tr>
+<tr>
+<td>guidance</td>
+<td>VARCHAR(255)</td>
+<td>Y</td>
+<td></td>
+<td>기사에게 전달한 안내 (기사가 실제로 들은 문장)</td>
+</tr>
+<tr>
+<td>report</td>
+<td>TEXT</td>
+<td>Y</td>
+<td></td>
+<td>관리자 보고서 JSON 문자열 (아래 구조 참고)</td>
+</tr>
+<tr>
+<td>photo_path</td>
+<td>VARCHAR(255)</td>
+<td>Y</td>
+<td></td>
+<td>졸음 확정 사진 경로 (uploads/events/…). 30일 뒤 NULL</td>
+</tr>
+<tr>
+<td>latitude</td>
+<td>NUMERIC(10,7)</td>
+<td>Y</td>
+<td></td>
+<td>위도</td>
+</tr>
+<tr>
+<td>longitude</td>
+<td>NUMERIC(10,7)</td>
+<td>Y</td>
+<td></td>
+<td>경도</td>
+</tr>
+<tr>
+<td>status</td>
+<td>VARCHAR(20)</td>
+<td>N</td>
+<td>인덱스, 기본값 미확인 (코드에서 지정)</td>
+<td>처리 상태: 미확인 / 확인 / 조치완료 / 휴식완료</td>
+</tr>
+<tr>
+<td>created_at</td>
+<td>DATETIME</td>
+<td>N</td>
+<td>인덱스, DEFAULT now()</td>
+<td>경고 시각</td>
+</tr>
+</tbody>
+</table>
+<h2>테이블 정의: employees (회사 사번 명단)</h2>
+<table>
+<thead>
+<tr>
+<th>컬럼</th>
+<th>타입</th>
+<th>NULL</th>
+<th>제약</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>emp_no</td>
+<td>VARCHAR(20)</td>
+<td>N</td>
+<td>PK</td>
+<td>사번. 공백을 없애고 대문자로 맞춰 비교한다</td>
+</tr>
+<tr>
+<td>name</td>
+<td>VARCHAR(50)</td>
+<td>Y</td>
+<td></td>
+<td>이름. 비어 있으면 이름은 확인하지 않는다</td>
+</tr>
+<tr>
+<td>created_at</td>
+<td>DATETIME</td>
+<td>N</td>
+<td>DEFAULT now()</td>
+<td>등록 시각</td>
+</tr>
+</tbody>
+</table>
+<p>기사 앱 회원가입은 이 표에 있는 사번만 할 수 있고, 한 사번으로는 계정 1개만 만든다. 표가 비어 있을 때만 서버가 시작하면서 시연용 사번 20개(20260001 ~ 20260020)를 자동으로 넣는다.</p>
+<h2>코드값 정의</h2>
+<table>
+<thead>
+<tr>
+<th>컬럼</th>
+<th>값</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>stage</td>
+<td>1</td>
+<td>주의: 10분 안 첫 번째 졸음. 10분 동안 졸음이 없으면 0단계로 자동 해제</td>
+</tr>
+<tr>
+<td>stage</td>
+<td>2</td>
+<td>휴식 권고: 10분 안 두 번째 졸음. 음성 퀴즈를 낸다</td>
+</tr>
+<tr>
+<td>stage</td>
+<td>3</td>
+<td>긴급: 10분 안 세 번째 졸음, 또는 음성 퀴즈 2번 실패. 관리자가 조치완료를 누를 때까지 풀리지 않는다</td>
+</tr>
+<tr>
+<td>status</td>
+<td>미확인</td>
+<td>새로 생긴 경고</td>
+</tr>
+<tr>
+<td>status</td>
+<td>확인</td>
+<td>관리자 웹이 경고 상세를 열면 자동으로 표시</td>
+</tr>
+<tr>
+<td>status</td>
+<td>조치완료</td>
+<td>관리자가 처리해 단계를 푼 경고 (그 기사의 미처리 경고도 함께 바뀐다)</td>
+</tr>
+<tr>
+<td>status</td>
+<td>휴식완료</td>
+<td>2단계 경고에서 기사가 쉰 뒤 [운행 재개]를 누르면 자동으로 표시</td>
+</tr>
+<tr>
+<td>reason</td>
+<td>microsleep</td>
+<td>순간 졸음: 눈을 연속으로 감음</td>
+</tr>
+<tr>
+<td>reason</td>
+<td>perclos</td>
+<td>졸음 잦음: 최근 30초 동안 눈 감김 비율이 높음 (반쯤 감은 눈 확정 포함)</td>
+</tr>
+<tr>
+<td>reason</td>
+<td>rest_overdue</td>
+<td>휴식 안 함: 연속 운전 휴게 알림 뒤 정해진 시간 안에 쉬지 않음</td>
+</tr>
+<tr>
+<td>reason</td>
+<td>no_response</td>
+<td>퀴즈 응답 없음: 음성 퀴즈에 2번 답하지 못함</td>
+</tr>
+<tr>
+<td>method</td>
+<td>ear</td>
+<td>서버가 눈 비율(EAR)로 확인</td>
+</tr>
+<tr>
+<td>method</td>
+<td>cnn</td>
+<td>서버가 CNN과 EAR로 확인</td>
+</tr>
+<tr>
+<td>method</td>
+<td>mlkit</td>
+<td>서버가 확인하지 못해 폰의 판단대로 확정하거나, 규칙으로 만든 경고 (휴식 안 함 · 퀴즈 응답 없음)</td>
+</tr>
+</tbody>
+</table>
+<h2>report JSON 구조</h2>
+<p>report 칸에는 경고 1건의 상세를 JSON 문자열로 넣는다. 칸을 새로 만들지 않고 새 정보는 이 안에 넣는 것이 설계 원칙이다.</p>
+<table>
+<thead>
+<tr>
+<th>키</th>
+<th>내용</th>
+<th>들어 있는 경고</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>situation · stage_reason · regulation · recommended_action · location</td>
+<td>관리자 상세 화면의 'AI 분석 결과' 칸 (상황 · 단계 이유 · 규정 근거 · 권장 조치 · 위치)</td>
+<td>모든 경고</td>
+</tr>
+<tr>
+<td>eye</td>
+<td>눈 판정 숫자 (closed_sec · perclos · eye_open_prob · ear · photo). 반쯤 감은 눈으로 확정되면 trigger · half_ear · half_baseline 이 붙는다</td>
+<td>졸음 감지 경고</td>
+</tr>
+<tr>
+<td>facts</td>
+<td>판정 근거 (10분 졸음 횟수 · 마지막 감은 시간 · 연속 운전 분)</td>
+<td>졸음 감지 경고</td>
+</tr>
+<tr>
+<td>driving_quiz</td>
+<td>음성 퀴즈 기록 (type · asked · heard · passed · answer_sec · attempt)</td>
+<td>퀴즈를 낸 경고</td>
+</tr>
+<tr>
+<td>is_real</td>
+<td>문장을 AI가 만들었으면 true, 규칙 문장이면 false (llm · rag · agent · driver_voice)</td>
+<td>졸음 감지 · 휴식 안 함 경고</td>
+</tr>
+<tr>
+<td>regulations</td>
+<td>규정 근거 목록 (title · source)</td>
+<td>2단계 이상, AI 보고서가 채워진 뒤</td>
+</tr>
+<tr>
+<td>wake</td>
+<td>3단계 [깨어 있어요] 응답 (pressed · sec · at)</td>
+<td>3단계 경고</td>
+</tr>
+<tr>
+<td>rest</td>
+<td>휴식 기록 (started · resumed · minutes)</td>
+<td>휴식완료가 된 2단계 경고</td>
+</tr>
+<tr>
+<td>drive_min</td>
+<td>연속 운전 분</td>
+<td>휴식 안 함 경고</td>
+</tr>
+<tr>
+<td>from_event_id</td>
+<td>퀴즈를 내게 만든 원래 경고 번호</td>
+<td>퀴즈 응답 없음 경고</td>
+</tr>
+</tbody>
+</table>
+<p>아래는 시험 환경에서 받은 실제 응답의 report 이다 (AI 호출을 꺼 둔 환경이라 is_real 이 모두 false 이고, driving_quiz · regulations 는 1건만 남겼다).</p>
+<pre><code class="language-json">{
+  &quot;situation&quot;: &quot;약 2초간 눈을 감은 순간 졸음 상태로 보여요. 10분 안에 두 번째 졸음이에요.&quot;,
+  &quot;stage_reason&quot;: &quot;10분 안 졸음 횟수 기준 2단계&quot;,
+  &quot;regulation&quot;: &quot;도로교통법 제45조(과로한 때 등의 운전 금지) 제1항&quot;,
+  &quot;recommended_action&quot;: &quot;기사에게 연락해 휴식 여부 확인&quot;,
+  &quot;location&quot;: &quot;37.50123, 127.03987&quot;,
+  &quot;eye&quot;: { &quot;closed_sec&quot;: 2.0, &quot;perclos&quot;: 0.2, &quot;eye_open_prob&quot;: 0.05, &quot;ear&quot;: 0.17, &quot;photo&quot;: true },
+  &quot;driving_quiz&quot;: [
+    { &quot;type&quot;: &quot;repeat&quot;, &quot;asked&quot;: &quot;안전 운전을 최우선으로 하겠습니다&quot;, &quot;heard&quot;: &quot;전혀 다른 말&quot;, &quot;passed&quot;: false, &quot;answer_sec&quot;: 2.5, &quot;attempt&quot;: 1 }
+  ],
+  &quot;facts&quot;: { &quot;sleep_count_10min&quot;: 2, &quot;last_closed_sec&quot;: 2.0, &quot;drive_min&quot;: 0 },
+  &quot;is_real&quot;: { &quot;llm&quot;: false, &quot;rag&quot;: false, &quot;agent&quot;: false, &quot;driver_voice&quot;: false },
+  &quot;regulations&quot;: [
+    { &quot;title&quot;: &quot;도로교통법 제45조(과로한 때 등의 운전 금지) 제1항&quot;, &quot;source&quot;: &quot;국가법령정보센터, 시행 2026. 10. 13.&quot; }
+  ]
+}
+</code></pre>
+<h2>설계 메모</h2>
+<ul>
+<li>칸을 새로 만들지 않고 새 정보는 sleep_events.report JSON 안에 넣는 것이 원칙이다. 예외는 users.phone · vehicle_no (관리자가 경고를 보고 바로 전화하려고, 2026-10-29)와 users.emp_no (사번 가입, 2026-11-17)이다.</li>
+<li>표 이름과 칸 이름은 응답 모양(schema/response.py의 SleepEventResponse)과 같다. 바꾸면 앱과 관리자 웹까지 함께 바뀐다.</li>
+<li>create_all()은 없는 표만 만들고, 이미 있는 표에 칸을 더해 주지 않는다. 그래서 users.emp_no 는 서버가 시작할 때 employee_service.ensure_schema()가 없으면 ALTER TABLE로 붙인다. 이렇게 붙은 칸에는 UNIQUE 제약이 없을 수 있어서, 사번 중복은 서버 코드가 직접 확인한다.</li>
+<li>경고 사진은 DB가 아니라 uploads/events/ 폴더에 저장하고 DB에는 경로(photo_path)만 둔다. 30일이 지나면 photo_cleanup.py가 파일을 지우고 photo_path를 NULL로 비운다. 경고 기록은 지우지 않는다.</li>
+<li>경고 단계(sleep_state)와 연속 운전 시간(drive_timer)은 서버 메모리에 있다. 서버를 다시 켜면 main.py가 DB의 경고 기록으로 단계와 10분 졸음 기록을 되살리고, 인증번호와 연속 운전 시간은 다시 시작한다.</li>
+<li>created_at은 DB 서버의 시각(now())이다. 시간대는 DB 설정을 따르므로, 운행 종료 리포트는 시각 대신 운행을 시작할 때의 마지막 경고 번호로 이번 운행의 경고를 센다.</li>
+<li>sleep_events.user_id 외래키에는 ON DELETE 규칙이 없어 DB 기본 동작(삭제 거부)을 따른다. 경고가 있는 기사 행은 경고를 먼저 지워야 삭제할 수 있고, 현재 서비스에는 회원 탈퇴 기능이 없다.</li>
+<li>인덱스: users.email(UNIQUE) · sleep_events의 user_id · stage · reason · status · created_at. 관리자 웹이 단계와 처리 상태로 경고를 거르고 최신순으로 보여 주는 데 쓴다.</li>
+</ul>

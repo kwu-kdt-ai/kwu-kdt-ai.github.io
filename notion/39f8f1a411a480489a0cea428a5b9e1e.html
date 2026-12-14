@@ -1,0 +1,25 @@
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb"><h3>개선 사항</h3>
+<ol>
+<li>모델 학습 중 rmsle 평가
+<ul>
+<li><code>log1p</code> 변환 후 학습 ⇒ <code>expm1</code>(음수 clip)로 복원 과정 필요</li>
+</ul>
+</li>
+<li>TimeSeriesSplit(expanding window) 사용 ⇒ 여러 구간 검증 필요
+<ul>
+<li>일반 kfold = 시계열 누수 발생 ⇒ fold 평균 위에서 Optuna 최적화</li>
+</ul>
+</li>
+<li><span discussion-urls="discussion://39f8f1a4-11a4-8048-9a0c-ea428a5b9e1e/3a08f1a4-11a4-80c0-88bf-d80cd2f0f58f/3a08f1a4-11a4-8051-b37f-001c18c0c5e6">LightGBM, XGBoost, 선형 모델 Base로 Ridge를 통해 MetaModel 묶기(Voting으로 (기준선), Stacking(확장))</span></li>
+<li>Stacking 누수 차단 ⇒ Out-Of-Fold 예측 사용(<code>StackingRegressor(cv=TimeSeriseSplit)</code>)</li>
+<li>시계열 피처 점검 및 확장</li>
+</ol>
+<ul><li><p><code>168h_lag</code>, <code>24h_rolling</code> 평균, 표준편차 추가</p>
+</li><li><p>Target Encoding ⇒ 대여소×요일×시간</p>
+</li><li><p><code>lag</code>/<code>rolling</code> 우선적으로 <code>station_id</code> 그룹화 및 시간순 정렬</p>
+</li></ul><ol start="6">
+<li><code>general_rent</code>, <code>sprout_rent</code>, <code>general_rtn</code>, <code>sprout_rtn</code> ⇒ 서로 상관 높음</li>
+</ol>
+<ul><li><p>MultiOutput 또는 타깃 간 피처화</p>
+</li><li><p>같은 시각 반납량 ⇒ 대여 예측 ⇒ 미래 정보 누수, 과거 시점(lag) 반납량만 사용</p>
+</li></ul></div></div>

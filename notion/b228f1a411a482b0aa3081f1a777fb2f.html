@@ -1,0 +1,190 @@
+<p><b>슬라이드 제목</b>: 개인정보 보호 · 서버 배포</p>
+<p><b>문제 → 해결 (개인정보)</b></p>
+<ul>
+<li>졸음 확정 사진 = 얼굴 사진 → 30일 뒤 자동 삭제 (서버 시작 때 1회 + 24시간마다) · 경고 기록 (단계 · 요약 · 보고서) 은 유지 → 관리자 웹에는 '캡처 사진 없음'</li>
+<li>개인 기준 측정 사진 → 계산 뒤 삭제 (폰 · 서버)</li>
+<li>시연 데이터 → 얼굴 사진은 가짜로도 만들지 않음 (<code>@demo.test</code> 예약 주소 · 비밀번호는 무작위)</li>
+</ul>
+<p><b>문제 → 원인 → 해결 (Railway 배포 · 11/04)</b></p>
+<table>
+<thead>
+<tr>
+<th>증상</th>
+<th>원인</th>
+<th>해결</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>빌드 실패 (6초)</td>
+<td>저장소 루트에 파이썬 앱 파일 없음</td>
+<td>Root Directory 를 <code>/sleep_detector_api</code> 로</td>
+</tr>
+<tr>
+<td><code>/detect</code> 라우터 빠짐 (<code>libxcb.so.1</code>)</td>
+<td>opencv · mediapipe 리눅스 시스템 라이브러리 없음</td>
+<td><code>railpack.json</code> (Railway 빌드 설정) 에 라이브러리 10개 추가 (리눅스 휠 분석으로 목록 확정)</td>
+</tr>
+<tr>
+<td>같은 오류 반복</td>
+<td>Redeploy 가 수정 이전 커밋을 다시 빌드</td>
+<td>최신 커밋 배포 → 성공</td>
+</tr>
+</tbody>
+</table>
+<p><b>mock_server (진짜 서버 완성 전 임시 서버)</b></p>
+<ul>
+<li>진짜 서버와 같은 API 주소 · 같은 JSON 칸 → C 앱 화면을 서버 없이 먼저 만들 수 있었음</li>
+<li>단계 · 채점은 진짜 규칙대로, 눈 판정 · LLM 은 고정 문장 → <code>/dev/scenario</code> 로 1 ~ 3단계 화면을 골라 봄 (시연 비상용)</li>
+</ul>
+<p><b>알아낸 점 · 깨달은 점</b></p>
+<ul>
+<li>배포 서버는 CNN 없이 EAR 만 사용 (모델 파일 · torch 미포함) → 발표에서 설명</li>
+<li>경고 사진은 재배포하면 사라짐 → 시연 전 재배포 피하기</li>
+<li>JSON 칸 이름을 먼저 약속하면 앱 · 서버가 병렬로 개발 가능</li>
+</ul>
+<p><b>숫자</b></p>
+<ul>
+<li>사진 보관 30일 · 라이브러리 10개 · 빌드 실패 6초</li>
+</ul>
+<p><b>파일</b></p>
+<ul>
+<li><code>sleep_detector_api/services/photo_cleanup.py</code> (졸음 확정 사진 30일 뒤 자동 삭제)</li>
+<li><code>sleep_detector_api/railpack.json</code> (Railway 빌드 설정)</li>
+<li><code>sleep_detector_api/mock_server.py</code> (진짜 서버 완성 전 임시 서버)</li>
+</ul>
+<p><b>캡처 (완료 · 저장 위치 </b><b><code>발표/캡처/</code></b><b>)</b></p>
+<ul>
+<li>관리자 웹 경고 상세의 '캡처 사진 없음' 표시 → <code>관리자_사진없음.png</code></li>
+<li>Railway 설정: Root Directory <code>/sleep_detector_api</code> → <code>Railway_RootDirectory설정.jpg</code></li>
+<li>Railway 빌드 로그: <code>railpack.json</code> 을 읽는 줄 → <code>Railway_빌드로그_railpack설정.jpg</code></li>
+<li>Railway 빌드 로그: 시스템 라이브러리 10개 설치 줄 (<code>install apt packages: libegl1 libgl1 …</code>) → <code>Railway_빌드로그_라이브러리설치.jpg</code></li>
+<li>Railway 배포 성공 (ACTIVE · Deployment successful + 이전 배포 기록) → <code>Railway_배포성공.jpg</code></li>
+<li>주의: 창이 작아 800px 폭 · Root Directory 화면에 팀원 GitHub 저장소 이름이 보임 (가릴지 확인) · <code>libxcb.so.1</code> 오류 화면은 삭제된 배포라 없음</li>
+</ul>
+<p><b>캡처 이미지</b> (Railway · 2026-11-09 촬영)</p>
+<div class="n-imgph">이미지 (노션 원본에 있음)</div><figcaption class="n-cap">Railway_RootDirectory설정.jpg</figcaption>
+<div class="n-imgph">이미지 (노션 원본에 있음)</div><figcaption class="n-cap">Railway_빌드로그_railpack설정.jpg</figcaption>
+<div class="n-imgph">이미지 (노션 원본에 있음)</div><figcaption class="n-cap">Railway_빌드로그_라이브러리설치.jpg</figcaption>
+<div class="n-imgph">이미지 (노션 원본에 있음)</div><figcaption class="n-cap">Railway_배포성공.jpg</figcaption>
+<p><b>보강 (2026-11-11) — 사진 열람 제한 · 배포 서버 CNN 답변 · 구성도 · 남은 일</b></p>
+<p><b>개인정보 — 11/10 추가 · 빠진 것</b></p>
+<ul>
+<li>졸음 사진 열람 제한 (<code>4a9852b</code>): 사진 폴더 (<code>/uploads/events/</code>) 공개 → 로그인 필요 API <code>GET /events/{id}/photo</code> (관리자 또는 경고 주인만, 아니면 404 · <code>Cache-Control: private, no-store</code>) → 주소만 알면 누구나 볼 수 있던 문제 해결</li>
+<li>빠진 것: 졸음이 확정되면 그 사진 1장이 AI 상황 요약용으로 외부 AI (Google Gemini API) 에 전송됨 (<code>services/llm_service.py</code> 의 <code>_image_part</code> · <code>interpret_situation</code>) → 위 '30일 뒤 삭제' 는 우리 서버에 저장된 사진만 해당 · 슬라이드 · 예상 질문 · 동의 문구 (②) 에 이 설명이 없음</li>
+<li>Gemini 쪽 보관 · 활용 정책은 확인하지 않음 (코드 주석상 무료 등급 사용) → 팀에서 확인</li>
+</ul>
+<p><b>예상 질문 보충</b></p>
+<ul>
+<li>Q. 얼굴 사진이 외부로 나가나?
+<ul>
+<li>A. 2단계 이상 졸음이 확인된 경고만 (11/16 재설계 뒤 · 1단계는 AI 를 부르지 않음), 그 사진 1장이 AI 상황 요약용으로 Google Gemini API 에 전송됨. 서버가 '눈 뜸' 으로 취소한 사진 · 개인 기준 측정 사진은 보내지 않음. 우리 서버에는 30일 뒤 자동 삭제</li>
+</ul>
+</li>
+<li>Q. 사진 주소만 알면 볼 수 있나?
+<ul>
+<li>A. 아니오. 11/10 부터 로그인한 본인 또는 관리자만 열림 (아니면 404)</li>
+</ul>
+</li>
+</ul>
+<p><b>'배포 서버 CNN 없음' 답변 정리 (슬라이드 01 · 팀장과 맞출 것)</b></p>
+<ul>
+<li>사실 (코드로 확인)
+<ul>
+<li>배포 서버 (Railway) = EAR 만 · CNN 은 시연 PC (A · B · 팀장 PC)</li>
+<li>이유: CNN 모델 <code>eye_cnn_548.pt</code> 는 <code>.gitignore</code> 에 있어 GitHub 에 안 올라감 (구글 드라이브로만 공유) · torch 는 <code>tools/requirements-cnn.txt</code> 에만 있고 서버 기본 설치 (<code>requirements.txt</code>) · Railway 배포에는 넣지 않음 ('CNN 채택 후 따로 정함' 주석)</li>
+<li>설정이 <code>USE_CNN=True</code> 여도 torch · 모델 파일이 없으면 자동으로 EAR 만 사용 (<code>face_service.py</code>: 'CNN 을 못 읽어 EAR 만 씀') → <code>method=ear</code></li>
+<li>EAR 에 쓰는 MediaPipe 모델 <code>face_landmarker.task</code> 는 처음 쓸 때 자동 다운로드 (<code>ensure_model_exists</code>) → 배포 서버에서도 EAR 는 동작</li>
+</ul>
+</li>
+<li>판정 차이 (<code>face_service.py</code> 296 ~ 311줄)
+<ul>
+<li>서버 재확인으로 취소할 수 있는 것은 연속 감김 (microsleep) 의심뿐 · PERCLOS 는 앱 판단대로 확정</li>
+<li>CNN 있음: 사진이 '확실히 뜸' 이려면 CNN 과 EAR 둘 다 뜸이어야 취소</li>
+<li>EAR 만: EAR 하나가 기준 + 여유 (0.03) 이상이면 '확실히 뜸' → 취소</li>
+<li>사진이 없거나 서버 오류면 앱 판단대로 확정 (<code>method=mlkit</code>)</li>
+</ul>
+</li>
+<li>발표 답변안 (초안)
+<ul>
+<li>한 문장: '배포 서버는 규칙 (EAR) 만 쓰고, CNN 판정은 시연 PC 에서 보여 드립니다.'</li>
+<li>이어서: 'CNN 이 없어도 폰 1차 판정 + 서버 EAR 재확인으로 동작하고, 서버가 확인하지 못하면 폰 판단대로 확정합니다.'</li>
+<li>정직하게: KPI ① 의 CNN 정확도 (97.3%) 를 배포 서버 EAR 만의 수치처럼 말하지 않기</li>
+</ul>
+</li>
+<li>확인 방법: 서버 주소의 <code>/health</code> → <code>eye.loaded</code> (CNN 읽힘 여부) · <code>judged</code> (판정 방법별 건수) · 배포 서버에서 직접 호출해 보지는 않음 (코드 근거만)</li>
+<li>팀장과 맞출 것 (미결정)
+<ul>
+<li>[ ] 슬라이드 01 문구 'Railway 배포 (EAR만, CNN은 시연 PC)' 와 말이 같은지</li>
+<li>[ ] 시연을 어느 서버로 하는지 (시연 PC = CNN / Railway = EAR 만)</li>
+<li>[ ] 배포 서버에 CNN 을 올릴지 (<code>.pt</code> 전달 + torch 설치 필요 · 지금은 '따로 정함' 상태)</li>
+<li>[ ] 관리자 웹에서 '서버 확인 없는 판정 (<code>mlkit</code>)' 구분 표시 (예상 질문 페이지의 '개선 여지')</li>
+</ul>
+</li>
+</ul>
+<p><b>구성도 (슬라이드 01 '그림 자리' · 팀장과 공동) — D 파트 기준 초안</b></p>
+<pre><code class="language-mermaid">flowchart LR
+    APP[&quot;기사 앱 (Flutter · ML Kit 1차 판정)&quot;]
+    WEB[&quot;관리자 웹 (admin.html)&quot;]
+    subgraph SRV[&quot;서버 FastAPI + JWT (Railway: EAR만 / 시연 PC: EAR + CNN)&quot;]
+        DET[&quot;POST /detect&quot;]
+        EYE[&quot;눈 재확인: MediaPipe → EAR (+ CNN)&quot;]
+        STATE[&quot;단계 규칙: sleep_state&quot;]
+        AI[&quot;AI 판단: LLM → RAG → Agent&quot;]
+        ADM[&quot;관리자 API: /admin · /events&quot;]
+    end
+    DB[(&quot;MySQL: users · sleep_events&quot;)]
+    PIC[&quot;uploads/events 졸음 사진&quot;]
+    GEM[&quot;Gemini API (요약 · Agent · 임베딩)&quot;]
+    APP -- &quot;졸음 의심 때만: 사진 1장 + 위치 + reason&quot; --&gt; DET
+    APP -- &quot;/drive/ping · /quiz/answer&quot; --&gt; SRV
+    DET --&gt; EYE
+    DET --&gt; STATE
+    DET -- &quot;졸음 확정&quot; --&gt; AI
+    AI -- &quot;HTTPS (요약에는 사진 1장 포함)&quot; --&gt; GEM
+    DET -- &quot;경고 저장&quot; --&gt; DB
+    DET -. &quot;확정 사진 저장&quot; .-&gt; PIC
+    WEB -- &quot;조회 · 조치완료&quot; --&gt; ADM
+    ADM --&gt; DB
+    ADM -. &quot;사진은 로그인 필요 (GET /events/번호/photo)&quot; .-&gt; PIC
+</code></pre>
+<ul>
+<li>팀 전체 구성도 원본: <code>architecture-sleep-detector-20261107-140410/sleep-detector.html</code> (main <code>ffbf101</code> 기준 · b-llm · c-app 미병합분 제외 · 사진 3장 판정 미반영) → 슬라이드에는 이 파일을 캡처해서 쓰거나 위 그림을 씀 (팀장과 결정)</li>
+</ul>
+<p><b>Railway 배포 — 남은 일 (11/09 확인분)</b></p>
+<ul>
+<li>계정에 '25 days or $4.20 left' 표시 → 발표일 (11/30) 전에 서버가 유지되는지 팀장 확인 필요</li>
+<li>서비스에 'Apply 1 change' 대기 변경 1건 (내용 미확인)</li>
+<li>캡처 주의: 창이 작아 800px 폭 · Root Directory 화면에 팀원 GitHub 저장소 이름이 보임 → 슬라이드에 넣기 전에 가릴지 확인</li>
+<li>11/10 변경 (사진 로그인 필요 등) 이 배포 서버에 반영됐는지 미확인 · 재배포하면 경고 사진이 사라지므로 시연 전 재배포 금지</li>
+</ul>
+<p><b>참고 자료 슬라이드에 추가할 D 파트 자료 (후보)</b></p>
+<ul>
+<li>도구 · API: FastAPI · SQLAlchemy · MySQL · JWT · Railway (Railpack) · Flutter · Firebase Authentication (구글 로그인)</li>
+<li>법령: 개인정보 보호법 (동의 문구 · 보관 기간 근거) · 위치정보 관련 법령 → 이름만 적은 후보, 조문 · 해석은 확인하지 않음 (국가법령정보센터에서 확인)</li>
+</ul>
+<p><b>보강 (2026-11-19) — 비밀값 관리 · 배포 점검</b></p>
+<ul>
+<li>비밀값: 구글 계정 · 앱 비밀번호는 서버 <code>.env</code> 에만 (앱 · 관리자 웹 코드 · 저장소 · 로그에 없음 — 파일 402개 · 커밋 414개 검사 0건)</li>
+<li>주의: Railway 요금제는 Trial 이라 (11/23 대시보드 확인 · 11/19 에 Hobby 로 적은 것은 틀렸음) SMTP 포트(465 · 587)가 막혀 있을 가능성 (커뮤니티 보고 · 공식 문서로 확인 못 함 · 배포 서버에서 직접 못 해 봄) → 배포 서버 메일 방식 결정 필요 (끄기 / Gmail API / Pro)</li>
+<li>Railway 는 모든 접속이 같은 주소로 보임 → 관리자 가입 사번 잠금이 한 사람 때문에 모두 걸릴 수 있음 (팀장 지적 11/19) → Railway 에서만 <code>X-Real-IP</code> 로 구분 (<code>TRUST_X_REAL_IP</code>)</li>
+<li>새 코드를 배포 서버에 넣으려면 재배포가 필요하고 재배포하면 경고 사진 · 메모리 상태가 사라짐 → 시연 전 재배포 금지 (11/11 그대로) · 시연은 PC 서버</li>
+<li>상세 · 시험 결과: 「⑥ 이메일 인증 · 구글 SMTP」 · 작업 정리 <code>[D] 구글 SMTP 이메일 인증 및 관리자 가입 - 2026-11-19</code> 의 탭 <code>[배포] Railway 점검</code></li>
+</ul>
+<p><b>보강 (2026-11-23) — Railway 직접 점검 · main 병합 · 사진 AI 전송 정정</b></p>
+<ul>
+<li>배포 서버 실제 상태 (11/20 공개 주소 · 11/23 대시보드 · Railway CLI 로 확인): 서비스 둘 (앱 · MySQL) 모두 Online · 서버 로그 오류 없음 → 하지만 11/04 판 — API 경로 25개 · 관리자 웹 70KB · <code>/admin/signup</code> · <code>/users/email/*</code> 는 404 → 11/18 개편 · 11/19 메일 · 가입이 모두 미반영 · 배포 이력 6건 전부 11/04 (마지막 성공 11/04 20:34)</li>
+<li>자동 배포가 안 되는 이유: 서비스 설정 Source 에 <code>main</code> 이 연결돼 있는데 'Auto deploy unavailable — Could not load branches' 표시 → 저장소가 팀장 개인 계정 소유라 내 Railway 계정의 GitHub 연결이 브랜치를 못 읽는 것으로 보임 (원인이 GitHub 쪽이라 대시보드만으로는 확정 못 함) → main 에 새 커밋이 들어와도 배포가 안 걸림
+<ul>
+<li>점검 순서: Railway 계정의 GitHub 연결 확인 → Retry · Refresh → 팀장 GitHub 설정에서 Railway 앱의 저장소 접근 확인 → 안 되면 Disconnect 후 재연결 (Root Directory <code>/sleep_detector_api</code> · 브랜치 <code>main</code> 다시 입력)</li>
+<li>우회: 최신 main 을 받아 <code>railway up</code> 으로 로컬 업로드 배포 (재배포라 경고 사진 · 메모리 상태 사라짐 · Root Directory 처리는 시험 필요)</li>
+</ul>
+</li>
+<li>main 병합 상태: 팀장이 11/22 에 <code>828b700</code> 으로 d-admin 전부 (<code>18946e4</code> · <code>da3c315</code> · <code>f668d2c</code>) 와 c-app (<code>aacd76e</code>) 병합 → 지금 main 을 배포하면 최신판 (11/19 까지는 <code>da3c315</code> · <code>f668d2c</code> 가 빠져 있었음) · 빌드 설정 (<code>requirements.txt</code> · <code>railpack.json</code> · <code>Procfile</code>) 은 11/04 배포 커밋 이후 변경 없음</li>
+<li>요금제: Trial (일회성 크레딧 $5 · 결제수단 없음 · 크레딧이 떨어지면 배포 중단) → 위 11/09 의 '25 days or $4.20 left' 는 이 크레딧 · 11/23 확인 기준 사용 $3.20 (하루 약 $0.16, 대부분 메모리) → 남은 약 $1.80 ≈ 12월 초 (약 12/05) 소진 예상 → 발표일 (11/30) 까지는 유지되나 그 뒤는 팀장 결정 필요 (슬라이드 84번이 유지 기간 · 최신 커밋 반영 여부를 물음)</li>
+<li>변수 (이름만, 값은 직접 입력): 배포 서버에 없는 것 = <code>SMTP_USER</code> · <code>SMTP_PASSWORD</code> · <code>ADMIN_EMPLOYEE_NOS</code> (코드는 비어 있으면 가입 · 메일이 막힘) · <code>GEMINI_API_KEY</code> · <code>KAKAO_API_KEY</code> · <code>FIREBASE_PROJECT_ID</code> · <code>FIREBASE_API_KEY</code> · <code>FIREBASE_APP_ID</code> · 있는 것 = DB 값 · <code>SECRET_KEY</code> · <code>DEMO_MODE=false</code> · <code>FIREBASE_VERIFY=false</code> · <code>GEMINI_MODEL</code></li>
+<li>적용 안 된 변경 1건 ('Apply 1 change'): 변수 <code>RAILPACK_DEPLOY_APT_PACKAGES</code> (OpenCV · MediaPipe 용 시스템 라이브러리) 가 스테이징만 되고 배포 안 됨 · '적용' 하면 서비스가 재배포돼 사진 · 메모리 상태가 사라지므로 건드리지 않음 · 같은 10개 패키지가 11/04 <code>railpack.json</code> 에 이미 있어 중복으로 보임 (누가 넣었는지 모름)</li>
+<li>SMTP: 요금제가 Trial 이라 구글 SMTP (587 · 465) 가 막혀 있을 가능성 (공식 문서로 최종 확인은 안 함) → 선택지: 메일 끄고 배포 (시연용) · Gmail API (HTTPS) · Pro</li>
+<li>개인정보 Q&amp;A 정정 (11/16 재설계 뒤): 위 '얼굴 사진이 외부로 나가나?' 답변의 '졸음이 확정된 경고만' 은 '2단계 이상' 으로 고쳐 말하기 — 1단계 (첫 졸음) 는 AI 를 부르지 않고, 2단계부터 사진 + 눈 상태 숫자를 Gemini 로 보냄 (동의 문구 · <code>signup_screen.dart</code> 주석 기준) · 경고를 먼저 보낸 뒤 뒤에서 AI 보고서를 채움 (<code>detect.py</code> 의 <code>_fill_ai_report</code>, 11/16 팀장)</li>
+<li>남은 일: 팀장 GitHub 에서 Railway 앱 접근 확인 · 배포할지 말지 팀 결정 (11/19 팀장 결정: 시연은 PC 서버) · 배포한다면 Variables 입력 (SMTP 앱 비밀번호는 내가 직접) · 이 페이지의 Railway 캡처 4장 (11/09) 은 그대로 유효</li>
+</ul>
