@@ -58,7 +58,7 @@
 <li>파일: <code>sleep_detector_api/knowledge/voice_quiz/repeat_sentences.txt</code> (안전 다짐 문장 100개) · <code>sleep_detector_api/services/voice_quiz_service.py</code> (repeat_score 채점) · 커밋 d175caa</li>
 <li>그림 → Claude: 고치기 전 · 후 비슷한 짝 표</li>
 <li>2번 실패 → 단계 +1 · 관리자 알림 (<code>sleep_detector_api/config.py</code> VOICE_QUIZ_MAX_TRIES)</li>
-<li>인식률 시험 (KPI ⑤): 팀장님 <code>sleep_detector_api/tools/stt_score.py</code> · <code>sleep_detector_app/lib/tools/stt_test_main.dart</code> → <span style="color:#d9730d;">(팀장님 결과 숫자)</span></li>
+<li>인식률 시험 (KPI (5)): 팀장님 <code>sleep_detector_api/tools/stt_score.py</code> · <code>sleep_detector_app/lib/tools/stt_test_main.dart</code> → <span style="color:#d9730d;">(팀장님 결과 숫자)</span></li>
 <li>그림 → Claude: 퀴즈 흐름도 (읽기 → 듣기 → 채점 → 통과 / 실패)</li>
 </ul>
 <hr />
@@ -102,6 +102,6 @@
 <ul>
 <li>[원인] 2분 간격이 실제로 걸리는 건 시연 (휴식 5초) 때뿐 → 다시 2단계가 돼도 퀴즈가 안 나오던 문제</li>
 <li>[알아낸 점] 목적 = 깨우기 · 질문 폭탄은 단계 규칙이 막음 (2단계에서 또 졸면 바로 3단계 · 3단계는 [깨어 있어요])</li>
-<li>KPI ③ 보너스 &quot;2단계 들어갈 때마다 퀴즈&quot; 추가 · 12/12 통과</li>
+<li>KPI (3) 보너스 &quot;2단계 들어갈 때마다 퀴즈&quot; 추가 · 12/12 통과</li>
 <li>PPT: 틀 60쪽 · 테마본 58쪽 / 기존 「운전 중 음성 퀴즈 순서도」 &quot;1 · 2단계 경고&quot; → 2단계만으로 고칠 것</li>
 </ul>

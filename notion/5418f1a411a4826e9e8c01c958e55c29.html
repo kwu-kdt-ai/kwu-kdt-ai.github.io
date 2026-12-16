@@ -306,12 +306,12 @@ CREATE DATABASE sleep_detector CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 <p>→ 서버 재시작 → 관리자 계정 <code>UPDATE</code> 다시. 칸 변경은 <b>팀장이 GitHub에 올리고 단톡에 공지</b> → 5명이 같이 DB를 다시 만들기</p><hr />
 <h2><b>6. 서버(PyCharm) 세팅</b></h2>
 <h3><b>6-1. 순서</b></h3>
-<pre><code class="language-txt">① git clone 한 폴더의 sleep_detector_api 를 PyCharm 으로 Open
-② 가상환경:  python -m venv venv  →  venv\Scripts\activate   (앞에 (venv) 확인)
-③ pip install -r requirements.txt
-④ .env.example 을 복사해서 .env 만들고 본인 값 입력 (6-3)
-⑤ python main.py
-⑥ http://127.0.0.1:8000/docs  열리면 성공
+<pre><code class="language-txt">(1) git clone 한 폴더의 sleep_detector_api 를 PyCharm 으로 Open
+(2) 가상환경:  python -m venv venv  →  venv\Scripts\activate   (앞에 (venv) 확인)
+(3) pip install -r requirements.txt
+(4) .env.example 을 복사해서 .env 만들고 본인 값 입력 (6-3)
+(5) python main.py
+(6) http://127.0.0.1:8000/docs  열리면 성공
 </code></pre>
 <blockquote>
 <p>🔴 PyCharm 오른쪽 아래 <b>Python Interpreter가 </b><b><code>venv</code></b> 인지 확인<br />⇒ 시스템 Python이면 <code>ModuleNotFoundError</code></p>
@@ -392,16 +392,16 @@ uploads/
 <hr />
 <h2><b>7. 앱 (Android Studio) 세팅</b></h2>
 <h3><b>7-1. 순서</b></h3>
-<pre><code class="language-txt">① Android Studio 설정 확인 (처음 1번)
+<pre><code class="language-txt">(1) Android Studio 설정 확인 (처음 1번)
    - Settings → Languages &amp; Frameworks → Android SDK → 위치가 D:\src\Android\Sdk 인지
    - Settings → Plugins → &quot;Flutter&quot; 설치 (Dart 같이 설치됨) → 재시작
-② sleep_detector_app 폴더를 Open
-③ flutter pub get
-④ android/app/google-services.json 확인 (팀장이 따로 전달)
-⑤ 에뮬레이터 Pixel_7_API_34 실행 → Run
+(2) sleep_detector_app 폴더를 Open
+(3) flutter pub get
+(4) android/app/google-services.json 확인 (팀장이 따로 전달)
+(5) 에뮬레이터 Pixel_7_API_34 실행 → Run
 </code></pre>
 <blockquote>
-<p>⚠️ Android Studio 첫 실행 마법사가 <code>C:\Users(사용자)\AppData\Local\Android\Sdk</code>에 <b>SDK를 하나 더</b> 설치하는 경우가 있습니다 (약 4GB). ①에서 위치를 <code>D:\src\Android\Sdk</code>로 맞추고, C: 쪽은 확인 후 지워도 됩니다.</p>
+<p>⚠️ Android Studio 첫 실행 마법사가 <code>C:\Users(사용자)\AppData\Local\Android\Sdk</code>에 <b>SDK를 하나 더</b> 설치하는 경우가 있습니다 (약 4GB). (1)에서 위치를 <code>D:\src\Android\Sdk</code>로 맞추고, C: 쪽은 확인 후 지워도 됩니다.</p>
 </blockquote>
 <h3><b>7-2. </b><b><code>pubspec.yaml</code></b><b> 추가 패키지 (C, 1주차)</b></h3>
 <pre><code class="language-yaml">camera:          # 전면 카메라 1초마다 촬영
@@ -555,7 +555,7 @@ git push origin a-face         # 끝날 때: 올리고 GitHub 에서 Pull Reques
 <tr>
 <td>Android Studio에 Flutter 메뉴가 없음</td>
 <td>Flutter 플러그인 미설치</td>
-<td>7-1 ①</td>
+<td>7-1 (1)</td>
 </tr>
 <tr>
 <td>C: 드라이브 용량이 갑자기 4GB 줄어듦</td>

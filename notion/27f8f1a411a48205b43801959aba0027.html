@@ -1,4 +1,4 @@
-<div class="n-tabs"><div class="n-tabbar"><button class="on">촬영 자료 정리</button><button class="">KPI ① 측정 결과</button><button class="">CNN 채택 회의 반영</button><button class="">고개 숙임 규칙</button><button class="">팀원 전달 및 확인</button></div><div class="n-tab on"><h2>1. 폰 → PC 옮기기 (USB)</h2>
+<div class="n-tabs"><div class="n-tabbar"><button class="on">촬영 자료 정리</button><button class="">KPI (1) 측정 결과</button><button class="">CNN 채택 회의 반영</button><button class="">고개 숙임 규칙</button><button class="">팀원 전달 및 확인</button></div><div class="n-tab on"><h2>1. 폰 → PC 옮기기 (USB)</h2>
 <ul>
 <li>카톡 등 메신저는 사진을 압축하므로 쓰지 않고, 시연 폰(갤럭시 S10)을 USB 로 연결해 <b>adb 로 원본 그대로</b> 복사</li>
 <li>오늘 찍은 파일: <b>영상 10개 · 사진 280장 (962MB)</b>, 폰 원본과 파일 크기 전부 일치 확인</li>
@@ -432,7 +432,7 @@ is_definitely_open = cnn_open and ear_open
 </table>
 <ul>
 <li>B 계산 · KPI 노트북 숫자와 정확히 같음</li>
-<li><b>KPI ③ 시나리오 12/12 통과</b> (팀장도 main 에 시험으로 합쳐 12/12 · flutter analyze 문제 없음 확인)</li>
+<li><b>KPI (3) 시나리오 12/12 통과</b> (팀장도 main 에 시험으로 합쳐 12/12 · flutter analyze 문제 없음 확인)</li>
 <li>⚠️ 둘 다 뜸이어야 취소하므로 실제 주행에서 괜한 경고가 조금 늘 수 있음 → 4주차 시연 폰 시험에서 확인</li>
 </ul>
 <h2>3. KPI 노트북 수정</h2>
@@ -459,7 +459,7 @@ is_definitely_open = cnn_open and ear_open
 </ul>
 </div><div class="n-tab"><h2>1. 왜 필요한가</h2>
 <ul>
-<li>KPI ① 조건 사진: 고개를 숙이고 눈을 뜬 사진 10장을 <b>ML Kit 10/10 · 서버 EAR 9/10 · CNN 8/10</b> 이 ‘감음’ 으로 봄</li>
+<li>KPI (1) 조건 사진: 고개를 숙이고 눈을 뜬 사진 10장을 <b>ML Kit 10/10 · 서버 EAR 9/10 · CNN 8/10</b> 이 ‘감음’ 으로 봄</li>
 <li>눈 판정 방법이 아니라 <b>각도의 문제</b> → CNN 으로 해결 안 됨</li>
 <li>현실에서는 고개를 푹 숙이는 것 자체가 졸음 신호일 수 있음 → <b>숙임 → 졸음 의심</b> 규칙으로 넣기로 결정</li>
 <li>내비 · 계기판을 오래 내려다볼 때 경고가 나는 것은 <b>발표에서 한계로</b> 말함</li>
@@ -526,7 +526,7 @@ static const int headBaseMinFrames = 20;   // 평소 각도를 낼 최소 프레
 </code></pre>
 <h2>4. 확인</h2>
 <ul>
-<li><code>flutter analyze</code> 문제 없음 · 팀장이 main 에 시험으로 합쳐 KPI ③ 12/12</li>
+<li><code>flutter analyze</code> 문제 없음 · 팀장이 main 에 시험으로 합쳐 KPI (3) 12/12</li>
 <li>⚠️ <b>실제 카메라로는 아직 안 돌려 봄</b> (폰에는 측정 앱이 설치돼 있음)</li>
 </ul>
 <h2>5. 남은 일 · 한계</h2>
@@ -585,7 +585,7 @@ static const int headBaseMinFrames = 20;   // 평소 각도를 낼 최소 프레
 </ul>
 <h2>4. 팀장 확인 결과</h2>
 <ul>
-<li><code>eb5f4b87</code> main 시험 합치기: 충돌 없음 · flutter analyze 문제 없음 · KPI ③ 12/12</li>
+<li><code>eb5f4b87</code> main 시험 합치기: 충돌 없음 · flutter analyze 문제 없음 · KPI (3) 12/12</li>
 <li>팀장이 <code>config.py</code> 를 회의 기준대로 수정 (<code>USE_CNN</code> · 미세조정 모델 · 0.4 · EAR 0.23)</li>
 <li>요청 2가지 반영 → <code>83ec0d45</code> (주석 · 미세수면 사진, 3번 문서 4절)</li>
 <li>발표 기록용 표 전달 (5번 서버 확인 · 고개 숙임 CNN · 조명별 / 사람별 균형 정확도)</li>

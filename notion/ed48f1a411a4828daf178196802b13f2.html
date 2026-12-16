@@ -10,7 +10,7 @@
 </thead>
 <tbody>
 <tr>
-<td>① 11/02와 같은 방식</td>
+<td>(1) 11/02와 같은 방식</td>
 <td>20문제 × 5회 (따라 말하기 10 + 덧셈 10)</td>
 <td><b>90/100 (90%)</b> ✅</td>
 <td><b>81/100 (81%)</b> ⚠️</td>
@@ -28,13 +28,13 @@
 <td>36/50 (72%)</td>
 </tr>
 <tr>
-<td>② <b>덧셈 빼기 확정</b></td>
+<td>(2) <b>덧셈 빼기 확정</b></td>
 <td>운전 중 퀴즈 = 따라 말하기만 (<code>09a4b94</code>)</td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td>③ 최종 점검</td>
+<td>(3) 최종 점검</td>
 <td>따라 말하기 100문장 × 1회</td>
 <td><b>98/100 (98%)</b> ✅</td>
 <td><b>94/100 (94%)</b> ✅</td>
@@ -50,7 +50,7 @@
 <div class="n-tw"><table class="n-table"><tr><th>항목</th><th>내용</th></tr><tr><td>도구</td><td><code>sleep_detector_app/lib/tools/stt_test_main.dart</code> (실제 앱과 같은 <code>voice_service.dart</code>로 말하고 들음)</td></tr><tr><td>따라 말하기 채점</td><td>유사도 ≥ <b>0.7</b> (<code>REPEAT_MIN_SCORE</code>)</td></tr><tr><td>덧셈 채점</td><td>들은 글자 속 숫자 = 정답</td></tr><tr><td>듣는 시간</td><td><code>LISTEN_SEC = 10</code>초</td></tr><tr><td>주행 소음</td><td>11/02와 같은 소음 파일 · 같은 소리 크기 · 같은 거리</td></tr><tr><td>채점</td><td>PC에서 서버와 같은 코드로 <code>tools/stt_score.py</code></td></tr></table></div><p><b>오늘 시험 도구에서 바꾼 것</b></p>
 <ol>
 <li>모든 문제 앞에 <b>“깨어 있는지 확인할게요.”</b>를 넣었어요. 서버는 새 퀴즈마다 이 말을 붙이고, 두 번째 기회 문제에는 안 붙여요. 시험 문제는 모두 새 퀴즈예요.</li>
-<li>③ 시험부터는 <b>100문장을 한 번씩 모두</b> 섞어서 내고 덧셈은 내지 않아요 (<code>_withAdd = false</code>). 질문 문구는 서버와 같은 <b>“깨어 있는지 확인할게요. 크게 말하세요. (문장).”</b>이에요.</li>
+<li>(3) 시험부터는 <b>100문장을 한 번씩 모두</b> 섞어서 내고 덧셈은 내지 않아요 (<code>_withAdd = false</code>). 질문 문구는 서버와 같은 <b>“깨어 있는지 확인할게요. 크게 말하세요. (문장).”</b>이에요.</li>
 </ol>
 <p><b>기록 방법에 대한 메모</b></p>
 <ul>
@@ -59,7 +59,7 @@
 <li>처음 17문제에서 멈추고 다시 한 회차(quiet)는 계산에서 뺐어요.</li>
 </ul>
 <hr />
-<h2>2. ① 11/02와 같은 방식 — 20문제(따라말하기 10, 덧셈 10) × 5회</h2>
+<h2>2. (1) 11/02와 같은 방식 — 20문제(따라말하기 10, 덧셈 10) × 5회</h2>
 <h3>2-1. 회차별 결과</h3>
 <table>
 <thead>
@@ -259,9 +259,9 @@
 </tbody>
 </table>
 <hr />
-<h2>3. ② 덧셈 빼기 확정 (<code>09a4b94</code>, 11/19)</h2>
-<div class="n-tw"><table class="n-table"><tr><th>항목</th><th>내용</th></tr><tr><td>이유</td><td>시연해 보니 덧셈은 <b>숫자를 기억해 계산하느라 폰 화면을 자꾸 보게 됨</b> → 운전 중에는 안전하지 않음</td></tr><tr><td>시험 근거</td><td>① 시험에서 덧셈이 가장 약했음 (quiet 82% · noise 72%)</td></tr><tr><td>바뀐 것</td><td><code>config.VOICE_QUIZ_TYPES = (&quot;repeat&quot;,)</code> — 첫 문제 · 두 번째 문제 모두 따라 말하기</td></tr><tr><td>질문 문구</td><td>‘따라 말하세요’ → <b>‘크게 말하세요’</b> (소리 내어 크게 = 잠 깨우기 · 시끄러운 차 안)</td></tr><tr><td>퀴즈 화면</td><td>이름표 ‘따라 말하기’ → ‘크게 말하기’</td></tr><tr><td>남겨 둔 것</td><td>덧셈 출제(<code>_make_add</code>) · 채점(<code>parse_answer_number</code>) 코드 — 부르지만 않음 (화면 퀴즈 · 되돌리기용)</td></tr></table></div><hr />
-<h2>4. ③ 최종 점검 — 따라 말하기 100문장</h2>
+<h2>3. (2) 덧셈 빼기 확정 (<code>09a4b94</code>, 11/19)</h2>
+<div class="n-tw"><table class="n-table"><tr><th>항목</th><th>내용</th></tr><tr><td>이유</td><td>시연해 보니 덧셈은 <b>숫자를 기억해 계산하느라 폰 화면을 자꾸 보게 됨</b> → 운전 중에는 안전하지 않음</td></tr><tr><td>시험 근거</td><td>(1) 시험에서 덧셈이 가장 약했음 (quiet 82% · noise 72%)</td></tr><tr><td>바뀐 것</td><td><code>config.VOICE_QUIZ_TYPES = (&quot;repeat&quot;,)</code> — 첫 문제 · 두 번째 문제 모두 따라 말하기</td></tr><tr><td>질문 문구</td><td>‘따라 말하세요’ → <b>‘크게 말하세요’</b> (소리 내어 크게 = 잠 깨우기 · 시끄러운 차 안)</td></tr><tr><td>퀴즈 화면</td><td>이름표 ‘따라 말하기’ → ‘크게 말하기’</td></tr><tr><td>남겨 둔 것</td><td>덧셈 출제(<code>_make_add</code>) · 채점(<code>parse_answer_number</code>) 코드 — 부르지만 않음 (화면 퀴즈 · 되돌리기용)</td></tr></table></div><hr />
+<h2>4. (3) 최종 점검 — 따라 말하기 100문장</h2>
 <p>현재 실제 앱이 쓰는 <b>안전 다짐 문장 100개</b>(<code>knowledge/voice_quiz/repeat_sentences.txt</code>, 중복 없음)를 환경마다 한 번씩 모두 시험했어요.</p>
 <h3>4-1. 결과</h3>
 <table>

@@ -24,17 +24,17 @@
 </ul>
 <h4>데이터 예시 사진</h4>
 <p><b>MRL Eye Dataset</b> (외국인 · 적외선 · 눈만 잘린 흑백) → 학습 1단계</p>
-<div class="n-imgph">이미지 (노션 원본에 있음)</div>
+<div class="n-imgph">개인정보가 보여 사이트에는 넣지 않은 이미지입니다</div>
 <p><b>AI-Hub 173</b> (한국인 운전자 · 적외선 · 실제 차량) → 학습 2단계 (미세조정)</p>
-<div class="n-imgph">이미지 (노션 원본에 있음)</div>
+<div class="n-imgph">개인정보가 보여 사이트에는 넣지 않은 이미지입니다</div>
 <p><b>AI-Hub 548</b> (한국인 · 웹캠 컬러) → 학습 3단계 = 서버 모델 <code>eye_cnn_548.pt</code></p>
-<div class="n-imgph">이미지 (노션 원본에 있음)</div>
+<div class="n-imgph">개인정보가 보여 사이트에는 넣지 않은 이미지입니다</div>
 <p><b>CEW</b> (외국인 인터넷 얼굴 · 컬러 · 눈 폭 약 15px) → 학습 ❌ · 시험만</p>
-<div class="n-imgph">이미지 (노션 원본에 있음)</div>
+<div class="n-imgph">개인정보가 보여 사이트에는 넣지 않은 이미지입니다</div>
 <p><b>AI-Hub 71421</b> (한국인 · 컬러 · 화면 보는 영상) → 처음 보는 데이터 마지막 시험</p>
-<div class="n-imgph">이미지 (노션 원본에 있음)</div>
+<div class="n-imgph">개인정보가 보여 사이트에는 넣지 않은 이미지입니다</div>
 <p><b>팀 사진</b> (팀원 5명 · 갤럭시 S10 5G 컬러 · 눈 조각만) → 실제 앱 조건 확인용</p>
-<div class="n-imgph">이미지 (노션 원본에 있음)</div>
+<div class="n-imgph">개인정보가 보여 사이트에는 넣지 않은 이미지입니다</div>
 <h3>3. 공개 데이터 점수 ≠ 우리 앱 점수</h3>
 <ul>
 <li>[원인] MRL = 외국인 · 적외선 · 실험실 → 한국인 운전자와 눈 모양 · 카메라 다름 (강사님 지적)</li>
@@ -197,7 +197,7 @@
 <li>실험 기준 (결과 보기 전): 균형 정확도 (감은 눈 2 ~ 17%뿐) · 감은 눈 취소 늘면 ❌ · 오경보 +1%p 넘으면 ❌ · 시드 2개 · 시험지 1번만 · 규칙 먼저 커밋 (<code>notebooks/new_test_rules.md</code>)</li>
 <li>[알아낸 점] 정확도를 가른 것 = 모델 종류 ❌ · 데이터 ✅ (EfficientNet-B0 · MobileNetV3 · 앙상블도 비슷)</li>
 </ul>
-<div class="n-imgph">이미지 (노션 원본에 있음)</div><figcaption class="n-cap">베이스라인 → 실험 → 최종값 | CNN 눈 판정 (테마본)</figcaption>
+<figure class="n-img"><img loading="lazy" src="/notion/img/5168f1a411a483e6b5f001c1b4371585_7.png" alt=""></figure><figcaption class="n-cap">베이스라인 → 실험 → 최종값 | CNN 눈 판정 (테마본)</figcaption>
 <h3>13. 실험 진행 및 관리 — W&amp;B (11/18 추가 · 틀 46쪽 · 테마본 45쪽)</h3>
 <ol>
 <li>가설 · 합격선 먼저 커밋</li>
@@ -208,10 +208,10 @@
 <li>노션 「W&amp;B 실험 관리 기록」 · 팀 회의</li>
 </ol>
 <ul>
-<li>프로젝트: <code>eye-cnn</code> (CNN · B) · <code>eye-kpi1</code> (KPI ① · A)</li>
+<li>프로젝트: <code>eye-cnn</code> (CNN · B) · <code>eye-kpi1</code> (KPI (1) · A)</li>
 <li>run 이름 <code>b_{실험}_{설정}_s{시드}</code> (예: b_v13_half1_s0) · 그룹 vscale12 · exp13 · eval · 태그 = 서버 모델 · 베이스라인 · 후보 · 탈락</li>
 <li>기록: 설정 · val 손실 · 재현율 · 기준값별 표 · 차종별 표 / 사진 업로드 ❌ (AI-Hub 재배포 금지 → 숫자만)</li>
 <li>규모: eye-cnn 29개 (11/07 기준) · eye-kpi1 = A 채울 칸</li>
 <li>[알아낸 점] 시드만 바꿔도 MRL 시험 96 ~ 97% 같음 → 한국인 운전자 감음 재현율 66 ~ 92% ⇒ 공개 데이터 점수로 모델 고르기 ❌</li>
 </ul>
-<div class="n-imgph">이미지 (노션 원본에 있음)</div><figcaption class="n-cap">실험 진행 및 관리 — W&B (테마본)</figcaption>
+<figure class="n-img"><img loading="lazy" src="/notion/img/5168f1a411a483e6b5f001c1b4371585_8.png" alt=""></figure><figcaption class="n-cap">실험 진행 및 관리 — W&B (테마본)</figcaption>

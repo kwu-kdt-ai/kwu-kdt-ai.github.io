@@ -77,7 +77,7 @@
 </div></details></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><h3><b>결과</b></h3>
 <ul>
 <li><code>services/rag_service.py</code> 구현 ⇒ <code>search_regulations</code> · <code>search_by_text</code> · <code>build_index</code></li>
-<li>1번째 규정 = 항상 도로교통법 제45조 ① ⇒ 10.13 [제45조 누락] 문제 <b><span style="background:rgba(68,131,97,.14);">해결</span></b></li>
+<li>1번째 규정 = 항상 도로교통법 제45조 (1) ⇒ 10.13 [제45조 누락] 문제 <b><span style="background:rgba(68,131,97,.14);">해결</span></b></li>
 <li>차종 없으면 화물 · 여객 규정 1개씩 (팀장 확인)</li>
 <li>항목마다 <code>is_real</code> 추가, 색인 첫 생성 약 5초 · 검색 1회 약 0.5초</li>
 </ul>
@@ -90,11 +90,11 @@
 </div><div class="n-col"><h3>원인</h3>
 <ul>
 <li>제45조는 [과로, 질병 또는 약물] 표현 ⇒ [휴게시간] 질의와 표현이 멂</li>
-<li>화물 제21조 제23호 · 제22조 제6호 · 여객 제44조의6 ③2호 모두 [2시간 운전 후 15분 휴식]</li>
+<li>화물 제21조 제23호 · 제22조 제6호 · 여객 제44조의6 (3)2호 모두 [2시간 운전 후 15분 휴식]</li>
 <li>임베딩 유사도는 문서 권위(법령인지) 를 반영 X</li>
 </ul>
 </div></div><h3>구현</h3>
-<div class="n-tw"><table class="n-table"><tr><th><b>함수</b></th><th><b>부르는 곳</b></th><th><b>동작</b></th></tr><tr><td><code>search_regulations(summary=&quot;&quot;, vehicle=None, k=3)</code></td><td><code>/detect</code> ⑤ → Agent</td><td>1번째 = 제45조 ①, 나머지 = 법령 · 휴게 주제에서 검색</td></tr><tr><td><code>search_by_text(query, k=4)</code></td><td>채팅 · Agent 도구</td><td>단어 라우팅 → 법령 / 일반 / 둘 다</td></tr><tr><td><code>build_index(force=False)</code></td><td>첫 검색 때 자동</td><td>knowledge → Chroma, 문서 바뀌면 재구축</td></tr></table></div><ul>
+<div class="n-tw"><table class="n-table"><tr><th><b>함수</b></th><th><b>부르는 곳</b></th><th><b>동작</b></th></tr><tr><td><code>search_regulations(summary=&quot;&quot;, vehicle=None, k=3)</code></td><td><code>/detect</code> (5) → Agent</td><td>1번째 = 제45조 (1), 나머지 = 법령 · 휴게 주제에서 검색</td></tr><tr><td><code>search_by_text(query, k=4)</code></td><td>채팅 · Agent 도구</td><td>단어 라우팅 → 법령 / 일반 / 둘 다</td></tr><tr><td><code>build_index(force=False)</code></td><td>첫 검색 때 자동</td><td>knowledge → Chroma, 문서 바뀌면 재구축</td></tr></table></div><ul>
 <li>결과 형식 = 수업 21차시 그대로 <code>[{title, source, content, is_real}]</code>, 3층 구조 (스위치 → real / mock → 폴백) · <code>_normalize</code></li>
 <li>조각 메타데이터
 <ul>
@@ -115,7 +115,7 @@
 </ul>
 </li>
 <li>설정 = <code>_cfg()</code> ⇒ <code>config.py</code> → .env → 기본값 (당시 <code>config.py</code> 가 주석뿐)</li>
-<li>대표 규정 (mock) 3개 = 원문 ⇒ 제45조 ① · 화물 제22조 제6호 · 여객 제44조의6 ③2호</li>
+<li>대표 규정 (mock) 3개 = 원문 ⇒ 제45조 (1) · 화물 제22조 제6호 · 여객 제44조의6 (3)2호</li>
 </ul>
 <hr />
 <h3>(1) 핵심 경로 순서</h3>
@@ -140,26 +140,26 @@
 <tbody>
 <tr>
 <td>freight</td>
-<td>제45조 ①</td>
+<td>제45조 (1)</td>
 <td>화물 제22조 제6호</td>
 <td>화물 제21조 제23호</td>
 </tr>
 <tr>
 <td>bus_intercity</td>
-<td>제45조 ①</td>
-<td>여객 ③2호</td>
-<td>여객 ③1호</td>
+<td>제45조 (1)</td>
+<td>여객 (3)2호</td>
+<td>여객 (3)1호</td>
 </tr>
 <tr>
 <td>bus_city</td>
-<td>제45조 ①</td>
-<td>여객 ①항</td>
-<td>여객 ②항</td>
+<td>제45조 (1)</td>
+<td>여객 (1)항</td>
+<td>여객 (2)항</td>
 </tr>
 <tr>
 <td>None</td>
-<td>제45조 ①</td>
-<td>여객 ③2호</td>
+<td>제45조 (1)</td>
+<td>여객 (3)2호</td>
 <td>화물 제22조 제6호</td>
 </tr>
 </tbody>
@@ -186,7 +186,7 @@
 </tr>
 <tr>
 <td>[시내버스 휴식]</td>
-<td>여객 제44조의6 ①항 <span style="background:rgba(68,131,97,.14);">적절</span></td>
+<td>여객 제44조의6 (1)항 <span style="background:rgba(68,131,97,.14);">적절</span></td>
 </tr>
 </tbody>
 </table>
@@ -216,7 +216,7 @@
 </ul>
 </div><div class="n-col"><h3><span style="background:rgba(212,76,71,.13);">문제점</span></h3>
 <ul>
-<li><b>차종 오분류</b> ⇒ 제44조의6 ④ 본문에 [시내버스] 단어가 있어 bus_city 로 분류<br />⇒ [노선 여객자동차] 를 먼저 보게 순서 수정</li>
+<li><b>차종 오분류</b> ⇒ 제44조의6 (4) 본문에 [시내버스] 단어가 있어 bus_city 로 분류<br />⇒ [노선 여객자동차] 를 먼저 보게 순서 수정</li>
 <li><b>임베딩 오류</b> ⇒ <code>check_embedding_ctx_length=True</code> 면 OpenAI 토큰 번호 전송 → Gemini 불가<br />⇒ False 필수</li>
 </ul>
 </div></div><h3>고려사항</h3>
@@ -307,7 +307,7 @@
 </ul>
 <h3>고려사항</h3>
 <ul>
-<li>팀장 <code>detect.py</code> ④ 에서 <code>llm_service.interpret_situation(사진경로, eye)[&quot;summary&quot;]</code> 로 사용</li>
+<li>팀장 <code>detect.py</code> (4) 에서 <code>llm_service.interpret_situation(사진경로, eye)[&quot;summary&quot;]</code> 로 사용</li>
 <li>보고서 JSON <code>is_real: {llm, rag, agent, driver_voice}</code> (팀장 확정)</li>
 <li>커밋 <code>cdc4e19</code></li>
 </ul>

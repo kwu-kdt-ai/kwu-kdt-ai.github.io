@@ -63,15 +63,15 @@
 <li>주의: 창이 작아 800px 폭 · Root Directory 화면에 팀원 GitHub 저장소 이름이 보임 (가릴지 확인) · <code>libxcb.so.1</code> 오류 화면은 삭제된 배포라 없음</li>
 </ul>
 <p><b>캡처 이미지</b> (Railway · 2026-11-09 촬영)</p>
-<div class="n-imgph">이미지 (노션 원본에 있음)</div><figcaption class="n-cap">Railway_RootDirectory설정.jpg</figcaption>
-<div class="n-imgph">이미지 (노션 원본에 있음)</div><figcaption class="n-cap">Railway_빌드로그_railpack설정.jpg</figcaption>
-<div class="n-imgph">이미지 (노션 원본에 있음)</div><figcaption class="n-cap">Railway_빌드로그_라이브러리설치.jpg</figcaption>
-<div class="n-imgph">이미지 (노션 원본에 있음)</div><figcaption class="n-cap">Railway_배포성공.jpg</figcaption>
+<div class="n-imgph">개인정보가 보여 사이트에는 넣지 않은 이미지입니다</div><figcaption class="n-cap">Railway_RootDirectory설정.jpg</figcaption>
+<figure class="n-img"><img loading="lazy" src="/notion/img/b228f1a411a482b0aa3081f1a777fb2f_2.png" alt=""></figure><figcaption class="n-cap">Railway_빌드로그_railpack설정.jpg</figcaption>
+<figure class="n-img"><img loading="lazy" src="/notion/img/b228f1a411a482b0aa3081f1a777fb2f_3.png" alt=""></figure><figcaption class="n-cap">Railway_빌드로그_라이브러리설치.jpg</figcaption>
+<figure class="n-img"><img loading="lazy" src="/notion/img/b228f1a411a482b0aa3081f1a777fb2f_4.png" alt=""></figure><figcaption class="n-cap">Railway_배포성공.jpg</figcaption>
 <p><b>보강 (2026-11-11) — 사진 열람 제한 · 배포 서버 CNN 답변 · 구성도 · 남은 일</b></p>
 <p><b>개인정보 — 11/10 추가 · 빠진 것</b></p>
 <ul>
 <li>졸음 사진 열람 제한 (<code>4a9852b</code>): 사진 폴더 (<code>/uploads/events/</code>) 공개 → 로그인 필요 API <code>GET /events/{id}/photo</code> (관리자 또는 경고 주인만, 아니면 404 · <code>Cache-Control: private, no-store</code>) → 주소만 알면 누구나 볼 수 있던 문제 해결</li>
-<li>빠진 것: 졸음이 확정되면 그 사진 1장이 AI 상황 요약용으로 외부 AI (Google Gemini API) 에 전송됨 (<code>services/llm_service.py</code> 의 <code>_image_part</code> · <code>interpret_situation</code>) → 위 '30일 뒤 삭제' 는 우리 서버에 저장된 사진만 해당 · 슬라이드 · 예상 질문 · 동의 문구 (②) 에 이 설명이 없음</li>
+<li>빠진 것: 졸음이 확정되면 그 사진 1장이 AI 상황 요약용으로 외부 AI (Google Gemini API) 에 전송됨 (<code>services/llm_service.py</code> 의 <code>_image_part</code> · <code>interpret_situation</code>) → 위 '30일 뒤 삭제' 는 우리 서버에 저장된 사진만 해당 · 슬라이드 · 예상 질문 · 동의 문구 ((2)) 에 이 설명이 없음</li>
 <li>Gemini 쪽 보관 · 활용 정책은 확인하지 않음 (코드 주석상 무료 등급 사용) → 팀에서 확인</li>
 </ul>
 <p><b>예상 질문 보충</b></p>
@@ -109,7 +109,7 @@
 <ul>
 <li>한 문장: '배포 서버는 규칙 (EAR) 만 쓰고, CNN 판정은 시연 PC 에서 보여 드립니다.'</li>
 <li>이어서: 'CNN 이 없어도 폰 1차 판정 + 서버 EAR 재확인으로 동작하고, 서버가 확인하지 못하면 폰 판단대로 확정합니다.'</li>
-<li>정직하게: KPI ① 의 CNN 정확도 (97.3%) 를 배포 서버 EAR 만의 수치처럼 말하지 않기</li>
+<li>정직하게: KPI (1) 의 CNN 정확도 (97.3%) 를 배포 서버 EAR 만의 수치처럼 말하지 않기</li>
 </ul>
 </li>
 <li>확인 방법: 서버 주소의 <code>/health</code> → <code>eye.loaded</code> (CNN 읽힘 여부) · <code>judged</code> (판정 방법별 건수) · 배포 서버에서 직접 호출해 보지는 않음 (코드 근거만)</li>
@@ -169,7 +169,7 @@
 <li>주의: Railway 요금제는 Trial 이라 (11/23 대시보드 확인 · 11/19 에 Hobby 로 적은 것은 틀렸음) SMTP 포트(465 · 587)가 막혀 있을 가능성 (커뮤니티 보고 · 공식 문서로 확인 못 함 · 배포 서버에서 직접 못 해 봄) → 배포 서버 메일 방식 결정 필요 (끄기 / Gmail API / Pro)</li>
 <li>Railway 는 모든 접속이 같은 주소로 보임 → 관리자 가입 사번 잠금이 한 사람 때문에 모두 걸릴 수 있음 (팀장 지적 11/19) → Railway 에서만 <code>X-Real-IP</code> 로 구분 (<code>TRUST_X_REAL_IP</code>)</li>
 <li>새 코드를 배포 서버에 넣으려면 재배포가 필요하고 재배포하면 경고 사진 · 메모리 상태가 사라짐 → 시연 전 재배포 금지 (11/11 그대로) · 시연은 PC 서버</li>
-<li>상세 · 시험 결과: 「⑥ 이메일 인증 · 구글 SMTP」 · 작업 정리 <code>[D] 구글 SMTP 이메일 인증 및 관리자 가입 - 2026-11-19</code> 의 탭 <code>[배포] Railway 점검</code></li>
+<li>상세 · 시험 결과: 「(6) 이메일 인증 · 구글 SMTP」 · 작업 정리 <code>[D] 구글 SMTP 이메일 인증 및 관리자 가입 - 2026-11-19</code> 의 탭 <code>[배포] Railway 점검</code></li>
 </ul>
 <p><b>보강 (2026-11-23) — Railway 직접 점검 · main 병합 · 사진 AI 전송 정정</b></p>
 <ul>

@@ -1,6 +1,6 @@
 <p>***파생변수 총정리 V4→ 팀원의 연산 아이디어가 돋보임 FLUX 는 물론 기획하는 과정에서 부족함을 느껴 구현하지 못햇지만, RATIO는 분모로 사용한 하루평균 유동인구라는 아이디어가 아주 인상적이엇음,  그 후 피처로 추가하지 않고 노이즈로 구분하고 드랍한것까지. 수학을 이해하고 활용해 변수를 만들어보고자 하는 시도가 인상적이엇음 </p><p>분모에서 롤링 연산을 통해 하루평균 유동인구(대여소별 맞춤형 기준선)를 정의한 아이디어는 파생변수 v1기획자 장수연씨와 함께 탁월한 공학도로서의 엔지니어링 센스를 보여주엇다 </p><p>또한 ratio는 평균으로 나눔으로써 숫자 1을 기준삼을 수 잇게한다.  → 연산의 의의가 아주 돋보인다.</p>
 <p>전체적으로 파생변수 v4 기획자의 연산에 대한 높은 이해도로 데이터를 보는 자신의 시각을 잘 표현한 훌륭한 시도엿다 **</p>
-<div class="n-imgph">이미지 (노션 원본에 있음)</div>
+<figure class="n-img"><img loading="lazy" src="/notion/img/3a08f1a411a48063bd1be9206e718925_1.png" alt=""></figure>
 <p><br />***단순한 인프라 개수나 총 인구수에 갇히지 않기 위해 모델에게 맥락을 학습시키고자 하는 작성자의 의도가 돋보였다. ***<br /><br />시간적맥락의 파생변수1</p>
 <p><b>대중교통 시너지:</b> <code>subway_last_mile_synergy</code> (지하철 막차 시간대 23~01시 * 지하철 역 개수)</p>
 <p>야시간대 대중교통 단절로 인한 따릉이 수요량 증가 예상 ; 새싹 따릉이보단 일반따릉이의 수요에 영향력이 있을것으로 예상이됨<br />심야 시간대 라스트 마일 수요를 타겟팅한 <code>subway_last_mile_synergy</code> 등은 도메인 아이디어였으나, 이미 강력한 시계열 <code>lag</code> 변수들이 선점하고 있는 구조 속에서 상대적으로 낮은 중요도를 보였습니다.<br /><br />하지만</p>
@@ -52,8 +52,8 @@
 </ul>
 </li>
 </ul>
-<div class="n-imgph">이미지 (노션 원본에 있음)</div>
-<div class="n-imgph">이미지 (노션 원본에 있음)</div>
+<figure class="n-img"><img loading="lazy" src="/notion/img/3a08f1a411a48063bd1be9206e718925_2.png" alt=""></figure>
+<figure class="n-img"><img loading="lazy" src="/notion/img/3a08f1a411a48063bd1be9206e718925_3.png" alt=""></figure>
 <p />
 <h4></h4>
 <h4>2. &quot;평소와 다른 붐빔(Spike)을 감지하는 레이더&quot; (<code>pop_spike_ratio</code>)</h4>
@@ -83,8 +83,8 @@
 </ul>
 </li>
 </ul>
-<div class="n-imgph">이미지 (노션 원본에 있음)</div>
-<div class="n-imgph">이미지 (노션 원본에 있음)</div>
+<figure class="n-img"><img loading="lazy" src="/notion/img/3a08f1a411a48063bd1be9206e718925_4.png" alt=""></figure>
+<figure class="n-img"><img loading="lazy" src="/notion/img/3a08f1a411a48063bd1be9206e718925_5.png" alt=""></figure>
 <p>3.flux  의도가 실현될줄알앗는데 보다보니 미분해야하네? 순간변화율을 구해야해서, 극한이잇어야만해, 그래서 드랍햇어용 끝</p>
 <p />
 <h3>[마지막 한 마디] (발표 때 이렇게 하세요)</h3>

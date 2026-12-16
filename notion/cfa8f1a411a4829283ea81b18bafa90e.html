@@ -8,11 +8,11 @@
 <ul>
 <li>카메라 프레임 (전면 720×480 · 6 ~ 10 fps) → ML Kit (눈 뜸 확률 · 웃음 · 고개 각도) → 프레임 판정 → 의심 4가지 → 의심일 때만 <code>POST /detect</code></li>
 <li>얼굴 · 눈 확률 없음 → ‘모름’ (PERCLOS 에 안 넣음) · 3초 이어지면 “카메라를 확인하세요”</li>
-<li>[바뀐 점 11/10 ~ 11/11] ④ 반쯤 감은 눈 확인 추가 · 서버 취소 뒤 재전송 6초 / 10초 · 경고 뒤 10초 봐주기</li>
+<li>[바뀐 점 11/10 ~ 11/11] (4) 반쯤 감은 눈 확인 추가 · 서버 취소 뒤 재전송 6초 / 10초 · 경고 뒤 10초 봐주기</li>
 <li>파일: <code>sleep_detector_app/lib/services/eye_monitor.dart</code> (판정 전부) · <code>sleep_detector_app/lib/config.dart</code> (기준값)</li>
 <li>그림 (19쪽 순서도 교체용):</li>
 </ul>
-<div class="n-imgph">이미지 (노션 원본에 있음)</div><figcaption class="n-cap">앱 판정 순서도 (11/11)</figcaption>
+<figure class="n-img"><img loading="lazy" src="/notion/img/cfa8f1a411a4829283ea81b18bafa90e_1.png" alt=""></figure><figcaption class="n-cap">앱 판정 순서도 (11/11)</figcaption>
 <h3>2. 1차 판정 기준 — 온디바이스 실시간 → PPT 20쪽</h3>
 <table>
 <thead>
@@ -72,7 +72,7 @@
 <li>[11/11 기록] 계기판 보기 → 각도 약 28° → 3 ~ 6° · 3초 의심 → 서버 취소 → 정면 0.6초에 재전송 해제 → 경고 없음</li>
 <li>그림 (21쪽 ‘숙임 기준 그림’):</li>
 </ul>
-<div class="n-imgph">이미지 (노션 원본에 있음)</div><figcaption class="n-cap">고개 숙임 — 각도 · 3초 의심 · 취소 뒤 고개 들기 (11/11 시연 폰 기록)</figcaption>
+<figure class="n-img"><img loading="lazy" src="/notion/img/cfa8f1a411a4829283ea81b18bafa90e_2.png" alt=""></figure><figcaption class="n-cap">고개 숙임 — 각도 · 3초 의심 · 취소 뒤 고개 들기 (11/11 시연 폰 기록)</figcaption>
 <h3>5. 오탐 보정 — 얼굴 가림 · 서버 취소 뒤 재전송 → PPT 21쪽</h3>
 <ul>
 <li>[문제] 손으로 가리기 · 폰 돌리기 → 얼굴 못 찾음 → 서버 취소 / 그런데 고개를 떨군 진짜 졸음도 얼굴이 안 찍혀 취소됨</li>
@@ -121,7 +121,7 @@
 <li>파일: <code>eye_monitor.dart</code> (_maybeHalfCheck) · <code>sleep_detector_api/services/face_service.py</code> (check_half) · <code>sleep_detector_api/services/sleep_state.py</code> (add_half)</li>
 <li>그림:</li>
 </ul>
-<div class="n-imgph">이미지 (노션 원본에 있음)</div><figcaption class="n-cap">반쯤 감은 눈 확인 — 실눈 2 · 3회차 서버 EAR (11/11)</figcaption>
+<figure class="n-img"><img loading="lazy" src="/notion/img/cfa8f1a411a4829283ea81b18bafa90e_3.png" alt=""></figure><figcaption class="n-cap">반쯤 감은 눈 확인 — 실눈 2 · 3회차 서버 EAR (11/11)</figcaption>
 <h3>8. 경고 뒤 10초 봐주기 (11/10) → PPT 14쪽(팀장) · 20쪽</h3>
 <ul>
 <li>[문제] 경고 화면에서 돌아와 눈만 비벼도 곧바로 다음 의심 → 단계가 몇 초 만에 오름</li>

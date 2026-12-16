@@ -95,7 +95,7 @@
 <li>AI 실패 → &quot;AI 답변 아님 — 규정 원문&quot; 표시</li>
 <li>[문제 → 해결] &quot;버스는요?&quot; 같은 이어지는 질문 → 근거 못 찾음 → 직전 질문 붙여 검색 → 시외 · 시내버스 나눠 답함</li>
 <li>채팅 = 쉬는 시간 · 운행 전용 (운전 중 화면 조작은 도로교통법 제49조) ⇒ 운전 중엔 음성 퀴즈만</li>
-<li>KPI ④ 규정 검색 효과 시험: <code>sleep_detector_api/tools/kpi4_rag.py</code> (LLM만 vs LLM + RAG) · <code>sleep_detector_api/tools/kpi4_questions.csv</code> (팀원 질문) → 결과: <span style="color:#d9730d;">(본 시험 돌렸으면 숫자)</span></li>
+<li>KPI (4) 규정 검색 효과 시험: <code>sleep_detector_api/tools/kpi4_rag.py</code> (LLM만 vs LLM + RAG) · <code>sleep_detector_api/tools/kpi4_questions.csv</code> (팀원 질문) → 결과: <span style="color:#d9730d;">(본 시험 돌렸으면 숫자)</span></li>
 <li>캡처 → Claude: 채팅 화면 (질문 → 답 → 근거 카드)</li>
 </ul>
 <hr />
@@ -109,7 +109,7 @@
 <li>파일: <code>sleep_detector_api/services/chat_service.py</code> (_is_follow_up · _search_query)</li>
 </ul>
 <h4>캡처 (에뮬레이터 Pixel 7 · 로컬 서버 · gemini-3.5-flash-lite · 11/09)</h4>
-<div class="n-cols"><div class="n-col"><div class="n-imgph">이미지 (노션 원본에 있음)</div><figcaption class="n-cap">화물차 휴게 질문 — 2시간 · 15분 + 근거 규정 카드</figcaption></div><div class="n-col"><div class="n-imgph">이미지 (노션 원본에 있음)</div><figcaption class="n-cap">고치기 전 — 처벌 질문에 '확인되지 않습니다' · 휴게 조문만</figcaption></div><div class="n-col"><div class="n-imgph">이미지 (노션 원본에 있음)</div><figcaption class="n-cap">고친 뒤 — 제154조 · 교통사고처리 특례법 근거</figcaption></div></div><hr />
+<div class="n-cols"><div class="n-col"><figure class="n-img"><img loading="lazy" src="/notion/img/8208f1a411a483e3ba8b012605ad896d_1.png" alt=""></figure><figcaption class="n-cap">화물차 휴게 질문 — 2시간 · 15분 + 근거 규정 카드</figcaption></div><div class="n-col"><figure class="n-img"><img loading="lazy" src="/notion/img/8208f1a411a483e3ba8b012605ad896d_2.png" alt=""></figure><figcaption class="n-cap">고치기 전 — 처벌 질문에 '확인되지 않습니다' · 휴게 조문만</figcaption></div><div class="n-col"><figure class="n-img"><img loading="lazy" src="/notion/img/8208f1a411a483e3ba8b012605ad896d_3.png" alt=""></figure><figcaption class="n-cap">고친 뒤 — 제154조 · 교통사고처리 특례법 근거</figcaption></div></div><hr />
 <h3>16-3. 일상어 질문 · 자료에 없는 대상 (11/18 · b-llm 커밋 d646b7c · 1caf869 · 팀장 점검)</h3>
 <ul>
 <li>[문제] &quot;버스 기사 몇 시간 쉬어?&quot; 같은 일상어 → 법령 낱말이 없어 검색이 일반 자료로 · 거절</li>

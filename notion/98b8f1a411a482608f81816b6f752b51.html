@@ -30,8 +30,8 @@
 <div class="n-tw"><table class="n-table"><tr><th>모델 (특징)</th><th>최저 val 손실</th><th>MRL Eye Dataset test 정확도</th><th>AI-Hub(173) test 균형</th><th>감음 재현율</th><th>뜸 재현율</th><th>감음 정밀도</th></tr><tr><td><code>eye_cnn.pt</code> (MRL 만 · 시드 0)</td><td>0.0986</td><td>95.9%</td><td>82.5%</td><td>91.7%</td><td><span style="color:#d44c47;">73.2%</span></td><td><span style="color:#d44c47;">40.0%</span></td></tr><tr><td><code>eye_cnn.pt</code> 설정 (MRL 만 · 시드 1)</td><td>0.0909</td><td>96.9%</td><td>83.9%</td><td>80.3%</td><td>87.5%</td><td>55.5%</td></tr><tr><td><code>eye_cnn.pt</code> 설정 (MRL 만 · 시드 2)</td><td>0.0879</td><td><b>97.1%</b></td><td>84.2%</td><td><span style="color:#d44c47;">79.3%</span></td><td>89.1%</td><td>58.6%</td></tr><tr><td><b><code>eye_cnn_aihub.pt</code></b> (MRL → AI-Hub 173 미세 학습)</td><td>0.1475</td><td>96.2%</td><td><b><span style="background:rgba(68,131,97,.14);">93.8%</span></b></td><td>91.7%</td><td><b>95.9%</b></td><td><b>81.2%</b></td></tr><tr><td><code>eye_cnn_aihub_only.pt</code> (AI-Hub 173 만)</td><td>0.1440</td><td>92.9%</td><td>93.4%</td><td>91.1%</td><td>95.8%</td><td>80.8%</td></tr></table></div><ul>
 <li>감음 재현율 = 실제 감은 눈을 감음으로 맞힌 비율 (낮으면 졸음 놓침), 감음 정밀도 = 감음 판정 중 실제 감은 눈 비율 (낮으면 괜한 경고)</li>
 </ul>
-<div class="n-imgph">이미지 (노션 원본에 있음)</div><figcaption class="n-cap"><b>val_loss 곡선</b> (MRL만 s0 · s1 · s2 · 미세조정 · AI-Hub만)</figcaption>
-<div class="n-imgph">이미지 (노션 원본에 있음)</div><figcaption class="n-cap">run b_ft_tables 의 <b>「세 모델 비교 (MRL test · AI-Hub test)」 표</b></figcaption>
+<figure class="n-img"><img loading="lazy" src="/notion/img/98b8f1a411a482608f81816b6f752b51_1.png" alt=""></figure><figcaption class="n-cap"><b>val_loss 곡선</b> (MRL만 s0 · s1 · s2 · 미세조정 · AI-Hub만)</figcaption>
+<figure class="n-img"><img loading="lazy" src="/notion/img/98b8f1a411a482608f81816b6f752b51_2.png" alt=""></figure><figcaption class="n-cap">run b_ft_tables 의 <b>「세 모델 비교 (MRL test · AI-Hub test)」 표</b></figcaption>
 <h3>분석 · 결론</h3>
 <hr />
 <ul>

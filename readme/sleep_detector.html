@@ -207,18 +207,18 @@ xychart-beta
 }}%%
 flowchart LR
     subgraph APP[&quot;운전자 앱 (Flutter)&quot;]
-        A1[&quot;&lt;b&gt;① 졸음 감지&lt;/b&gt;&lt;br/&gt;&lt;small&gt;카메라 · ML Kit 1차 판정 · 개인 기준&lt;/small&gt;&quot;]
-        A2[&quot;&lt;b&gt;② 운행 관리&lt;/b&gt;&lt;br/&gt;&lt;small&gt;운행 시작 · 종료 · 연속 운전 시간&lt;/small&gt;&quot;]
-        A3[&quot;&lt;b&gt;③ 음성 응답&lt;/b&gt;&lt;br/&gt;&lt;small&gt;STT 퀴즈 정답 · 기사 음성 보고&lt;/small&gt;&quot;]
-        A4[&quot;&lt;b&gt;④ 단계별 경고&lt;/b&gt;&lt;br/&gt;&lt;small&gt;경고 단계별 화면 · TTS 안내&lt;/small&gt;&quot;]
-        A5[&quot;&lt;b&gt;⑤ 부가 기능&lt;/b&gt;&lt;br/&gt;&lt;small&gt;졸음쉼터 지도 · 규정 도우미 채팅&lt;/small&gt;&quot;]
+        A1[&quot;&lt;b&gt;(1) 졸음 감지&lt;/b&gt;&lt;br/&gt;&lt;small&gt;카메라 · ML Kit 1차 판정 · 개인 기준&lt;/small&gt;&quot;]
+        A2[&quot;&lt;b&gt;(2) 운행 관리&lt;/b&gt;&lt;br/&gt;&lt;small&gt;운행 시작 · 종료 · 연속 운전 시간&lt;/small&gt;&quot;]
+        A3[&quot;&lt;b&gt;(3) 음성 응답&lt;/b&gt;&lt;br/&gt;&lt;small&gt;STT 퀴즈 정답 · 기사 음성 보고&lt;/small&gt;&quot;]
+        A4[&quot;&lt;b&gt;(4) 단계별 경고&lt;/b&gt;&lt;br/&gt;&lt;small&gt;경고 단계별 화면 · TTS 안내&lt;/small&gt;&quot;]
+        A5[&quot;&lt;b&gt;(5) 부가 기능&lt;/b&gt;&lt;br/&gt;&lt;small&gt;졸음쉼터 지도 · 규정 도우미 채팅&lt;/small&gt;&quot;]
     end
     subgraph API[&quot;API 서버 (FastAPI · Railway)&quot;]
         R[&quot;&lt;b&gt;라우터&lt;/b&gt;&lt;br/&gt;&lt;small&gt;/detect · /drive · /quiz · /chat · /admin&lt;br/&gt;/events · /users · /rest-areas&lt;/small&gt;&quot;]
-        S1[&quot;&lt;b&gt;① 판정&lt;/b&gt;&lt;br/&gt;&lt;small&gt;face_service&lt;br/&gt;EAR + CNN · 눈 자르기&lt;/small&gt;&quot;]
-        S2[&quot;&lt;b&gt;② 단계 관리&lt;/b&gt;&lt;br/&gt;&lt;small&gt;sleep_state&lt;br/&gt;단계 · 운전 시간&lt;/small&gt;&quot;]
-        S3[&quot;&lt;b&gt;③ AI 판단&lt;/b&gt;&lt;br/&gt;&lt;small&gt;llm · rag · agent&lt;br/&gt;요약 · 규정 · 결정&lt;/small&gt;&quot;]
-        S4[&quot;&lt;b&gt;④ 부가 기능&lt;/b&gt;&lt;br/&gt;&lt;small&gt;voice_quiz · chat&lt;br/&gt;퀴즈 채점 · 규정 안내&lt;/small&gt;&quot;]
+        S1[&quot;&lt;b&gt;(1) 판정&lt;/b&gt;&lt;br/&gt;&lt;small&gt;face_service&lt;br/&gt;EAR + CNN · 눈 자르기&lt;/small&gt;&quot;]
+        S2[&quot;&lt;b&gt;(2) 단계 관리&lt;/b&gt;&lt;br/&gt;&lt;small&gt;sleep_state&lt;br/&gt;단계 · 운전 시간&lt;/small&gt;&quot;]
+        S3[&quot;&lt;b&gt;(3) AI 판단&lt;/b&gt;&lt;br/&gt;&lt;small&gt;llm · rag · agent&lt;br/&gt;요약 · 규정 · 결정&lt;/small&gt;&quot;]
+        S4[&quot;&lt;b&gt;(4) 부가 기능&lt;/b&gt;&lt;br/&gt;&lt;small&gt;voice_quiz · chat&lt;br/&gt;퀴즈 채점 · 규정 안내&lt;/small&gt;&quot;]
         R --&gt; S1 &amp; S2 &amp; S3 &amp; S4
     end
     A1 --&gt;|의심 사진| R
@@ -252,12 +252,12 @@ flowchart LR
   'flowchart': { 'wrappingWidth': 500 }
 }}%%
 flowchart LR
-    A[&quot;&lt;b&gt;① 앱 1차 판정&lt;/b&gt;&lt;br/&gt;&lt;small&gt;ML Kit 실시간&lt;br/&gt;감김 1.5초 · PERCLOS 15% · 숙임 3초&lt;/small&gt;&quot;]
-    B[&quot;&lt;b&gt;② 서버 2차 판정&lt;/b&gt;&lt;br/&gt;&lt;small&gt;EAR + CNN&lt;br/&gt;둘 다 확실히 뜸 ⇒ 취소&lt;/small&gt;&quot;]
-    C[&quot;&lt;b&gt;③ 규칙 단계 결정&lt;/b&gt;&lt;br/&gt;&lt;small&gt;10분 안 졸음 횟수&lt;br/&gt;⇒ 1 ~ 3단계 (0.1초 미만 응답)&lt;/small&gt;&quot;]
-    D[&quot;&lt;b&gt;④ 앱 경고&lt;/b&gt;&lt;br/&gt;&lt;small&gt;화면 · 음성&lt;br/&gt;2단계 퀴즈 · 3단계 잠금&lt;/small&gt;&quot;]
-    E[&quot;&lt;b&gt;⑤ AI 보고서&lt;/b&gt;&lt;br/&gt;&lt;small&gt;2단계부터 백그라운드&lt;br/&gt;LLM · RAG · Agent&lt;/small&gt;&quot;]
-    F[&quot;&lt;b&gt;⑥ 관리자 웹&lt;/b&gt;&lt;br/&gt;&lt;small&gt;긴급 알림 · 보고서&lt;br/&gt;[조치완료] ⇒ 0단계&lt;/small&gt;&quot;]
+    A[&quot;&lt;b&gt;(1) 앱 1차 판정&lt;/b&gt;&lt;br/&gt;&lt;small&gt;ML Kit 실시간&lt;br/&gt;감김 1.5초 · PERCLOS 15% · 숙임 3초&lt;/small&gt;&quot;]
+    B[&quot;&lt;b&gt;(2) 서버 2차 판정&lt;/b&gt;&lt;br/&gt;&lt;small&gt;EAR + CNN&lt;br/&gt;둘 다 확실히 뜸 ⇒ 취소&lt;/small&gt;&quot;]
+    C[&quot;&lt;b&gt;(3) 규칙 단계 결정&lt;/b&gt;&lt;br/&gt;&lt;small&gt;10분 안 졸음 횟수&lt;br/&gt;⇒ 1 ~ 3단계 (0.1초 미만 응답)&lt;/small&gt;&quot;]
+    D[&quot;&lt;b&gt;(4) 앱 경고&lt;/b&gt;&lt;br/&gt;&lt;small&gt;화면 · 음성&lt;br/&gt;2단계 퀴즈 · 3단계 잠금&lt;/small&gt;&quot;]
+    E[&quot;&lt;b&gt;(5) AI 보고서&lt;/b&gt;&lt;br/&gt;&lt;small&gt;2단계부터 백그라운드&lt;br/&gt;LLM · RAG · Agent&lt;/small&gt;&quot;]
+    F[&quot;&lt;b&gt;(6) 관리자 웹&lt;/b&gt;&lt;br/&gt;&lt;small&gt;긴급 알림 · 보고서&lt;br/&gt;[조치완료] ⇒ 0단계&lt;/small&gt;&quot;]
     A --&gt;|의심 사진 1장| B --&gt;|졸음 확정| C --&gt; D
     C --&gt; E --&gt; F
     classDef gray fill:#f5f7fb,stroke:#cbd5e1,stroke-width:1.5px,color:#1e293b
@@ -537,7 +537,7 @@ xychart-beta horizontal
   'flowchart': { 'wrappingWidth': 500 }
 }}%%
 flowchart LR
-    A[&quot;&lt;b&gt;① 채점 기준 정의&lt;/b&gt;&lt;br/&gt;&lt;small&gt;시나리오별 정답 단계&lt;/small&gt;&quot;] --&gt; B[&quot;&lt;b&gt;② 가상 기사 생성&lt;/b&gt;&lt;br/&gt;&lt;small&gt;독립 테스트 계정&lt;/small&gt;&quot;] --&gt; C[&quot;&lt;b&gt;③ 시나리오 전송&lt;/b&gt;&lt;br/&gt;&lt;small&gt;졸음 · 정차 · 퀴즈 요청&lt;/small&gt;&quot;] --&gt; D[&quot;&lt;b&gt;④ 응답 수신&lt;/b&gt;&lt;br/&gt;&lt;small&gt;단계 · 출발 거절 · 로그 건수&lt;/small&gt;&quot;] --&gt; E[&quot;&lt;b&gt;⑤ 자동 대조&lt;/b&gt;&lt;br/&gt;&lt;small&gt;정답과 100% 일치 시 통과&lt;/small&gt;&quot;]
+    A[&quot;&lt;b&gt;(1) 채점 기준 정의&lt;/b&gt;&lt;br/&gt;&lt;small&gt;시나리오별 정답 단계&lt;/small&gt;&quot;] --&gt; B[&quot;&lt;b&gt;(2) 가상 기사 생성&lt;/b&gt;&lt;br/&gt;&lt;small&gt;독립 테스트 계정&lt;/small&gt;&quot;] --&gt; C[&quot;&lt;b&gt;(3) 시나리오 전송&lt;/b&gt;&lt;br/&gt;&lt;small&gt;졸음 · 정차 · 퀴즈 요청&lt;/small&gt;&quot;] --&gt; D[&quot;&lt;b&gt;(4) 응답 수신&lt;/b&gt;&lt;br/&gt;&lt;small&gt;단계 · 출발 거절 · 로그 건수&lt;/small&gt;&quot;] --&gt; E[&quot;&lt;b&gt;(5) 자동 대조&lt;/b&gt;&lt;br/&gt;&lt;small&gt;정답과 100% 일치 시 통과&lt;/small&gt;&quot;]
     classDef gray fill:#f5f7fb,stroke:#cbd5e1,stroke-width:1.5px,color:#1e293b
     class A,B,C,D,E gray
 </pre>

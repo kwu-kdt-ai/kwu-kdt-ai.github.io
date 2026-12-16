@@ -24,14 +24,14 @@
 </li><li><p>트리 모델에서는 시계열의 연속성이 중요하고, 선형 모델에서는 데이터의 정적인 상태와 인구학적 특징이 중요한 것을 알아냄</p>
 </li><li><p><code>biz_cnt_300m</code>, <code>park_cnt_500m</code>, <code>snowfall</code>, <code>is_holiday</code>, <code>is_weekend</code>, <code>pm10_grade</code> 등의 변수는 중요도가 낮은 것을 알아냄</p>
 </li><li><p>삼각함수를 이용한 2차원 좌표 변환( <code>hour_sin</code>, <code>hour_cos</code>, <code>month_sin</code>, <code>month_cos</code>)</p>
-</li></ul><div class="n-imgph">이미지 (노션 원본에 있음)</div>
+</li></ul><figure class="n-img"><img loading="lazy" src="/notion/img/3a08f1a411a4807087edc5b6f27cd478_1.png" alt=""></figure>
 <ul><li><p><b>문제 인식 (EDA):</b> EDA 과정에서 시계열 수요 데이터를 분석하던 중, 시간(23시→0시)과 월(12월→1월)이 전환되는 시점에서 예측 오차가 급증하는 현상을 발견했습니다. 이는 시간의 흐름이라는 연속적 맥락이 모델에게 단절된 정보로 전달되고 있음을 시사했습니다.</p>
 </li><li><p><b>기술적 한계:</b> 모델은 시간을 단순히 정수형 숫자로만 학습하기 때문에,23시 다음은 0시'라는 시간의 주기적 특성을 인지하지 못합니다. 모델은 23과 0의 숫자 차이만큼을 거리감으로 인식하여, 실제로는 인접한 시간대임에도 불구하고 예측 패턴을 완전히 다르게 산출하는 오류를 범하고 있었습니다.</p>
 </li><li><p><b>해결 과정:</b> 이러한 문제를 극복하기 위해 시간과 월 데이터를 사인(sin)과 코사인(cos) 함수를 이용한 2차원 좌표값으로 변환했습니다. 이를 통해 23시와 0시가 기하학적으로 매우 인접한 위치에 있다는 점을 모델이 수학적으로 학습하게 했습니다.</p>
 </li><li><p><b>최종 결과:</b> 시간의 단절이 사라지면서 야간에서 새벽으로 이어지는 수요의 흐름이 연속적인 정보로 전달되었습니다. 결과적으로 모델이 시계열 데이터의 주기성을 훨씬 더 매끄럽고 정교하게 파악하게 되었고, 예측 모델의 기본 성능(기초 체력)을 비약적으로 높일 수 있었습니다.</p>
 </li></ul><p />
 <p>→ 데이터를 노이즈가 아닌 정보로 바꾸기 위해 영향도가 낮았던 원인을 파악해 파생변수로 만든 시도_-_</p>
-<div class="n-imgph">이미지 (노션 원본에 있음)</div>
+<figure class="n-img"><img loading="lazy" src="/notion/img/3a08f1a411a4807087edc5b6f27cd478_2.png" alt=""></figure>
 <ul>
 <li>해당변수: 외부 요인 변수의 값을 수치가 아닌 범위로 지정하여 변경해봄(<code>is_bad_weather</code>, <code>pm10_grade</code>, <code>flow_to_living_ratio</code>, <code>infra_density_score,,is_rush_hour)</code></li>
 <li><b>문제 인식 (EDA):</b> EDA 단계에서 강수량, 미세먼지 등 다양한 환경 변수와 자전거 수요 간의 상관관계를 분석했습니다. 그러나 기대와 달리 Raw Data 상태의 환경 변수들은 모델 학습에서 그 영향력이 미미하게 나타났고, 예측 성능을 끌어올리는 데 한계를 보였습니다.</li>
@@ -41,7 +41,7 @@
 </ul>
 <p />
 <ul><li><p><b>가설 설정:</b> 학습 초기, 우리는 현재 시점의 기상/환경 변수들만으로 충분히 다음 시간의 수요를 예측할 수 있을 것이라 가정했습니다.</p>
-</li></ul><div class="n-imgph">이미지 (노션 원본에 있음)</div>
+</li></ul><figure class="n-img"><img loading="lazy" src="/notion/img/3a08f1a411a4807087edc5b6f27cd478_3.png" alt=""></figure>
 <ul>
 <li>해당피처  ： <code>{target}_lag1h</code>, <code>{target}_lag24h</code>, <code>{target}_roll3h_mean</code></li>
 <li><b>문제 인식 (EDA): </b>그러나 탐색적 데이터 분석(EDA) 과정에서 외부 환경 변수보다 '과거의 대여 및 반납 건수'가 현재 수요에 미치는 영향력이 더 크다는 점을 발견했습니다. 환경 조건이 같아도 직전 수요 흐름에 따라 결과가 완전히 달라지는 패턴을 확인하였습니다.</li>

@@ -368,7 +368,7 @@
 <li>웹 링크 <code>link/to</code> 형식 = 도착지만 전달</li>
 </ul>
 </div></div><h3>구현</h3>
-<div class="n-tw"><table class="n-table"><tr><th><b>순서</b></th><th><b>내용</b></th></tr><tr><td>① 카카오맵 앱</td><td><code>kakaomap://route?sp=내 위치&amp;ep=쉼터&amp;by=CAR</code></td></tr><tr><td>② 폰 브라우저</td><td><code><a href="https://map.kakao.com/link/from/%EB%82%B4">https://map.kakao.com/link/from/내</a> 위치,위도,경도/to/쉼터,위도,경도</code></td></tr><tr><td>③ 앱 안 웹 화면</td><td>① · ② 모두 실패 시</td></tr><tr><td>패키지</td><td><code>url_launcher</code> 6.3.3 (외부 앱으로 열기)</td></tr><tr><td>안드로이드 설정</td><td><code>AndroidManifest.xml</code> queries 에 <code>kakaomap</code> · <code>https</code> (안드로이드 11 이상 앱 찾기)</td></tr></table></div><hr />
+<div class="n-tw"><table class="n-table"><tr><th><b>순서</b></th><th><b>내용</b></th></tr><tr><td>(1) 카카오맵 앱</td><td><code>kakaomap://route?sp=내 위치&amp;ep=쉼터&amp;by=CAR</code></td></tr><tr><td>(2) 폰 브라우저</td><td><code><a href="https://map.kakao.com/link/from/%EB%82%B4">https://map.kakao.com/link/from/내</a> 위치,위도,경도/to/쉼터,위도,경도</code></td></tr><tr><td>(3) 앱 안 웹 화면</td><td>(1) · (2) 모두 실패 시</td></tr><tr><td>패키지</td><td><code>url_launcher</code> 6.3.3 (외부 앱으로 열기)</td></tr><tr><td>안드로이드 설정</td><td><code>AndroidManifest.xml</code> queries 에 <code>kakaomap</code> · <code>https</code> (안드로이드 11 이상 앱 찾기)</td></tr></table></div><hr />
 <h3>(1) 카카오맵 앱 길안내</h3>
 <ul>
 <li>시연 폰 + 카카오맵 앱 설치</li>
@@ -424,14 +424,14 @@
 </div></div><div class="n-cols"><div class="n-col"><h3>문제</h3>
 <ul>
 <li>지도 자리 흰 화면</li>
-<li>카카오 응답 ①: <code>domain mismatched! caller=<a href="http://localhost">http://localhost</a></code></li>
-<li>카카오 응답 ②: <code>App(졸음 가드) disabled OPEN_MAP_AND_LOCAL service</code></li>
+<li>카카오 응답 (1): <code>domain mismatched! caller=<a href="http://localhost">http://localhost</a></code></li>
+<li>카카오 응답 (2): <code>App(졸음 가드) disabled OPEN_MAP_AND_LOCAL service</code></li>
 <li>카카오맵 사용 설정 켜려면 유료 안내</li>
 </ul>
 </div><div class="n-col"><h3>원인</h3>
 <ul>
-<li>① Web 사이트 도메인 미등록, WebView 주소 = <code><a href="http://localhost">http://localhost</a></code></li>
-<li>② 앱에서 카카오맵(지도 · 로컬) 서비스 꺼짐</li>
+<li>(1) Web 사이트 도메인 미등록, WebView 주소 = <code><a href="http://localhost">http://localhost</a></code></li>
+<li>(2) 앱에서 카카오맵(지도 · 로컬) 서비스 꺼짐</li>
 <li>무료 쿼터 = 개발자 계정당 카카오맵을 처음 켠 앱 1개 ⇒ 새 앱 [졸음 가드] 는 유료 대상</li>
 </ul>
 </div></div><h3>구현</h3>

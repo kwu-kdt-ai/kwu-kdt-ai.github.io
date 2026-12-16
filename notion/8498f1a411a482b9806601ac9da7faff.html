@@ -7,7 +7,7 @@
 </ul>
 </div></div><h3>실험 개요</h3>
 <hr />
-<div class="n-tw"><table class="n-table"><tr><th>항목</th><th>내용</th></tr><tr><td>목적</td><td>폰 컬러 카메라 감은 눈 약점 해결 + 실제 운전 상황 대응 · 구조 비교</td></tr><tr><td>가설</td><td>① AI-Hub(548) 컬러 추가 학습 ⇒ 컬러 감은 눈 ↑ ② 상황 증강 · 다른 구조 · 앙상블 ⇒ 추가 이득</td></tr><tr><td>배경</td><td>11/02 평가 ⇒ <code>eye_cnn_aihub.pt</code> 의 AI-Hub(548) 컬러 감은 눈 59.5 ~ 66.3%, 팀장 기준 90% 미만</td></tr><tr><td>상태</td><td>완료</td></tr><tr><td>그룹</td><td><code>train</code></td></tr></table></div><h3>설정(Config)</h3>
+<div class="n-tw"><table class="n-table"><tr><th>항목</th><th>내용</th></tr><tr><td>목적</td><td>폰 컬러 카메라 감은 눈 약점 해결 + 실제 운전 상황 대응 · 구조 비교</td></tr><tr><td>가설</td><td>(1) AI-Hub(548) 컬러 추가 학습 ⇒ 컬러 감은 눈 ↑ (2) 상황 증강 · 다른 구조 · 앙상블 ⇒ 추가 이득</td></tr><tr><td>배경</td><td>11/02 평가 ⇒ <code>eye_cnn_aihub.pt</code> 의 AI-Hub(548) 컬러 감은 눈 59.5 ~ 66.3%, 팀장 기준 90% 미만</td></tr><tr><td>상태</td><td>완료</td></tr><tr><td>그룹</td><td><code>train</code></td></tr></table></div><h3>설정(Config)</h3>
 <hr />
 <h4><b>(1) 데이터</b></h4>
 <div class="n-tw"><table class="n-table"><tr><th>데이터</th><th>특징</th><th>쓰는 곳</th></tr><tr><td>AI-Hub(548) 「안구 움직임 영상 데이터」 <code>TS_G1_1</code> 324명</td><td>한국인 · 웹캠 컬러 · Validation 151명 제외</td><td>사람 단위 train 275명 / val 49명 (85 : 15)</td></tr><tr><td>AI-Hub(173) 「졸음운전 예방을 위한 운전자 상태 정보 영상」</td><td>한국인 실제 운전자 · 적외선</td><td><code>eye_cnn8_resnet18_ir</code> 학습에 30% 섞음 · 적외선 시험</td></tr><tr><td>MRL Eye Dataset</td><td>외국인 37명 · 적외선 · 눈만 흑백</td><td>적외선 시험</td></tr></table></div><h4><b>(2) 모델 · Run</b></h4>
@@ -26,13 +26,13 @@
 <li><code>eye_cnn_548.pt</code> 적외선 시험 ⇒ AI-Hub 173 test 균형 94 → <span style="color:#d44c47;">83.0%</span> (뜸 67.9%), MRL Eye Dataset test 96 → <span style="color:#d44c47;">81.1%</span></li>
 <li><code>eye_cnn_548.pt</code> 반쯤 감은 눈 → 감음 46.4% (학습에서 뺐는데도 증가)</li>
 </ul>
-<div class="n-imgph">이미지 (노션 원본에 있음)</div><figcaption class="n-cap"><b>val_loss 곡선</b> | 11/03 run 6개, 위 0.67 선 = 라벨 섞기 시험, 아래 0.05 근처 = <code>eye_cnn_548</code> · <code>eye_cnn8_*</code> 5개</figcaption>
-<div class="n-imgph">이미지 (노션 원본에 있음)</div><figcaption class="n-cap"><b>val_balanced_acc 곡선</b> | <code>eye_cnn8_effb0</code> · <code>eye_cnn8_mnv3</code> · <code>eye_cnn8_resnet18</code> · <code>eye_cnn8_resnet18_ir</code></figcaption>
+<figure class="n-img"><img loading="lazy" src="/notion/img/8498f1a411a482b9806601ac9da7faff_1.png" alt=""></figure><figcaption class="n-cap"><b>val_loss 곡선</b> | 11/03 run 6개, 위 0.67 선 = 라벨 섞기 시험, 아래 0.05 근처 = <code>eye_cnn_548</code> · <code>eye_cnn8_*</code> 5개</figcaption>
+<figure class="n-img"><img loading="lazy" src="/notion/img/8498f1a411a482b9806601ac9da7faff_2.png" alt=""></figure><figcaption class="n-cap"><b>val_balanced_acc 곡선</b> | <code>eye_cnn8_effb0</code> · <code>eye_cnn8_mnv3</code> · <code>eye_cnn8_resnet18</code> · <code>eye_cnn8_resnet18_ir</code></figcaption>
 <h3>분석 · 결론</h3>
 <hr />
 <ul>
-<li>가설 ① ⇒ <b><span style="background:rgba(68,131,97,.14);">맞음</span></b>, AI-Hub 548 Validation 151명 (한국인 · 웹캠 컬러 · 학습 제외, PC 서버 판정) 균형 83.1% → 99.4%, 감은 눈 취소 9.2% → 0%</li>
-<li>가설 ② ⇒ <b><span style="background:rgba(212,76,71,.13);">이득 작음</span></b>, 한국인 데이터에서 다섯 후보 오차 수준</li>
+<li>가설 (1) ⇒ <b><span style="background:rgba(68,131,97,.14);">맞음</span></b>, AI-Hub 548 Validation 151명 (한국인 · 웹캠 컬러 · 학습 제외, PC 서버 판정) 균형 83.1% → 99.4%, 감은 눈 취소 9.2% → 0%</li>
+<li>가설 (2) ⇒ <b><span style="background:rgba(212,76,71,.13);">이득 작음</span></b>, 한국인 데이터에서 다섯 후보 오차 수준</li>
 <li><code>eye_cnn8_effb0</code> · 앙상블 ⇒ AI-Hub 548 최고지만 AI-Hub 173 적외선 76.6 ~ 78.8%, 서버가 ResNet18 만 읽음 ⇒ 제외</li>
 <li><code>eye_cnn8_resnet18_ir</code> ⇒ AI-Hub 173 적외선 93.7% 회복 ⇒ 도전 모델로 마지막 시험
 <ul>

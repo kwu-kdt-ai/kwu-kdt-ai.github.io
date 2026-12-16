@@ -53,43 +53,43 @@
 <li>실시간 시연을 <b>1~2번</b> 해 보고 안 되면 바로 바꾸기 (오래 붙잡지 않기)</li>
 </ul>
 <h2>3. 시연 10분 전 준비</h2>
-<h3>① 셀카 준비</h3>
+<h3>(1) 셀카 준비</h3>
 <ul>
 <li>시연 폰으로 <b>셀카 3장</b> 찍어 갤러리에 저장 — <b>눈 감은 것 2장 + 눈 뜬 것 1장</b> (정면, 얼굴 크게, 밝은 곳)</li>
 <li>얼굴 사진은 GitHub에 올리지 않음 (팀 규칙) → 당일 직접 찍기</li>
 </ul>
-<h3>② 서버 켜기 (팀장님 PC)</h3>
+<h3>(2) 서버 켜기 (팀장님 PC)</h3>
 <ul>
 <li>PyCharm에서 <code>sleep_detector_api</code> 폴더 열기 → <b><code>main.py</code></b> → 우측 상단 ▶(Run)</li>
 <li>실행 내역에 <code>Application startup complete.</code> 나오면 OK (빨간색 INFO는 정상)</li>
 <li><b>⚠ 시연 끝날 때까지 PyCharm 끄지 않기</b></li>
 </ul>
-<h3>③ 안드로이드 폰 ↔ PC 연결</h3>
+<h3>(3) 안드로이드 폰 ↔ PC 연결</h3>
 <ul>
 <li>USB 선 연결 → 폰에 <b>[USB 디버깅 허용]</b> 이 뜨면 <b>[허용]</b> ([이 컴퓨터에서 항상 허용] 체크)</li>
 </ul>
-<h3>④ Android Studio 실행</h3>
+<h3>(4) Android Studio 실행</h3>
 <ul>
 <li><b><code>sleep_detector_app</code></b> 폴더 열기</li>
 <li>우측 <b>[Device Manager]</b> 에 <b>[samsung SM-G977N]</b> 활성화 확인</li>
 </ul>
-<h3>⑤ 폰 ↔ PC 서버 연결 (Android Studio 아래 Terminal)</h3>
+<h3>(5) 폰 ↔ PC 서버 연결 (Android Studio 아래 Terminal)</h3>
 <pre><code class="language-powershell">D:\src\Android\Sdk\platform-tools\adb.exe -s R3CM90GBSHF reverse tcp:8000 tcp:8000
 </code></pre>
 <ul>
 <li><code>8000</code> 이 나오면 OK. <b>USB를 뺐다 꽂으면 다시 하기</b></li>
 </ul>
-<h3>⑥ 실행 설정 (⚠ 처음 한 번만)</h3>
+<h3>(6) 실행 설정 (⚠ 처음 한 번만)</h3>
 <ul>
 <li>위쪽 <code>main.dart</code> ⇒ <b>[Edit Configurations...]</b> ⇒ <b>Additional run args</b>: <code>--dart-define=API_BASE_URL=<a href="http://127.0.0.1:8000">http://127.0.0.1:8000</a></code> ⇒ OK</li>
 </ul>
-<h3>⑦ 앱 실행</h3>
+<h3>(7) 앱 실행</h3>
 <ul>
 <li><b>기기:</b> <b>SM G977N</b> / <b>실행:</b> <b><code>main.dart</code></b> ⇒ 우측 상단 ▶(Run)</li>
 <li>잠시 기다리면 폰에 앱이 켜짐</li>
 </ul>
 <div class="n-callout" style="background:rgba(203,145,47,.15);"><div class="n-ci">⚠️</div><div class="n-cb"><p>폰에 <b>[졸음 가드]가 두 개</b> 있을 수 있음. <b>로그인 · 홈이 나오는 것이 진짜 앱</b>, 눈 숫자만 나오는 것은 A님 시험 앱 (<code>.eyetest</code>, 지우지 않기)</p>
-</div></div><h3>⑧ 로그인 · 관리자 웹</h3>
+</div></div><h3>(8) 로그인 · 관리자 웹</h3>
 <ul>
 <li>앱: <b>시연 계정</b>으로 로그인 → 홈 화면까지 띄워 두기</li>
 <li>크롬 관리자 웹: <b>관리자 계정</b>으로 로그인해 두기</li>
@@ -182,7 +182,7 @@
 </tr>
 <tr>
 <td>폰이 서버에 연결이 안 됨</td>
-<td>USB를 뺐다 꽂았으면 ⑤ <code>adb reverse</code> 다시</td>
+<td>USB를 뺐다 꽂았으면 (5) <code>adb reverse</code> 다시</td>
 </tr>
 <tr>
 <td>한계 질문 (“연속으로 감은 시간은요?”)</td>
@@ -248,7 +248,7 @@
 <ul>
 <li>[ ] 당일 <b>앱 시연 계정</b> (이메일 · 비밀번호)</li>
 <li>[ ] 당일 <b>관리자 웹 계정</b></li>
-<li>[ ] 사진 1장 테스트 화면의 <b>ML Kit 눈 뜸 확률 숫자</b>를 남길지 (기획안 KPI ①에 “ML Kit 값은 사진 1장 테스트 화면에서 측정”이라 남기는 안) → 빼면 4번 표 2 · 6번 결과 칸에서 숫자 설명 삭제</li>
+<li>[ ] 사진 1장 테스트 화면의 <b>ML Kit 눈 뜸 확률 숫자</b>를 남길지 (기획안 KPI (1)에 “ML Kit 값은 사진 1장 테스트 화면에서 측정”이라 남기는 안) → 빼면 4번 표 2 · 6번 결과 칸에서 숫자 설명 삭제</li>
 <li>[ ] 시연 전에 c-app 최신이 main에 합쳐졌는지</li>
 <li>[ ] 미리 녹화한 시연 영상 (마지막 보험, C) — 아직 없음</li>
 </ul>

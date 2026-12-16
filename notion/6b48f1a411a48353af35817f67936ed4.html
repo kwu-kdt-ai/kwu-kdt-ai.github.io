@@ -31,13 +31,13 @@
 <li>운행 기록 (요약 + 날짜 구분) → <code>앱_운행기록.png</code></li>
 </ul>
 <p><b>캡처 이미지</b> (임시 mock 서버 · 에뮬레이터)</p>
-<div class="n-imgph">이미지 (노션 원본에 있음)</div><figcaption class="n-cap">앱_홈.png</figcaption>
-<div class="n-imgph">이미지 (노션 원본에 있음)</div><figcaption class="n-cap">앱_휴식.png (휴식 화면만 서버 없이 미리보기로 촬영)</figcaption>
-<div class="n-imgph">이미지 (노션 원본에 있음)</div><figcaption class="n-cap">앱_운행기록.png</figcaption>
+<figure class="n-img"><img loading="lazy" src="/notion/img/6b48f1a411a48353af35817f67936ed4_1.png" alt=""></figure><figcaption class="n-cap">앱_홈.png</figcaption>
+<figure class="n-img"><img loading="lazy" src="/notion/img/6b48f1a411a48353af35817f67936ed4_2.png" alt=""></figure><figcaption class="n-cap">앱_휴식.png (휴식 화면만 서버 없이 미리보기로 촬영)</figcaption>
+<figure class="n-img"><img loading="lazy" src="/notion/img/6b48f1a411a48353af35817f67936ed4_3.png" alt=""></figure><figcaption class="n-cap">앱_운행기록.png</figcaption>
 <p><b>보강 (2026-11-11)</b></p>
 <p><b>화면별 보충</b></p>
 <ul>
-<li>홈: 슬라이드의 [이어서 운행] 은 ④ 에 있음 → 앱을 껐다 켜도 3단계 경고 화면 · 휴식 남은 시간이 이어짐 (<code>GET /drive/state</code>)</li>
+<li>홈: 슬라이드의 [이어서 운행] 은 (4) 에 있음 → 앱을 껐다 켜도 3단계 경고 화면 · 휴식 남은 시간이 이어짐 (<code>GET /drive/state</code>)</li>
 </ul>
 <p><b>시연 모드 숫자 (시연 때 어느 쪽으로 할지 결정 필요 · 11/23: 아래 값 일부가 바뀜 → '보강 (2026-11-23)' 의 정정 참고)</b></p>
 <ul>
@@ -52,7 +52,7 @@
 </ul>
 <p><b>보강 (2026-11-23) — 화면 개편 · 시연 모드 숫자 정정</b></p>
 <ul>
-<li>이 페이지의 앱 캡처 · 화면 설명은 11/09 ~ 11/11 화면 기준 → 이후 앱 화면이 크게 바뀜 (C · 팀장): 11/17 Readdy 디자인 개편 · MY 탭 · 알림 (<code>d34fc10</code> · <code>fb62441</code>) · 11/18 애플 스타일 · 쉼터 탭 · 규정 도우미 · 내 정보 (<code>9835230</code>) · 11/19 운행 단위 홈 리포트 · 운행 타임라인 · 운행 기록 개편 · 2단계 경고 화면 대신 운행 화면 (<code>c0ab472</code>, 11/22 main 병합 <code>aacd76e</code>) → 슬라이드 ③ 의 앱 캡처 (<code>앱_홈.png</code> · <code>앱_휴식.png</code> · <code>앱_운행기록.png</code>) 는 옛 화면이라 교체 필요</li>
+<li>이 페이지의 앱 캡처 · 화면 설명은 11/09 ~ 11/11 화면 기준 → 이후 앱 화면이 크게 바뀜 (C · 팀장): 11/17 Readdy 디자인 개편 · MY 탭 · 알림 (<code>d34fc10</code> · <code>fb62441</code>) · 11/18 애플 스타일 · 쉼터 탭 · 규정 도우미 · 내 정보 (<code>9835230</code>) · 11/19 운행 단위 홈 리포트 · 운행 타임라인 · 운행 기록 개편 · 2단계 경고 화면 대신 운행 화면 (<code>c0ab472</code>, 11/22 main 병합 <code>aacd76e</code>) → 슬라이드 (3) 의 앱 캡처 (<code>앱_홈.png</code> · <code>앱_휴식.png</code> · <code>앱_운행기록.png</code>) 는 옛 화면이라 교체 필요</li>
 <li>서버 쪽 값은 그대로 (11/23 main <code>config.py</code> 확인): 개인 기준 측정 사진 5장 · 얼굴 3장 이상 · 기준 = 뜬 눈 EAR 중간값 × 0.7 (0.15 ~ 0.25) · 휴식 인정 15분 (<code>REST_MIN</code>)</li>
 <li>정정 — 시연 모드 숫자 (위 11/11 항목): <code>DEMO_MODE=true</code> 일 때 졸음 횟수 창 10분 → 3분 (11/10 에 1분 → 3분) · 휴식 인정 15분 → 1분 · 연속 운전 휴게 알림 2시간 → 2분 · 휴게 알림 뒤 유예 15분 → 1분</li>
 <li>추가 — <code>[정차했어요]</code> 뒤 기다리는 시간 <code>REST_WAIT_SEC</code>: 시연 모드에서 10초 (11/12 팀장 · 환경 변수로 따로 조절 가능 · 안내 문구와 연속 운전 계산은 <code>REST_MIN</code> 그대로) → 슬라이드 시연 순서의 '휴식 (시연 1분)' 은 실제로는 10초 대기</li>

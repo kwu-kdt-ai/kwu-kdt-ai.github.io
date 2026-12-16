@@ -35,7 +35,7 @@
 </tr>
 <tr>
 <td><code>tools/kpi4_rag.py</code></td>
-<td>KPI④ 시험 도구 (LLM만 vs LLM + RAG)</td>
+<td>KPI(4) 시험 도구 (LLM만 vs LLM + RAG)</td>
 <td>41</td>
 </tr>
 </tbody>
@@ -346,7 +346,7 @@ def answer(message, history=None):
 <li><code>_law_first</code>: 검색 결과에 법령이 하나도 없으면 법령만 한 번 더 찾아 맨 앞에 넣어요.</li>
 <li>규정 도우미만 20초까지 기다리고(경고 보고서는 5초), 실패하면 예비 모델로 한 번 더 시도해요.</li>
 </ul>
-</div></details><details class="n-toggle"><summary>[11] KPI④ 시험 도구 설계 (<code>tools/kpi4_rag.py</code>)</summary><div class="n-tb"><ul>
+</div></details><details class="n-toggle"><summary>[11] KPI(4) 시험 도구 설계 (<code>tools/kpi4_rag.py</code>)</summary><div class="n-tb"><ul>
 <li>두 조건은 같은 모델 · 온도 · 지시문이고, 다른 건 '근거 문서가 있나' 하나뿐이에요. LLM + RAG는 실제 <code>chat_service.answer</code>를 그대로 불러요.</li>
 <li>질문마다 조건별 3번씩 → 53 × 2 × 3 = 318개 답.</li>
 <li><code>review.csv</code>는 순서를 섞고 출처 번호를 지워서, 어느 조건 답인지 모르게 채점해요. 끝난 뒤 <code>key.csv</code>로 맞춰요.</li>

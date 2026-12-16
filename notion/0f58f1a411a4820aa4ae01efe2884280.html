@@ -7,7 +7,7 @@
 </ul>
 </div></div><h3>실험 개요</h3>
 <hr />
-<div class="n-tw"><table class="n-table"><tr><th>항목</th><th>내용</th></tr><tr><td>목적</td><td>① 세로 누르기 증강 선택 모델 최종 측정 ② 반쯤 감은 눈 취소 줄이는 다른 방법 찾기</td></tr><tr><td>가설</td><td>반쯤 감은 눈을 &quot;감음 쪽&quot; 으로 학습하면 반쯤 취소 ↓ (대신 오경보 ↑ 가능)</td></tr><tr><td>배경</td><td>세로 누르기 증강 효과 = 대부분 기준값 t 를 다시 고른 효과, 정규화 × 5-fold 교차검증 · 개인 기준 ⇒ 효과 없음</td></tr><tr><td>상태</td><td>완료 (시드 1 재확인은 11/07)</td></tr><tr><td>그룹</td><td><code>eval</code> (측정) · <code>exp13</code> (학습)</td></tr></table></div><h3>설정(Config)</h3>
+<div class="n-tw"><table class="n-table"><tr><th>항목</th><th>내용</th></tr><tr><td>목적</td><td>(1) 세로 누르기 증강 선택 모델 최종 측정 (2) 반쯤 감은 눈 취소 줄이는 다른 방법 찾기</td></tr><tr><td>가설</td><td>반쯤 감은 눈을 &quot;감음 쪽&quot; 으로 학습하면 반쯤 취소 ↓ (대신 오경보 ↑ 가능)</td></tr><tr><td>배경</td><td>세로 누르기 증강 효과 = 대부분 기준값 t 를 다시 고른 효과, 정규화 × 5-fold 교차검증 · 개인 기준 ⇒ 효과 없음</td></tr><tr><td>상태</td><td>완료 (시드 1 재확인은 11/07)</td></tr><tr><td>그룹</td><td><code>eval</code> (측정) · <code>exp13</code> (학습)</td></tr></table></div><h3>설정(Config)</h3>
 <hr />
 <h4><b>(1) 데이터</b></h4>
 <div class="n-tw"><table class="n-table"><tr><th>데이터</th><th>특징</th><th>쓰는 곳</th></tr><tr><td>AI-Hub 548 「안구 움직임 영상 데이터」 train 546명</td><td>한국인 · 웹캠 컬러</td><td>학습 (반쯤 감은 눈 4,951개 포함 여부가 실험마다 다름)</td></tr><tr><td>AI-Hub 548 Training 중 고르기용 115명</td><td>한국인 · 웹캠 컬러 · 학습에 안 씀 · 7,046장</td><td>설정 고르기 (서버 판정)</td></tr><tr><td>AI-Hub 548 Validation 151명</td><td>한국인 · 웹캠 컬러 · 학습 제외 · 한 번만</td><td>세로 누르기 증강 최종 측정</td></tr><tr><td>AI-Hub 173 · MRL Eye Dataset</td><td>적외선 (한국인 운전자 · 외국인 37명)</td><td>적외선 시험 (참고)</td></tr></table></div><h4><b>(2) 모델 · Run</b></h4>
@@ -26,7 +26,7 @@
 <div class="n-tw"><table class="n-table"><tr><th>모델 (특징)</th><th>기준 t</th><th>오경보</th><th>감은 눈 취소</th><th>반쯤 취소</th></tr><tr><td><code>eye_cnn12_k085_100_s0</code> (세로 85 ~ 100% · 선택)</td><td>0.11</td><td>5.1%</td><td>0</td><td>34.9%</td></tr><tr><td><code>eye_cnn12_k100_100_s0</code> (누르기 없음 · 기준)</td><td>0.12</td><td>4.5%</td><td>0</td><td><b>33.6%</b></td></tr><tr><td><code>eye_cnn_548</code> (지금 서버 모델)</td><td>0.4</td><td><b>3.2%</b></td><td>0</td><td>43.6%</td></tr></table></div><ul>
 <li>오경보 = 뜬 눈인데 서버가 취소 못 해 경고가 나간 비율</li>
 </ul>
-<div class="n-imgph">이미지 (노션 원본에 있음)</div><figcaption class="n-cap">run b_pick_v12_1105 의 final_151 표</figcaption>
+<figure class="n-img"><img loading="lazy" src="/notion/img/0f58f1a411a4820aa4ae01efe2884280_1.png" alt=""></figure><figcaption class="n-cap">run b_pick_v12_1105 의 final_151 표</figcaption>
 <h4><b>(2) 반쯤 감은 눈 학습 실험</b></h4>
 <ul>
 <li>균형 = Colab CNN 단독 · 기준 0.4 (참고), t · 오경보 · 반쯤 취소 = 고르기용 115명 서버 판정</li>
@@ -103,7 +103,7 @@
 <ul>
 <li>감은 눈 취소 ⇒ 6개 모두 0 / 604</li>
 </ul>
-<div class="n-imgph">이미지 (노션 원본에 있음)</div><figcaption class="n-cap">a548/val_loss 곡선 — <code>eye_cnn13_*_s0</code> 5개, 위 0.105 선 = <code>eye_cnn13_half1_s0</code></figcaption>
+<figure class="n-img"><img loading="lazy" src="/notion/img/0f58f1a411a4820aa4ae01efe2884280_2.png" alt=""></figure><figcaption class="n-cap">a548/val_loss 곡선 — <code>eye_cnn13_*_s0</code> 5개, 위 0.105 선 = <code>eye_cnn13_half1_s0</code></figcaption>
 <h3>분석 · 결론</h3>
 <hr />
 <ul>

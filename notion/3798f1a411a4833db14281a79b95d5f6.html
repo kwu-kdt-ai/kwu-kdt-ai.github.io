@@ -3,10 +3,10 @@
 <li>AI-Hub 548 컬러 사진 시험 (Validation 151명) ⇒ CNN 균형 정확도 <b><span style="background:rgba(212,76,71,.13);">83.1%</span></b> (79.5 ~ 86.3%), 감은 눈 66.3% ⇒ 90% 미만, 컬러 추가 학습 대상 확정</li>
 <li>548 = 사진 단위 분할 ⇒ Validation 151명 전원 Training 에 포함 → 추가 학습용 눈 자르기에서 Validation 사람 자동 제외</li>
 <li>RAG 규정 자료 11개 원문화 (법령 조 전체 · 일반 자료 원문) + 벌칙 조문 추가 ⇒ 처벌 질문 근거 확보</li>
-<li>KPI ④ (LLM만 vs LLM + RAG) 시험 다시 설계 ⇒ 팀원 질문 · 정답 미리 확정 · 3회 반복 · 사람 채점</li>
+<li>KPI (4) (LLM만 vs LLM + RAG) 시험 다시 설계 ⇒ 팀원 질문 · 정답 미리 확정 · 3회 반복 · 사람 채점</li>
 <li>따라 말하기 문장 20 → 100개 · 가까운 졸음쉼터 함수 <code>nearestRestAreas</code> · 채팅 예시 질문 다시 표시</li>
 </ul>
-</div></div><div class="n-tabs"><div class="n-tabbar"><button class="on">[CNN] 548 컬러 시험</button><button class="">[CNN] 노트북 정리</button><button class="">[RAG] 규정 원문화</button><button class="">[RAG] KPI ④ 설계</button><button class="">[음성] 따라 말하기</button><button class="">[앱] 졸음쉼터 함수</button><button class="">[앱] 채팅 예시 질문</button></div><div class="n-tab on"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><h3><b>결과</b></h3>
+</div></div><div class="n-tabs"><div class="n-tabbar"><button class="on">[CNN] 548 컬러 시험</button><button class="">[CNN] 노트북 정리</button><button class="">[RAG] 규정 원문화</button><button class="">[RAG] KPI (4) 설계</button><button class="">[음성] 따라 말하기</button><button class="">[앱] 졸음쉼터 함수</button><button class="">[앱] 채팅 예시 질문</button></div><div class="n-tab on"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><h3><b>결과</b></h3>
 <ul>
 <li>지금 모델 <code>eye_cnn_aihub.pt</code> (MRL 학습 → AI-Hub 173 미세 학습, 둘 다 적외선) 컬러 사진 시험</li>
 <li>뜬 눈 → 감음 오판 0.11% ⇒ <b><span style="background:rgba(68,131,97,.14);">거의 완벽</span></b></li>
@@ -149,7 +149,7 @@
 <li>코드 셀 문법 오류 <b><span style="background:rgba(68,131,97,.14);">0</span></b> · 출력 0개</li>
 </ul>
 </div></div><h3>바꾼 것</h3>
-<div class="n-tw"><table class="n-table"><tr><th><b>항목</b></th><th><b>내용</b></th></tr><tr><td>한눈에 보기</td><td>맨 앞에 목적 · 데이터 4종 표 · 결과 요약 표 · 구간 목차 · 규칙</td></tr><tr><td>말투</td><td>설명 셀 약 40개 음슴체 (내용 그대로)</td></tr><tr><td>용어</td><td>강화 학습 → 추가 학습 (미세 학습)</td></tr><tr><td>예전 값</td><td>기준값 0.5 → 10/28 채택 0.4, 11/4 채택 결정 → 10/28 채택, torch 설치 안내 → <code>tools/requirements-cnn.txt</code></td></tr><tr><td>빈 칸</td><td>팀 사진 결과 칸 → KPI ① 결과, 서버 판정 일치 확인 (458장), W&amp;B run 목록, 시드 비교 결과 표</td></tr><tr><td>그림 글자</td><td>open / closed → 뜸 / 감음 등 한국어 + 나눔고딕 설치</td></tr><tr><td>Grad-CAM</td><td>새 구간</td></tr><tr><td>AI-Hub 548</td><td>새 구간: PC 결과 CSV 불러오기 · 조건별 나눠 보기 · 기준값 그래프 · 결과 정리 + 추가 학습 데이터 용도 표</td></tr></table></div><h3>확인</h3>
+<div class="n-tw"><table class="n-table"><tr><th><b>항목</b></th><th><b>내용</b></th></tr><tr><td>한눈에 보기</td><td>맨 앞에 목적 · 데이터 4종 표 · 결과 요약 표 · 구간 목차 · 규칙</td></tr><tr><td>말투</td><td>설명 셀 약 40개 음슴체 (내용 그대로)</td></tr><tr><td>용어</td><td>강화 학습 → 추가 학습 (미세 학습)</td></tr><tr><td>예전 값</td><td>기준값 0.5 → 10/28 채택 0.4, 11/4 채택 결정 → 10/28 채택, torch 설치 안내 → <code>tools/requirements-cnn.txt</code></td></tr><tr><td>빈 칸</td><td>팀 사진 결과 칸 → KPI (1) 결과, 서버 판정 일치 확인 (458장), W&amp;B run 목록, 시드 비교 결과 표</td></tr><tr><td>그림 글자</td><td>open / closed → 뜸 / 감음 등 한국어 + 나눔고딕 설치</td></tr><tr><td>Grad-CAM</td><td>새 구간</td></tr><tr><td>AI-Hub 548</td><td>새 구간: PC 결과 CSV 불러오기 · 조건별 나눠 보기 · 기준값 그래프 · 결과 정리 + 추가 학습 데이터 용도 표</td></tr></table></div><h3>확인</h3>
 <ul>
 <li>계산 코드 = 그림 글자만 변경</li>
 <li>AI-Hub 548 결과 불러오기 · 나눠 보기 ⇒ Colab 에서 PC 결과와 같은 값 <b><span style="background:rgba(68,131,97,.14);">확인</span></b></li>
@@ -297,7 +297,7 @@
 </ul>
 <hr />
 <ul>
-<li>따라 말하기 통과 기준 0.8 → 0.7 (주행 소음, KPI ⑤)</li>
+<li>따라 말하기 통과 기준 0.8 → 0.7 (주행 소음, KPI (5))</li>
 <li>채점 = 가장 비슷한 부분 · 숫자 끊어 읽기, <code>LISTEN_SEC</code> 10</li>
 <li>STT 시험 도구 <code>stt_test_main.dart</code> = 예전 20문장 그대로 (의도)</li>
 </ul>
