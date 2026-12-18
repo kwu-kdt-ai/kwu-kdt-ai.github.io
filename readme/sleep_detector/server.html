@@ -1,22 +1,16 @@
-<div align="center">
-<h1>AI 기반 상용차 운전자 졸음 감지 및 능동형 안전 대응 백엔드 API</h1>
+<h1>🖥️ AI 기반 상용차 운전자 졸음 감지 및 능동형 안전 대응 백엔드 API</h1>
 <blockquote>
-<p>졸음 의심 사진 2차 확인 · 경고 단계 결정 · AI 관리자 보고서 생성<br/>
-관리자 웹 · 규정 도우미 챗봇 · 음성 퀴즈 채점 · 졸음쉼터 도로 거리 · 이메일 인증<br/></p>
+<p><strong>졸음 의심 사진 2차 확인 · 경고 단계 결정 · AI 관리자 보고서 생성 · 관리자 웹 · 규정 도우미 챗봇 · 음성 퀴즈 채점 · 졸음쉼터 도로 거리 · 이메일 인증</strong></p>
 </blockquote>
-<p><img alt="Python" loading="lazy" src="https://img.shields.io/badge/Python-3.11-555555?style=flat-square&amp;logo=python&amp;logoColor=white&amp;labelColor=3776AB"/>
-<img alt="FastAPI" loading="lazy" src="https://img.shields.io/badge/FastAPI-0.115-555555?style=flat-square&amp;logo=fastapi&amp;logoColor=white&amp;labelColor=009688"/>
-<img alt="MySQL" loading="lazy" src="https://img.shields.io/badge/MySQL-8-555555?style=flat-square&amp;logo=mysql&amp;logoColor=white&amp;labelColor=4479A1"/>
-<img alt="PyTorch" loading="lazy" src="https://img.shields.io/badge/PyTorch-CPU-555555?style=flat-square&amp;logo=pytorch&amp;logoColor=white&amp;labelColor=EE4C2C"/>
-<br/>
-<img alt="MediaPipe" loading="lazy" src="https://img.shields.io/badge/MediaPipe-Face%20Landmarker-555555?style=flat-square&amp;logo=google&amp;logoColor=white&amp;labelColor=0097A7"/>
-<img alt="Gemini" loading="lazy" src="https://img.shields.io/badge/Gemini-3.5%20flash--lite-555555?style=flat-square&amp;logo=googlegemini&amp;logoColor=white&amp;labelColor=4264D2"/>
-<img alt="Railway" loading="lazy" src="https://img.shields.io/badge/Railway-Deploy-555555?style=flat-square&amp;logo=railway&amp;logoColor=white&amp;labelColor=222222"/></p>
-<p><a href="#sleep_detector/readme">전체 README</a> · <a href="#sleep_detector/readme/app">앱 README</a> · <a href="#sleep_detector/readme/notebook">노트북 README</a> · <a href="https://sleepdetector-production-aecd7971.up.railway.app/docs">Swagger</a></p>
-</div>
-
-<h2>ℹ️ 실행 환경</h2>
-<h3>1️⃣ 사전 요구사항</h3>
+<ul>
+<li><strong>배포 주소</strong>: <a href="https://sleepdetector-production-aecd7971.up.railway.app">https://sleepdetector-production-aecd7971.up.railway.app</a></li>
+<li><strong>API 문서(Swagger)</strong>: <a href="https://sleepdetector-production-aecd7971.up.railway.app/docs">https://sleepdetector-production-aecd7971.up.railway.app/docs</a></li>
+<li><strong>기술 스택</strong>: <img alt="Python" loading="lazy" src="https://img.shields.io/badge/Python-3.11-555555?style=flat-square&amp;logo=python&amp;logoColor=white&amp;labelColor=3776AB"> <img alt="FastAPI" loading="lazy" src="https://img.shields.io/badge/FastAPI-0.115-555555?style=flat-square&amp;logo=fastapi&amp;logoColor=white&amp;labelColor=009688"> <img alt="MySQL" loading="lazy" src="https://img.shields.io/badge/MySQL-8-555555?style=flat-square&amp;logo=mysql&amp;logoColor=white&amp;labelColor=4479A1"> <img alt="PyTorch" loading="lazy" src="https://img.shields.io/badge/PyTorch-CPU-555555?style=flat-square&amp;logo=pytorch&amp;logoColor=white&amp;labelColor=EE4C2C"> <img alt="MediaPipe" loading="lazy" src="https://img.shields.io/badge/MediaPipe-Face%20Landmarker-555555?style=flat-square&amp;logo=google&amp;logoColor=white&amp;labelColor=0097A7"> <img alt="Gemini" loading="lazy" src="https://img.shields.io/badge/Gemini-3.5%20flash--lite-555555?style=flat-square&amp;logo=googlegemini&amp;logoColor=white&amp;labelColor=4264D2"> <img alt="Railway" loading="lazy" src="https://img.shields.io/badge/Railway-Deploy-555555?style=flat-square&amp;logo=railway&amp;logoColor=white&amp;labelColor=222222"></li>
+<li><strong>관련 문서</strong>: <a href="#sleep_detector/readme">전체 README</a> · <a href="#sleep_detector/readme/app">앱 README</a> · <a href="#sleep_detector/readme/notebook">노트북 README</a></li>
+</ul>
+<hr>
+<h1>실행 환경</h1>
+<h2>1️⃣ 사전 요구사항</h2>
 <table>
 <thead>
 <tr>
@@ -47,7 +41,7 @@
 </tr>
 </tbody>
 </table>
-<h3>2️⃣ 설치 및 실행</h3>
+<h2>2️⃣ 설치 및 실행</h2>
 <pre class="mermaid">%%{init: {
   'theme': 'base',
   'themeVariables': {
@@ -58,16 +52,15 @@
   'flowchart': { 'wrappingWidth': 500 }
 }}%%
 flowchart LR
-    A["&lt;b&gt;① 가상환경&lt;/b&gt;&lt;br/&gt;&lt;small&gt;py -3.11 -m venv venv&lt;/small&gt;"]
-    B["&lt;b&gt;② 패키지 설치&lt;/b&gt;&lt;br/&gt;&lt;small&gt;requirements.txt&lt;br/&gt;(torch CPU 포함)&lt;/small&gt;"]
-    C["&lt;b&gt;③ 환경 변수&lt;/b&gt;&lt;br/&gt;&lt;small&gt;.env.example ⇒ .env&lt;/small&gt;"]
-    D["&lt;b&gt;④ DB 생성&lt;/b&gt;&lt;br/&gt;&lt;small&gt;빈 DB sleep_detector&lt;/small&gt;"]
-    E["&lt;b&gt;⑤ 서버 실행&lt;/b&gt;&lt;br/&gt;&lt;small&gt;python main.py&lt;/small&gt;"]
+    A[&quot;&lt;b&gt;① 가상환경&lt;/b&gt;&lt;br/&gt;&lt;small&gt;py -3.11 -m venv venv&lt;/small&gt;&quot;]
+    B[&quot;&lt;b&gt;② 패키지 설치&lt;/b&gt;&lt;br/&gt;&lt;small&gt;requirements.txt&lt;br/&gt;(torch CPU 포함)&lt;/small&gt;&quot;]
+    C[&quot;&lt;b&gt;③ 환경 변수&lt;/b&gt;&lt;br/&gt;&lt;small&gt;.env.example ⇒ .env&lt;/small&gt;&quot;]
+    D[&quot;&lt;b&gt;④ DB 생성&lt;/b&gt;&lt;br/&gt;&lt;small&gt;빈 DB sleep_detector&lt;/small&gt;&quot;]
+    E[&quot;&lt;b&gt;⑤ 서버 실행&lt;/b&gt;&lt;br/&gt;&lt;small&gt;python main.py&lt;/small&gt;&quot;]
     A --&gt; B --&gt; C --&gt; D --&gt; E
     classDef gray fill:#f5f7fb,stroke:#cbd5e1,stroke-width:1.5px,color:#1e293b
     class A,B,C,D,E gray
 </pre>
-
 <pre><code class="language-bash">cd sleep_detector_api
 py -3.11 -m venv venv
 venv\Scripts\activate                     # macOS · Linux: source venv/bin/activate
@@ -100,8 +93,7 @@ python main.py
 <ul>
 <li>서버 시작 시: 눈 판정 모델 · RAG 색인 미리 준비 · 졸음 확정 사진 30일 정리 (시작 때 1번 + 24시간마다)</li>
 </ul>
-<details>
-<summary><b>📁 주요 패키지 (<code>requirements.txt</code>)</b></summary>
+<h3>주요 패키지 (<code>requirements.txt</code>)</h3>
 <table>
 <thead>
 <tr>
@@ -145,10 +137,7 @@ python main.py
 <li>음성 퀴즈 채점 = 파이썬 기본 <code>difflib</code> (추가 설치 없음)</li>
 <li>torch 미설치 ⇒ 오류 없이 EAR만 사용 (<code>/health</code>의 <code>eye.loaded: false</code>)</li>
 </ul>
-</details>
-
-<details>
-<summary><b>📁 환경 변수 (<code>.env</code>)</b></summary>
+<h3>환경 변수 (<code>.env</code>)</h3>
 <table>
 <thead>
 <tr>
@@ -236,9 +225,8 @@ python main.py
 <li>카카오 도로 거리 = 카카오 개발자 콘솔 '카카오모빌리티 자동차 길찾기' 권한 필요 (없으면 앱은 직선 거리)</li>
 <li>관리자 웹 구글 로그인 = Firebase 콘솔 ⇒ Authentication ⇒ 승인된 도메인에 관리자 웹 주소 추가</li>
 </ul>
-</details>
-
-<h2>ℹ️ 데이터베이스</h2>
+<hr>
+<h1>데이터베이스</h1>
 <pre><code class="language-sql">CREATE DATABASE sleep_detector CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 </code></pre>
 <ul>
@@ -256,15 +244,15 @@ python main.py
   }
 }}%%
 erDiagram
-    users ||--o{ sleep_events : "경고 기록"
-    employees ||..o| users : "사번 확인"
+    users ||--o{ sleep_events : &quot;경고 기록&quot;
+    employees ||..o| users : &quot;사번 확인&quot;
     users {
         int id PK
         string email
         string hashed_password
         string name
-        string role "user / admin"
-        string provider "email / google"
+        string role &quot;user / admin&quot;
+        string provider &quot;email / google&quot;
         string firebase_uid
         string photo_url
         string phone
@@ -275,15 +263,15 @@ erDiagram
     sleep_events {
         int id PK
         int user_id FK
-        int stage "1~3"
+        int stage &quot;1~3&quot;
         float ear
         float eye_closed_prob
-        string method "ear / cnn / mlkit"
+        string method &quot;ear / cnn / mlkit&quot;
         string reason
         float perclos
-        text summary "LLM 요약"
-        text guidance "기사가 들은 문장"
-        text report "Agent 보고서 JSON"
+        text summary &quot;LLM 요약&quot;
+        text guidance &quot;기사가 들은 문장&quot;
+        text report &quot;Agent 보고서 JSON&quot;
         string photo_path
         float latitude
         float longitude
@@ -296,9 +284,7 @@ erDiagram
         datetime created_at
     }
 </pre>
-
-<details>
-<summary><b>📁 테이블 상세</b></summary>
+<h2>테이블 상세</h2>
 <p><strong><code>users</code> — 기사 · 관리자 계정</strong></p>
 <table>
 <thead>
@@ -389,13 +375,12 @@ erDiagram
 <li>운행 중 상태 (단계 · 10분 졸음 기록 · 개인 기준 EAR · 휴식 시각 · 퀴즈 실패 횟수) = 서버 메모리</li>
 <li>서버 재시작 시 DB 경고 기록으로 단계 · 10분 졸음 기록 복원 (조치완료 · 휴식완료 이전 기록 제외)</li>
 </ul>
-</details>
-
-<h2>ℹ️ API 명세</h2>
+<hr>
+<h1>API 명세</h1>
 <blockquote>
 <p>🔒 = JWT 토큰 필요 (12시간 · 운행 중 남은 시간 6시간 미만이면 <code>/drive/ping</code>이 새 토큰 발급) · 전체 형식은 <code>/docs</code></p>
 </blockquote>
-<h3>1️⃣ 핵심 API · <code>POST /detect</code></h3>
+<h2>1️⃣ 핵심 API · <code>POST /detect</code></h2>
 <pre class="mermaid">%%{init: {
   'theme': 'base',
   'themeVariables': {
@@ -406,16 +391,16 @@ erDiagram
   'flowchart': { 'wrappingWidth': 500 }
 }}%%
 flowchart LR
-    IN["&lt;b&gt;앱 요청&lt;/b&gt;&lt;br/&gt;&lt;small&gt;사진 1장 + reason · closed_sec&lt;br/&gt;perclos · eye_open_prob · 위치&lt;/small&gt;"]
-    REST["&lt;b&gt;휴식 중 여부 확인&lt;/b&gt;"]
-    FACE["&lt;b&gt;① 2차 확인&lt;/b&gt;&lt;br/&gt;&lt;small&gt;face_service&lt;br/&gt;EAR + CNN&lt;/small&gt;"]
-    CANCEL["&lt;b&gt;취소&lt;/b&gt;&lt;br/&gt;&lt;small&gt;둘 다 확실히 뜸&lt;br/&gt;사진 삭제&lt;/small&gt;"]
-    STAGE["&lt;b&gt;② 단계 결정&lt;/b&gt;&lt;br/&gt;&lt;small&gt;sleep_state&lt;br/&gt;10분 안 졸음 횟수&lt;/small&gt;"]
-    SAVE["&lt;b&gt;③ DB 저장&lt;/b&gt;&lt;br/&gt;&lt;small&gt;사진 · 위치&lt;br/&gt;기사가 들은 문장&lt;/small&gt;"]
-    RES["&lt;b&gt;④ 응답 (0.1초 미만)&lt;/b&gt;&lt;br/&gt;&lt;small&gt;stage · 음성 문장&lt;br/&gt;2단계 퀴즈&lt;/small&gt;"]
-    BG["&lt;b&gt;⑤ 백그라운드&lt;/b&gt;&lt;br/&gt;&lt;small&gt;LLM 요약 · RAG 검색&lt;br/&gt;Agent 보고서 (2단계부터)&lt;/small&gt;"]
+    IN[&quot;&lt;b&gt;앱 요청&lt;/b&gt;&lt;br/&gt;&lt;small&gt;사진 1장 + reason · closed_sec&lt;br/&gt;perclos · eye_open_prob · 위치&lt;/small&gt;&quot;]
+    REST[&quot;&lt;b&gt;휴식 중 여부 확인&lt;/b&gt;&quot;]
+    FACE[&quot;&lt;b&gt;① 2차 확인&lt;/b&gt;&lt;br/&gt;&lt;small&gt;face_service&lt;br/&gt;EAR + CNN&lt;/small&gt;&quot;]
+    CANCEL[&quot;&lt;b&gt;취소&lt;/b&gt;&lt;br/&gt;&lt;small&gt;둘 다 확실히 뜸&lt;br/&gt;사진 삭제&lt;/small&gt;&quot;]
+    STAGE[&quot;&lt;b&gt;② 단계 결정&lt;/b&gt;&lt;br/&gt;&lt;small&gt;sleep_state&lt;br/&gt;10분 안 졸음 횟수&lt;/small&gt;&quot;]
+    SAVE[&quot;&lt;b&gt;③ DB 저장&lt;/b&gt;&lt;br/&gt;&lt;small&gt;사진 · 위치&lt;br/&gt;기사가 들은 문장&lt;/small&gt;&quot;]
+    RES[&quot;&lt;b&gt;④ 응답 (0.1초 미만)&lt;/b&gt;&lt;br/&gt;&lt;small&gt;stage · 음성 문장&lt;br/&gt;2단계 퀴즈&lt;/small&gt;&quot;]
+    BG[&quot;&lt;b&gt;⑤ 백그라운드&lt;/b&gt;&lt;br/&gt;&lt;small&gt;LLM 요약 · RAG 검색&lt;br/&gt;Agent 보고서 (2단계부터)&lt;/small&gt;&quot;]
     IN --&gt; REST
-    REST --&gt;|예| SKIP["&lt;b&gt;기록 안 함&lt;/b&gt;"]
+    REST --&gt;|예| SKIP[&quot;&lt;b&gt;기록 안 함&lt;/b&gt;&quot;]
     REST --&gt;|아니오| FACE
     FACE --&gt;|확실히 뜸| CANCEL
     FACE --&gt;|졸음 확정| STAGE --&gt; SAVE --&gt; RES
@@ -425,7 +410,6 @@ flowchart LR
     class IN,REST,CANCEL,STAGE,SAVE,RES,BG,SKIP gray
     class FACE blue
 </pre>
-
 <table>
 <thead>
 <tr>
@@ -506,9 +490,8 @@ flowchart LR
 </tr>
 </tbody>
 </table>
-<h3>2️⃣ 전체 엔드포인트</h3>
-<details>
-<summary><b>🔓 기본 · 회원 가입 · 로그인</b></summary>
+<h2>2️⃣ 전체 엔드포인트</h2>
+<h3>🔓 기본 · 회원 가입 · 로그인</h3>
 <table>
 <thead>
 <tr>
@@ -580,10 +563,7 @@ flowchart LR
 </tr>
 </tbody>
 </table>
-</details>
-
-<details>
-<summary><b>🔒 내 정보</b></summary>
+<h3>🔒 내 정보</h3>
 <table>
 <thead>
 <tr>
@@ -615,10 +595,7 @@ flowchart LR
 </tr>
 </tbody>
 </table>
-</details>
-
-<details>
-<summary><b>🔒 운행 · 감지 (<code>routers/detect.py</code>)</b></summary>
+<h3>🔒 운행 · 감지 (<code>routers/detect.py</code>)</h3>
 <table>
 <thead>
 <tr>
@@ -680,10 +657,7 @@ flowchart LR
 </tr>
 </tbody>
 </table>
-</details>
-
-<details>
-<summary><b>🔒 음성 퀴즈 · 경고 기록 · 규정 도우미 · 졸음쉼터</b></summary>
+<h3>🔒 음성 퀴즈 · 경고 기록 · 규정 도우미 · 졸음쉼터</h3>
 <table>
 <thead>
 <tr>
@@ -735,10 +709,7 @@ flowchart LR
 </tr>
 </tbody>
 </table>
-</details>
-
-<details>
-<summary><b>🔒 관리자 (<code>routers/admin.py</code>)</b></summary>
+<h3>🔒 관리자 (<code>routers/admin.py</code>)</h3>
 <table>
 <thead>
 <tr>
@@ -780,10 +751,7 @@ flowchart LR
 </tr>
 </tbody>
 </table>
-</details>
-
-<details>
-<summary><b>📁 응답 형식 · 검증 규칙 · 오류 코드</b></summary>
+<h3>응답 형식 · 검증 규칙 · 오류 코드</h3>
 <blockquote>
 <p>응답 칸 이름 = 앱 <code>sleep_response.dart</code> · <code>drive_status.dart</code> · <code>sleep_event.dart</code> · <code>mock_server.py</code>와 팀 약속 (변경 금지) · 숫자는 서버에서 int / float 확정 후 전송</p>
 </blockquote>
@@ -947,9 +915,7 @@ flowchart LR
 </tr>
 </tbody>
 </table>
-</details>
-
-<h3>3️⃣ 회원 가입 · 로그인 흐름</h3>
+<h2>3️⃣ 회원 가입 · 로그인 흐름</h2>
 <pre class="mermaid">%%{init: {
   'theme': 'base',
   'themeVariables': {
@@ -959,11 +925,10 @@ flowchart LR
   'flowchart': { 'wrappingWidth': 500 }
 }}%%
 flowchart LR
-    A["&lt;b&gt;① 사번 확인&lt;/b&gt;&lt;br/&gt;&lt;small&gt;/users/employee/check&lt;br/&gt;employees 명단 · 미가입&lt;/small&gt;"] --&gt; B["&lt;b&gt;② 전화 인증&lt;/b&gt;&lt;br/&gt;&lt;small&gt;/users/phone/send · verify&lt;br/&gt;시연용 demo_code&lt;/small&gt;"] --&gt; C["&lt;b&gt;③ 이메일 인증&lt;/b&gt;&lt;br/&gt;&lt;small&gt;/users/email/send · verify&lt;br/&gt;Gmail SMTP&lt;/small&gt;"] --&gt; D["&lt;b&gt;④ 회원가입&lt;/b&gt;&lt;br/&gt;&lt;small&gt;/users/signup&lt;br/&gt;개인정보 동의 필수&lt;/small&gt;"] --&gt; E["&lt;b&gt;⑤ 로그인&lt;/b&gt;&lt;br/&gt;&lt;small&gt;/users/login · /users/google&lt;br/&gt;JWT 12시간&lt;/small&gt;"]
+    A[&quot;&lt;b&gt;① 사번 확인&lt;/b&gt;&lt;br/&gt;&lt;small&gt;/users/employee/check&lt;br/&gt;employees 명단 · 미가입&lt;/small&gt;&quot;] --&gt; B[&quot;&lt;b&gt;② 전화 인증&lt;/b&gt;&lt;br/&gt;&lt;small&gt;/users/phone/send · verify&lt;br/&gt;시연용 demo_code&lt;/small&gt;&quot;] --&gt; C[&quot;&lt;b&gt;③ 이메일 인증&lt;/b&gt;&lt;br/&gt;&lt;small&gt;/users/email/send · verify&lt;br/&gt;Gmail SMTP&lt;/small&gt;&quot;] --&gt; D[&quot;&lt;b&gt;④ 회원가입&lt;/b&gt;&lt;br/&gt;&lt;small&gt;/users/signup&lt;br/&gt;개인정보 동의 필수&lt;/small&gt;&quot;] --&gt; E[&quot;&lt;b&gt;⑤ 로그인&lt;/b&gt;&lt;br/&gt;&lt;small&gt;/users/login · /users/google&lt;br/&gt;JWT 12시간&lt;/small&gt;&quot;]
     classDef gray fill:#f5f7fb,stroke:#cbd5e1,stroke-width:1.5px,color:#1e293b
     class A,B,C,D,E gray
 </pre>
-
 <ul>
 <li>로그인 응답: <code>{success, access_token, token_type, user}</code> (모의 서버와 같은 모양)</li>
 <li>이메일로 가입한 Gmail 기사의 구글 로그인 ⇒ 그 계정에 연결 (이 경우 id_token 항상 검증)</li>
@@ -971,15 +936,14 @@ flowchart LR
 <li>전화 인증 = 시연용 (문자 대신 응답에 번호) ⇒ 실제 문자는 <code>send_code</code>에 문자 서비스 (예: 네이버 클라우드 SENS) 연결</li>
 <li>인증 기록 · 메일 횟수 = 서버 메모리 (재시작 시 초기화)</li>
 </ul>
-<h3>4️⃣ Swagger (<code>/docs</code>)</h3>
+<h2>4️⃣ Swagger (<code>/docs</code>)</h2>
 <blockquote>
 <p>배포 서버 <code>/docs</code> 직접 캡처 (2026.12.04)</p>
 </blockquote>
-<p><img alt="Swagger 목록" loading="lazy" src="https://raw.githubusercontent.com/eunbipark0223-max/sleep_detector/b-llm/docs/images/swagger_list.png"/></p>
-
-<p><img alt="Swagger 상세" loading="lazy" src="https://raw.githubusercontent.com/eunbipark0223-max/sleep_detector/b-llm/docs/images/swagger_detail.png"/></p>
-
-<h2>ℹ️ 관리자 웹 (<code>/admin</code>)</h2>
+<p><img alt="Swagger 목록" loading="lazy" src="https://raw.githubusercontent.com/eunbipark0223-max/sleep_detector/main/docs/images/swagger_list.png"></p>
+<p><img alt="Swagger 상세" loading="lazy" src="https://raw.githubusercontent.com/eunbipark0223-max/sleep_detector/main/docs/images/swagger_detail.png"></p>
+<hr>
+<h1>관리자 웹 (<code>/admin</code>)</h1>
 <table>
 <thead>
 <tr>
@@ -1023,30 +987,35 @@ flowchart LR
   'flowchart': { 'wrappingWidth': 500 }
 }}%%
 flowchart LR
-    A["&lt;b&gt;① 앱 3단계&lt;/b&gt;"] --&gt; B["&lt;b&gt;② 알림 띠 · 알림음&lt;/b&gt;&lt;br/&gt;&lt;small&gt;최대 10초 안&lt;/small&gt;"] --&gt; C["&lt;b&gt;③ 경고 상세&lt;/b&gt;&lt;br/&gt;&lt;small&gt;위치 · 보고서 · 연락처&lt;/small&gt;"] --&gt; D["&lt;b&gt;④ 기사 전화 · [조치완료]&lt;/b&gt;"] --&gt; E["&lt;b&gt;⑤ 앱 0단계&lt;/b&gt;&lt;br/&gt;&lt;small&gt;2초 안 반영&lt;/small&gt;"]
+    A[&quot;&lt;b&gt;① 앱 3단계&lt;/b&gt;&quot;] --&gt; B[&quot;&lt;b&gt;② 알림 띠 · 알림음&lt;/b&gt;&lt;br/&gt;&lt;small&gt;최대 10초 안&lt;/small&gt;&quot;] --&gt; C[&quot;&lt;b&gt;③ 경고 상세&lt;/b&gt;&lt;br/&gt;&lt;small&gt;위치 · 보고서 · 연락처&lt;/small&gt;&quot;] --&gt; D[&quot;&lt;b&gt;④ 기사 전화 · [조치완료]&lt;/b&gt;&quot;] --&gt; E[&quot;&lt;b&gt;⑤ 앱 0단계&lt;/b&gt;&lt;br/&gt;&lt;small&gt;2초 안 반영&lt;/small&gt;&quot;]
     classDef gray fill:#f5f7fb,stroke:#cbd5e1,stroke-width:1.5px,color:#1e293b
     classDef red fill:#f9e6e6,stroke:#c95b5b,stroke-width:1.5px,color:#1e293b
     class B,C,D,E gray
     class A red
 </pre>
-
 <ul>
 <li>공통: 10초 자동 갱신 · 새 3단계 · 퀴즈 응답 없음 시 알림 띠 · 알림음 (삐 3번) · 탭 제목 깜빡임</li>
 <li>경고 상세를 열면 미확인 ⇒ 확인 자동 변경 · 긴급 경고 먼저 정렬</li>
 </ul>
-<div align="center">
-<p><strong>로그인 · 관리자 가입</strong><br/>
-<img alt="로그인 · 가입" loading="lazy" src="https://raw.githubusercontent.com/eunbipark0223-max/sleep_detector/b-llm/docs/images/web_login.png" width="90%"/><br/></p>
-<p><strong>홈 · 긴급 알림</strong><br/>
-<img alt="홈" loading="lazy" src="https://raw.githubusercontent.com/eunbipark0223-max/sleep_detector/b-llm/docs/images/web_home.png" width="90%"/><br/></p>
-<p><strong>졸음 경고 · AI 분석</strong><br/>
-<img alt="경고 상세" loading="lazy" src="https://raw.githubusercontent.com/eunbipark0223-max/sleep_detector/b-llm/docs/images/web_detail.png" width="90%"/><br/></p>
-<p><strong>통계 · 기사 관리 · 내 정보</strong><br/>
-<img alt="통계" loading="lazy" src="https://raw.githubusercontent.com/eunbipark0223-max/sleep_detector/b-llm/docs/images/web_stats.png" width="90%"/></p>
-</div>
-
-<h2>ℹ️ 졸음 판정 및 경고</h2>
-<h3>1️⃣ 서버 2차 확인 규칙</h3>
+<blockquote>
+<p><strong>로그인 · 관리자 가입</strong></p>
+</blockquote>
+<p><img alt="로그인 · 가입" loading="lazy" src="https://raw.githubusercontent.com/eunbipark0223-max/sleep_detector/main/docs/images/web_login.png"></p>
+<blockquote>
+<p><strong>홈 · 긴급 알림</strong></p>
+</blockquote>
+<p><img alt="홈" loading="lazy" src="https://raw.githubusercontent.com/eunbipark0223-max/sleep_detector/main/docs/images/web_home.png"></p>
+<blockquote>
+<p><strong>졸음 경고 · AI 분석</strong></p>
+</blockquote>
+<p><img alt="경고 상세" loading="lazy" src="https://raw.githubusercontent.com/eunbipark0223-max/sleep_detector/main/docs/images/web_detail.png"></p>
+<blockquote>
+<p><strong>통계 · 기사 관리 · 내 정보</strong></p>
+</blockquote>
+<p><img alt="통계" loading="lazy" src="https://raw.githubusercontent.com/eunbipark0223-max/sleep_detector/main/docs/images/web_stats.png"></p>
+<hr>
+<h1>졸음 판정 및 경고</h1>
+<h2>1️⃣ 서버 2차 확인 규칙</h2>
 <table>
 <thead>
 <tr>
@@ -1079,25 +1048,23 @@ flowchart LR
   'flowchart': { 'wrappingWidth': 500 }
 }}%%
 flowchart LR
-    A["&lt;b&gt;앱 의심 사진&lt;/b&gt;&lt;br/&gt;&lt;small&gt;POST /detect&lt;/small&gt;"] --&gt; B["&lt;b&gt;MediaPipe&lt;/b&gt;&lt;br/&gt;&lt;small&gt;얼굴 점 478개&lt;/small&gt;"] --&gt; C["&lt;b&gt;눈 점 12개&lt;/b&gt;&lt;br/&gt;&lt;small&gt;좌 6 · 우 6&lt;/small&gt;"]
-    C --&gt; D["&lt;b&gt;EAR&lt;/b&gt;&lt;br/&gt;&lt;small&gt;눈 세로 ÷ 가로 · 평균 &lt; 0.23 = 감김&lt;/small&gt;"]
-    C --&gt; E["&lt;b&gt;CNN&lt;/b&gt;&lt;br/&gt;&lt;small&gt;눈 크롭 ⇒ ResNet18 · 감음 확률&lt;/small&gt;"]
-    D &amp; E --&gt; F["&lt;b&gt;둘 다 확실히 뜸?&lt;/b&gt;"]
-    F --&gt;|예| G["&lt;b&gt;경고 취소&lt;/b&gt;&lt;br/&gt;&lt;small&gt;사진 즉시 삭제&lt;/small&gt;"]
-    F --&gt;|아니오| H["&lt;b&gt;졸음 확정&lt;/b&gt;&lt;br/&gt;&lt;small&gt;단계 결정 · 사진 30일 보관&lt;/small&gt;"]
+    A[&quot;&lt;b&gt;앱 의심 사진&lt;/b&gt;&lt;br/&gt;&lt;small&gt;POST /detect&lt;/small&gt;&quot;] --&gt; B[&quot;&lt;b&gt;MediaPipe&lt;/b&gt;&lt;br/&gt;&lt;small&gt;얼굴 점 478개&lt;/small&gt;&quot;] --&gt; C[&quot;&lt;b&gt;눈 점 12개&lt;/b&gt;&lt;br/&gt;&lt;small&gt;좌 6 · 우 6&lt;/small&gt;&quot;]
+    C --&gt; D[&quot;&lt;b&gt;EAR&lt;/b&gt;&lt;br/&gt;&lt;small&gt;눈 세로 ÷ 가로 · 평균 &lt; 0.23 = 감김&lt;/small&gt;&quot;]
+    C --&gt; E[&quot;&lt;b&gt;CNN&lt;/b&gt;&lt;br/&gt;&lt;small&gt;눈 크롭 ⇒ ResNet18 · 감음 확률&lt;/small&gt;&quot;]
+    D &amp; E --&gt; F[&quot;&lt;b&gt;둘 다 확실히 뜸?&lt;/b&gt;&quot;]
+    F --&gt;|예| G[&quot;&lt;b&gt;경고 취소&lt;/b&gt;&lt;br/&gt;&lt;small&gt;사진 즉시 삭제&lt;/small&gt;&quot;]
+    F --&gt;|아니오| H[&quot;&lt;b&gt;졸음 확정&lt;/b&gt;&lt;br/&gt;&lt;small&gt;단계 결정 · 사진 30일 보관&lt;/small&gt;&quot;]
     classDef gray fill:#f5f7fb,stroke:#cbd5e1,stroke-width:1.5px,color:#1e293b
     classDef blue fill:#e8eefb,stroke:#5b76b8,stroke-width:1.5px,color:#1e293b
     class A,B,C,G,H gray
     class D,E,F blue
 </pre>
-
 <ul>
 <li>두 방법 <strong>모두</strong> '확실히 뜸'일 때만 취소 ⇒ 진짜 졸음을 놓치지 않는 쪽 우선</li>
 <li>반쯤 감은 눈: 평소 뜬 눈 EAR × 0.85 미만이 최근 4번 중 3번 ⇒ 확정</li>
 <li>평가 결과: 진짜 졸음 잘못 취소 <strong>0/159</strong> · 뜬 눈 걸러 냄 159/160 · AI-Hub 안구 움직임 영상 데이터 감은 눈 잘못 취소 0/900</li>
 </ul>
-<details>
-<summary><b>📁 기준값 · 반쯤 감은 눈 취소율</b></summary>
+<h3>기준값 · 반쯤 감은 눈 취소율</h3>
 <table>
 <thead>
 <tr>
@@ -1136,15 +1103,13 @@ flowchart LR
   }
 }}%%
 xychart-beta horizontal
-    title "반쯤 감은 눈 잘못 취소율 (팀 사진 109장, %)"
-    x-axis ["CNN 단독", "CNN(미세조정) + EAR", "CNN(AI-Hub 안구 움직임) + EAR"]
-    y-axis "%" 0 --&gt; 50
+    title &quot;반쯤 감은 눈 잘못 취소율 (팀 사진 109장, %)&quot;
+    x-axis [&quot;CNN 단독&quot;, &quot;CNN(미세조정) + EAR&quot;, &quot;CNN(AI-Hub 안구 움직임) + EAR&quot;]
+    y-axis &quot;%&quot; 0 --&gt; 50
     bar [48.6, 26.6, 0]
     bar [0, 0, 22.9]
 </pre>
-</details>
-
-<h3>2️⃣ 눈 사진 전처리 (<code>services/eye_preprocess.py</code>)</h3>
+<h2>2️⃣ 눈 사진 전처리 (<code>services/eye_preprocess.py</code>)</h2>
 <pre class="mermaid">%%{init: {
   'theme': 'base',
   'themeVariables': {
@@ -1154,22 +1119,21 @@ xychart-beta horizontal
   'flowchart': { 'wrappingWidth': 500 }
 }}%%
 flowchart LR
-    S0["&lt;b&gt;원본 사진&lt;/b&gt;&lt;br/&gt;&lt;small&gt;앱 컬러 프레임&lt;/small&gt;"]
-    S1["&lt;b&gt;① 눈꼬리 좌표&lt;/b&gt;&lt;br/&gt;&lt;small&gt;MediaPipe&lt;br/&gt;Face Landmarker&lt;/small&gt;"]
-    S2["&lt;b&gt;② 눈 영역 크롭&lt;/b&gt;&lt;br/&gt;&lt;small&gt;눈 폭 × 1.5&lt;br/&gt;중심 0.03 위&lt;/small&gt;"]
-    S3["&lt;b&gt;③ 흑백 · 64×64&lt;/b&gt;&lt;br/&gt;&lt;small&gt;1채널 ⇒ 3채널 복사&lt;/small&gt;"]
-    S4["&lt;b&gt;④ 이미지별 정규화&lt;/b&gt;&lt;br/&gt;&lt;small&gt;평균 0 · 표준편차 1&lt;/small&gt;"]
-    S5["&lt;b&gt;⑤ CNN&lt;/b&gt;&lt;br/&gt;&lt;small&gt;ResNet18&lt;br/&gt;감음 확률&lt;/small&gt;"]
+    S0[&quot;&lt;b&gt;원본 사진&lt;/b&gt;&lt;br/&gt;&lt;small&gt;앱 컬러 프레임&lt;/small&gt;&quot;]
+    S1[&quot;&lt;b&gt;① 눈꼬리 좌표&lt;/b&gt;&lt;br/&gt;&lt;small&gt;MediaPipe&lt;br/&gt;Face Landmarker&lt;/small&gt;&quot;]
+    S2[&quot;&lt;b&gt;② 눈 영역 크롭&lt;/b&gt;&lt;br/&gt;&lt;small&gt;눈 폭 × 1.5&lt;br/&gt;중심 0.03 위&lt;/small&gt;&quot;]
+    S3[&quot;&lt;b&gt;③ 흑백 · 64×64&lt;/b&gt;&lt;br/&gt;&lt;small&gt;1채널 ⇒ 3채널 복사&lt;/small&gt;&quot;]
+    S4[&quot;&lt;b&gt;④ 이미지별 정규화&lt;/b&gt;&lt;br/&gt;&lt;small&gt;평균 0 · 표준편차 1&lt;/small&gt;&quot;]
+    S5[&quot;&lt;b&gt;⑤ CNN&lt;/b&gt;&lt;br/&gt;&lt;small&gt;ResNet18&lt;br/&gt;감음 확률&lt;/small&gt;&quot;]
     S0 --&gt; S1 --&gt; S2 --&gt; S3 --&gt; S4 --&gt; S5
     classDef gray fill:#f5f7fb,stroke:#cbd5e1,stroke-width:1.5px,color:#1e293b
     class S0,S1,S2,S3,S4,S5 gray
 </pre>
-
 <ul>
 <li>서버 CPU 눈 1개 약 5 ~ 13ms · 모델 파일 44.8MB</li>
 <li>같은 MediaPipe 결과로 EAR (눈 세로 ÷ 가로 비율) 함께 계산</li>
 </ul>
-<h3>3️⃣ 경고 단계 규칙</h3>
+<h2>3️⃣ 경고 단계 규칙</h2>
 <table>
 <thead>
 <tr>
@@ -1203,7 +1167,7 @@ flowchart LR
 <li>휴게 알림 뒤 15분 안에 안 쉬면 <code>rest_overdue</code> (휴식 안 함) 기록</li>
 <li>정차 뒤 [운행 종료]해도 15분이 지나면 휴식 자동 인정</li>
 </ul>
-<h3>4️⃣ 운전 중 음성 퀴즈 (<code>services/voice_quiz_service.py</code>)</h3>
+<h2>4️⃣ 운전 중 음성 퀴즈 (<code>services/voice_quiz_service.py</code>)</h2>
 <pre class="mermaid">%%{init: {
   'theme': 'base',
   'themeVariables': {
@@ -1214,17 +1178,16 @@ flowchart LR
   'flowchart': { 'wrappingWidth': 500 }
 }}%%
 flowchart LR
-    A["&lt;b&gt;2단계 진입&lt;/b&gt;"] --&gt; B["&lt;b&gt;문장 읽기&lt;/b&gt;&lt;br/&gt;&lt;small&gt;TTS · '크게 말하세요'&lt;/small&gt;"]
-    B --&gt; C["&lt;b&gt;따라 말하기 듣기&lt;/b&gt;&lt;br/&gt;&lt;small&gt;STT 10초&lt;/small&gt;"]
-    C --&gt; D["&lt;b&gt;서버 채점&lt;/b&gt;&lt;br/&gt;&lt;small&gt;/quiz/answer&lt;/small&gt;"]
-    D --&gt;|통과| E["&lt;b&gt;2단계 버튼&lt;/b&gt;&lt;br/&gt;&lt;small&gt;[쉼터 안내] · [정차했어요]&lt;/small&gt;"]
-    D --&gt;|실패| F["&lt;b&gt;다시 한번&lt;/b&gt;&lt;br/&gt;&lt;small&gt;기회 2번&lt;/small&gt;"]
+    A[&quot;&lt;b&gt;2단계 진입&lt;/b&gt;&quot;] --&gt; B[&quot;&lt;b&gt;문장 읽기&lt;/b&gt;&lt;br/&gt;&lt;small&gt;TTS · '크게 말하세요'&lt;/small&gt;&quot;]
+    B --&gt; C[&quot;&lt;b&gt;따라 말하기 듣기&lt;/b&gt;&lt;br/&gt;&lt;small&gt;STT 10초&lt;/small&gt;&quot;]
+    C --&gt; D[&quot;&lt;b&gt;서버 채점&lt;/b&gt;&lt;br/&gt;&lt;small&gt;/quiz/answer&lt;/small&gt;&quot;]
+    D --&gt;|통과| E[&quot;&lt;b&gt;2단계 버튼&lt;/b&gt;&lt;br/&gt;&lt;small&gt;[쉼터 안내] · [정차했어요]&lt;/small&gt;&quot;]
+    D --&gt;|실패| F[&quot;&lt;b&gt;다시 한번&lt;/b&gt;&lt;br/&gt;&lt;small&gt;기회 2번&lt;/small&gt;&quot;]
     F --&gt; C
-    F --&gt;|2번 실패| G["&lt;b&gt;3단계&lt;/b&gt;&lt;br/&gt;&lt;small&gt;퀴즈 응답 없음 · 관리자 알림&lt;/small&gt;"]
+    F --&gt;|2번 실패| G[&quot;&lt;b&gt;3단계&lt;/b&gt;&lt;br/&gt;&lt;small&gt;퀴즈 응답 없음 · 관리자 알림&lt;/small&gt;&quot;]
     classDef gray fill:#f5f7fb,stroke:#cbd5e1,stroke-width:1.5px,color:#1e293b
     class A,B,C,D,E,F,G gray
 </pre>
-
 <table>
 <thead>
 <tr>
@@ -1262,8 +1225,9 @@ flowchart LR
 <li>퀴즈 통과해도 단계 유지 (회복은 휴식으로만) · 퀴즈 중에도 졸음 감지 계속</li>
 <li>문장 틀이 같은 짝 (유사도 0.92) ⇒ 22문장 재작성 · 참고 연구 Takayama &amp; Nass (2008) · Zhang 외 (2025)</li>
 </ul>
-<h2>ℹ️ 눈 판정 모델 (CNN)</h2>
-<h3>1️⃣ 데이터셋</h3>
+<hr>
+<h1>눈 판정 모델 (CNN)</h1>
+<h2>1️⃣ 데이터셋</h2>
 <table>
 <thead>
 <tr>
@@ -1310,7 +1274,7 @@ flowchart LR
 <li>피험자 중복: MRL Eye Dataset 피험자 기준 재분할 · AI-Hub 안구 움직임 영상 데이터 Validation과 겹치는 피험자 학습 제외</li>
 <li>학습 사진 GitHub 미업로드 (AI-Hub 데이터 재배포 금지) · 학습 노트북 = <a href="#sleep_detector/readme/notebook"><code>notebooks/</code></a></li>
 </ul>
-<h3>2️⃣ 모델 사양</h3>
+<h2>2️⃣ 모델 사양</h2>
 <table>
 <thead>
 <tr>
@@ -1345,7 +1309,7 @@ flowchart LR
 </tr>
 </tbody>
 </table>
-<h3>3️⃣ 개선 과정</h3>
+<h2>3️⃣ 개선 과정</h2>
 <table>
 <thead>
 <tr>
@@ -1380,18 +1344,16 @@ flowchart LR
   }
 }}%%
 xychart-beta
-    title "한국인 균형 정확도 (%)"
-    x-axis ["MRL Eye", "+ AI-Hub 졸음운전", "+ AI-Hub 안구 움직임"]
-    y-axis "%" 50 --&gt; 100
+    title &quot;한국인 균형 정확도 (%)&quot;
+    x-axis [&quot;MRL Eye&quot;, &quot;+ AI-Hub 졸음운전&quot;, &quot;+ AI-Hub 안구 움직임&quot;]
+    y-axis &quot;%&quot; 50 --&gt; 100
     bar [82.5, 93.8, 0]
     bar [0, 0, 99.4]
 </pre>
-
 <blockquote>
 <p>정확도를 바꾼 것 = 모델 종류가 아닌 <strong>한국인 · 컬러 데이터</strong></p>
 </blockquote>
-<details>
-<summary><b>📁 실험 관리 · 후보 선정 · 최종 검증</b></summary>
+<h3>실험 관리 · 후보 선정 · 최종 검증</h3>
 <pre class="mermaid">%%{init: {
   'theme': 'base',
   'themeVariables': {
@@ -1401,7 +1363,7 @@ xychart-beta
   'flowchart': { 'wrappingWidth': 500 }
 }}%%
 flowchart LR
-    A["&lt;b&gt;① 가설 · 합격선&lt;/b&gt;&lt;br/&gt;&lt;small&gt;결과 전 커밋&lt;/small&gt;"] --&gt; B["&lt;b&gt;② Colab 학습&lt;/b&gt;&lt;br/&gt;&lt;small&gt;T4 · 시드 0 / 1&lt;/small&gt;"] --&gt; C["&lt;b&gt;③ W&amp;B 기록&lt;/b&gt;&lt;br/&gt;&lt;small&gt;eye-cnn 29개 run&lt;/small&gt;"] --&gt; D["&lt;b&gt;④ 후보 1개 선택&lt;/b&gt;&lt;br/&gt;&lt;small&gt;두 시드 모두 감은 눈 취소 0&lt;br/&gt;오경보 3% 이하&lt;/small&gt;"] --&gt; E["&lt;b&gt;⑤ 새 시험지 1번&lt;/b&gt;&lt;br/&gt;&lt;small&gt;처음 쓰는 사람&lt;/small&gt;"] --&gt; F["&lt;b&gt;⑥ 채택 / 탈락&lt;/b&gt;"]
+    A[&quot;&lt;b&gt;① 가설 · 합격선&lt;/b&gt;&lt;br/&gt;&lt;small&gt;결과 전 커밋&lt;/small&gt;&quot;] --&gt; B[&quot;&lt;b&gt;② Colab 학습&lt;/b&gt;&lt;br/&gt;&lt;small&gt;T4 · 시드 0 / 1&lt;/small&gt;&quot;] --&gt; C[&quot;&lt;b&gt;③ W&amp;B 기록&lt;/b&gt;&lt;br/&gt;&lt;small&gt;eye-cnn 29개 run&lt;/small&gt;&quot;] --&gt; D[&quot;&lt;b&gt;④ 후보 1개 선택&lt;/b&gt;&lt;br/&gt;&lt;small&gt;두 시드 모두 감은 눈 취소 0&lt;br/&gt;오경보 3% 이하&lt;/small&gt;&quot;] --&gt; E[&quot;&lt;b&gt;⑤ 새 시험지 1번&lt;/b&gt;&lt;br/&gt;&lt;small&gt;처음 쓰는 사람&lt;/small&gt;&quot;] --&gt; F[&quot;&lt;b&gt;⑥ 채택 / 탈락&lt;/b&gt;&quot;]
     classDef gray fill:#f5f7fb,stroke:#cbd5e1,stroke-width:1.5px,color:#1e293b
     classDef blue fill:#e8eefb,stroke:#5b76b8,stroke-width:1.5px,color:#1e293b
     class A,B,C,D,E gray
@@ -1498,9 +1460,8 @@ flowchart LR
 </tr>
 </tbody>
 </table>
-</details>
-
-<h2>ℹ️ AI 구성</h2>
+<hr>
+<h1>AI 구성</h1>
 <table>
 <thead>
 <tr>
@@ -1577,7 +1538,7 @@ flowchart LR
 </tr>
 </tbody>
 </table>
-<h3>1️⃣ 관리자 보고서 (Agent)</h3>
+<h2>1️⃣ 관리자 보고서 (Agent)</h2>
 <pre class="mermaid">%%{init: {
   'theme': 'base',
   'themeVariables': {
@@ -1588,17 +1549,16 @@ flowchart LR
   'flowchart': { 'wrappingWidth': 500 }
 }}%%
 flowchart LR
-    T["&lt;b&gt;템플릿 보고서 먼저 저장&lt;/b&gt;&lt;br/&gt;&lt;small&gt;경고와 동시 · 숫자만 채움&lt;/small&gt;"] --&gt; AG["&lt;b&gt;Agent&lt;/b&gt;&lt;br/&gt;&lt;small&gt;졸음 기록 조회 · 규정 검색&lt;/small&gt;"]
-    AG --&gt; CK["&lt;b&gt;코드 검사&lt;/b&gt;&lt;br/&gt;&lt;small&gt;숫자 일치 여부&lt;/small&gt;"]
-    CK --&gt;|예| AI["&lt;b&gt;AI 보고서로 교체&lt;/b&gt;"]
-    CK --&gt;|아니오| TP["&lt;b&gt;템플릿 유지&lt;/b&gt;"]
-    AI &amp; TP --&gt; OUT["&lt;b&gt;관리자 웹 · 앱 운행 리포트&lt;/b&gt;"]
+    T[&quot;&lt;b&gt;템플릿 보고서 먼저 저장&lt;/b&gt;&lt;br/&gt;&lt;small&gt;경고와 동시 · 숫자만 채움&lt;/small&gt;&quot;] --&gt; AG[&quot;&lt;b&gt;Agent&lt;/b&gt;&lt;br/&gt;&lt;small&gt;졸음 기록 조회 · 규정 검색&lt;/small&gt;&quot;]
+    AG --&gt; CK[&quot;&lt;b&gt;코드 검사&lt;/b&gt;&lt;br/&gt;&lt;small&gt;숫자 일치 여부&lt;/small&gt;&quot;]
+    CK --&gt;|예| AI[&quot;&lt;b&gt;AI 보고서로 교체&lt;/b&gt;&quot;]
+    CK --&gt;|아니오| TP[&quot;&lt;b&gt;템플릿 유지&lt;/b&gt;&quot;]
+    AI &amp; TP --&gt; OUT[&quot;&lt;b&gt;관리자 웹 · 앱 운행 리포트&lt;/b&gt;&quot;]
     classDef gray fill:#f5f7fb,stroke:#cbd5e1,stroke-width:1.5px,color:#1e293b
     classDef blue fill:#e8eefb,stroke:#5b76b8,stroke-width:1.5px,color:#1e293b
     class T,CK,TP,OUT gray
     class AG,AI blue
 </pre>
-
 <table>
 <thead>
 <tr>
@@ -1633,7 +1593,7 @@ flowchart LR
 </tr>
 </tbody>
 </table>
-<h3>2️⃣ 규정 도우미 (RAG)</h3>
+<h2>2️⃣ 규정 도우미 (RAG)</h2>
 <pre class="mermaid">%%{init: {
   'theme': 'base',
   'themeVariables': {
@@ -1644,10 +1604,10 @@ flowchart LR
   'flowchart': { 'wrappingWidth': 500 }
 }}%%
 flowchart LR
-    Q1["&lt;b&gt;① 규정 질문&lt;/b&gt;&lt;br/&gt;&lt;small&gt;채팅 · 경고 상황&lt;/small&gt;"] --&gt; Q2["&lt;b&gt;② 후속 질문 처리&lt;/b&gt;&lt;br/&gt;&lt;small&gt;짧은 질문만 직전 질문 결합&lt;/small&gt;"] --&gt; Q3["&lt;b&gt;③ 라우팅&lt;/b&gt;&lt;br/&gt;&lt;small&gt;법령 · 일반 자료 구분&lt;/small&gt;"] --&gt; Q4["&lt;b&gt;④ 검색&lt;/b&gt;&lt;br/&gt;&lt;small&gt;gemini-embedding-2&lt;/small&gt;"]
-    Q4 &lt;--&gt; CH[("&lt;b&gt;Chroma&lt;/b&gt;&lt;br/&gt;&lt;small&gt;chroma_db/&lt;/small&gt;")]
-    KN["&lt;b&gt;knowledge/&lt;/b&gt;&lt;br/&gt;&lt;small&gt;법령 8조 · 공식 자료 3건&lt;/small&gt;"] --&gt;|처음 1번 색인| CH
-    Q4 --&gt; L1["&lt;b&gt;⑤ LLM 답변&lt;/b&gt;&lt;br/&gt;&lt;small&gt;gemini-3.5-flash-lite&lt;/small&gt;"] --&gt; L2["&lt;b&gt;⑥ 코드 검사&lt;/b&gt;&lt;br/&gt;&lt;small&gt;숫자 불일치 시 템플릿&lt;/small&gt;"] --&gt; L3["&lt;b&gt;⑦ 답 + 근거 카드&lt;/b&gt;&lt;br/&gt;&lt;small&gt;출처 배지 · 원문&lt;/small&gt;"]
+    Q1[&quot;&lt;b&gt;① 규정 질문&lt;/b&gt;&lt;br/&gt;&lt;small&gt;채팅 · 경고 상황&lt;/small&gt;&quot;] --&gt; Q2[&quot;&lt;b&gt;② 후속 질문 처리&lt;/b&gt;&lt;br/&gt;&lt;small&gt;짧은 질문만 직전 질문 결합&lt;/small&gt;&quot;] --&gt; Q3[&quot;&lt;b&gt;③ 라우팅&lt;/b&gt;&lt;br/&gt;&lt;small&gt;법령 · 일반 자료 구분&lt;/small&gt;&quot;] --&gt; Q4[&quot;&lt;b&gt;④ 검색&lt;/b&gt;&lt;br/&gt;&lt;small&gt;gemini-embedding-2&lt;/small&gt;&quot;]
+    Q4 &lt;--&gt; CH[(&quot;&lt;b&gt;Chroma&lt;/b&gt;&lt;br/&gt;&lt;small&gt;chroma_db/&lt;/small&gt;&quot;)]
+    KN[&quot;&lt;b&gt;knowledge/&lt;/b&gt;&lt;br/&gt;&lt;small&gt;법령 8조 · 공식 자료 3건&lt;/small&gt;&quot;] --&gt;|처음 1번 색인| CH
+    Q4 --&gt; L1[&quot;&lt;b&gt;⑤ LLM 답변&lt;/b&gt;&lt;br/&gt;&lt;small&gt;gemini-3.5-flash-lite&lt;/small&gt;&quot;] --&gt; L2[&quot;&lt;b&gt;⑥ 코드 검사&lt;/b&gt;&lt;br/&gt;&lt;small&gt;숫자 불일치 시 템플릿&lt;/small&gt;&quot;] --&gt; L3[&quot;&lt;b&gt;⑦ 답 + 근거 카드&lt;/b&gt;&lt;br/&gt;&lt;small&gt;출처 배지 · 원문&lt;/small&gt;&quot;]
     classDef gray fill:#f5f7fb,stroke:#cbd5e1,stroke-width:1.5px,color:#1e293b
     classDef blue fill:#e8eefb,stroke:#5b76b8,stroke-width:1.5px,color:#1e293b
     classDef yellow fill:#faf3dc,stroke:#d9b85c,stroke-width:1.5px,color:#1e293b
@@ -1655,7 +1615,6 @@ flowchart LR
     class Q4,L1 blue
     class CH,KN yellow
 </pre>
-
 <table>
 <thead>
 <tr>
@@ -1712,8 +1671,7 @@ flowchart LR
 </tr>
 </tbody>
 </table>
-<details>
-<summary><b>📁 RAG 문서 (<code>knowledge/</code> 11개)</b></summary>
+<h3>RAG 문서 (<code>knowledge/</code> 11개)</h3>
 <table>
 <thead>
 <tr>
@@ -1787,9 +1745,7 @@ flowchart LR
 <li>법령 원문 = 국가법령정보센터 HWP와 130문단 전부 대조 완료 · 정책브리핑 자료 = 공공누리 제4유형 (변경 금지 · 출처 표기)</li>
 <li>미포함: 범칙금 · 과태료 액수 (법령 별표 내용 없음) ⇒ 휴대전화 처벌 질문은 금지 · 예외까지만 답변</li>
 </ul>
-</details>
-
-<h3>3️⃣ LLM · 프롬프트</h3>
+<h2>3️⃣ LLM · 프롬프트</h2>
 <table>
 <thead>
 <tr>
@@ -1849,7 +1805,8 @@ flowchart LR
 <li>주 모델 실패 시 <code>gemini-3.1-flash-lite</code>로 자동 전환</li>
 <li>답변 속 숫자를 근거 · <code>facts</code>와 대조 ⇒ 불일치 시 템플릿 교체 (<code>is_real = false</code>)</li>
 </ul>
-<h2>ℹ️ 보안 · 개인정보</h2>
+<hr>
+<h1>보안 · 개인정보</h1>
 <table>
 <thead>
 <tr>
@@ -1924,8 +1881,7 @@ flowchart LR
 </tr>
 </tbody>
 </table>
-<details>
-<summary><b>📁 메일 인증 구조 · 요청 제한</b></summary>
+<h2>메일 인증 구조 · 요청 제한</h2>
 <pre class="mermaid">%%{init: {
   'theme': 'base',
   'themeVariables': {
@@ -1935,7 +1891,7 @@ flowchart LR
   'flowchart': { 'wrappingWidth': 500 }
 }}%%
 flowchart LR
-    A["&lt;b&gt;앱 · 관리자 웹&lt;/b&gt;&lt;br/&gt;&lt;small&gt;메일 계정 없음&lt;/small&gt;"] --&gt; B["&lt;b&gt;우리 서버&lt;/b&gt;&lt;br/&gt;&lt;small&gt;.env 계정 · 횟수 확인&lt;/small&gt;"] --&gt; C["&lt;b&gt;구글 SMTP&lt;/b&gt;&lt;br/&gt;&lt;small&gt;TLS · 인증서 검증&lt;/small&gt;"] --&gt; D["&lt;b&gt;받은 메일함&lt;/b&gt;&lt;br/&gt;&lt;small&gt;6자리 인증번호&lt;/small&gt;"]
+    A[&quot;&lt;b&gt;앱 · 관리자 웹&lt;/b&gt;&lt;br/&gt;&lt;small&gt;메일 계정 없음&lt;/small&gt;&quot;] --&gt; B[&quot;&lt;b&gt;우리 서버&lt;/b&gt;&lt;br/&gt;&lt;small&gt;.env 계정 · 횟수 확인&lt;/small&gt;&quot;] --&gt; C[&quot;&lt;b&gt;구글 SMTP&lt;/b&gt;&lt;br/&gt;&lt;small&gt;TLS · 인증서 검증&lt;/small&gt;&quot;] --&gt; D[&quot;&lt;b&gt;받은 메일함&lt;/b&gt;&lt;br/&gt;&lt;small&gt;6자리 인증번호&lt;/small&gt;&quot;]
     classDef gray fill:#f5f7fb,stroke:#cbd5e1,stroke-width:1.5px,color:#1e293b
     classDef blue fill:#e8eefb,stroke:#5b76b8,stroke-width:1.5px,color:#1e293b
     class A,C,D gray
@@ -1963,9 +1919,8 @@ flowchart LR
 </tr>
 </tbody>
 </table>
-</details>
-
-<h2>ℹ️ 설정값 (<code>config.py</code>)</h2>
+<hr>
+<h1>설정값 (<code>config.py</code>)</h1>
 <table>
 <thead>
 <tr>
@@ -2037,12 +1992,12 @@ flowchart LR
 </tr>
 </tbody>
 </table>
-<h2>ℹ️ 모듈별 상세</h2>
+<hr>
+<h1>모듈별 상세</h1>
 <blockquote>
 <p>각 파일 맨 위 주석 = 담당 · 우선순위 · 하는 일 · 이름 약속 (다른 파일이 부르는 함수 이름 · JSON 칸 이름은 변경 금지)</p>
 </blockquote>
-<details>
-<summary><b>📁 라우터 (<code>routers/</code>) · <code>/detect</code> 처리 순서</b></summary>
+<h2>라우터 (<code>routers/</code>) · <code>/detect</code> 처리 순서</h2>
 <table>
 <thead>
 <tr>
@@ -2146,10 +2101,7 @@ flowchart LR
 <li>사진 없이 온 의심 (고개를 떨궈 얼굴을 놓침) ⇒ 앱 판단대로 확정 (<code>method = mlkit</code>)</li>
 <li>휴식 중 ([정차했어요] ~ [운행 재개]) <code>/detect</code> 미기록 ⇒ 휴식 화면 아래 카메라로 단계가 오르던 문제 해결 (11/03)</li>
 </ul>
-</details>
-
-<details>
-<summary><b>📁 서비스 (<code>services/</code>)</b></summary>
+<h2>서비스 (<code>services/</code>)</h2>
 <table>
 <thead>
 <tr>
@@ -2246,10 +2198,7 @@ flowchart LR
 </tr>
 </tbody>
 </table>
-</details>
-
-<details>
-<summary><b>📁 인증 · DB · 모의 서버 · 메모리 상태</b></summary>
+<h2>인증 · DB · 모의 서버 · 메모리 상태</h2>
 <table>
 <thead>
 <tr>
@@ -2360,10 +2309,9 @@ flowchart LR
 </tr>
 </tbody>
 </table>
-</details>
-
-<h2>ℹ️ 도구 · 배포 · 문제 해결</h2>
-<h3>1️⃣ 도구 목록</h3>
+<hr>
+<h1>도구 · 배포 · 문제 해결</h1>
+<h2>1️⃣ 도구 목록</h2>
 <table>
 <thead>
 <tr>
@@ -2414,15 +2362,14 @@ flowchart LR
 </tr>
 </tbody>
 </table>
-<h3>2️⃣ 배포 (Railway)</h3>
+<h2>2️⃣ 배포 (Railway)</h2>
 <ul>
 <li><code>Procfile</code>: <code>uvicorn main:app --host 0.0.0.0 --port $PORT</code></li>
 <li><code>railpack.json</code>: OpenCV · MediaPipe 실행용 시스템 패키지 (libgl1 · libglib2.0-0 등)</li>
 <li>눈 판정 모델 2개 저장소 포함 · torch CPU 버전으로 용량 절약</li>
 <li>배포 환경에 <code>.env</code>와 같은 환경 변수 등록 · <code>TRUST_X_REAL_IP</code> 자동 (접속 주소 구분)</li>
 </ul>
-<details>
-<summary><b>📁 자주 나는 오류</b></summary>
+<h3>자주 나는 오류</h3>
 <table>
 <thead>
 <tr>
@@ -2461,10 +2408,7 @@ flowchart LR
 </tr>
 </tbody>
 </table>
-</details>
-
-<details>
-<summary><b>📁 개발 중 해결한 문제</b></summary>
+<h3>개발 중 해결한 문제</h3>
 <table>
 <thead>
 <tr>
@@ -2519,9 +2463,8 @@ flowchart LR
 </tr>
 </tbody>
 </table>
-</details>
-
-<h2>ℹ️ 폴더 구조</h2>
+<hr>
+<h1>폴더 구조</h1>
 <pre><code class="language-txt">sleep_detector_api/
 ├── main.py              서버 시작점 (라우터 등록 · 관리자 웹 · /health)
 ├── config.py            기준값 · 스위치

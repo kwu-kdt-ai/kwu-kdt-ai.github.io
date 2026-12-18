@@ -1,19 +1,13 @@
-<div align="center">
-<h1>AI 기반 상용차 운전자 졸음 감지 및 능동형 안전 대응 AI 모델 학습</h1>
+<h1>🧠 AI 기반 상용차 운전자 졸음 감지 및 능동형 안전 대응 AI 모델 학습</h1>
 <blockquote>
-<p>서버 2차 확인용 CNN 학습 · 미세조정 · 검증 · 실험 기록<br/>
-KPI 1️⃣ 눈 판정 정확도 · KPI 5️⃣ 음성 퀴즈 인식률 · AI-Hub 데이터 준비 · 졸음쉼터 지도 데이터<br/></p>
+<p><strong>서버 2차 확인용 CNN 학습 · 미세조정 · 검증 · 실험 기록 · KPI 1️⃣ 눈 판정 정확도 · KPI 5️⃣ 음성 퀴즈 인식률 · AI-Hub 데이터 준비 · 졸음쉼터 지도 데이터</strong></p>
 </blockquote>
-<p><img alt="Colab" loading="lazy" src="https://img.shields.io/badge/Colab-T4%20GPU-555555?style=flat-square&amp;logo=googlecolab&amp;logoColor=white&amp;labelColor=F9AB00"/>
-<img alt="PyTorch" loading="lazy" src="https://img.shields.io/badge/PyTorch-ResNet18-555555?style=flat-square&amp;logo=pytorch&amp;logoColor=white&amp;labelColor=EE4C2C"/>
-<img alt="MediaPipe" loading="lazy" src="https://img.shields.io/badge/MediaPipe-Face%20Landmarker-555555?style=flat-square&amp;logo=google&amp;logoColor=white&amp;labelColor=0097A7"/>
-<br/>
-<img alt="Weights &amp; Biases" loading="lazy" src="https://img.shields.io/badge/W%26B-eye--cnn-555555?style=flat-square&amp;logo=weightsandbiases&amp;logoColor=black&amp;labelColor=FFBE00"/>
-<img alt="AI-Hub" loading="lazy" src="https://img.shields.io/badge/AI--Hub-Dataset-555555?style=flat-square&amp;logo=google&amp;logoColor=white&amp;labelColor=1E40AF"/></p>
-<p><a href="#sleep_detector/readme">전체 README</a> · <a href="#sleep_detector/readme/server">서버 README</a> · <a href="#sleep_detector/readme/app">앱 README</a></p>
-</div>
-
-<h2>ℹ️ 결과 정리</h2>
+<ul>
+<li><strong>기술 스택</strong>: <img alt="Colab" loading="lazy" src="https://img.shields.io/badge/Colab-T4%20GPU-555555?style=flat-square&amp;logo=googlecolab&amp;logoColor=white&amp;labelColor=F9AB00"> <img alt="PyTorch" loading="lazy" src="https://img.shields.io/badge/PyTorch-ResNet18-555555?style=flat-square&amp;logo=pytorch&amp;logoColor=white&amp;labelColor=EE4C2C"> <img alt="MediaPipe" loading="lazy" src="https://img.shields.io/badge/MediaPipe-Face%20Landmarker-555555?style=flat-square&amp;logo=google&amp;logoColor=white&amp;labelColor=0097A7"> <img alt="Weights &amp; Biases" loading="lazy" src="https://img.shields.io/badge/W%26B-eye--cnn-555555?style=flat-square&amp;logo=weightsandbiases&amp;logoColor=black&amp;labelColor=FFBE00"> <img alt="AI-Hub" loading="lazy" src="https://img.shields.io/badge/AI--Hub-Dataset-555555?style=flat-square&amp;logo=google&amp;logoColor=white&amp;labelColor=1E40AF"></li>
+<li><strong>관련 문서</strong>: <a href="#sleep_detector/readme">전체 README</a> · <a href="#sleep_detector/readme/server">서버 README</a> · <a href="#sleep_detector/readme/app">앱 README</a></li>
+</ul>
+<hr>
+<h1>결과 정리</h1>
 <table>
 <thead>
 <tr>
@@ -44,7 +38,8 @@ KPI 1️⃣ 눈 판정 정확도 · KPI 5️⃣ 음성 퀴즈 인식률 · AI-Hu
 </tr>
 </tbody>
 </table>
-<h2>ℹ️ 실행 환경</h2>
+<hr>
+<h1>실행 환경</h1>
 <table>
 <thead>
 <tr>
@@ -85,20 +80,19 @@ KPI 1️⃣ 눈 판정 정확도 · KPI 5️⃣ 음성 퀴즈 인식률 · AI-Hu
   'flowchart': { 'wrappingWidth': 500 }
 }}%%
 flowchart LR
-    A["&lt;b&gt;① PC 다운로드&lt;/b&gt;&lt;br/&gt;&lt;small&gt;AI-Hub API&lt;br/&gt;aihub_crop.py · aihub548.py&lt;/small&gt;"] --&gt; B["&lt;b&gt;② PC 눈 자르기&lt;/b&gt;&lt;br/&gt;&lt;small&gt;서버와 같은 MediaPipe · crop_eye&lt;br/&gt;crops_*.npz&lt;/small&gt;"] --&gt; C["&lt;b&gt;③ 드라이브 업로드&lt;/b&gt;&lt;br/&gt;&lt;small&gt;본인 드라이브만&lt;/small&gt;"] --&gt; D["&lt;b&gt;④ Colab 학습&lt;/b&gt;&lt;br/&gt;&lt;small&gt;eye_cnn.ipynb&lt;br/&gt;T4 · W&amp;B 기록&lt;/small&gt;"] --&gt; E["&lt;b&gt;⑤ PC 서버 판정 시험&lt;/b&gt;&lt;br/&gt;&lt;small&gt;aihub548.py eval · team · extra&lt;/small&gt;"] --&gt; F["&lt;b&gt;⑥ 서버 반영&lt;/b&gt;&lt;br/&gt;&lt;small&gt;ml_models/ · config.py&lt;/small&gt;"]
+    A[&quot;&lt;b&gt;① PC 다운로드&lt;/b&gt;&lt;br/&gt;&lt;small&gt;AI-Hub API&lt;br/&gt;aihub_crop.py · aihub548.py&lt;/small&gt;&quot;] --&gt; B[&quot;&lt;b&gt;② PC 눈 자르기&lt;/b&gt;&lt;br/&gt;&lt;small&gt;서버와 같은 MediaPipe · crop_eye&lt;br/&gt;crops_*.npz&lt;/small&gt;&quot;] --&gt; C[&quot;&lt;b&gt;③ 드라이브 업로드&lt;/b&gt;&lt;br/&gt;&lt;small&gt;본인 드라이브만&lt;/small&gt;&quot;] --&gt; D[&quot;&lt;b&gt;④ Colab 학습&lt;/b&gt;&lt;br/&gt;&lt;small&gt;eye_cnn.ipynb&lt;br/&gt;T4 · W&amp;B 기록&lt;/small&gt;&quot;] --&gt; E[&quot;&lt;b&gt;⑤ PC 서버 판정 시험&lt;/b&gt;&lt;br/&gt;&lt;small&gt;aihub548.py eval · team · extra&lt;/small&gt;&quot;] --&gt; F[&quot;&lt;b&gt;⑥ 서버 반영&lt;/b&gt;&lt;br/&gt;&lt;small&gt;ml_models/ · config.py&lt;/small&gt;&quot;]
     classDef gray fill:#f5f7fb,stroke:#cbd5e1,stroke-width:1.5px,color:#1e293b
     classDef blue fill:#e8eefb,stroke:#5b76b8,stroke-width:1.5px,color:#1e293b
     class A,B,C,D,E gray
     class F blue
 </pre>
-
 <blockquote>
 <p>전처리 = 서버와 같은 파일 <code>sleep_detector_api/services/eye_preprocess.py</code> (<code>crop_eye</code> · <code>prep_eye</code>) ⇒ Colab <code>/content</code>에 업로드 후 사용 (저장소 비공개 시기 · git clone 대신)<br/>
 학습 · 서버 전처리 동일 ⇒ 노트북 vs 실제 서버 결과 458 / 458 일치</p>
 </blockquote>
-
-<h2>ℹ️ 파일 구성</h2>
-<h3>1️⃣ 노트북 (Colab)</h3>
+<hr>
+<h1>파일 구성</h1>
+<h2>1️⃣ 노트북 (Colab)</h2>
 <table>
 <thead>
 <tr>
@@ -140,7 +134,7 @@ flowchart LR
 </tr>
 </tbody>
 </table>
-<h3>2️⃣ PC 스크립트 · 기록</h3>
+<h2>2️⃣ PC 스크립트 · 기록</h2>
 <table>
 <thead>
 <tr>
@@ -177,8 +171,9 @@ flowchart LR
 </tr>
 </tbody>
 </table>
-<h2>ℹ️ 데이터 준비 (PC)</h2>
-<h3>1️⃣ <code>aihub_crop.py</code></h3>
+<hr>
+<h1>데이터 준비 (PC)</h1>
+<h2>1️⃣ <code>aihub_crop.py</code></h2>
 <blockquote>
 <p>AI-Hub 졸음운전 예방을 위한 운전자 상태 정보 영상</p>
 </blockquote>
@@ -217,7 +212,7 @@ sleep_detector_api\venv\Scripts\python.exe notebooks\aihub_crop.py crop --limit 
 sleep_detector_api\venv\Scripts\python.exe notebooks\aihub_crop.py crop
 # ⇒ D:\aihub173\eye_npz\ 폴더를 드라이브 sleep_detector/aihub_eye/ 에 업로드
 </code></pre>
-<h3>2️⃣ <code>aihub548.py</code></h3>
+<h2>2️⃣ <code>aihub548.py</code></h2>
 <blockquote>
 <p>AI-Hub 안구 움직임 영상 데이터 · 서버 판정 시험</p>
 </blockquote>
@@ -252,8 +247,7 @@ sleep_detector_api\venv\Scripts\python.exe notebooks\aihub548.py eval --set val 
 sleep_detector_api\venv\Scripts\python.exe notebooks\aihub548.py crop
 sleep_detector_api\venv\Scripts\python.exe notebooks\aihub548.py crop --color
 </code></pre>
-<details>
-<summary><b>📁<code>aihub548.py</code> 하위 명령 전체</b></summary>
+<h3><code>aihub548.py</code> 하위 명령 전체</h3>
 <table>
 <thead>
 <tr>
@@ -300,9 +294,7 @@ sleep_detector_api\venv\Scripts\python.exe notebooks\aihub548.py crop --color
 </tr>
 </tbody>
 </table>
-</details>
-
-<h3>3️⃣ <code>rest_areas_json.py</code> — 졸음쉼터 지도</h3>
+<h2>3️⃣ <code>rest_areas_json.py</code> — 졸음쉼터 지도</h2>
 <table>
 <thead>
 <tr>
@@ -335,11 +327,12 @@ sleep_detector_api\venv\Scripts\python.exe notebooks\aihub548.py crop --color
 </table>
 <pre><code class="language-bash">python notebooks\rest_areas_json.py &lt;내려받은 CSV 경로&gt;
 </code></pre>
-<h2>ℹ️ <code>eye_cnn.ipynb</code></h2>
+<hr>
+<h1><code>eye_cnn.ipynb</code></h1>
 <blockquote>
 <p>CNN 학습</p>
 </blockquote>
-<h3>1️⃣ 사용 데이터</h3>
+<h2>1️⃣ 사용 데이터</h2>
 <table>
 <thead>
 <tr>
@@ -381,7 +374,7 @@ sleep_detector_api\venv\Scripts\python.exe notebooks\aihub548.py crop --color
 </tr>
 </tbody>
 </table>
-<h3>2️⃣ 단계별 결과</h3>
+<h2>2️⃣ 단계별 결과</h2>
 <table>
 <thead>
 <tr>
@@ -424,19 +417,17 @@ sleep_detector_api\venv\Scripts\python.exe notebooks\aihub548.py crop --color
   }
 }}%%
 xychart-beta
-    title "AI-Hub 안구 움직임 영상 데이터 Validation 151명 균형 정확도 (%)"
-    x-axis ["eye_cnn_aihub", "eye_cnn_548"]
-    y-axis "%" 50 --&gt; 100
+    title &quot;AI-Hub 안구 움직임 영상 데이터 Validation 151명 균형 정확도 (%)&quot;
+    x-axis [&quot;eye_cnn_aihub&quot;, &quot;eye_cnn_548&quot;]
+    y-axis &quot;%&quot; 50 --&gt; 100
     bar [83.1, 0]
     bar [0, 99.4]
 </pre>
-
 <ul>
 <li>지표 = 균형 정확도 (감음 재현율 + 뜸 재현율) ÷ 2</li>
 <li>카메라에 맞춘 모델 선택: 폰 컬러 카메라 = <code>eye_cnn_548.pt</code> · 적외선 카메라 = <code>eye_cnn_aihub.pt</code></li>
 </ul>
-<details>
-<summary><b>📁실험 항목 구성</b></summary>
+<h3>실험 항목 구성</h3>
 <table>
 <thead>
 <tr>
@@ -513,10 +504,7 @@ xychart-beta
 </tr>
 </tbody>
 </table>
-</details>
-
-<details>
-<summary><b>📁 전처리 · 학습 설정</b></summary>
+<h3>전처리 · 학습 설정</h3>
 <table>
 <thead>
 <tr>
@@ -576,10 +564,7 @@ xychart-beta
 </tr>
 </tbody>
 </table>
-</details>
-
-<details>
-<summary><b>📁 단계별 학습 상세</b></summary>
+<h3>단계별 학습 상세</h3>
 <p><strong>MRL Eye Dataset 학습</strong></p>
 <table>
 <thead>
@@ -684,10 +669,7 @@ xychart-beta
 <li>컬러 시험 결과: 컬러 감은 눈을 59.5%만 감음 판정 (균형 79.7%) ⇒ 기준 90% 미만 ⇒ 추가 학습</li>
 <li>반쯤 감은 눈 = 학습 제외 (11/03 결정)</li>
 </ul>
-</details>
-
-<details>
-<summary><b>📁후보 비교 · 마지막 시험</b></summary>
+<h3>후보 비교 · 마지막 시험</h3>
 <table>
 <thead>
 <tr>
@@ -805,10 +787,7 @@ xychart-beta
 <li>오경보 대부분 = EAR (화면을 눈만 내려 보면 눈꺼풀이 내려와 EAR 감소) · 고개 각도로는 구분 불가 (11/07 확인)</li>
 <li>사람 · 기기별 차이 큼: 152번 69.6% · 155번 6.8% / 차량 LCD 63.2% · 노트북 49.5% · 태블릿 10.2%</li>
 </ul>
-</details>
-
-<details>
-<summary><b>📁 누수 · 원인 점검 · 팀 사진 조건별 결과</b></summary>
+<h3>누수 · 원인 점검 · 팀 사진 조건별 결과</h3>
 <table>
 <thead>
 <tr>
@@ -896,9 +875,7 @@ xychart-beta
 <li>선글라스 = 폰 ML Kit가 뜬 눈 0/10 의심 ⇒ 서버까지 안 감 · 감은 눈은 폰이 2/10만 의심 ⇒ 실제 한계는 놓침 쪽</li>
 <li>CNN 개인 기준: 운행 전 뜬 눈 CNN 최대 0.000 ~ 0.005 ⇒ 기준을 낮춘 것과 같음 ⇒ 고정 0.4 유지</li>
 </ul>
-</details>
-
-<h3>3️⃣ 추가 실험 · 최종 시험</h3>
+<h2>3️⃣ 추가 실험 · 최종 시험</h2>
 <table>
 <thead>
 <tr>
@@ -934,8 +911,7 @@ xychart-beta
 <li>같은 모델도 시드에 따라 한국인 감음 재현율 79 ~ 92% ⇒ 시드 0 / 1 모두 통과한 후보만 인정</li>
 <li>fold 간 표준편차 0.007 ~ 0.011 ⇒ 1%p 안쪽 차이는 사람이 바뀌면 뒤집힐 수 있는 크기</li>
 </ul>
-<details>
-<summary><b>📁 고르기 결과 (안구 움직임 영상 데이터 학습용 val 115명)</b></summary>
+<h3>고르기 결과 (안구 움직임 영상 데이터 학습용 val 115명)</h3>
 <p><strong>세로 누르기</strong></p>
 <table>
 <thead>
@@ -1061,10 +1037,7 @@ xychart-beta
 <li>같은 오경보 (3%) 비교: 반쯤 학습 쪽이 5 ~ 7%p 낮음</li>
 <li><code>half1</code> 적외선 하락 (MRL Eye Dataset test 65.7% · AI-Hub 졸음운전 예방을 위한 운전자 상태 정보 영상 test 81.2%)</li>
 </ul>
-</details>
-
-<details>
-<summary><b>📁 최종 시험 상세 (<code>new_test_rules.md</code>)</b></summary>
+<h3>최종 시험 상세 (<code>new_test_rules.md</code>)</h3>
 <p><strong>시험지</strong></p>
 <table>
 <thead>
@@ -1173,9 +1146,8 @@ xychart-beta
 </tr>
 </tbody>
 </table>
-</details>
-
-<h2>ℹ️ <code>eye_personal.ipynb</code></h2>
+<hr>
+<h1><code>eye_personal.ipynb</code></h1>
 <blockquote>
 <p>개인 기준 실험</p>
 </blockquote>
@@ -1213,7 +1185,8 @@ xychart-beta
 </tr>
 </tbody>
 </table>
-<h2>ℹ️ <code>kpi_eye_accuracy.ipynb</code></h2>
+<hr>
+<h1><code>kpi_eye_accuracy.ipynb</code></h1>
 <blockquote>
 <p>KPI 1️⃣ 눈 판정 정확도</p>
 </blockquote>
@@ -1304,8 +1277,7 @@ xychart-beta
 <blockquote>
 <p>앱 = ML Kit 확률 0.4 · 서버 = EAR 0.23 + CNN (AI-Hub 안구 움직임 영상 데이터) 이중 확인 (둘 다 확실히 뜸일 때만 취소)</p>
 </blockquote>
-<details>
-<summary><b>📁 측정 설계 · 노트북 구간</b></summary>
+<h2>측정 설계 · 노트북 구간</h2>
 <table>
 <thead>
 <tr>
@@ -1399,9 +1371,8 @@ xychart-beta
 </tr>
 </tbody>
 </table>
-</details>
-
-<h2>ℹ️ <code>kpi_voice_quiz.ipynb</code></h2>
+<hr>
+<h1><code>kpi_voice_quiz.ipynb</code></h1>
 <blockquote>
 <p>KPI 5️⃣ 음성 인식</p>
 </blockquote>
@@ -1439,7 +1410,8 @@ xychart-beta
 </tr>
 </tbody>
 </table>
-<h2>ℹ️ 실험 · 업로드 규칙</h2>
+<hr>
+<h1>실험 · 업로드 규칙</h1>
 <table>
 <thead>
 <tr>
@@ -1477,14 +1449,13 @@ xychart-beta
 <li>시드 0 / 1 모두 통과한 후보만 최종 시험</li>
 </ul>
 <blockquote>
-<p><strong>업로드 · 보안 규칙</strong><br/></p>
+<p><strong>업로드 · 보안 규칙</strong></p>
 <ul>
-<li>학습 데이터 (MRL Eye Dataset · AI-Hub) · 자른 눈 · 팀 얼굴 사진 · 사진별 결과 CSV = 저장소 · 단톡 · 공유 드라이브 업로드 금지 (AI-Hub 데이터 재배포 금지 · 본인 드라이브만)<br/></li>
-<li>모델 파일 (<code>.pt</code>) = 드라이브 ⇒ 서버 <code>ml_models/</code> (서버 사용 모델 <code>eye_cnn_548.pt</code>만 저장소 포함)<br/></li>
-<li>노트북 = Colab ⇒ 수정 ⇒ 모든 출력 지우기 후 업로드<br/></li>
-<li>W&amp;B = 숫자 · 표 · 그래프 · 설정값만 (<code>wandb.Image</code> · 사진별 표 금지 · 사람은 a · b · c · d · t 글자로)<br/></li>
+<li>학습 데이터 (MRL Eye Dataset · AI-Hub) · 자른 눈 · 팀 얼굴 사진 · 사진별 결과 CSV = 저장소 · 단톡 · 공유 드라이브 업로드 금지 (AI-Hub 데이터 재배포 금지 · 본인 드라이브만)</li>
+<li>모델 파일 (<code>.pt</code>) = 드라이브 ⇒ 서버 <code>ml_models/</code> (서버 사용 모델 <code>eye_cnn_548.pt</code>만 저장소 포함)</li>
+<li>노트북 = Colab ⇒ 수정 ⇒ 모든 출력 지우기 후 업로드</li>
+<li>W&amp;B = 숫자 · 표 · 그래프 · 설정값만 (<code>wandb.Image</code> · 사진별 표 금지 · 사람은 a · b · c · d · t 글자로)</li>
 <li>API 키 (Kaggle · AI-Hub · W&amp;B) = Colab 보안 비밀 · <code>notebooks/.env</code> (.gitignore) · 노트북 · 출력에 기록 금지</li>
 </ul>
 </blockquote>
-
 <p><strong>출처</strong>: MRL Eye Dataset · AI-Hub 졸음운전 예방을 위한 운전자 상태 정보 영상 · AI-Hub 안구 움직임 영상 데이터 · AI-Hub 디스플레이 시청자 시선 및 안구 움직임 영상 · 공공데이터포털 전국졸음쉼터표준데이터</p>
