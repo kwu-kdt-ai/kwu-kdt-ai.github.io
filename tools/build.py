@@ -71,6 +71,18 @@ def notion_html(text):
     return md_to_html(text, notion=True)
 
 
+_ESC_TAG = re.compile(r'&lt;(/?)(span|b|strong|em|i|u|br|mark)((?:\s+style="[a-z0-9:;(),.#%\s-]*")?)\s*/?&gt;')
+_CODE = re.compile(r'(<pre[\s\S]*?</pre>|<code[\s\S]*?</code>)')
+
+
+def unescape_tags(html):
+    """노션에서 옮길 때 글자로 바뀐 꾸밈 태그 되살리기 (코드 칸 안은 그대로)."""
+    parts = _CODE.split(html)
+    for i in range(0, len(parts), 2):
+        parts[i] = _ESC_TAG.sub(lambda m: '<%s%s%s>' % (m.group(1), m.group(2), '' if m.group(1) else m.group(3)), parts[i])
+    return ''.join(parts)
+
+
 def read_md(path):
     """앞머리(--- ... ---)와 본문을 나눠 읽기."""
     with open(path, encoding='utf-8') as f:
@@ -196,7 +208,7 @@ def load_notion():
             'd': s(m.get('날짜')), 'e': s(m.get('종료일')), 'w': [s(x) for x in (m.get('담당자') or [])],
             's': s(m.get('진행_상태')), 'n': bool(html),
         }
-        pages[pid] = html
+        pages[pid] = unescape_tags(html)
     return dict(sorted(index.items())), pages
 
 

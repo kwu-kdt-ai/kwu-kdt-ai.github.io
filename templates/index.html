@@ -174,7 +174,7 @@ ol.steps{list-style:none;margin:8px 0 18px;padding:0;counter-reset:st}
 .dbm .r .w{display:flex;flex-wrap:wrap;align-items:center;gap:2px}
 
 /* calendar */
-.calbar{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.calbar{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:0 0 14px}
 .calbar b{font-size:20px;letter-spacing:-.02em;min-width:120px;text-align:center}
 .calbar button{width:34px;height:34px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:16px;line-height:1}
 .calbar button:disabled{opacity:.35;cursor:default}
@@ -384,7 +384,7 @@ function dbTable(ds,proj,filter){
   return h+'</div>';
 }
 function owners(ds){var ppl={};Object.keys(IX).forEach(function(k){if(IX[k].ds===ds)IX[k].w.forEach(function(w){if(w!=='전체')ppl[w]=1})});return Object.keys(ppl).sort()}
-function evColor(e){return OWN[e.w[0]]||(e.s==='일정'?ST['일정']:OWN['전체'])}
+function evColor(e){return e.s==='일정'?ST['일정']:(OWN[e.w[0]]||OWN['전체'])}
 function ymd(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function calendar(ds,proj,filter,state){
   var evs=dbRows(ds,filter).filter(function(x){return IX[x].d}).sort(ascCmp);
@@ -456,8 +456,8 @@ function enhance(body,proj){
     var t=d.querySelector('.n-db-t'),ttl=t?t.textContent.trim():'';
     var list=(DSALIAS[ds]||[[ds,DSNAME[ds]||ttl]]).filter(function(x){return Object.keys(IX).some(function(k){return IX[k].ds===x[0]})});
     if(!list.length)return;
-    var wrap=document.createElement('div');
-    list.forEach(function(x){var b=document.createElement('div');b.className='n-dbbox';wrap.appendChild(b);dbBlock(b,x[0],x[1],proj)});
+    var wrap=document.createElement('div'),cur=body.parentNode&&body.parentNode.getAttribute('data-id'),ptl=cur&&IX[cur]?IX[cur].t:'';
+    list.forEach(function(x){var b=document.createElement('div');b.className='n-dbbox';wrap.appendChild(b);dbBlock(b,x[0],x[1]===ptl?'':x[1],proj)});
     d.replaceWith.apply(d,Array.prototype.slice.call(wrap.childNodes))});
   $$('a[href^="http"]',body).forEach(function(a){a.target='_blank';a.rel='noopener'});
 }

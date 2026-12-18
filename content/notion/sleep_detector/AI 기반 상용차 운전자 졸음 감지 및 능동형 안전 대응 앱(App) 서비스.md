@@ -10,7 +10,7 @@ id: 5758f1a411a483edb971017795de5808
 <p><a class="n-page" href="#sleep_detector/n/8418f1a411a483f1ba0681d3ad1bc80d">기술 스택</a></p>
 <p><a class="n-page" href="#sleep_detector/n/d148f1a411a483b48d8b0112e8c4da9a">팀 소개</a></p>
 <p><a class="n-page" href="#sleep_detector/n/e848f1a411a4822d8d2101f8228de571">개발 일지</a></p>
-<div class="n-db" data-ds="8ae8f1a411a4820cbaf98715c50acea4"><div class="n-db-t">W&amp;B 실험 관리 기록</div></div>
+<p><a class="n-page" href="#sleep_detector/n/8ae8f1a411a4820cbaf98715c50acea4">W&amp;B 실험 관리 기록</a></p>
 <p><a class="n-page" href="#sleep_detector/n/fc48f1a411a48261973b8125cc03189d">CLAUDE 꿀팁</a></p>
 <h2>RESOURCES</h2>
 <hr/>
