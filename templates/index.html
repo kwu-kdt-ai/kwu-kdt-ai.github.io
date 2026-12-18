@@ -159,8 +159,21 @@ ol.steps{list-style:none;margin:8px 0 18px;padding:0;counter-reset:st}
 .vw button{position:relative;z-index:1;border:0;background:none;font-size:12.5px;padding:4px 12px;border-radius:8px;cursor:pointer;color:var(--sub);transition:color .2s}
 .vw button.on{color:var(--ink);font-weight:600}
 .filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
-.filters button{padding:4px 12px;border-radius:999px;font-size:12.5px;border:1px solid var(--line);background:#fff;color:#3a3a3c;cursor:pointer;white-space:nowrap}
-.filters button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.filters>button{padding:4px 12px;border-radius:999px;font-size:12.5px;border:1px solid var(--line);background:#fff;color:#3a3a3c;cursor:pointer;white-space:nowrap}
+.filters>button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.dd{position:relative;display:inline-block}
+.dd>.ddb{display:inline-flex;align-items:center;gap:6px;padding:5px 12px 5px 14px;border-radius:999px;font-size:13px;border:1px solid var(--line);background:#fff;color:#3a3a3c;cursor:pointer;white-space:nowrap;transition:border-color .2s}
+.dd>.ddb .dk{color:var(--sub)}
+.dd>.ddb b{font-weight:600;color:var(--ink)}
+.dd>.ddb .ar{font-size:9px;color:var(--sub);transition:transform .2s}
+.dd.open>.ddb{border-color:#c8c8ce}
+.dd.open>.ddb .ar{transform:rotate(180deg)}
+.dd .menu{position:absolute;top:calc(100% + 6px);left:0;z-index:30;min-width:150px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.09);padding:4px;opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .16s,transform .16s}
+.dd.open .menu{opacity:1;transform:none;pointer-events:auto}
+.dd .menu button{display:flex;width:100%;align-items:center;gap:8px;padding:7px 10px;border:0;background:none;border-radius:8px;font-size:13px;text-align:left;cursor:pointer;color:#3a3a3c;white-space:nowrap}
+.dd .menu button:hover{background:#f4f4f5}
+.dd .menu button .own{margin:0}
+.dd .menu button.on::after{content:"✓";margin-left:auto;padding-left:10px;font-size:12px;color:var(--ink)}
 .dbh{font-weight:700;font-size:16px;margin:0 0 10px}
 .dbw{border:1px solid var(--line);border-radius:16px;overflow:hidden;overflow-x:auto}
 .dbt{width:100%;border-collapse:collapse;font-size:14px}
@@ -422,11 +435,14 @@ function calendar(ds,proj,filter,state){
     a+=(e.n?'<a href="'+plink(proj,x)+'"':'<div')+' class="e"><span class="dot" style="background:'+c[1]+'"></span><div class="t">'+title(e)+rg+(e.w.length||e.s?'<div class="w">'+e.w.map(function(w){return own(w)}).join('')+st(e.s)+'</div>':'')+'</div>'+(e.n?'</a>':'</div>')});
   return h+'<div class="agenda">'+a+'</div>';
 }
+document.addEventListener('click',function(){$$('.dd.open').forEach(function(x){x.classList.remove('open')})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')$$('.dd.open').forEach(function(x){x.classList.remove('open')})});
 function dbBlock(box,ds,name,proj){
   var hasCal=PROJ[proj].cal.indexOf(ds)>=0&&Object.keys(IX).some(function(k){return IX[k].ds===ds&&IX[k].d});
   var s={v:hasCal?'cal':'table',f:'',m:null},names=owners(ds);
   function draw(){
-    var fl=names.length>1?'<div class="filters">'+['전체'].concat(names).map(function(n){return '<button data-w="'+esc(n)+'" class="'+((s.f||'전체')===n?'on':'')+'">'+esc(n)+'</button>'}).join('')+'</div>':'<div class="filters"></div>';
+    var cur=s.f||'전체';
+    var fl=names.length>1?'<div class="filters"><div class="dd"><button class="ddb" aria-haspopup="true" aria-expanded="false"><span class="dk">담당자</span><b>'+esc(cur)+'</b><span class="ar">▼</span></button><div class="menu">'+['전체'].concat(names).map(function(n){return '<button data-w="'+esc(n)+'" class="'+(cur===n?'on':'')+'">'+(n==='전체'?'전체':own(n))+'</button>'}).join('')+'</div></div></div>':'<div class="filters"></div>';
     var h=(name?'<div class="n-dbh">'+esc(name)+'</div>':'')+'<div class="dbtop">'+fl+
       (hasCal?'<div class="vw"><i class="pill"></i><button data-v="cal" class="'+(s.v==='cal'?'on':'')+'">달력</button><button data-v="table" class="'+(s.v==='table'?'on':'')+'">표</button></div>':'')+'</div>';
     h+='<div class="dbv">'+(s.v==='cal'?calendar(ds,proj,s.f,s):dbTable(ds,proj,s.f))+'</div>';
@@ -438,7 +454,9 @@ function dbBlock(box,ds,name,proj){
     s.pv=s.v;
     $$('.vw button',box).forEach(function(b){b.onclick=function(){if(b.getAttribute('data-v')===s.v)return;s.v=b.getAttribute('data-v');draw()}});
     $$('.dbt tr[data-h]',box).forEach(function(tr){tr.onclick=function(ev){if(ev.target.closest('a'))return;location.hash=tr.getAttribute('data-h')}});
-    $$('.filters button',box).forEach(function(b){b.onclick=function(){s.f=b.getAttribute('data-w');if(s.f==='전체')s.f='';draw()}});
+    var dd=$('.dd',box);
+    if(dd){var db=$('.ddb',dd);db.onclick=function(ev){ev.stopPropagation();var o=!dd.classList.contains('open');$$('.dd.open').forEach(function(x){x.classList.remove('open')});dd.classList.toggle('open',o);db.setAttribute('aria-expanded',o)};
+      $$('.menu button',dd).forEach(function(b){b.onclick=function(ev){ev.stopPropagation();var w=b.getAttribute('data-w');w=w==='전체'?'':w;dd.classList.remove('open');if(w===s.f)return;s.f=w;draw()}})}
     $$('.calbar button',box).forEach(function(b){b.onclick=function(){var i=s.months.indexOf(s.m)+(+b.getAttribute('data-d'));s.m=s.months[Math.max(0,Math.min(s.months.length-1,i))];draw()}});
     $$('.cal .more',box).forEach(function(m){m.onclick=function(){var key=m.getAttribute('data-k'),par=m.parentNode;par.innerHTML='<div class="dn">'+(+key.slice(8,10))+'</div>'+s.byDay[key].map(s.evHTML).join('')}});
   }
