@@ -64,7 +64,7 @@ h2.sh:first-child{margin-top:0}
 .phead{border-bottom:1px solid var(--line);background:#fafafa}
 .phead .in{max-width:1040px;margin:0 auto;padding:28px 48px 0}
 .ph{margin:4px 0 22px;max-width:760px}
-.ptitle{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.ptitle{display:flex;align-items:center;gap:12px;margin:0 0 24px}
 .ptitle img{width:48px;height:48px;border-radius:13px;border:1px solid var(--line);flex:none;background:#fff}
 .ptitle h1{margin:0;font-size:24px;letter-spacing:-.03em;line-height:1.25;overflow-wrap:anywhere}
 .bdg{display:flex;flex-wrap:wrap;gap:4px 18px}
@@ -294,7 +294,7 @@ a:active{opacity:.6}
   .pj{grid-template-columns:1fr}.pc{padding:20px}
   .phead .in{padding:18px 18px 0}
   .ph{margin:4px 0 16px}
-  .ptitle{margin-bottom:12px}
+  .ptitle{margin-bottom:20px}
   .ptitle img{width:42px;height:42px;border-radius:12px}
   .ptitle h1{font-size:21px}
   .pinfo td{font-size:14px}
@@ -310,6 +310,7 @@ a:active{opacity:.6}
   .dbw{display:none}.dbm{display:block}
   .cal,.calbar{display:none}.agenda{display:block}
 }
+@media (max-width:430px){.phead .in{padding:16px 16px 0}.pinfo td{font-size:13.5px}.pinfo td.k{width:42px;font-size:12.5px}.pinfo .own{font-size:12px;padding:1px 7px;margin-right:3px}.pinfo .own .lead{font-size:10px;margin-left:3px}}
 </style>
 </head>
 <body>
@@ -365,7 +366,7 @@ function home(){
 var TABS=[['ov','개요'],['readme','README'],['n','노션 기록']];
 function shell(k){var p=PROJ[k],v=$('#v-'+k);
   var info='';
-  if(p.title)info+='<tr><td class="k">설명</td><td>'+esc(p.title)+'</td></tr>';
+  if(p.title)info+='<tr><td class="k">소개</td><td>'+esc(p.title)+'</td></tr>';
   if(p.period)info+='<tr><td class="k">기간</td><td>'+esc(p.period).replace(/\s*(\([^)]*\))\s*$/,' <span class="pd">$1</span>')+'</td></tr>';
   if(p.team.length)info+='<tr><td class="k">팀원</td><td>'+p.team.map(function(m){return own(m[0],m[1]?'<span class="lead">팀장</span>':'')}).join('')+'</td></tr>';
   info+='<tr><td class="k">링크</td><td><div class="bdg">'+p.btns.map(function(b){return '<a class="bd"'+ext(b[1])+'>'+esc(b[0].replace(/\s*↗\s*$/,''))+' ↗</a>'}).join('')+'<a class="bd"'+ext(p.gh)+'>GitHub ↗</a></div></td></tr>';
