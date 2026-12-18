@@ -129,7 +129,7 @@ ol.steps{list-style:none;margin:8px 0 18px;padding:0;counter-reset:st}
 .md pre{background:var(--soft);border-radius:14px;padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.55}
 .md pre code{background:none;padding:0}
 .md pre.mermaid{background:transparent;text-align:center;border:1px solid var(--line);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","SF Pro Text","Pretendard Variable",Pretendard,"Noto Sans KR","Helvetica Neue",sans-serif}
-@media (max-width:820px){.md pre.mermaid{text-align:left;-webkit-overflow-scrolling:touch}.md pre.mermaid svg{max-width:none!important;min-width:860px;height:auto}.md pre.mermaid::before{content:"옆으로 밀어서 보기 →";display:block;font-family:inherit;font-size:12px;color:var(--sub);margin-bottom:8px;position:sticky;left:0}}
+@media (max-width:820px){.md pre.mermaid{padding:14px 10px;-webkit-overflow-scrolling:touch}.md pre.mermaid svg{height:auto}.md pre.mermaid.wide{text-align:left}.md pre.mermaid.wide::before{content:"옆으로 밀어서 보기 →";display:block;font-family:inherit;font-size:12px;color:var(--sub);margin-bottom:8px;position:sticky;left:0}}
 .md table{border-collapse:collapse;font-size:14px;margin:1em 0;display:block;overflow-x:auto;max-width:100%}
 .md th,.md td{border:1px solid var(--line);padding:7px 12px;text-align:left;vertical-align:top}
 .md th{background:var(--soft);font-weight:600}
@@ -481,6 +481,9 @@ document.addEventListener('click',function(ev){var im=ev.target;if(im.tagName===
 
 /* ---------- README ---------- */
 var mermaidP=null;
+function fitMermaid(n){var sv=$('svg',n);if(!sv)return;var vb=(sv.getAttribute('viewBox')||'').split(/[\s,]+/),w=parseFloat(vb[2]),h=parseFloat(vb[3]);if(!w||!h)return;
+  var cw=n.clientWidth-20,tw=w<=cw?w:(w*0.72<=cw?cw:Math.round(w*0.72));
+  sv.style.maxWidth='none';sv.style.width=tw+'px';sv.style.height=Math.round(tw*h/w)+'px';n.classList.toggle('wide',tw>cw)}
 function loadReadme(k,slug,el){var r=PROJ[k].readmes,cur=r[0];r.forEach(function(x){if(x[0]===slug)cur=x});
   $$('.rtabs a',el.parentNode).forEach(function(a){a.classList.toggle('on',a.getAttribute('data-r')===cur[0])});
   if(el.getAttribute('data-r')===cur[0])return;el.setAttribute('data-r',cur[0]);
@@ -488,7 +491,10 @@ function loadReadme(k,slug,el){var r=PROJ[k].readmes,cur=r[0];r.forEach(function
   get('readme/'+k+'/'+cur[0]+'.html').then(function(h){if(el.getAttribute('data-r')!==cur[0])return;el.innerHTML=h;fx(el);
     $$('a[href^="http"]',el).forEach(function(a){a.target='_blank';a.rel='noopener'});
     if($('.mermaid',el)){if(!mermaidP)mermaidP=import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs').then(function(m){m.default.initialize({startOnLoad:false,theme:'neutral',securityLevel:'strict',fontFamily:'inherit'});return m.default});
-      mermaidP.then(function(m){m.run({nodes:$$('.mermaid',el)})}).catch(function(){})}
+      var narrow=window.matchMedia('(max-width:820px)').matches,nodes=$$('.mermaid',el);
+      /* 휴대폰: 가로로 긴 흐름도는 세로로 쌓고, 그림은 원래 크기에 가깝게 (너무 크면 옆으로 밀기) */
+      if(narrow)nodes.forEach(function(n){n.textContent=n.textContent.replace(/^(\s*(?:flowchart|graph))\s+(?:LR|RL)\b/m,'$1 TB')});
+      mermaidP.then(function(m){return m.run({nodes:nodes,suppressErrors:true})}).then(function(){if(narrow)nodes.forEach(fitMermaid)}).catch(function(){})}
   }).catch(function(){el.innerHTML='<div class="loading">README를 불러오지 못했습니다.</div>'})}
 
 /* ---------- router ---------- */
