@@ -333,7 +333,7 @@ function shell(k){var p=PROJ[k],v=$('#v-'+k);
   if(p.title)info+='<tr><td class="k">설명</td><td>'+esc(p.title)+'</td></tr>';
   if(p.period)info+='<tr><td class="k">기간</td><td>'+esc(p.period)+'</td></tr>';
   if(p.team.length)info+='<tr><td class="k">팀원</td><td>'+p.team.map(function(m){return own(m[0],m[1]?' (팀장)':'')}).join('')+'</td></tr>';
-  info+='<tr><td class="k">링크</td><td><div class="bdg">'+p.btns.map(function(b){return '<a class="bd"'+ext(b[1])+'>'+(/API|문서/.test(b[0])?BICO.doc:/발표|PPT/.test(b[0])?BICO.ppt:BICO.web)+esc(b[0].replace(/\s*↗\s*$/,''))+'</a>'}).join('')+'<a class="bd"'+ext(p.gh)+'>'+GHI+'GitHub ↗</a></div></td></tr>';
+  info+='<tr><td class="k">링크</td><td><div class="bdg">'+p.btns.map(function(b){return '<a class="bd"'+ext(b[1])+'>'+(/API|문서/.test(b[0])?BICO.doc:/발표|PPT/.test(b[0])?BICO.ppt:BICO.web)+esc(b[0].replace(/\s*↗\s*$/,''))+'</a>'}).join('')+'<a class="bd"'+ext(p.gh)+'>'+GHI+'GitHub</a></div></td></tr>';
   v.innerHTML='<div class="phead"><div class="in"><div class="crumb"><a href="#">홈</a> › '+k+'</div>'+
    '<div class="ph"><div class="ptitle"><img src="assets/'+k+'.png" alt=""><h1>'+k+'</h1></div>'+
    '<table class="pinfo">'+info+'</table></div>'+
