@@ -483,7 +483,7 @@ document.addEventListener('click',function(ev){var im=ev.target;if(im.tagName===
 /* ---------- README ---------- */
 var mermaidP=null;
 function fitMermaid(n){var sv=$('svg',n);if(!sv)return;var vb=(sv.getAttribute('viewBox')||'').split(/[\s,]+/),w=parseFloat(vb[2]),h=parseFloat(vb[3]);if(!w||!h)return;
-  var cw=n.clientWidth-20,tw=w<=cw?w:(w*0.72<=cw?cw:Math.round(w*0.72));
+  var cw=n.clientWidth-20,chart=/xychart|pie/.test(sv.getAttribute('aria-roledescription')||''),tw=(chart||w<=cw)?Math.min(w,cw):(w*0.72<=cw?cw:Math.round(w*0.72));
   sv.style.maxWidth='none';sv.style.width=tw+'px';sv.style.height=Math.round(tw*h/w)+'px';n.classList.toggle('wide',tw>cw)}
 function loadReadme(k,slug,el){var r=PROJ[k].readmes,cur=r[0];r.forEach(function(x){if(x[0]===slug)cur=x});
   $$('.rtabs a',el.parentNode).forEach(function(a){a.classList.toggle('on',a.getAttribute('data-r')===cur[0])});
