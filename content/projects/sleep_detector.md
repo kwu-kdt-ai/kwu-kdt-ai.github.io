@@ -16,6 +16,8 @@
   강조: true
 - 글자: API 문서 ↗
   주소: https://sleepdetector-production-aecd7971.up.railway.app/docs
+- 글자: 노션 ↗
+  주소: https://pitch-stocking-a41.notion.site/AI-App-5758f1a411a483edb971017795de5808
 노션_첫_페이지_id: 5758f1a411a483edb971017795de5808
 일정_DB_id:
 - 68d8f1a411a48350962587a2298e3db8
