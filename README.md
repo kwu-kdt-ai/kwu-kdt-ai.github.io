@@ -6,10 +6,10 @@ https://kwu-kdt-ai.github.io
 
 | 고칠 내용 | 파일 |
 | --- | --- |
-| 첫 화면 (과정 이름 · 과정 정보 · 팀원 · 기술 스택 · 맨 아래 글) | `content/home.md` |
-| 프로젝트 소개 화면 (제목 · 버튼 · 성과 · 한눈에 보기) | `content/projects/프로젝트이름.md` |
+| 첫 화면 (과정 이름 · 팀 GitHub 주소 · 팀원) | `content/home.md` |
+| 프로젝트 화면 (설명 · 기간 · 팀원 · 버튼 · 개요 탭) | `content/projects/프로젝트이름.md` |
 | 노션 기록 글 하나하나 | `content/notion/프로젝트이름/…/글 제목.md` |
-| README 탭 | `content/readme/프로젝트이름.md` |
+| README 탭 (파일 하나 = 탭 하나) | `content/readme/프로젝트이름/순서 탭이름.md` |
 
 ### 고치는 방법 (GitHub 웹에서)
 
@@ -37,6 +37,23 @@ https://kwu-kdt-ai.github.io
 - 본문 중간의 `<div …>` 같은 HTML 부분은 노션 모양(콜아웃 · 토글 · 탭 등)을 그대로 옮긴 것. 안의 글자만 고치기
 - `형식: html` 이 있는 글은 본문 전체가 HTML
 
+### 프로젝트 파일 (`content/projects/프로젝트이름.md`)
+
+- `---` 사이: `제목`(한 줄 설명) · `기간` · `팀원`(팀장은 `팀장: true`) · `깃허브` · `버튼`
+- `---` 아래: 개요 탭 본문 (`## 개요` · `## 배경` · `## 핵심 기능` · `## 기술` · `## 성과`)
+- 화살표 흐름: ```` ```흐름 ```` 블록 안에 한 줄에 한 단계
+
+```흐름
+폰 ML Kit
+서버 EAR + CNN
+단계별 경고
+```
+
+### README 파일 (`content/readme/프로젝트이름/`)
+
+- `---` 사이: `탭`(탭 이름) · `순서`(탭 순서) · `주소`(영문 · 숫자, 예: `server`)
+- 탭이 하나뿐이면 탭 버튼 없이 바로 보임
+
 ### 새 글 추가
 
 - 같은 폴더의 다른 글을 복사해서 새 파일 만들기
@@ -49,7 +66,7 @@ https://kwu-kdt-ai.github.io
 
 ## 고치지 않는 파일 (자동으로 다시 만들어짐)
 
-- `index.html`, `notion/*.html`, `notion/index.json`, `readme/*.html`
+- `index.html`, `notion/*.html`, `notion/index.json`, `readme/` 폴더 전체
 
 ## 디자인 바꾸는 곳
 
