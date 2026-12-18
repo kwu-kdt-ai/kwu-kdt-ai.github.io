@@ -253,9 +253,9 @@ ol.steps{list-style:none;margin:8px 0 18px;padding:0;counter-reset:st}
 .notion .n-imgph{display:flex;align-items:center;justify-content:center;min-height:56px;margin:.6em 0;border:1px dashed var(--line);border-radius:10px;color:var(--faint);font-size:12.5px;background:#fafafa;padding:8px 12px;text-align:center}
 .notion .n-cap{font-size:12.5px;color:var(--faint);margin:-.3em 0 .6em}
 .notion .n-dbbox{margin:1.2em 0 1.6em}
-.notion .n-dbh{font-weight:700;font-size:15px;margin:0 0 6px}
+.notion .n-dbh{font-weight:700;font-size:20px;margin:0 0 10px}
 .notion .n-cols:has(.n-dbbox){flex-direction:column;gap:0}
-.notion .n-cols:has(.n-dbbox)>.n-col+.n-col{margin-top:36px}
+#v-sleep_detector .notion .n-cols:has(.n-dbbox)>.n-col+.n-col{margin-top:36px}
 .notion .dbt td,.notion .dbt th{border:0;border-bottom:1px solid var(--line);background:none}
 .notion .dbt th{background:#fafafa}
 .notion table.dbt{width:100%;min-width:0}
@@ -305,6 +305,8 @@ a:active{opacity:.6}
   .notion{font-size:15px}
   .notion .n-cols{flex-direction:column;gap:0}
   .notion .n-col+.n-col{margin-top:28px}
+  .notion .n-cols:has(.n-dbbox)>.n-col+.n-col{margin-top:0}
+  #v-sleep_detector .notion .n-cols:has(.n-dbbox)>.n-col+.n-col{margin-top:28px}
   .dbw{display:none}.dbm{display:block}
   .cal,.calbar{display:none}.agenda{display:block}
 }
@@ -332,13 +334,14 @@ function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAl
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function get(u){if(!cache[u])cache[u]=fetch(u).then(function(r){if(!r.ok)throw r.status;return r.text()});return cache[u]}
 function loadIx(){if(!ixP)ixP=get('notion/index.json').then(function(t){IX=JSON.parse(t);
+  Object.keys(IX).forEach(function(k){var x=IX[k],P=PROJ[x.p];if(P&&x.w&&x.w.length>1&&P.team.every(function(m){return x.w.indexOf(m[0])>=0}))x.w=['전체']});
   Object.keys(IX).forEach(function(k){var w=IX[k].w;if(w&&w.length>1)w.sort(function(x,y){return x==='전체'?-1:y==='전체'?1:x<y?-1:x>y?1:0})});
   Object.keys(IX).forEach(function(k){var p=IX[k].parent;if(p&&IX[p]){(KIDS[p]=KIDS[p]||[]).push(k)}});
   Object.keys(KIDS).forEach(function(k){KIDS[k].sort(function(a,b){var A=IX[a],B=IX[b];if(A.ds||B.ds)return ascCmp(a,b);return A.o-B.o})});return IX});return ixP}
 function ascCmp(a,b){var A=IX[a],B=IX[b];return (A.d||'9').localeCompare(B.d||'9')||(A.o-B.o)||A.t.localeCompare(B.t)}
 function descCmp(a,b){var A=IX[a],B=IX[b];return (B.d||'').localeCompare(A.d||'')||(A.o-B.o)||A.t.localeCompare(B.t)}
 function fmtD(e){if(!e.d)return '';var s=e.d.slice(0,10).replace(/-/g,'.');if(e.e&&e.e.slice(0,10)!==e.d.slice(0,10))s+=' → '+e.e.slice(5,10).replace('-','.');return s}
-function own(n,x){var c=OWN[n]||OWN['전체'];return '<span class="own" style="background:'+c[0]+';color:'+c[1]+'">'+esc(n==='전체'?'EVERBODY':n)+(x||'')+'</span>'}
+function own(n,x){var c=OWN[n]||OWN['전체'];return '<span class="own" style="background:'+c[0]+';color:'+c[1]+'">'+esc(n)+(x||'')+'</span>'}
 function st(s){if(!s)return '';var c=ST[s]||ST['시작 전'];return '<span class="st" style="background:'+c[0]+';color:'+c[1]+'"><i style="background:'+c[1]+'"></i>'+esc(s)+'</span>'}
 function ico(e){return e.i?'<span class="ico">'+esc(e.i)+'</span>':''}
 function plink(p,id){return '#'+p+'/n/'+id}
