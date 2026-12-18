@@ -6,10 +6,10 @@
 <title>__COURSE__</title>
 <meta name="description" content="K-디지털 트레이닝 · __COURSE__ 과정 프로젝트 기록">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
-<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{--ink:#1d1d1f;--sub:#6e6e73;--faint:#8e8e93;--line:#e8e8ed;--soft:#f5f5f7;--acc:#3a3a3c;--bg:#fff}
@@ -40,20 +40,11 @@ h2.sh:first-child{margin-top:0}
 .brand span{min-width:0}
 .brand b{display:block;font-size:14.5px;font-weight:700;line-height:1.25;white-space:nowrap}
 .brand small{display:block;font-size:11px;color:var(--sub);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.top nav{display:flex;gap:4px}
-.top nav a{padding:7px 14px;border-radius:999px;font-size:14px;color:var(--sub);white-space:nowrap}
-.top nav a:hover{color:var(--ink)}
-.top nav a.on{background:#f2f2f5;color:var(--ink);font-weight:700}
-.mn{display:none;border:0;background:none;width:40px;height:40px;border-radius:12px;cursor:pointer;padding:0;flex:none}
-.mn span{display:block;width:18px;height:2px;background:var(--ink);margin:4px auto;border-radius:2px}
-.mnav{display:none}
+.ghl{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;border:1px solid #d2d2d7;font-size:13.5px;font-weight:600;white-space:nowrap}
+.ghl:hover{border-color:var(--acc)}
+.ghl svg{width:17px;height:17px;flex:none}
 
 /* home */
-.eyebrow{font-size:13px;color:var(--sub);font-weight:600}
-.home h1{font-size:34px;line-height:1.3;margin:6px 0 26px;letter-spacing:-.035em}
-.info{display:grid;grid-template-columns:repeat(4,1fr)}
-.info>div{padding:18px 22px;border-right:1px solid var(--line)}.info>div:last-child{border-right:0}
-.info .k{font-size:12px;color:var(--sub)}.info .v{font-weight:700;margin-top:2px}
 .team{display:flex;gap:14px}
 .mem{flex:1;text-align:center;padding:18px 6px;min-width:0}
 .mem b{display:block}
@@ -65,27 +56,31 @@ h2.sh:first-child{margin-top:0}
 .pc .ic{display:block;width:56px;height:56px;border-radius:15px;margin-bottom:14px;border:1px solid var(--line);object-fit:cover}
 .pc h3{margin:0 0 4px;font-size:19px;letter-spacing:-.02em}
 .gl{font-size:13px;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.pc p{margin:10px 0 14px;color:var(--acc);flex:1}
-.pc .m{font-size:12.5px;color:var(--sub);border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.pc .m2{border:0;padding-top:8px}
+.pc p{margin:8px 0 16px;color:var(--acc);flex:1}
+.pc .m{font-size:13px;border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .pc .go{color:var(--ink);font-weight:700;white-space:nowrap}
-.stack{width:100%;border-collapse:separate;border-spacing:0}
-.stack td{padding:11px 18px;border-bottom:1px solid var(--line);vertical-align:top}.stack tr:last-child td{border-bottom:0}
-.stack td.k{width:170px;font-weight:700}
 
 /* project header */
 .phead{border-bottom:1px solid var(--line);background:#fafafa}
 .phead .in{max-width:1040px;margin:0 auto;padding:28px 48px 0}
 .crumb{font-size:12.5px;color:var(--sub)}
 .crumb a:hover{color:var(--ink);text-decoration:underline}
-.ptitle{display:flex;align-items:center;gap:14px;margin:8px 0 6px}
-.ptitle img{width:52px;height:52px;border-radius:14px;border:1px solid var(--line);flex:none;background:#fff}
-.ptitle h1{margin:0;font-size:28px;letter-spacing:-.03em;line-height:1.25}
-.phead p{color:var(--sub);margin:0 0 14px}
-.btns{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.ph{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0 36px;margin:14px 0 22px}
+.ph .l{border-right:1px solid var(--line);padding-right:28px}
+.ptitle{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.ptitle img{width:48px;height:48px;border-radius:13px;border:1px solid var(--line);flex:none;background:#fff}
+.ptitle h1{margin:0;font-size:24px;letter-spacing:-.03em;line-height:1.25;overflow-wrap:anywhere}
+.btns{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .btn{display:inline-block;padding:7px 15px;border-radius:999px;border:1px solid #d2d2d7;font-size:13px;font-weight:600;background:#fff;white-space:nowrap}
 .btn:hover{border-color:var(--acc)}
 .btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.pinfo{width:100%;border-collapse:collapse;align-self:start}
+.pinfo td{padding:9px 0;border-bottom:1px solid var(--line);vertical-align:top;font-size:14.5px}
+.pinfo tr:first-child td{padding-top:2px}
+.pinfo tr:last-child td{border-bottom:0}
+.pinfo td.k{width:64px;color:var(--sub);font-size:13px;padding-top:11px}
+.pinfo tr:first-child td.k{padding-top:4px}
+.pinfo .own{font-size:13px;padding:2px 10px}
 .tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 -4px}
 .tabs::-webkit-scrollbar{display:none}
 .tabs a{padding:10px 14px;font-size:14px;color:var(--sub);border-bottom:2px solid transparent;white-space:nowrap}
@@ -96,21 +91,25 @@ h2.sh:first-child{margin-top:0}
 .nempty{color:var(--faint);font-size:14px;padding:12px 0}
 
 /* overview */
-.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.kpi .box{padding:18px 20px}.kpi .n{font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.3}.kpi .l{font-size:12.5px;color:var(--sub)}
-.ov{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
-.ov .box{padding:20px 22px}
-.ov h3{margin:0 0 8px;font-size:15px}
-.ov ul{margin:0;padding-left:18px;color:var(--acc)}.ov li{margin:3px 0}
-.kids{padding:4px 18px}
-.kids a{display:flex;align-items:center;gap:12px;padding:12px 6px;border-bottom:1px solid var(--line)}
-.kids a:last-child{border-bottom:0}
-.kids .ico{width:22px;text-align:center;flex:none}
-.kids .t{flex:1;font-weight:600;min-width:0}
-.kids .c{color:var(--sub);font-size:12.5px;white-space:nowrap}
-.kids a:hover .t{text-decoration:underline}
+.doc{max-width:860px}
+.doc h2{font-size:18px;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--ink);letter-spacing:-.02em}
+.doc h2:not(:first-child){margin-top:38px}
+.doc p{margin:0;color:var(--acc)}
+.doc ul{margin:0;padding-left:20px;color:var(--acc)}.doc li{margin:3px 0}
+.doc table{width:100%;border-collapse:collapse}
+.doc th,.doc td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.doc th{font-size:12.5px;color:var(--sub);font-weight:600}
+.doc td:first-child{width:38%;font-weight:600}
+.doc td strong{white-space:nowrap}
+.fl{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+.fl span{background:#f2f2f5;border-radius:999px;padding:4px 13px;font-size:13px;font-weight:600}
+.fl i{font-style:normal;color:#a1a1a6}
 
 /* README */
+.rtabs{display:flex;gap:6px;flex-wrap:wrap;max-width:860px;margin:0 auto 22px}
+.rtabs a{border:1px solid #e3e3e8;border-radius:999px;padding:5px 14px;font-size:13px;color:var(--sub);white-space:nowrap}
+.rtabs a:hover{color:var(--ink)}
+.rtabs a.on{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
 .md{max-width:860px;margin:0 auto;font-size:15.5px;line-height:1.75}
 .md h1{font-size:30px;letter-spacing:-.025em;line-height:1.3;margin:.4em 0 .4em}
 .md h2{font-size:23px;letter-spacing:-.02em;margin:2.2em 0 .7em;padding-bottom:.35em;border-bottom:1px solid var(--line)}
@@ -135,36 +134,20 @@ h2.sh:first-child{margin-top:0}
 .md div[align="center"],.md p[align="center"]{text-align:center}
 
 /* notion layout */
-.nlay{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;max-width:1180px;margin:0 auto;padding:28px 48px 64px}
-.nside{position:sticky;top:80px;align-self:start;max-height:calc(100vh - 96px);overflow-y:auto;font-size:13.5px;padding-right:4px}
-.nside .find{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;font:inherit;font-size:13px;margin-bottom:10px;color:var(--ink);outline:0}
-.nside .find:focus{border-color:#c7c7cc}
-.tree,.tree ul{list-style:none;margin:0;padding:0}
-.tree ul{padding-left:14px}
-.tree .row{display:flex;align-items:flex-start;gap:2px;border-radius:10px}
-.tree .row:hover{background:var(--soft)}
-.tree .row.on{background:#f2f2f5}
-.tree .row.on a{font-weight:700;color:var(--ink)}
-.tree .tg{flex:none;width:20px;height:30px;border:0;background:none;cursor:pointer;display:grid;place-items:center;color:var(--faint);padding:0}
-.tree .tg::before{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
-.tree li.open>.row .tg::before{transform:rotate(45deg)}
-.tree .tg.leaf{visibility:hidden}
-.tree .dbg>.row a{color:var(--faint);font-size:12px;font-weight:700}
-.tree a{flex:1;min-width:0;color:#3a3a3c;padding:5px 6px 5px 0;line-height:1.45;font-size:13.5px}
-.tree a .ico{margin-right:5px}
-.tree li>ul{display:none}
-.tree li.open>ul{display:block}
-.tree .cnt{color:var(--faint);font-size:11.5px;padding:6px 6px 0 4px}
-.nmain{min-width:0}
+.nwrap{max-width:900px;margin:0 auto;padding:30px 48px 64px}
 .ncrumb{font-size:12.5px;color:var(--faint);display:flex;flex-wrap:wrap;gap:2px 6px;margin-bottom:10px}
 .ncrumb a:hover{color:var(--ink)}
 .npicon{font-size:40px;line-height:1.1;margin:4px 0 6px}
 .ntitle{font-size:30px;line-height:1.3;letter-spacing:-.03em;font-weight:700;margin:0 0 14px}
 .nprops{width:100%;border-collapse:collapse;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 22px}
 .nprops td{padding:7px 0;font-size:13.5px;vertical-align:top}.nprops td.k{width:110px;color:var(--sub)}
-.nmenu{display:none}
 
 /* DB */
+.dbtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 10px}
+.dbtop .n-dbh{margin:0;flex:1;min-width:0}
+.vw{display:inline-flex;background:#f2f2f5;border-radius:10px;padding:3px}
+.vw button{border:0;background:none;font-size:12.5px;padding:4px 12px;border-radius:8px;cursor:pointer;color:var(--sub)}
+.vw button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
 .filters button{padding:4px 12px;border-radius:999px;font-size:12.5px;border:1px solid var(--line);background:#fff;color:#3a3a3c;cursor:pointer;white-space:nowrap}
 .filters button.on{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -210,7 +193,6 @@ h2.sh:first-child{margin-top:0}
 .agenda .e .rg{color:var(--faint);font-weight:500;font-size:12px;white-space:nowrap}
 .agenda .e .w{margin-top:4px}
 
-footer{border-top:1px solid var(--line);color:var(--sub);font-size:12px;padding:22px 48px 40px;text-align:center}
 
 /* notion fragments */
 .notion{font-size:15.5px;line-height:1.7;color:var(--ink)}
@@ -260,7 +242,7 @@ footer{border-top:1px solid var(--line);color:var(--sub);font-size:12px;padding:
 .notion .n-img img{display:block;max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);cursor:zoom-in}
 .notion .n-imgph{display:flex;align-items:center;justify-content:center;min-height:56px;margin:.6em 0;border:1px dashed var(--line);border-radius:10px;color:var(--faint);font-size:12.5px;background:#fafafa;padding:8px 12px;text-align:center}
 .notion .n-cap{font-size:12.5px;color:var(--faint);margin:-.3em 0 .6em}
-.notion .n-dbbox{margin:1em 0}
+.notion .n-dbbox{margin:1.2em 0 1.6em}
 .notion .n-dbh{font-weight:700;font-size:15px;margin:0 0 6px}
 .notion .n-cols:has(.n-dbbox){flex-direction:column;gap:0}
 .notion .dbt td,.notion .dbt th{border:0;border-bottom:1px solid var(--line);background:none}
@@ -275,17 +257,6 @@ footer{border-top:1px solid var(--line);color:var(--sub);font-size:12px;padding:
   .top .in{padding:0 8px 0 16px;height:56px}
   .brand img{width:28px;height:28px}
   .brand b{font-size:13.5px}
-  .top nav{display:none}
-  .mn{display:block}
-  .mnav{display:none;border-top:1px solid var(--line);padding:8px 12px 12px}
-  .mnav.on{display:block}
-  .mnav a{display:block;padding:10px 12px;border-radius:12px;font-size:15px}
-  .mnav a.on{background:#f2f2f5;font-weight:700}
-  .home h1{font-size:25px;margin-bottom:20px}
-  .info{grid-template-columns:1fr 1fr}
-  .info>div{padding:14px 16px;border-bottom:1px solid var(--line)}
-  .info>div:nth-child(2n){border-right:0}
-  .info>div:nth-child(n+3){border-bottom:0}
   h2.sh{margin-top:34px}
   .team{display:block;border:1px solid var(--line);border-radius:20px;padding:2px 14px}
   .mem{display:flex;align-items:center;gap:12px;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0}
@@ -293,107 +264,87 @@ footer{border-top:1px solid var(--line);color:var(--sub);font-size:12px;padding:
   .av{width:38px;height:38px;line-height:38px;font-size:13px;margin:0;flex:none}
   .mem .gh{margin-left:auto;min-width:0}
   .pj{grid-template-columns:1fr}.pc{padding:20px}
-  .stack td.k{width:96px}.stack td{padding:10px 12px}
   .phead .in{padding:18px 18px 0}
-  .ptitle img{width:44px;height:44px;border-radius:12px}
-  .ptitle h1{font-size:23px}
-  .phead p{font-size:14px}
+  .ph{display:block;margin:10px 0 16px}
+  .ph .l{border:0;padding:0}
+  .ptitle{margin-bottom:12px}
+  .ptitle img{width:42px;height:42px;border-radius:12px}
+  .ptitle h1{font-size:21px}
+  .btns{flex-direction:row;flex-wrap:wrap;margin:14px 0 0}
+  .pinfo td{font-size:14px}
+  .pinfo td.k{width:52px}
   .tabs a{padding:9px 10px;font-size:14px}
-  .kpi{grid-template-columns:1fr 1fr}.kpi .box{padding:14px 16px}.kpi .n{font-size:19px}
-  .ov{grid-template-columns:1fr}
-  .nlay{display:block;padding:14px 18px 44px}
-  .nside{display:none;position:static;max-height:60vh;border:1px solid var(--line);border-radius:16px;padding:10px;margin-bottom:16px}
-  .nlay.side .nside{display:block}
-  .nmenu{display:flex;align-items:center;justify-content:space-between;width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 14px;font-size:13.5px;margin:0 0 16px;cursor:pointer;color:#3a3a3c}
-  .nmenu::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-top:-3px}
+  .nwrap{padding:20px 18px 44px}
   .ntitle{font-size:24px}
   .notion{font-size:15px}
   .notion .n-cols{flex-direction:column;gap:0}
   .dbw{display:none}.dbm{display:block}
   .cal,.calbar{display:none}.agenda{display:block}
-  footer{padding:18px 18px 34px}
 }
 </style>
 </head>
 <body>
 <header class="top">
   <div class="in">
-    <a class="brand" href="#"><img src="/assets/logo.png" alt=""><span><b>K-디지털 트레이닝</b><small>__COURSE__</small></span></a>
-    <nav><a href="#" data-p="">홈</a><a href="#sleep_detector" data-p="sleep_detector">sleep_detector</a><a href="#seoul_bike" data-p="seoul_bike">seoul_bike</a></nav>
-    <button class="mn" aria-label="메뉴"><span></span><span></span><span></span></button>
+    <a class="brand" href="#"><img src="assets/logo.png" alt=""><span><b>K-디지털 트레이닝</b><small>__COURSE__</small></span></a>
+    <a class="ghl" href="__TEAM_GH__" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
   </div>
-  <div class="mnav"><a href="#" data-p="">홈</a><a href="#sleep_detector" data-p="sleep_detector">sleep_detector</a><a href="#seoul_bike" data-p="seoul_bike">seoul_bike</a></div>
 </header>
 
 <main class="view home" id="v-home"><div class="wrap"></div></main>
-<main class="view" id="v-sleep_detector"></main>
-<main class="view" id="v-seoul_bike"></main>
-
-<footer>__FOOTER__</footer>
+__PROJECT_VIEWS__
 
 <script>
 (function(){
 /* 내용은 content/ 폴더의 글 파일에서 만들어져 아래에 들어갑니다 (tools/build.py) */
 var SITE=/*SITE_DATA*/{};
-var COURSE=SITE.course,OWN=SITE.colors,ST=SITE.status_colors,TEAM=SITE.team,STACK=SITE.stack,DSALIAS=SITE.dsalias,DSNAME=SITE.dsname,PROJ=SITE.projects;
-Object.keys(PROJ).forEach(function(k){var p=PROJ[k];p.kpis=p.kpi;p.kpi=p.kpi.map(function(x){return [x.v,x.l]})});
+var OWN=SITE.colors,ST=SITE.status_colors,TEAM=SITE.team,DSALIAS=SITE.dsalias,DSNAME=SITE.dsname,PROJ=SITE.projects;
 var IX=null,KIDS={},ixP=null,cache={};
 function $(s,r){return (r||document).querySelector(s)}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function get(u){if(!cache[u])cache[u]=fetch(u).then(function(r){if(!r.ok)throw r.status;return r.text()});return cache[u]}
-function loadIx(){if(!ixP)ixP=get('/notion/index.json').then(function(t){IX=JSON.parse(t);
+function loadIx(){if(!ixP)ixP=get('notion/index.json').then(function(t){IX=JSON.parse(t);
   Object.keys(IX).forEach(function(k){var p=IX[k].parent;if(p&&IX[p]){(KIDS[p]=KIDS[p]||[]).push(k)}});
   Object.keys(KIDS).forEach(function(k){KIDS[k].sort(function(a,b){var A=IX[a],B=IX[b];if(A.ds||B.ds)return ascCmp(a,b);return A.o-B.o})});return IX});return ixP}
 function ascCmp(a,b){var A=IX[a],B=IX[b];return (A.d||'9').localeCompare(B.d||'9')||(A.o-B.o)||A.t.localeCompare(B.t)}
 function descCmp(a,b){var A=IX[a],B=IX[b];return (B.d||'').localeCompare(A.d||'')||(A.o-B.o)||A.t.localeCompare(B.t)}
 function fmtD(e){if(!e.d)return '';var s=e.d.slice(0,10).replace(/-/g,'.');if(e.e&&e.e.slice(0,10)!==e.d.slice(0,10))s+=' → '+e.e.slice(5,10).replace('-','.');return s}
-function own(n){var c=OWN[n]||OWN['전체'];return '<span class="own" style="background:'+c[0]+';color:'+c[1]+'">'+esc(n==='전체'?'EVERBODY':n)+'</span>'}
+function own(n,x){var c=OWN[n]||OWN['전체'];return '<span class="own" style="background:'+c[0]+';color:'+c[1]+'">'+esc(n==='전체'?'EVERBODY':n)+(x||'')+'</span>'}
 function st(s){if(!s)return '';var c=ST[s]||ST['시작 전'];return '<span class="st" style="background:'+c[0]+';color:'+c[1]+'"><i style="background:'+c[1]+'"></i>'+esc(s)+'</span>'}
 function ico(e){return e.i?'<span class="ico">'+esc(e.i)+'</span>':''}
 function plink(p,id){return '#'+p+'/n/'+id}
 function title(e){return esc(e.t||'제목 없음')}
 function linked(k){return IX[k].n||(KIDS[k]||[]).length}
+function ext(a){return ' href="'+esc(a)+'" target="_blank" rel="noopener"'}
 
 /* ---------- home ---------- */
 function home(){
-  var h='<div class="eyebrow">'+esc(SITE.eyebrow)+'</div><h1>'+esc(COURSE)+'</h1>';
-  h+='<div class="box info">'+SITE.info.map(function(x){return '<div><div class="k">'+esc(x[0])+'</div><div class="v">'+esc(x[1])+'</div></div>'}).join('')+'</div>';
-  h+='<h2 class="sh">팀원</h2><div class="team">'+TEAM.map(function(m){var c=OWN[m[0]];return '<div class="box mem"><div class="av" style="background:'+c[0]+';color:'+c[1]+'">'+m[0].slice(1)+'</div><b>'+m[0]+'</b><a class="gh" href="https://github.com/'+m[1]+'" target="_blank" rel="noopener">@'+m[1]+'</a></div>'}).join('')+'</div>';
+  var h='<h2 class="sh">팀원</h2><div class="team">'+TEAM.map(function(m){var c=OWN[m[0]]||OWN['전체'];return '<div class="box mem"><div class="av" style="background:'+c[0]+';color:'+c[1]+'">'+esc(m[0].slice(1))+'</div><b>'+esc(m[0])+'</b><a class="gh"'+ext('https://github.com/'+m[1])+'>@'+esc(m[1])+'</a></div>'}).join('')+'</div>';
   h+='<h2 class="sh">프로젝트</h2><div class="pj">'+Object.keys(PROJ).map(function(k){var p=PROJ[k];
-    return '<div class="box pc"><a href="#'+k+'"><img class="ic" src="/assets/'+k+'.png" alt=""></a><h3><a href="#'+k+'">'+k+'</a></h3><div><a class="gl" href="'+p.gh+'" target="_blank" rel="noopener">GitHub ↗</a></div><p>'+esc(p.card)+'</p>'+
-      '<div class="m"><span>'+esc(p.meta)+'</span>'+st('완료')+'</div><div class="m m2"><span>'+esc(p.tech)+'</span><a class="go" href="#'+k+'">자세히 보기 →</a></div></div>'}).join('')+'</div>';
-  h+='<h2 class="sh">기술 스택</h2><table class="box stack">'+STACK.map(function(r){return '<tr><td class="k">'+r[0]+'</td><td>'+r[1].map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join('')+'</td></tr>'}).join('')+'</table>';
+    return '<div class="box pc"><a href="#'+k+'"><img class="ic" src="assets/'+k+'.png" alt=""></a><h3><a href="#'+k+'">'+k+'</a></h3><p>'+esc(p.title)+'</p>'+
+      '<div class="m"><a class="gl"'+ext(p.gh)+'>GitHub ↗</a><a class="go" href="#'+k+'">자세히 보기 →</a></div></div>'}).join('')+'</div>';
   $('#v-home .wrap').innerHTML=h;
 }
 
 /* ---------- project shell ---------- */
-var TABS=[['ov','개요'],['readme','README'],['n','노션 기록'],['db','업무 DB'],['cal','일정']];
+var TABS=[['ov','개요'],['readme','README'],['n','노션 기록']];
 function shell(k){var p=PROJ[k],v=$('#v-'+k);
+  var info='';
+  if(p.title)info+='<tr><td class="k">설명</td><td>'+esc(p.title)+'</td></tr>';
+  if(p.period)info+='<tr><td class="k">기간</td><td>'+esc(p.period)+'</td></tr>';
+  if(p.team.length)info+='<tr><td class="k">팀원</td><td>'+p.team.map(function(m){return own(m[0],m[1]?' (팀장)':'')}).join('')+'</td></tr>';
   v.innerHTML='<div class="phead"><div class="in"><div class="crumb"><a href="#">홈</a> › '+k+'</div>'+
-   '<div class="ptitle"><img src="/assets/'+k+'.png" alt=""><h1>'+k+'</h1></div><p>'+esc(p.title)+(p.period?' · '+p.period:'')+'</p>'+
-   '<div class="btns">'+p.btns.map(function(b){return '<a class="btn'+(b[2]?' p':'')+'" href="'+b[1]+'" target="_blank" rel="noopener">'+b[0]+'</a>'}).join('')+'<a class="btn" href="'+p.gh+'" target="_blank" rel="noopener">GitHub ↗</a></div>'+
+   '<div class="ph"><div class="l"><div class="ptitle"><img src="assets/'+k+'.png" alt=""><h1>'+k+'</h1></div>'+
+   '<div class="btns">'+p.btns.map(function(b){return '<a class="btn'+(b[2]?' p':'')+'"'+ext(b[1])+'>'+esc(b[0])+'</a>'}).join('')+'<a class="btn"'+ext(p.gh)+'>GitHub ↗</a></div></div>'+
+   '<table class="pinfo">'+info+'</table></div>'+
    '<nav class="tabs">'+TABS.map(function(t){return '<a href="#'+k+(t[0]==='ov'?'':'/'+t[0])+'" data-t="'+t[0]+'">'+t[1]+'</a>'}).join('')+'</nav></div></div>'+
-   '<section class="panel" data-t="ov"><div class="wrap"></div></section>'+
-   '<section class="panel" data-t="readme"><div class="wrap"><article class="md"><div class="loading">불러오는 중…</div></article></div></section>'+
-   '<section class="panel" data-t="n"><div class="nlay"></div></section>'+
-   '<section class="panel" data-t="db"><div class="wrap"></div></section>'+
-   '<section class="panel" data-t="cal"><div class="wrap"></div></section>';
-}
-function descCount(id){var n=0;(KIDS[id]||[]).forEach(function(c){n+=1+descCount(c)});return n}
-function overview(k,el){var p=PROJ[k];
-  var h='<h2 class="sh">프로젝트 성과</h2><div class="kpi">'+p.kpi.map(function(x){return '<div class="box"><div class="n">'+x[0]+'</div><div class="l">'+x[1]+'</div></div>'}).join('')+'</div>';
-  h+='<h2 class="sh">한눈에 보기</h2><div class="ov">'+p.ov.map(function(b){return '<div class="box"><h3>'+b[0]+'</h3><ul>'+b[1].map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'}).join('')+'</div>';
-  h+='<h2 class="sh">노션 기록 바로 가기</h2><div class="box kids"><div class="loading">불러오는 중…</div></div>';
-  el.innerHTML=h;
-  loadIx().then(function(){var kids=(KIDS[p.root]||[]).filter(function(c){return !IX[c].ds});
-    var ds={},dso=[];(KIDS[p.root]||[]).forEach(function(c){var d=IX[c].ds;if(d){if(!ds[d])dso.push(d);ds[d]=(ds[d]||0)+1}});
-    var rows=kids.map(function(c){var e=IX[c],n=descCount(c);return '<a href="'+plink(k,c)+'"><span class="ico">'+esc(e.i||'📄')+'</span><span class="t">'+title(e)+'</span><span class="c">'+(n?n+'개 페이지':'')+'</span></a>'});
-    dso.forEach(function(d){rows.push('<a href="#'+k+'/db"><span class="ico">🗂️</span><span class="t">'+esc(DSNAME[d]||'데이터베이스')+'</span><span class="c">'+ds[d]+'개 항목</span></a>')});
-    $('.kids',el).innerHTML=rows.join('')||'<div class="nempty">기록 없음</div>'});
+   '<section class="panel" data-t="ov"><div class="wrap"><div class="doc">'+p.ov+'</div></div></section>'+
+   '<section class="panel" data-t="readme"><div class="wrap">'+(p.readmes.length>1?'<nav class="rtabs">'+p.readmes.map(function(r,i){return '<a href="#'+k+'/readme'+(i?'/'+r[0]:'')+'" data-r="'+r[0]+'">'+esc(r[1])+'</a>'}).join('')+'</nav>':'')+'<article class="md"><div class="loading">불러오는 중…</div></article></div></section>'+
+   '<section class="panel" data-t="n"><div class="nwrap"></div></section>';
 }
 
-/* ---------- DB ---------- */
+/* ---------- DB (노션 페이지 안의 표 · 달력) ---------- */
 function dbRows(ds,filter){var rows=Object.keys(IX).filter(function(k){return IX[k].ds===ds});rows.sort(descCmp);
   if(filter)rows=rows.filter(function(k){return IX[k].w.indexOf(filter)>=0||IX[k].w.indexOf('전체')>=0});return rows}
 function dbTable(ds,proj,filter){
@@ -402,94 +353,74 @@ function dbTable(ds,proj,filter){
   function nm(k){var e=IX[k];return linked(k)?'<a href="'+plink(proj,k)+'">'+ico(e)+title(e)+'</a>':'<span class="x">'+ico(e)+title(e)+'</span>'}
   var h='<div class="dbw"><table class="dbt"><thead><tr>'+(hasD?'<th>날짜</th>':'')+'<th>이름</th>'+(hasW?'<th>담당자</th>':'')+(hasS?'<th>진행 상태</th>':'')+'</tr></thead><tbody>';
   rows.forEach(function(k){var e=IX[k];
-    h+='<tr>'+(hasD?'<td class="d">'+fmtD(e)+'</td>':'')+'<td class="t">'+nm(k)+'</td>'+(hasW?'<td>'+e.w.map(own).join('')+'</td>':'')+(hasS?'<td>'+st(e.s)+'</td>':'')+'</tr>'});
+    h+='<tr>'+(hasD?'<td class="d">'+fmtD(e)+'</td>':'')+'<td class="t">'+nm(k)+'</td>'+(hasW?'<td>'+e.w.map(function(w){return own(w)}).join('')+'</td>':'')+(hasS?'<td>'+st(e.s)+'</td>':'')+'</tr>'});
   h+='</tbody></table></div><div class="dbm">';
   rows.forEach(function(k){var e=IX[k],l=linked(k);
-    h+=(l?'<a href="'+plink(proj,k)+'"':'<div')+' class="r">'+(e.d?'<div class="d">'+fmtD(e)+'</div>':'')+'<div class="t">'+ico(e)+title(e)+'</div>'+(e.w.length||e.s?'<div class="w">'+e.w.map(own).join('')+st(e.s)+'</div>':'')+(l?'</a>':'</div>')});
+    h+=(l?'<a href="'+plink(proj,k)+'"':'<div')+' class="r">'+(e.d?'<div class="d">'+fmtD(e)+'</div>':'')+'<div class="t">'+ico(e)+title(e)+'</div>'+(e.w.length||e.s?'<div class="w">'+e.w.map(function(w){return own(w)}).join('')+st(e.s)+'</div>':'')+(l?'</a>':'</div>')});
   return h+'</div>';
 }
-function owners(dss){var ppl={};dss.forEach(function(ds){Object.keys(IX).forEach(function(k){if(IX[k].ds===ds)IX[k].w.forEach(function(w){if(w!=='전체')ppl[w]=1})})});return Object.keys(ppl).sort()}
-function dbView(k,el){var p=PROJ[k];
-  loadIx().then(function(){var dss=p.db.map(function(x){return x[0]}),names=owners(dss),cur='';
-    function draw(){var h=names.length?'<div class="filters">'+['전체'].concat(names).map(function(n){return '<button data-w="'+esc(n)+'" class="'+((cur||'전체')===n?'on':'')+'">'+esc(n)+'</button>'}).join('')+'</div>':'';
-      h+=p.db.map(function(x,i){return '<div style="margin-top:'+(i?'40px':'0')+'">'+(p.db.length>1?'<div class="dbh">'+esc(x[1])+'</div>':'')+dbTable(x[0],k,cur)+'</div>'}).join('');
-      el.innerHTML=h;$$('.filters button',el).forEach(function(b){b.onclick=function(){cur=b.getAttribute('data-w');if(cur==='전체')cur='';draw()}})}
-    draw()});
-}
-
-/* ---------- calendar ---------- */
+function owners(ds){var ppl={};Object.keys(IX).forEach(function(k){if(IX[k].ds===ds)IX[k].w.forEach(function(w){if(w!=='전체')ppl[w]=1})});return Object.keys(ppl).sort()}
 function evColor(e){return OWN[e.w[0]]||(e.s==='일정'?ST['일정']:OWN['전체'])}
 function ymd(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
-function calView(k,el){var p=PROJ[k];
-  loadIx().then(function(){
-    var evs=Object.keys(IX).filter(function(x){return p.cal.indexOf(IX[x].ds)>=0&&IX[x].d}).sort(ascCmp);
-    if(!evs.length){el.innerHTML='<div class="nempty">일정이 없습니다.</div>';return}
-    var byDay={},cnt={},months=[];
-    evs.forEach(function(x){var d=IX[x].d.slice(0,10),m=d.slice(0,7);(byDay[d]=byDay[d]||[]).push(x);if(!cnt[m]){cnt[m]=0;months.push(m)}cnt[m]++});
-    months.sort();var mi=0;months.forEach(function(m,i){if(cnt[m]>cnt[months[mi]])mi=i});
-    var tk=ymd(new Date());
-    function evHTML(x){var e=IX[x],c=evColor(e),tt=title(e);
-      return (e.n?'<a class="ev" href="'+plink(k,x)+'"':'<span class="ev"')+' style="background:'+c[0]+';color:'+c[1]+'" title="'+tt+'">'+tt+(e.n?'</a>':'</span>')}
-    function month(){var m=months[mi],y=+m.slice(0,4),mo=+m.slice(5,7),first=new Date(y,mo-1,1),last=new Date(y,mo,0);
-      var h='<div class="calbar"><button data-d="-1" '+(mi?'':'disabled')+' aria-label="이전 달">‹</button><b>'+y+'년 '+mo+'월</b><button data-d="1" '+(mi<months.length-1?'':'disabled')+' aria-label="다음 달">›</button></div><div class="cal">';
-      h+=['일','월','화','수','목','금','토'].map(function(d){return '<div class="h">'+d+'</div>'}).join('');
-      var cells=Math.ceil((first.getDay()+last.getDate())/7)*7;
-      for(var i=0;i<cells;i++){var d=new Date(y,mo-1,1-first.getDay()+i),key=ymd(d),list=byDay[key]||[];
-        h+='<div class="'+(d.getMonth()!==mo-1?'x':'')+(key===tk?' today':'')+'"><div class="dn">'+d.getDate()+'</div>'+list.slice(0,3).map(evHTML).join('')+(list.length>3?'<div class="more" data-k="'+key+'">+'+(list.length-3)+'개</div>':'')+'</div>'}
-      return h+'</div>'}
-    function agenda(){var h='',lm='',ld='';evs.forEach(function(x){var e=IX[x],d=e.d.slice(0,10),m=d.slice(0,7);
-        if(m!==lm){h+='<div class="mon">'+m.slice(0,4)+'년 '+(+m.slice(5,7))+'월</div>';lm=m;ld=''}
-        if(d!==ld){var dt=new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10));h+='<div class="day">'+(+d.slice(5,7))+'월 '+(+d.slice(8,10))+'일 ('+'일월화수목금토'.charAt(dt.getDay())+')</div>';ld=d}
-        var c=evColor(e),rg=e.e&&e.e.slice(0,10)!==d?' <span class="rg">→ '+e.e.slice(5,10).replace('-','.')+'</span>':'';
-        h+=(e.n?'<a href="'+plink(k,x)+'"':'<div')+' class="e"><span class="dot" style="background:'+c[1]+'"></span><div class="t">'+title(e)+rg+(e.w.length||e.s?'<div class="w">'+e.w.map(own).join('')+st(e.s)+'</div>':'')+'</div>'+(e.n?'</a>':'</div>')});
-      return '<div class="agenda">'+h+'</div>'}
-    function draw(){el.innerHTML=month()+agenda();
-      $$('.calbar button',el).forEach(function(b){b.onclick=function(){mi=Math.max(0,Math.min(months.length-1,mi+(+b.getAttribute('data-d'))));draw()}});
-      $$('.cal .more',el).forEach(function(m){m.onclick=function(){var key=m.getAttribute('data-k'),par=m.parentNode;par.innerHTML='<div class="dn">'+(+key.slice(8,10))+'</div>'+byDay[key].map(evHTML).join('')}})}
-    draw()});
+function calendar(ds,proj,filter,state){
+  var evs=dbRows(ds,filter).filter(function(x){return IX[x].d}).sort(ascCmp);
+  if(!evs.length)return '<div class="nempty">일정이 없습니다.</div>';
+  var byDay={},cnt={},months=[];
+  evs.forEach(function(x){var d=IX[x].d.slice(0,10),m=d.slice(0,7);(byDay[d]=byDay[d]||[]).push(x);if(!cnt[m]){cnt[m]=0;months.push(m)}cnt[m]++});
+  months.sort();
+  if(state.m==null||months.indexOf(state.m)<0){var mi=0;months.forEach(function(m,i){if(cnt[m]>cnt[months[mi]])mi=i});state.m=months[mi]}
+  state.months=months;state.byDay=byDay;
+  var tk=ymd(new Date()),m=state.m,ix=months.indexOf(m),y=+m.slice(0,4),mo=+m.slice(5,7),first=new Date(y,mo-1,1),last=new Date(y,mo,0);
+  function evHTML(x){var e=IX[x],c=evColor(e),tt=title(e);
+    return (e.n?'<a class="ev" href="'+plink(proj,x)+'"':'<span class="ev"')+' style="background:'+c[0]+';color:'+c[1]+'" title="'+tt+'">'+tt+(e.n?'</a>':'</span>')}
+  state.evHTML=evHTML;
+  var h='<div class="calbar"><button data-d="-1" '+(ix?'':'disabled')+' aria-label="이전 달">‹</button><b>'+y+'년 '+mo+'월</b><button data-d="1" '+(ix<months.length-1?'':'disabled')+' aria-label="다음 달">›</button></div><div class="cal">';
+  h+=['일','월','화','수','목','금','토'].map(function(d){return '<div class="h">'+d+'</div>'}).join('');
+  var cells=Math.ceil((first.getDay()+last.getDate())/7)*7;
+  for(var i=0;i<cells;i++){var d=new Date(y,mo-1,1-first.getDay()+i),key=ymd(d),list=byDay[key]||[];
+    h+='<div class="'+(d.getMonth()!==mo-1?'x':'')+(key===tk?' today':'')+'"><div class="dn">'+d.getDate()+'</div>'+list.slice(0,3).map(evHTML).join('')+(list.length>3?'<div class="more" data-k="'+key+'">+'+(list.length-3)+'개</div>':'')+'</div>'}
+  h+='</div>';
+  var a='',lm='',ld='';evs.forEach(function(x){var e=IX[x],d=e.d.slice(0,10),mm=d.slice(0,7);
+    if(mm!==lm){a+='<div class="mon">'+mm.slice(0,4)+'년 '+(+mm.slice(5,7))+'월</div>';lm=mm;ld=''}
+    if(d!==ld){var dt=new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10));a+='<div class="day">'+(+d.slice(5,7))+'월 '+(+d.slice(8,10))+'일 ('+'일월화수목금토'.charAt(dt.getDay())+')</div>';ld=d}
+    var c=evColor(e),rg=e.e&&e.e.slice(0,10)!==d?' <span class="rg">→ '+e.e.slice(5,10).replace('-','.')+'</span>':'';
+    a+=(e.n?'<a href="'+plink(proj,x)+'"':'<div')+' class="e"><span class="dot" style="background:'+c[1]+'"></span><div class="t">'+title(e)+rg+(e.w.length||e.s?'<div class="w">'+e.w.map(function(w){return own(w)}).join('')+st(e.s)+'</div>':'')+'</div>'+(e.n?'</a>':'</div>')});
+  return h+'<div class="agenda">'+a+'</div>';
+}
+function dbBlock(box,ds,name,proj){
+  var hasCal=PROJ[proj].cal.indexOf(ds)>=0&&Object.keys(IX).some(function(k){return IX[k].ds===ds&&IX[k].d});
+  var s={v:hasCal?'cal':'table',f:'',m:null},names=owners(ds);
+  function draw(){
+    var h='<div class="dbtop">'+(name?'<div class="n-dbh">'+esc(name)+'</div>':'<div class="n-dbh"></div>')+
+      (hasCal?'<div class="vw"><button data-v="cal" class="'+(s.v==='cal'?'on':'')+'">달력</button><button data-v="table" class="'+(s.v==='table'?'on':'')+'">표</button></div>':'')+'</div>';
+    if(names.length>1)h+='<div class="filters">'+['전체'].concat(names).map(function(n){return '<button data-w="'+esc(n)+'" class="'+((s.f||'전체')===n?'on':'')+'">'+esc(n)+'</button>'}).join('')+'</div>';
+    h+=s.v==='cal'?calendar(ds,proj,s.f,s):dbTable(ds,proj,s.f);
+    box.innerHTML=h;
+    $$('.vw button',box).forEach(function(b){b.onclick=function(){s.v=b.getAttribute('data-v');draw()}});
+    $$('.filters button',box).forEach(function(b){b.onclick=function(){s.f=b.getAttribute('data-w');if(s.f==='전체')s.f='';draw()}});
+    $$('.calbar button',box).forEach(function(b){b.onclick=function(){var i=s.months.indexOf(s.m)+(+b.getAttribute('data-d'));s.m=s.months[Math.max(0,Math.min(s.months.length-1,i))];draw()}});
+    $$('.cal .more',box).forEach(function(m){m.onclick=function(){var key=m.getAttribute('data-k'),par=m.parentNode;par.innerHTML='<div class="dn">'+(+key.slice(8,10))+'</div>'+s.byDay[key].map(s.evHTML).join('')}});
+  }
+  draw();
 }
 
-/* ---------- Notion viewer ---------- */
-function liHTML(k,proj){var e=IX[k],n=(KIDS[k]||[]).length;
-  return '<li data-id="'+k+'"><div class="row"><button class="tg'+(n?'':' leaf')+'" aria-label="펼치기"></button><a href="'+plink(proj,k)+'">'+ico(e)+title(e)+'</a></div>'+treeHTML(k,proj)+'</li>'}
-function treeHTML(id,proj){
-  var kids=KIDS[id]||[];if(!kids.length)return '';
-  var pages=kids.filter(function(k){return !IX[k].ds}),groups={},order=[];
-  kids.forEach(function(k){var d=IX[k].ds;if(d){if(!groups[d]){groups[d]=[];order.push(d)}groups[d].push(k)}});
-  return '<ul>'+pages.map(function(k){return liHTML(k,proj)}).join('')+order.map(function(d){
-    return '<li class="dbg"><div class="row"><button class="tg" aria-label="펼치기"></button><a href="#" class="dbn">'+esc(DSNAME[d]||'데이터베이스')+'</a><span class="cnt">'+groups[d].length+'</span></div><ul>'+groups[d].map(function(k){return liHTML(k,proj)}).join('')+'</ul></li>'}).join('')+'</ul>';
-}
-function buildSide(lay,proj){
-  var root=PROJ[proj].root;
-  lay.innerHTML='<aside class="nside"><input class="find" type="search" placeholder="페이지 검색"><ul class="tree"><li class="open" data-id="'+root+'"><div class="row"><button class="tg leaf"></button><a href="'+plink(proj,root)+'">'+ico(IX[root])+title(IX[root])+'</a></div>'+treeHTML(root,proj)+'</li></ul></aside><div class="nmain"><button class="nmenu">페이지 목록</button><div class="nbody"></div></div>';
-  $('.nmenu',lay).onclick=function(){lay.classList.toggle('side')};
-  lay.addEventListener('click',function(ev){var t=ev.target;if(t.classList&&t.classList.contains('dbn')){t=t.parentNode.firstChild;ev.preventDefault()}if(t.classList&&t.classList.contains('tg')){t.closest('li').classList.toggle('open');ev.preventDefault()}});
-  var f=$('.find',lay);f.oninput=function(){var q=f.value.trim().toLowerCase();
-    $$('.tree li',lay).forEach(function(li){var e=IX[li.getAttribute('data-id')];var hit=!q||(e&&e.t.toLowerCase().indexOf(q)>=0);li.style.display=hit?'':'none';if(q&&hit){var p=li.parentNode.closest('li');while(p){p.style.display='';p.classList.add('open');p=p.parentNode.closest('li')}}})};
-  lay.setAttribute('data-built',proj);
-}
+/* ---------- 노션 기록 ---------- */
 function showPage(proj,id){
-  var lay=$('#v-'+proj+' .nlay');
+  var main=$('#v-'+proj+' .nwrap');
   loadIx().then(function(){
-    if(lay.getAttribute('data-built')!==proj)buildSide(lay,proj);
     var root=PROJ[proj].root;if(!id||!IX[id])id=root;
-    var e=IX[id],main=$('.nbody',lay);
-    $$('.tree .row.on',lay).forEach(function(r){r.classList.remove('on')});
-    var li=null,q=id;while(q&&IX[q]&&!(li=$('.tree li[data-id="'+q+'"]',lay)))q=IX[q].parent;
-    if(li){$('.row',li).classList.add('on');var pp=li;while(pp){pp.classList.add('open');pp=pp.parentNode.closest('li')}
-      var side=$('.nside',lay);if(side.offsetParent){var r=li.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top||r.bottom>sr.bottom)side.scrollTop+=r.top-sr.top-120}}
-    lay.classList.remove('side');
+    var e=IX[id];
     var chain=[],c=e.parent;while(c&&IX[c]&&chain.length<8){chain.unshift(c);c=IX[c].parent}
-    var crumb=chain.map(function(k){return '<a href="'+plink(proj,k)+'">'+title(IX[k])+'</a><span>/</span>'}).join('');
+    var crumb=chain.map(function(k){return '<a href="'+plink(proj,k)+'">'+ico(IX[k])+title(IX[k])+'</a><span>/</span>'}).join('');
     var props='';
-    if(e.w.length)props+='<tr><td class="k">담당자</td><td>'+e.w.map(own).join('')+'</td></tr>';
+    if(e.w.length)props+='<tr><td class="k">담당자</td><td>'+e.w.map(function(w){return own(w)}).join('')+'</td></tr>';
     if(e.d)props+='<tr><td class="k">날짜</td><td>'+fmtD(e)+'</td></tr>';
     if(e.s)props+='<tr><td class="k">진행 상태</td><td>'+st(e.s)+'</td></tr>';
     main.setAttribute('data-id',id);
     main.innerHTML=(crumb?'<div class="ncrumb">'+crumb+'</div>':'')+(e.i?'<div class="npicon">'+esc(e.i)+'</div>':'')+'<h1 class="ntitle">'+title(e)+'</h1>'+(props?'<table class="nprops">'+props+'</table>':'')+'<div class="notion"><div class="loading">불러오는 중…</div></div>';
     var body=$('.notion',main);
     if(!e.n){body.innerHTML=(KIDS[id]||[]).length?'':'<div class="nempty">노션에 본문 없이 속성만 기록된 항목입니다.</div>';appendKids(body,proj,id);return}
-    get('/notion/'+id+'.html').then(function(h){if(main.getAttribute('data-id')!==id)return;body.innerHTML=h;enhance(body,proj)}).catch(function(){body.innerHTML='<div class="nempty">페이지를 불러오지 못했습니다.</div>'});
+    get('notion/'+id+'.html').then(function(h){if(main.getAttribute('data-id')!==id)return;body.innerHTML=h;enhance(body,proj)}).catch(function(){body.innerHTML='<div class="nempty">페이지를 불러오지 못했습니다.</div>'});
   });
 }
 function appendKids(body,proj,id){var k=KIDS[id]||[];if(!k.length||IX[k[0]].ds)return;
@@ -499,45 +430,44 @@ function enhance(body,proj){
     bs.forEach(function(b,i){b.onclick=function(){bs.forEach(function(x){x.classList.remove('on')});ps.forEach(function(x){x.classList.remove('on')});b.classList.add('on');if(ps[i])ps[i].classList.add('on')}})});
   $$('.n-db[data-ds]',body).forEach(function(d){var ds=d.getAttribute('data-ds');
     var t=d.querySelector('.n-db-t'),ttl=t?t.textContent.trim():'';
-    var list=(DSALIAS[ds]||[[ds,ttl]]).filter(function(x){return Object.keys(IX).some(function(k){return IX[k].ds===x[0]})});
-    if(list.length)d.outerHTML=list.map(function(x){return '<div class="n-dbbox">'+(x[1]?'<div class="n-dbh">'+esc(x[1])+'</div>':'')+dbTable(x[0],proj,'')+'</div>'}).join('')});
+    var list=(DSALIAS[ds]||[[ds,DSNAME[ds]||ttl]]).filter(function(x){return Object.keys(IX).some(function(k){return IX[k].ds===x[0]})});
+    if(!list.length)return;
+    var wrap=document.createElement('div');
+    list.forEach(function(x){var b=document.createElement('div');b.className='n-dbbox';wrap.appendChild(b);dbBlock(b,x[0],x[1],proj)});
+    d.replaceWith.apply(d,Array.prototype.slice.call(wrap.childNodes))});
   $$('a[href^="http"]',body).forEach(function(a){a.target='_blank';a.rel='noopener'});
 }
 document.addEventListener('click',function(ev){var im=ev.target;if(im.tagName==='IMG'&&im.closest('.n-img')){var z=document.createElement('div');z.className='zoom';z.innerHTML='<img src="'+im.src+'" alt="">';z.onclick=function(){z.remove()};document.body.appendChild(z)}});
 
 /* ---------- README ---------- */
 var mermaidP=null;
-function loadReadme(k,el){if(el.getAttribute('data-done'))return;el.setAttribute('data-done',1);
-  get('/readme/'+k+'.html').then(function(h){el.innerHTML=h;
+function loadReadme(k,slug,el){var r=PROJ[k].readmes,cur=r[0];r.forEach(function(x){if(x[0]===slug)cur=x});
+  $$('.rtabs a',el.parentNode).forEach(function(a){a.classList.toggle('on',a.getAttribute('data-r')===cur[0])});
+  if(el.getAttribute('data-r')===cur[0])return;el.setAttribute('data-r',cur[0]);
+  el.innerHTML='<div class="loading">불러오는 중…</div>';
+  get('readme/'+k+'/'+cur[0]+'.html').then(function(h){if(el.getAttribute('data-r')!==cur[0])return;el.innerHTML=h;
     $$('a[href^="http"]',el).forEach(function(a){a.target='_blank';a.rel='noopener'});
     if($('.mermaid',el)){if(!mermaidP)mermaidP=import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs').then(function(m){m.default.initialize({startOnLoad:false,theme:'neutral',securityLevel:'strict',fontFamily:'inherit'});return m.default});
       mermaidP.then(function(m){m.run({nodes:$$('.mermaid',el)})}).catch(function(){})}
   }).catch(function(){el.innerHTML='<div class="loading">README를 불러오지 못했습니다.</div>'})}
 
 /* ---------- router ---------- */
-var done={};
 function route(){
   var h=decodeURIComponent(location.hash.replace(/^#\/?/,'')),parts=h.split('/'),proj=parts[0];
   if(!PROJ[proj])proj='';
+  if(proj&&(parts[1]==='db'||parts[1]==='cal')){location.replace('#'+proj+'/n');return}
   $$('.view').forEach(function(v){v.classList.toggle('on',v.id===(proj?'v-'+proj:'v-home'))});
-  $$('.top a[data-p]').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-p')===proj)});
-  $('.mnav').classList.remove('on');
   if(!proj){window.scrollTo(0,0);return}
   var v=$('#v-'+proj);if(!v.firstChild)shell(proj);
   var tab=parts[1]||'ov';if(!$('.panel[data-t="'+tab+'"]',v))tab='ov';
   $$('.tabs a',v).forEach(function(a){a.classList.toggle('on',a.getAttribute('data-t')===tab)});
   $$('.panel',v).forEach(function(p){p.classList.toggle('on',p.getAttribute('data-t')===tab)});
-  var panel=$('.panel[data-t="'+tab+'"]',v),key=proj+'/'+tab;
+  var panel=$('.panel[data-t="'+tab+'"]',v);
   if(tab==='n')showPage(proj,parts[2]);
-  else if(!done[key]){done[key]=1;
-    if(tab==='ov')overview(proj,$('.wrap',panel));
-    if(tab==='readme')loadReadme(proj,$('.md',panel));
-    if(tab==='db')dbView(proj,$('.wrap',panel));
-    if(tab==='cal')calView(proj,$('.wrap',panel));}
+  if(tab==='readme')loadReadme(proj,parts[2],$('.md',panel));
   var tabs=$(".tabs",v),top=tabs.getBoundingClientRect().top+window.scrollY-$(".top").offsetHeight;
-  if(window.scrollY>top||(tab==='n'&&parts[2]))window.scrollTo(0,Math.max(0,top));
+  if(window.scrollY>top||(tab!=='ov'&&parts[2]))window.scrollTo(0,Math.max(0,top));
 }
-$('.mn').onclick=function(){$('.mnav').classList.toggle('on')};
 home();
 window.addEventListener('hashchange',route);route();
 })();

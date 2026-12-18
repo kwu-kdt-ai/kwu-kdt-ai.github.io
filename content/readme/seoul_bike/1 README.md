@@ -1,3 +1,9 @@
+---
+탭: README
+순서: 1
+주소: main
+---
+
 # 🚲 서울시 따릉이 데이터 분석 및 대여소 배치 예측 웹 서비스
 
 <p><img alt="main-visual" loading="lazy" src="https://raw.githubusercontent.com/kwu-kdt-ai/seoul_bike/master/static/img/main-visual.png"/></p>

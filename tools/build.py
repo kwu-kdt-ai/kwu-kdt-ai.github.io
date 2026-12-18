@@ -3,7 +3,7 @@
     python tools/build.py
 
 만드는 파일 (직접 고치지 마세요, 매번 다시 만들어져요)
-  index.html, notion/index.json, notion/<id>.html, readme/<프로젝트>.html
+  index.html, notion/index.json, notion/<id>.html, readme/<프로젝트>/<주소>.html
 """
 import json
 from html import escape
@@ -97,29 +97,23 @@ def s(v):
     return str(v)
 
 
-def sections(body):
-    """'## 제목' + '- 항목' 묶음 → [[제목, [항목...]]]"""
-    out = []
-    for line in body.split('\n'):
-        line = line.rstrip()
-        if line.startswith('## '):
-            out.append([line[3:].strip(), []])
-        elif re.match(r'^\s*[-*] ', line) and out:
-            out[-1][1].append(re.sub(r'^\s*[-*] ', '', line).strip())
-    return out
+def flows(html):
+    """```흐름 (한 줄에 한 단계) → 동그란 단계 + 화살표,  ```mermaid → 그림"""
+    def fl(m):
+        steps = [x.strip() for x in m.group(1).split('\n') if x.strip()]
+        return '<div class="fl">' + '<i>→</i>'.join(f'<span>{x}</span>' for x in steps) + '</div>'
+    html = re.sub(r'<pre><code class="language-흐름">(.*?)</code></pre>', fl, html, flags=re.S)
+    return re.sub(r'<pre><code class="language-mermaid">(.*?)</code></pre>', r'<pre class="mermaid">\1</pre>', html, flags=re.S)
 
 
 def load_site():
     home, _ = read_md(os.path.join(CONTENT, 'home.md'))
     site = {
-        'course': s(home['과정명']),
-        'eyebrow': s(home.get('과정명_위_작은_글씨')),
-        'info': [[s(k), s(v)] for x in home.get('과정_정보', []) for k, v in x.items()],
+        'course': s(home.get('과정명')),
+        'team_gh': s(home.get('팀_깃허브')) or 'https://github.com/kwu-kdt-ai',
         'team': [[s(m['이름']), s(m['깃허브'])] for m in home.get('팀원', [])],
         'colors': {s(k): [s(v['배경']), s(v['글자'])] for k, v in home.get('담당자_색', {}).items()},
         'status_colors': {s(k): [s(v['배경']), s(v['글자'])] for k, v in home.get('진행_상태_색', {}).items()},
-        'stack': [[s(k), [s(t) for t in v]] for x in home.get('기술_스택', []) for k, v in x.items()],
-        'footer': s(home.get('맨_아래_글')),
         'projects': {}, 'dsname': {}, 'dsalias': {},
     }
     pdir = os.path.join(CONTENT, 'projects')
@@ -133,20 +127,38 @@ def load_site():
         site['projects'][key] = {
             'root': s(m['노션_첫_페이지_id']),
             'title': s(m.get('제목')), 'period': s(m.get('기간')),
-            'card': s(m.get('카드_설명')), 'meta': s(m.get('카드_아래_글')), 'tech': s(m.get('카드_기술')),
+            'team': [[s(x['이름'])] + ([1] if x.get('팀장') else []) for x in m.get('팀원', [])],
             'gh': s(m.get('깃허브')), 'btns': btns,
-            'kpi': [{'v': s(k['값']), 'l': s(k['설명']), 'bar': k.get('막대'), 'before': k.get('막대_이전')} for k in m.get('성과', [])],
-            'flow': [[s(f['단계']), s(f.get('설명'))] for f in m.get('서비스_흐름', [])],
-            'flow_note': s(m.get('흐름_아래_글')),
-            'ov': sections(body),
-            'db': [[s(d['id']), s(d['이름'])] for d in m.get('업무_DB', [])],
+            'ov': flows(md_to_html(body)),
             'cal': [s(x) for x in m.get('일정_DB_id', [])],
+            'readmes': [],
         }
         for d in m.get('DB_이름', []):
             site['dsname'][s(d['id'])] = s(d['이름'])
         for a in m.get('DB_묶음', []):
             site['dsalias'][s(a['id'])] = [[s(x['id']), s(x['이름'])] for x in a['보여줄_DB']]
     return site
+
+
+def load_readmes(site):
+    """content/readme/<프로젝트>/*.md → {경로: html}, 각 프로젝트의 README 탭 목록"""
+    out = {}
+    rdir = os.path.join(CONTENT, 'readme')
+    for proj in sorted(os.listdir(rdir)):
+        pdir = os.path.join(rdir, proj)
+        if not os.path.isdir(pdir) or proj not in site['projects']:
+            continue
+        tabs = []
+        for fn in os.listdir(pdir):
+            if fn.endswith('.md'):
+                m, body = read_md(os.path.join(pdir, fn))
+                slug = s(m.get('주소')) or 'main'
+                if not re.fullmatch(r'[A-Za-z0-9_-]+', slug):
+                    sys.exit(f'주소 는 영어 · 숫자로 써 주세요: readme/{proj}/{fn}')
+                tabs.append((m.get('순서', 99), slug, s(m.get('탭')) or 'README'))
+                out[f'readme/{proj}/{slug}.html'] = flows(md_to_html(body))
+        site['projects'][proj]['readmes'] = [[slug, tab] for _, slug, tab in sorted(tabs)]
+    return out
 
 
 def load_notion():
@@ -189,12 +201,13 @@ def write(path, text):
 
 def main():
     site = load_site()
+    readmes = load_readmes(site)
     with open(os.path.join(ROOT, 'templates', 'index.html'), encoding='utf-8') as f:
         tpl = f.read()
     data = json.dumps(site, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    page = tpl.replace('/*SITE_DATA*/{}', data)
-    page = page.replace('__COURSE__', escape(site['course']))
-    page = page.replace('__FOOTER__', '<br>'.join(escape(x) for x in site['footer'].strip().split('\n')))
+    views = '\n'.join(f'<main class="view" id="v-{k}"></main>' for k in site['projects'])
+    page = tpl.replace('/*SITE_DATA*/{}', data).replace('__PROJECT_VIEWS__', views)
+    page = page.replace('__COURSE__', escape(site['course'])).replace('__TEAM_GH__', escape(site['team_gh']))
     write('index.html', page)
 
     index, pages = load_notion()
@@ -207,12 +220,14 @@ def main():
         if fn.endswith('.html') and fn not in keep:
             os.remove(os.path.join(ROOT, 'notion', fn))
 
-    rdir = os.path.join(CONTENT, 'readme')
-    for fn in os.listdir(rdir):
-        if fn.endswith('.md'):
-            _, body = read_md(os.path.join(rdir, fn))
-            write(f'readme/{fn[:-3]}.html', md_to_html(body))
-    print(f'완료: 프로젝트 {len(site["projects"])}개, 노션 글 {len(index)}개')
+    for path, html in readmes.items():
+        write(path, html)
+    for dirpath, _, fns in os.walk(os.path.join(ROOT, 'readme')):  # 지운 README 의 옛 파일 정리
+        for fn in fns:
+            rel = os.path.relpath(os.path.join(dirpath, fn), ROOT).replace(os.sep, '/')
+            if fn.endswith('.html') and rel not in readmes:
+                os.remove(os.path.join(dirpath, fn))
+    print(f'완료: 프로젝트 {len(site["projects"])}개, 노션 글 {len(index)}개, README {len(readmes)}개')
 
 
 if __name__ == '__main__':
