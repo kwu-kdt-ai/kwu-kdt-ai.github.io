@@ -208,13 +208,13 @@ ol.steps{list-style:none;margin:8px 0 18px;padding:0;counter-reset:st}
 .cal .x .dn{opacity:.45}
 .agenda{display:none}
 .agenda .mon{font-size:17px;font-weight:800;margin:24px 0 4px}
-.agenda .mon:first-child,.agenda .lg+.mon{margin-top:0}
+.agenda .mon:first-child{margin-top:0}
 .agenda .day{font-weight:700;font-size:13px;color:var(--sub);margin:14px 0 6px}
 .agenda .e{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:14px;margin-bottom:6px}
 .agenda .e .dot{width:10px;height:10px;border-radius:5px;margin-top:6px;flex:none}
-.agenda .lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--sub);margin:0 0 18px}
-.agenda .lg span{display:inline-flex;align-items:center;gap:5px}
-.agenda .lg i{width:8px;height:8px;border-radius:4px;display:inline-block}
+.filters .lg{display:none;align-items:center;gap:9px;font-size:11.5px;color:var(--sub);white-space:nowrap}
+.filters .lg span{display:inline-flex;align-items:center;gap:4px}
+.filters .lg i{width:7px;height:7px;border-radius:4px;display:inline-block}
 .agenda .e .t{flex:1;font-weight:600;font-size:13.5px;line-height:1.45;min-width:0}
 .agenda .e .rg{color:var(--faint);font-weight:500;font-size:12px;white-space:nowrap}
 .agenda .e .w{margin-top:4px}
@@ -325,6 +325,7 @@ a:active{opacity:.6}
   #v-sleep_detector .notion .n-cols:has(.n-dbbox)>.n-col+.n-col{margin-top:28px}
   .dbw{display:none}.dbm{display:block}
   .cal,.calbar{display:none}.agenda{display:block}
+  .filters:has(.lg){flex-wrap:nowrap;align-items:center;gap:12px}.filters .lg{display:flex}
   .dbtop .vw{display:none}
 }
 @media (max-width:430px){.phead .in{padding:16px 16px 0}.pinfo td{font-size:13.5px}.pinfo td.k{width:42px;font-size:12.5px}.pinfo .own{font-size:12px;padding:1px 7px;margin-right:3px}.pinfo .own .lead{font-size:10px;margin-left:3px}.pinfo .bdg{gap:4px 12px}.pinfo .bd{font-size:13px;gap:3px}}
@@ -434,10 +435,7 @@ function calendar(ds,proj,filter,state){
   for(var i=0;i<cells;i++){var d=new Date(y,mo-1,1-first.getDay()+i),key=ymd(d),list=byDay[key]||[];
     h+='<div class="'+(d.getMonth()!==mo-1?'x':'')+(key===tk?' today':'')+'"><div class="dn">'+d.getDate()+'</div>'+list.slice(0,3).map(evHTML).join('')+(list.length>3?'<div class="more" data-k="'+key+'">+'+(list.length-3)+'개</div>':'')+'</div>'}
   h+='</div>';
-  var a='',lm='',ld='',seen={};evs.forEach(function(x){if(IX[x].s)seen[IX[x].s]=1});
-  var lgs=SORD.filter(function(k){return seen[k]});
-  if(lgs.length)a+='<div class="lg">'+lgs.map(function(k){return '<span><i style="background:'+SDOT[k]+'"></i>'+esc(k)+'</span>'}).join('')+'</div>';
-  evs.forEach(function(x){var e=IX[x],d=e.d.slice(0,10),mm=d.slice(0,7);
+  var a='',lm='',ld='';evs.forEach(function(x){var e=IX[x],d=e.d.slice(0,10),mm=d.slice(0,7);
     if(mm!==lm){a+='<div class="mon">'+mm.slice(0,4)+'년 '+(+mm.slice(5,7))+'월</div>';lm=mm;ld=''}
     if(d!==ld){var dt=new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10));a+='<div class="day">'+(+d.slice(5,7))+'월 '+(+d.slice(8,10))+'일 ('+'일월화수목금토'.charAt(dt.getDay())+')</div>';ld=d}
     var c=evColor(e),rg=e.e&&e.e.slice(0,10)!==d?' <span class="rg">→ '+e.e.slice(5,10).replace('-','.')+'</span>':'';
@@ -453,7 +451,10 @@ function dbBlock(box,ds,name,proj){
   function draw(){
     if(hasCal&&MQ.matches)s.v='cal';
     var cur=s.f||'전체';
-    var fl=names.length>1?'<div class="filters"><div class="dd"><button class="ddb" aria-haspopup="true" aria-expanded="false"><span class="dk">담당자</span><b>'+esc(cur)+'</b><span class="ar">▼</span></button><div class="menu">'+['전체'].concat(names).map(function(n){return '<button data-w="'+esc(n)+'" class="'+(cur===n?'on':'')+'">'+(n==='전체'?'전체':own(n))+'</button>'}).join('')+'</div></div></div>':'<div class="filters"></div>';
+    var seen={};Object.keys(IX).forEach(function(k){if(IX[k].ds===ds&&IX[k].s)seen[IX[k].s]=1});
+    var lgs=hasCal?SORD.filter(function(k){return seen[k]}):[];
+    var lg=lgs.length?'<div class="lg">'+lgs.map(function(k){return '<span><i style="background:'+SDOT[k]+'"></i>'+esc(k)+'</span>'}).join('')+'</div>':'';
+    var fl=names.length>1?'<div class="filters"><div class="dd"><button class="ddb" aria-haspopup="true" aria-expanded="false"><span class="dk">담당자</span><b>'+esc(cur)+'</b><span class="ar">▼</span></button><div class="menu">'+['전체'].concat(names).map(function(n){return '<button data-w="'+esc(n)+'" class="'+(cur===n?'on':'')+'">'+(n==='전체'?'전체':own(n))+'</button>'}).join('')+'</div></div>'+lg+'</div>':'<div class="filters">'+lg+'</div>';
     var h=(name?'<div class="n-dbh">'+esc(name)+'</div>':'')+'<div class="dbtop">'+fl+
       (hasCal?'<div class="vw"><i class="pill"></i><button data-v="cal" class="'+(s.v==='cal'?'on':'')+'">달력</button><button data-v="table" class="'+(s.v==='table'?'on':'')+'">표</button></div>':'')+'</div>';
     h+='<div class="dbv">'+(s.v==='cal'?calendar(ds,proj,s.f,s):dbTable(ds,proj,s.f))+'</div>';
