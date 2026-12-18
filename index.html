@@ -322,6 +322,7 @@ a:active{opacity:.6}
   #v-sleep_detector .notion .n-cols:has(.n-dbbox)>.n-col+.n-col{margin-top:28px}
   .dbw{display:none}.dbm{display:block}
   .cal,.calbar{display:none}.agenda{display:block}
+  .dbtop .vw{display:none}
 }
 @media (max-width:430px){.phead .in{padding:16px 16px 0}.pinfo td{font-size:13.5px}.pinfo td.k{width:42px;font-size:12.5px}.pinfo .own{font-size:12px;padding:1px 7px;margin-right:3px}.pinfo .own .lead{font-size:10px;margin-left:3px}.pinfo .bdg{gap:4px 12px}.pinfo .bd{font-size:13px;gap:3px}}
 </style>
@@ -438,10 +439,12 @@ function calendar(ds,proj,filter,state){
 }
 document.addEventListener('click',function(){$$('.dd.open').forEach(function(x){x.classList.remove('open')})});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')$$('.dd.open').forEach(function(x){x.classList.remove('open')})});
+var MQ=window.matchMedia('(max-width:820px)');
 function dbBlock(box,ds,name,proj){
   var hasCal=PROJ[proj].cal.indexOf(ds)>=0&&Object.keys(IX).some(function(k){return IX[k].ds===ds&&IX[k].d});
   var s={v:hasCal?'cal':'table',f:'',m:null},names=owners(ds);
   function draw(){
+    if(hasCal&&MQ.matches)s.v='cal';
     var cur=s.f||'전체';
     var fl=names.length>1?'<div class="filters"><div class="dd"><button class="ddb" aria-haspopup="true" aria-expanded="false"><span class="dk">담당자</span><b>'+esc(cur)+'</b><span class="ar">▼</span></button><div class="menu">'+['전체'].concat(names).map(function(n){return '<button data-w="'+esc(n)+'" class="'+(cur===n?'on':'')+'">'+(n==='전체'?'전체':own(n))+'</button>'}).join('')+'</div></div></div>':'<div class="filters"></div>';
     var h=(name?'<div class="n-dbh">'+esc(name)+'</div>':'')+'<div class="dbtop">'+fl+
@@ -462,6 +465,7 @@ function dbBlock(box,ds,name,proj){
     $$('.cal .more',box).forEach(function(m){m.onclick=function(){var key=m.getAttribute('data-k'),par=m.parentNode;par.innerHTML='<div class="dn">'+(+key.slice(8,10))+'</div>'+s.byDay[key].map(s.evHTML).join('')}});
   }
   draw();
+  if(hasCal&&MQ.addEventListener)MQ.addEventListener('change',function(){if(MQ.matches&&s.v!=='cal'&&box.isConnected)draw()});
 }
 
 /* ---------- 노션 기록 ---------- */
