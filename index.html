@@ -148,11 +148,14 @@ ol.steps{list-style:none;margin:8px 0 18px;padding:0;counter-reset:st}
 .nprops td{padding:7px 0;font-size:13.5px;vertical-align:top}.nprops td.k{width:110px;color:var(--sub)}
 
 /* DB */
-.dbtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 10px}
-.dbtop .n-dbh{margin:0;flex:1;min-width:0}
-.vw{display:inline-flex;background:#f2f2f5;border-radius:10px;padding:3px}
-.vw button{border:0;background:none;font-size:12.5px;padding:4px 12px;border-radius:8px;cursor:pointer;color:var(--sub)}
-.vw button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.dbtop{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap;margin:0 0 16px}
+.dbtop .filters{flex:1;min-width:0;margin:0}
+.vw{display:inline-flex;position:relative;background:#f2f2f5;border-radius:10px;padding:3px;margin-left:auto}
+.vw .pill{position:absolute;top:3px;bottom:3px;left:0;border-radius:8px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.vw .pill.go{transition:transform .3s cubic-bezier(.2,.8,.2,1),width .3s cubic-bezier(.2,.8,.2,1)}
+.vw.nopill .pill{display:none}.vw.nopill button.on{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.vw button{position:relative;z-index:1;border:0;background:none;font-size:12.5px;padding:4px 12px;border-radius:8px;cursor:pointer;color:var(--sub);transition:color .2s}
+.vw button.on{color:var(--ink);font-weight:600}
 .filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
 .filters button{padding:4px 12px;border-radius:999px;font-size:12.5px;border:1px solid var(--line);background:#fff;color:#3a3a3c;cursor:pointer;white-space:nowrap}
 .filters button.on{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -162,7 +165,7 @@ ol.steps{list-style:none;margin:8px 0 18px;padding:0;counter-reset:st}
 .dbt th{text-align:left;font-size:12px;color:var(--sub);font-weight:600;padding:9px 14px;border-bottom:1px solid var(--line);background:#fafafa;white-space:nowrap}
 .dbt td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
 .dbt tr:last-child td{border-bottom:0}
-.dbt td.t{font-weight:600}.dbt td.t a:hover{text-decoration:underline}
+.dbt td.t{font-weight:600}.dbt tr[data-h]{cursor:pointer}.dbt tbody tr[data-h]:hover td{background:#f7f7f9}.dbt tr[data-h]:hover td.t a{text-decoration:underline}
 .dbt td.t span.x{color:var(--sub);font-weight:500}
 .dbt td.d{color:var(--sub);width:1%;white-space:nowrap;font-variant-numeric:tabular-nums}
 .dbt .ico{margin-right:6px}
@@ -174,7 +177,7 @@ ol.steps{list-style:none;margin:8px 0 18px;padding:0;counter-reset:st}
 .dbm .r .w{display:flex;flex-wrap:wrap;align-items:center;gap:2px}
 
 /* calendar */
-.calbar{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:0 0 14px}
+.calbar{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 14px}
 .calbar b{font-size:20px;letter-spacing:-.02em;min-width:120px;text-align:center}
 .calbar button{width:34px;height:34px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:16px;line-height:1}
 .calbar button:disabled{opacity:.35;cursor:default}
@@ -250,6 +253,7 @@ ol.steps{list-style:none;margin:8px 0 18px;padding:0;counter-reset:st}
 .notion .n-dbbox{margin:1.2em 0 1.6em}
 .notion .n-dbh{font-weight:700;font-size:15px;margin:0 0 6px}
 .notion .n-cols:has(.n-dbbox){flex-direction:column;gap:0}
+.notion .n-cols:has(.n-dbbox)>.n-col+.n-col{margin-top:36px}
 .notion .dbt td,.notion .dbt th{border:0;border-bottom:1px solid var(--line);background:none}
 .notion .dbt th{background:#fafafa}
 .notion table.dbt{width:100%;min-width:0}
@@ -298,6 +302,7 @@ a:active{opacity:.6}
   .ntitle{font-size:24px}
   .notion{font-size:15px}
   .notion .n-cols{flex-direction:column;gap:0}
+  .notion .n-col+.n-col{margin-top:28px}
   .dbw{display:none}.dbm{display:block}
   .cal,.calbar{display:none}.agenda{display:block}
 }
@@ -318,7 +323,7 @@ a:active{opacity:.6}
 <script>
 (function(){
 /* 내용은 content/ 폴더의 글 파일에서 만들어져 아래에 들어갑니다 (tools/build.py) */
-var SITE={"course":"빅데이터 기반 AI활용 앱&웹 개발자(풀스택)","team_gh":"https://github.com/kwu-kdt-ai","team":[["권덕윤","dukyoon13"],["김세호","ccanna95168-hash"],["박은비","eunbipark0223-max"],["장수연","syeonris72"],["전지혜","jihye-jeon2"]],"colors":{"전체":["#E6E5E3","#46443F"],"박은비":["#F4D8E4","#6B2F4A"],"김세호":["#D7E6DD","#2E5B43"],"장수연":["#CBE3F7","#2C5A85"],"전지혜":["#E8DBF2","#5B3D73"],"권덕윤":["#F2E3B7","#6B5522"]},"status_colors":{"완료":["#DBEDDB","#1C3829"],"진행 중":["#D3E5EF","#183347"],"일정":["#FFE2DD","#C4332A"],"시작 전":["#E3E2E0","#32302C"]},"projects":{"sleep_detector":{"root":"5758f1a411a483edb971017795de5808","title":"AI 기반 상용차 운전자 졸음 감지 및 능동형 안전 대응 앱 서비스","period":"2026.10.12 ~ 2026.11.26 (6주)","team":[["권덕윤"],["김세호"],["박은비",1],["장수연"],["전지혜"]],"gh":"https://github.com/eunbipark0223-max/sleep_detector","btns":[["배포 사이트 ↗","https://sleepdetector-production-aecd7971.up.railway.app",1],["API 문서 ↗","https://sleepdetector-production-aecd7971.up.railway.app/docs"]],"ov":"<h2>개요<\/h2>\n<p>스마트폰 카메라 1차 분석 + 서버 AI 2차 판정으로 운전자의 졸음을 감지하고, 단계별 경고 · 음성 퀴즈 · 휴게 안내 · 관리자 긴급 대응으로 졸음운전 사고 예방<\/p>\n<h2>배경<\/h2>\n<ul>\n<li>졸음운전 사고 100건당 사망자 13.4명 (과속의 1.9배)<\/li>\n<li>사업용 화물차 사망률은 자가용의 2.8배<\/li>\n<li>휴게 규정(2시간 운전 후 15분 휴식)을 확인할 수단 부재<\/li>\n<\/ul>\n<h2>핵심 기능<\/h2>\n<ol class=\"steps\"><li><b>폰 1차 판정<\/b><span>ML Kit로 눈 감김 · 고개 숙임 실시간 감지<\/span><\/li><li><b>서버 2차 판정<\/b><span>EAR + CNN 재확인 · 확실히 뜬 눈이면 경고 취소<\/span><\/li><li><b>단계별 경고<\/b><span>화면 · 음성 경고 · 음성 퀴즈 · 졸음쉼터 안내<\/span><\/li><li><b>AI 보고서 · 챗봇<\/b><span>Gemini · RAG 기반 상황 요약 · 규정 안내<\/span><\/li><li><b>관리자 대응<\/b><span>실시간 관제 · 긴급 알림 · 조치완료<\/span><\/li><\/ol>\n<h2>기술<\/h2>\n<table>\n<thead>\n<tr>\n<th>구분<\/th>\n<th>기술<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>앱<\/td>\n<td>Flutter · ML Kit<\/td>\n<\/tr>\n<tr>\n<td>서버 · AI<\/td>\n<td>FastAPI · PyTorch<\/td>\n<\/tr>\n<tr>\n<td>LLM · RAG<\/td>\n<td>Gemini · ChromaDB<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<h2>성과<\/h2>\n<table>\n<thead>\n<tr>\n<th>지표<\/th>\n<th>결과<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>눈 판정 정확도<\/td>\n<td><strong>94.2%<\/strong><\/td>\n<\/tr>\n<tr>\n<td>RAG 정답률<\/td>\n<td><strong>16% → 94%<\/strong><\/td>\n<\/tr>\n<tr>\n<td>서버 전송량<\/td>\n<td><strong>90% 감소<\/strong><\/td>\n<\/tr>\n<tr>\n<td>평균 경고 지연<\/td>\n<td><strong>0.21초<\/strong><\/td>\n<\/tr>\n<\/tbody>\n<\/table>","cal":["68d8f1a411a48350962587a2298e3db8"],"readmes":[["main","프로젝트"],["server","서버"],["app","앱"],["notebook","노트북"]]},"seoul_bike":{"root":"3288f1a411a480cea1bce63bf223a52c","title":"서울시 따릉이 데이터 분석 및 대여소 배치 예측 웹 서비스","period":"2026.07.06 ~ 2026.08.03","team":[["권덕윤"],["김세호"],["박은비"],["장수연",1],["전지혜"]],"gh":"https://github.com/kwu-kdt-ai/seoul_bike","btns":[["배포 사이트 ↗","https://168-110-15-196.sslip.io",1],["API 문서 ↗","https://168-110-15-196.sslip.io/docs"],["발표 자료 ↗","https://github.com/kwu-kdt-ai/seoul_bike/releases/tag/v1.0"]],"ov":"<h2>개요<\/h2>\n<p>서울시 공공자전거 따릉이의 수요 예측 및 관리자 · 기사 · 일반 회원 맞춤형 대시보드와 재배치 최적화 운영 지원 서비스<\/p>\n<h2>배경<\/h2>\n<ul>\n<li>따릉이 이용량이 늘면서 대여소 간 수급 불균형 발생<\/li>\n<li>특정 시간대 · 지역에서 고갈 또는 과포화 반복<\/li>\n<li>마포 · 강서(마곡) · 송파 · 영등포(여의도) 집중 분석<\/li>\n<\/ul>\n<h2>핵심 기능<\/h2>\n<ol class=\"steps\"><li><b>데이터 수집<\/b><span>기상 · 인구 · 인프라 데이터 주기적 수집<\/span><\/li><li><b>수요 예측<\/b><span>MLflow 챔피언 모델로 다음 1시간 대여 · 반납 예측<\/span><\/li><li><b>AI 재배치 추천<\/b><span>예측 기반 재배치 지시서 추천 · 발송<\/span><\/li><li><b>기사 배정 · 경로 안내<\/b><span>지시서 확인 · 카카오내비 경로 안내<\/span><\/li><\/ol>\n<table>\n<thead>\n<tr>\n<th>역할<\/th>\n<th>화면<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>일반 회원<\/td>\n<td>대여소 지도 · QR 대여 · 반납 · 고장 신고<\/td>\n<\/tr>\n<tr>\n<td>기사<\/td>\n<td>배정 지시서 · 경로 지도 · 카카오내비 연동<\/td>\n<\/tr>\n<tr>\n<td>관리자<\/td>\n<td>관제 지도 · AI 추천 지시서 · 데이터 분석<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<h2>기술<\/h2>\n<table>\n<thead>\n<tr>\n<th>구분<\/th>\n<th>기술<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>서버 · DB<\/td>\n<td>FastAPI · MySQL<\/td>\n<\/tr>\n<tr>\n<td>머신러닝<\/td>\n<td>scikit-learn · XGBoost · LightGBM<\/td>\n<\/tr>\n<tr>\n<td>실험 · 저장<\/td>\n<td>MLflow · Optuna · Supabase<\/td>\n<\/tr>\n<tr>\n<td>지도<\/td>\n<td>Kakao Maps<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<h2>성과<\/h2>\n<table>\n<thead>\n<tr>\n<th>지표<\/th>\n<th>결과<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>대여 수요 RMSLE (Stacking)<\/td>\n<td><strong>0.489<\/strong><\/td>\n<\/tr>\n<tr>\n<td>RMSE<\/td>\n<td><strong>2.352<\/strong><\/td>\n<\/tr>\n<tr>\n<td>MAE<\/td>\n<td><strong>1.412<\/strong><\/td>\n<\/tr>\n<\/tbody>\n<\/table>","cal":["3288f1a411a48081a4b7000b01a12b4d"],"readmes":[["main","README"]]}},"dsname":{"68d8f1a411a48350962587a2298e3db8":"업무 DB","8ae8f1a411a4820cbaf98715c50acea4":"W&B 실험 관리 기록","3348f1a411a48010ae12000bd984b513":"프로젝트 정보 및 규칙","3288f1a411a48081a4b7000b01a12b4d":"프로젝트 일정","3b28f1a411a480ff8a56000baa97007d":"프로젝트 문서"},"dsalias":{"4328f1a411a483b7bdcb8747d7181fdf":[["68d8f1a411a48350962587a2298e3db8",""]],"3288f1a411a480e68f31000b8f657eb6":[["3348f1a411a48010ae12000bd984b513","프로젝트 정보 및 규칙"]],"3288f1a411a48081a4b7000b01a12b4d":[["3288f1a411a48081a4b7000b01a12b4d","프로젝트 일정"],["3b28f1a411a480ff8a56000baa97007d","프로젝트 문서"]]}};
+var SITE={"course":"빅데이터 기반 AI활용 앱&웹 개발자(풀스택)","team_gh":"https://github.com/kwu-kdt-ai","team":[["권덕윤","dukyoon13"],["김세호","ccanna95168-hash"],["박은비","eunbipark0223-max"],["장수연","syeonris72"],["전지혜","jihye-jeon2"]],"colors":{"전체":["#E6E5E3","#46443F"],"박은비":["#F4D8E4","#6B2F4A"],"김세호":["#D7E6DD","#2E5B43"],"장수연":["#CBE3F7","#2C5A85"],"전지혜":["#E8DBF2","#5B3D73"],"권덕윤":["#F2E3B7","#6B5522"]},"status_colors":{"완료":["#DBEDDB","#1C3829"],"진행 중":["#D3E5EF","#183347"],"일정":["#FFE2DD","#C4332A"],"시작 전":["#E3E2E0","#32302C"]},"projects":{"sleep_detector":{"root":"5758f1a411a483edb971017795de5808","title":"AI 기반 상용차 운전자 졸음 감지 및 능동형 안전 대응 앱 서비스","period":"2026.10.12 ~ 2026.11.26 (6주)","team":[["권덕윤"],["김세호"],["박은비",1],["장수연"],["전지혜"]],"gh":"https://github.com/eunbipark0223-max/sleep_detector","btns":[["배포 사이트 ↗","https://sleepdetector-production-aecd7971.up.railway.app",1],["API 문서 ↗","https://sleepdetector-production-aecd7971.up.railway.app/docs"]],"ov":"<h2>개요<\/h2>\n<p>스마트폰 카메라 1차 분석 + 서버 AI 2차 판정으로 운전자의 졸음을 감지하고, 단계별 경고 · 음성 퀴즈 · 휴게 안내 · 관리자 긴급 대응으로 졸음운전 사고 예방<\/p>\n<h2>배경<\/h2>\n<ul>\n<li>졸음운전 사고 100건당 사망자 13.4명 (과속의 1.9배)<\/li>\n<li>사업용 화물차 사망률은 자가용의 2.8배<\/li>\n<li>휴게 규정(2시간 운전 후 15분 휴식)을 확인할 수단 부재<\/li>\n<\/ul>\n<h2>핵심 기능<\/h2>\n<ol class=\"steps\"><li><b>폰 1차 판정<\/b><span>ML Kit로 눈 감김 · 고개 숙임 실시간 감지<\/span><\/li><li><b>서버 2차 판정<\/b><span>EAR + CNN 재확인 · 확실히 뜬 눈이면 경고 취소<\/span><\/li><li><b>단계별 경고<\/b><span>화면 · 음성 경고 · 음성 퀴즈 · 졸음쉼터 안내<\/span><\/li><li><b>AI 보고서 · 챗봇<\/b><span>Gemini · RAG 기반 상황 요약 · 규정 안내<\/span><\/li><li><b>관리자 대응<\/b><span>실시간 관제 · 긴급 알림 · 조치완료<\/span><\/li><\/ol>\n<h2>기술<\/h2>\n<table>\n<thead>\n<tr>\n<th>구분<\/th>\n<th>기술<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>앱<\/td>\n<td>Flutter · ML Kit<\/td>\n<\/tr>\n<tr>\n<td>서버 · AI<\/td>\n<td>FastAPI · PyTorch<\/td>\n<\/tr>\n<tr>\n<td>LLM · RAG<\/td>\n<td>Gemini · ChromaDB<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<h2>성과<\/h2>\n<table>\n<thead>\n<tr>\n<th>지표<\/th>\n<th>결과<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>눈 판정 정확도<\/td>\n<td><strong>94.2%<\/strong><\/td>\n<\/tr>\n<tr>\n<td>RAG 정답률<\/td>\n<td><strong>16% → 94%<\/strong><\/td>\n<\/tr>\n<tr>\n<td>서버 전송량<\/td>\n<td><strong>90% 감소<\/strong><\/td>\n<\/tr>\n<tr>\n<td>평균 경고 지연<\/td>\n<td><strong>0.21초<\/strong><\/td>\n<\/tr>\n<\/tbody>\n<\/table>","cal":["68d8f1a411a48350962587a2298e3db8"],"readmes":[["main","프로젝트"],["server","서버"],["app","앱"],["notebook","노트북"]]},"seoul_bike":{"root":"3288f1a411a480cea1bce63bf223a52c","title":"서울시 따릉이 데이터 분석 및 대여소 배치 예측 웹 서비스","period":"2026.07.06 ~ 2026.08.03","team":[["권덕윤"],["김세호"],["박은비"],["장수연",1],["전지혜"]],"gh":"https://github.com/kwu-kdt-ai/seoul_bike","btns":[["배포 사이트 ↗","https://168-110-15-196.sslip.io",1],["API 문서 ↗","https://168-110-15-196.sslip.io/docs"],["발표 자료 ↗","https://github.com/kwu-kdt-ai/seoul_bike/releases/tag/v1.0"]],"ov":"<h2>개요<\/h2>\n<p>서울시 공공자전거 따릉이의 수요 예측 및 관리자 · 기사 · 일반 회원 맞춤형 대시보드와 재배치 최적화 운영 지원 서비스<\/p>\n<h2>배경<\/h2>\n<ul>\n<li>따릉이 이용량이 늘면서 대여소 간 수급 불균형 발생<\/li>\n<li>특정 시간대 · 지역에서 고갈 또는 과포화 반복<\/li>\n<li>마포 · 강서(마곡) · 송파 · 영등포(여의도) 집중 분석<\/li>\n<\/ul>\n<h2>핵심 기능<\/h2>\n<ol class=\"steps\"><li><b>데이터 수집<\/b><span>기상 · 인구 · 인프라 데이터 주기적 수집<\/span><\/li><li><b>수요 예측<\/b><span>MLflow 챔피언 모델로 다음 1시간 대여 · 반납 예측<\/span><\/li><li><b>AI 재배치 추천<\/b><span>예측 기반 재배치 지시서 추천 · 발송<\/span><\/li><li><b>기사 배정 · 경로 안내<\/b><span>지시서 확인 · 카카오내비 경로 안내<\/span><\/li><\/ol>\n<table>\n<thead>\n<tr>\n<th>역할<\/th>\n<th>화면<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>일반 회원<\/td>\n<td>대여소 지도 · QR 대여 · 반납 · 고장 신고<\/td>\n<\/tr>\n<tr>\n<td>기사<\/td>\n<td>배정 지시서 · 경로 지도 · 카카오내비 연동<\/td>\n<\/tr>\n<tr>\n<td>관리자<\/td>\n<td>관제 지도 · AI 추천 지시서 · 데이터 분석<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<h2>기술<\/h2>\n<table>\n<thead>\n<tr>\n<th>구분<\/th>\n<th>기술<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>서버 · DB<\/td>\n<td>FastAPI · MySQL<\/td>\n<\/tr>\n<tr>\n<td>머신러닝<\/td>\n<td>scikit-learn · XGBoost · LightGBM<\/td>\n<\/tr>\n<tr>\n<td>실험 · 저장<\/td>\n<td>MLflow · Optuna · Supabase<\/td>\n<\/tr>\n<tr>\n<td>지도<\/td>\n<td>Kakao Maps<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<h2>성과<\/h2>\n<table>\n<thead>\n<tr>\n<th>지표<\/th>\n<th>결과<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>대여 수요 RMSLE (Stacking)<\/td>\n<td><strong>0.489<\/strong><\/td>\n<\/tr>\n<tr>\n<td>RMSE<\/td>\n<td><strong>2.352<\/strong><\/td>\n<\/tr>\n<tr>\n<td>MAE<\/td>\n<td><strong>1.412<\/strong><\/td>\n<\/tr>\n<\/tbody>\n<\/table>","cal":["3288f1a411a48081a4b7000b01a12b4d"],"readmes":[["main","README"]]}},"dsname":{"68d8f1a411a48350962587a2298e3db8":"업무 DB","8ae8f1a411a4820cbaf98715c50acea4":"W&B 실험 관리 기록","3348f1a411a48010ae12000bd984b513":"프로젝트 정보 및 규칙","3288f1a411a48081a4b7000b01a12b4d":"프로젝트 일정","3b28f1a411a480ff8a56000baa97007d":"프로젝트 문서"},"dsalias":{"68d8f1a411a48350962587a2298e3db8":[["68d8f1a411a48350962587a2298e3db8",""]],"4328f1a411a483b7bdcb8747d7181fdf":[["68d8f1a411a48350962587a2298e3db8",""]],"3288f1a411a480e68f31000b8f657eb6":[["3348f1a411a48010ae12000bd984b513","프로젝트 정보 및 규칙"]],"3288f1a411a48081a4b7000b01a12b4d":[["3288f1a411a48081a4b7000b01a12b4d","프로젝트 일정"],["3b28f1a411a480ff8a56000baa97007d","프로젝트 문서"]]}};
 var OWN=SITE.colors,ST=SITE.status_colors,TEAM=SITE.team,DSALIAS=SITE.dsalias,DSNAME=SITE.dsname,PROJ=SITE.projects;
 var IX=null,KIDS={},ixP=null,cache={};
 function $(s,r){return (r||document).querySelector(s)}
@@ -378,7 +383,7 @@ function dbTable(ds,proj,filter){
   function nm(k){var e=IX[k];return linked(k)?'<a href="'+plink(proj,k)+'">'+ico(e)+title(e)+'</a>':'<span class="x">'+ico(e)+title(e)+'</span>'}
   var h='<div class="dbw"><table class="dbt"><thead><tr>'+(hasD?'<th>날짜</th>':'')+'<th>이름</th>'+(hasW?'<th>담당자</th>':'')+(hasS?'<th>진행 상태</th>':'')+'</tr></thead><tbody>';
   rows.forEach(function(k){var e=IX[k];
-    h+='<tr>'+(hasD?'<td class="d">'+fmtD(e)+'</td>':'')+'<td class="t">'+nm(k)+'</td>'+(hasW?'<td>'+e.w.map(function(w){return own(w)}).join('')+'</td>':'')+(hasS?'<td>'+st(e.s)+'</td>':'')+'</tr>'});
+    h+='<tr'+(linked(k)?' data-h="'+plink(proj,k)+'"':'')+'>'+(hasD?'<td class="d">'+fmtD(e)+'</td>':'')+'<td class="t">'+nm(k)+'</td>'+(hasW?'<td>'+e.w.map(function(w){return own(w)}).join('')+'</td>':'')+(hasS?'<td>'+st(e.s)+'</td>':'')+'</tr>'});
   h+='</tbody></table></div><div class="dbm">';
   rows.forEach(function(k){var e=IX[k],l=linked(k);
     h+=(l?'<a href="'+plink(proj,k)+'"':'<div')+' class="r">'+(e.d?'<div class="d">'+fmtD(e)+'</div>':'')+'<div class="t">'+ico(e)+title(e)+'</div>'+(e.w.length||e.s?'<div class="w">'+e.w.map(function(w){return own(w)}).join('')+st(e.s)+'</div>':'')+(l?'</a>':'</div>')});
@@ -416,12 +421,18 @@ function dbBlock(box,ds,name,proj){
   var hasCal=PROJ[proj].cal.indexOf(ds)>=0&&Object.keys(IX).some(function(k){return IX[k].ds===ds&&IX[k].d});
   var s={v:hasCal?'cal':'table',f:'',m:null},names=owners(ds);
   function draw(){
-    var h='<div class="dbtop">'+(name?'<div class="n-dbh">'+esc(name)+'</div>':'<div class="n-dbh"></div>')+
-      (hasCal?'<div class="vw"><button data-v="cal" class="'+(s.v==='cal'?'on':'')+'">달력</button><button data-v="table" class="'+(s.v==='table'?'on':'')+'">표</button></div>':'')+'</div>';
-    if(names.length>1)h+='<div class="filters">'+['전체'].concat(names).map(function(n){return '<button data-w="'+esc(n)+'" class="'+((s.f||'전체')===n?'on':'')+'">'+esc(n)+'</button>'}).join('')+'</div>';
-    h+=s.v==='cal'?calendar(ds,proj,s.f,s):dbTable(ds,proj,s.f);
+    var fl=names.length>1?'<div class="filters">'+['전체'].concat(names).map(function(n){return '<button data-w="'+esc(n)+'" class="'+((s.f||'전체')===n?'on':'')+'">'+esc(n)+'</button>'}).join('')+'</div>':'<div class="filters"></div>';
+    var h=(name?'<div class="n-dbh">'+esc(name)+'</div>':'')+'<div class="dbtop">'+fl+
+      (hasCal?'<div class="vw"><i class="pill"></i><button data-v="cal" class="'+(s.v==='cal'?'on':'')+'">달력</button><button data-v="table" class="'+(s.v==='table'?'on':'')+'">표</button></div>':'')+'</div>';
+    h+='<div class="dbv">'+(s.v==='cal'?calendar(ds,proj,s.f,s):dbTable(ds,proj,s.f))+'</div>';
     box.innerHTML=h;
-    $$('.vw button',box).forEach(function(b){b.onclick=function(){s.v=b.getAttribute('data-v');draw()}});
+    var pill=$('.vw .pill',box);
+    if(pill){var to=$('.vw button.on',box),from=s.pv&&s.pv!==s.v?$('.vw button[data-v="'+s.pv+'"]',box):null;
+      var put=function(b){pill.style.width=b.offsetWidth+'px';pill.style.transform='translateX('+b.offsetLeft+'px)'};
+      if(!to.offsetWidth){pill.parentNode.classList.add('nopill')}else if(from&&!RM){put(from);void pill.offsetWidth;pill.classList.add('go');put(to);fx($('.dbv',box))}else put(to)}
+    s.pv=s.v;
+    $$('.vw button',box).forEach(function(b){b.onclick=function(){if(b.getAttribute('data-v')===s.v)return;s.v=b.getAttribute('data-v');draw()}});
+    $$('.dbt tr[data-h]',box).forEach(function(tr){tr.onclick=function(ev){if(ev.target.closest('a'))return;location.hash=tr.getAttribute('data-h')}});
     $$('.filters button',box).forEach(function(b){b.onclick=function(){s.f=b.getAttribute('data-w');if(s.f==='전체')s.f='';draw()}});
     $$('.calbar button',box).forEach(function(b){b.onclick=function(){var i=s.months.indexOf(s.m)+(+b.getAttribute('data-d'));s.m=s.months[Math.max(0,Math.min(s.months.length-1,i))];draw()}});
     $$('.cal .more',box).forEach(function(m){m.onclick=function(){var key=m.getAttribute('data-k'),par=m.parentNode;par.innerHTML='<div class="dn">'+(+key.slice(8,10))+'</div>'+s.byDay[key].map(s.evHTML).join('')}});
