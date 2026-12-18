@@ -54,7 +54,8 @@ h2.sh:first-child{margin-top:0}
 .pc{padding:24px 24px 20px;display:flex;flex-direction:column}
 .pc .ic{display:block;width:56px;height:56px;border-radius:15px;margin-bottom:14px;border:1px solid var(--line);object-fit:cover}
 .pc h3{margin:0 0 4px;font-size:19px;letter-spacing:-.02em}
-.gl{font-size:13px;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.gl{font-size:13px;color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#b8b8be}
+.gl:hover{text-decoration-color:currentColor}
 .pc p{margin:8px 0 16px;color:var(--acc);flex:1}
 .pc .m{font-size:13px;border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .pc .go{color:var(--ink);font-weight:700;white-space:nowrap}
@@ -78,6 +79,7 @@ h2.sh:first-child{margin-top:0}
 .pinfo td.k{width:64px;color:var(--sub);font-size:13px;padding-top:11px}
 .pinfo tr:first-child td.k{padding-top:4px}
 .pinfo .own{font-size:13px;padding:2px 10px}
+.own .lead{font-size:11px;font-weight:400;color:#86868b;margin-left:4px}
 .tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 -4px}
 .tabs::-webkit-scrollbar{display:none}
 .tabs a{padding:10px 14px;font-size:14px;color:var(--sub);border-bottom:2px solid transparent;white-space:nowrap}
@@ -357,7 +359,7 @@ function shell(k){var p=PROJ[k],v=$('#v-'+k);
   var info='';
   if(p.title)info+='<tr><td class="k">설명</td><td>'+esc(p.title)+'</td></tr>';
   if(p.period)info+='<tr><td class="k">기간</td><td>'+esc(p.period)+'</td></tr>';
-  if(p.team.length)info+='<tr><td class="k">팀원</td><td>'+p.team.map(function(m){return own(m[0],m[1]?' (팀장)':'')}).join('')+'</td></tr>';
+  if(p.team.length)info+='<tr><td class="k">팀원</td><td>'+p.team.map(function(m){return own(m[0],m[1]?'<span class="lead">팀장</span>':'')}).join('')+'</td></tr>';
   info+='<tr><td class="k">링크</td><td><div class="bdg">'+p.btns.map(function(b){return '<a class="bd"'+ext(b[1])+'>'+esc(b[0].replace(/\s*↗\s*$/,''))+' ↗</a>'}).join('')+'<a class="bd"'+ext(p.gh)+'>GitHub ↗</a></div></td></tr>';
   v.innerHTML='<div class="phead"><div class="in"><div class="crumb"><a href="#">홈</a> › '+k+'</div>'+
    '<div class="ph"><div class="ptitle"><img src="assets/'+k+'.png" alt=""><h1>'+k+'</h1></div>'+
