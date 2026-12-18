@@ -1,87 +1,87 @@
 <blockquote>
-<p>기준: 「파이널 프로젝트 최종 기획안 10.15 (STT · TTS · ML Kit)」 · 파일 · 함수 이름은 「파일 구조」 문서</p>
+<p>기준: 「파이널 프로젝트 최종 기획안 10.15 (STT · TTS · ML Kit)」 · 파일 · 함수 이름은 「파일 구조」 문서</p>
 </blockquote>
-<hr />
-<h2><b>1. 역할 분담</b></h2>
+<hr>
+<h2><strong>1. 역할 분담</strong></h2>
 <ul>
-<li><b>작업 파일:</b> 우리 저장소에서 내가 고치거나 만드는 파일</li>
-<li><b>참고할 수업 파일:</b> 수업 코드(<code>road_hazard_api</code>, <code>road_hazard_app</code>)에서 열어 놓고 따라 할 파일. 새로 만드는 파일도 대부분 <b>비슷한 수업 파일을 복사해서 시작</b>합니다.</li>
-<li><b>우선:</b> P0 꼭 / P1 차별점 / P2 여유 있으면 (2-1 참고)</li>
-<li>서버 파일 앞의 경로는 <code>sleep_detector_api/</code>, 앱 파일 앞의 경로는 <code>sleep_detector_app/</code> 입니다. ✅ = 기본 틀이 저장소에 이미 있음</li>
-<li><b>퀴즈 부품 A/B:</b> 2주차 끝 STT 시험 결과로 정합니다. A = 운전 중 음성 퀴즈, B = STT가 안 될 때 쓰는 복귀 화면 퀴즈 (기획안 8-8). 아래 표의 “(부품 B일 때만)”은 B로 정해졌을 때만 합니다.</li>
+<li><strong>작업 파일:</strong> 우리 저장소에서 내가 고치거나 만드는 파일</li>
+<li><strong>참고할 수업 파일:</strong> 수업 코드(<code>road_hazard_api</code>, <code>road_hazard_app</code>)에서 열어 놓고 따라 할 파일. 새로 만드는 파일도 대부분 <strong>비슷한 수업 파일을 복사해서 시작</strong>합니다.</li>
+<li><strong>우선:</strong> P0 꼭 / P1 차별점 / P2 여유 있으면 (2-1 참고)</li>
+<li>서버 파일 앞의 경로는 <code>sleep_detector_api/</code>, 앱 파일 앞의 경로는 <code>sleep_detector_app/</code> 입니다. ✅ = 기본 틀이 저장소에 이미 있음</li>
+<li><strong>퀴즈 부품 A/B:</strong> 2주차 끝 STT 시험 결과로 정합니다. A = 운전 중 음성 퀴즈, B = STT가 안 될 때 쓰는 복귀 화면 퀴즈 (기획안 8-8). 아래 표의 “(부품 B일 때만)”은 B로 정해졌을 때만 합니다.</li>
 </ul>
-<h3><b>한눈에 — 누가 무엇을</b></h3>
-<table>
+<h3><strong>한눈에 — 누가 무엇을</strong></h3>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
-<th><b>담당</b></th>
-<th><b>맡는 덩어리</b></th>
-<th><b>핵심 파일</b></th>
+<th><strong>담당</strong></th>
+<th><strong>맡는 덩어리</strong></th>
+<th><strong>핵심 파일</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><b>팀장</b></td>
+<td><strong>팀장</strong></td>
 <td>서버 흐름 · Agent · 운행 API(ping · 휴식) · 퀴즈 채점 API · 합치기 · 앱 패키지 설정(ML Kit · minSdk)</td>
-<td><code>detect.py</code>, <code>agent_service.py</code>, <code>quiz.py</code>, <code>drive_timer.py</code>, <code>pubspec.yaml</code></td>
+<td><code>detect.py</code>, <code>agent_service.py</code>, <code>quiz.py</code>, <code>drive_timer.py</code>, <code>pubspec.yaml</code></td>
 </tr>
 <tr>
-<td><b>A</b></td>
-<td><b>눈 판정 전부</b> — 앱 ML Kit 1차 판정 + 서버 EAR 확인 + 졸음 규칙 + 정확도 측정</td>
-<td><code>eye_monitor.dart</code>, <code>face_service.py</code>, <code>sleep_state.py</code></td>
+<td><strong>A</strong></td>
+<td><strong>눈 판정 전부</strong> — 앱 ML Kit 1차 판정 + 서버 EAR 확인 + 졸음 규칙 + 정확도 측정</td>
+<td><code>eye_monitor.dart</code>, <code>face_service.py</code>, <code>sleep_state.py</code></td>
 </tr>
 <tr>
-<td><b>B</b></td>
+<td><strong>B</strong></td>
 <td>LLM · RAG · 음성 퀴즈 출제/채점 · CNN 학습 · 규정 채팅 · 졸음쉼터 지도</td>
-<td><code>llm_service.py</code>, <code>rag_service.py</code>, <code>voice_quiz_service.py</code></td>
+<td><code>llm_service.py</code>, <code>rag_service.py</code>, <code>voice_quiz_service.py</code></td>
 </tr>
 <tr>
-<td><b>C</b></td>
+<td><strong>C</strong></td>
 <td>앱 운행 화면 · 경고 화면 · 음성(TTS · STT) · 서버 통신 · 스플래시 · 로그인</td>
-<td><code>drive_screen.dart</code>, <code>warning_screen.dart</code>, <code>voice_service.dart</code>, <code>api_service.dart</code>, <code>splash_screen.dart</code>, <code>login_screen.dart</code></td>
+<td><code>drive_screen.dart</code>, <code>warning_screen.dart</code>, <code>voice_service.dart</code>, <code>api_service.dart</code>, <code>splash_screen.dart</code>, <code>login_screen.dart</code></td>
 </tr>
 <tr>
-<td><b>D</b></td>
+<td><strong>D</strong></td>
 <td>DB API · 관리자 웹 · 측정 · 휴식 · 보조 화면 · C 연결용 mock 서버</td>
-<td><code>event.py</code>, <code>admin.html</code>, <code>calibration_screen.dart</code>, <code>rest_screen.dart</code>, <code>mock_server.py</code></td>
+<td><code>event.py</code>, <code>admin.html</code>, <code>calibration_screen.dart</code>, <code>rest_screen.dart</code>, <code>mock_server.py</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote>
-<p>앱 쪽 눈 판정(<code>eye_monitor.dart</code>)은 <b>눈 판정 담당인 A</b>가 맡습니다. C는 화면 · 음성 · 통신이 이미 많아서, A가 만든 <code>eye_monitor</code>를 <code>drive_screen</code>에서 <b>불러 쓰기만</b> 합니다. 대신 A의 졸음쉼터 지도(P2)는 B로 옮겼습니다.</p>
+<p>앱 쪽 눈 판정(<code>eye_monitor.dart</code>)은 <strong>눈 판정 담당인 A</strong>가 맡습니다. C는 화면 · 음성 · 통신이 이미 많아서, A가 만든 <code>eye_monitor</code>를 <code>drive_screen</code>에서 <strong>불러 쓰기만</strong> 합니다. 대신 A의 졸음쉼터 지도(P2)는 B로 옮겼습니다.</p>
 </blockquote>
-<h3><b>팀장 — 서버 흐름 · Agent · 운행 API · 합치기</b></h3>
-<table>
+<h3><strong>팀장 — 서버 흐름 · Agent · 운행 API · 합치기</strong></h3>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
-<th><b>작업 파일</b></th>
-<th><b>하는 일</b></th>
-<th><b>참고할 수업 파일</b></th>
-<th><b>수업 자료</b></th>
-<th><b>주차</b></th>
-<th><b>우선</b></th>
+<th><strong>작업 파일</strong></th>
+<th><strong>하는 일</strong></th>
+<th><strong>참고할 수업 파일</strong></th>
+<th><strong>수업 자료</strong></th>
+<th><strong>주차</strong></th>
+<th><strong>우선</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>routers/detect.py</code> ✅</td>
-<td><b><code>POST /detect</code></b> — 의심 사진 받기(<code>reason</code> · <code>closed_sec</code> · <code>perclos</code> · <code>eye_open_prob</code>) → A의 <code>face_service</code>로 확인 → 취소 / 확정 → LLM → RAG → Agent → 저장. <code>reason</code>이 없으면 사진 1장 테스트(서버 EAR만)</td>
+<td><code>routers/detect.py</code> ✅</td>
+<td><strong><code>POST /detect</code></strong> — 의심 사진 받기(<code>reason</code> · <code>closed_sec</code> · <code>perclos</code> · <code>eye_open_prob</code>) → A의 <code>face_service</code>로 확인 → 취소 / 확정 → LLM → RAG → Agent → 저장. <code>reason</code>이 없으면 사진 1장 테스트(서버 EAR만)</td>
 <td><code>road_hazard_api/routers/detect.py</code></td>
 <td>-</td>
 <td>1~2</td>
 <td>P0</td>
 </tr>
 <tr>
-<td><code>routers/detect.py</code> (운행 API)</td>
-<td><code>/drive/start</code> · <code>/drive/calibrate</code> · 🆕 <b><code>/drive/ping</code></b>(응답 <code>stage · status · drive_min · rest_due · rest_message</code>) · <code>/drive/rest</code> · <code>/drive/resume</code>(서버 시각으로 15분 검사 → 1단계)</td>
+<td><code>routers/detect.py</code> (운행 API)</td>
+<td><code>/drive/start</code> · <code>/drive/calibrate</code> · 🆕 <strong><code>/drive/ping</code></strong>(응답 <code>stage · status · drive_min · rest_due · rest_message</code>) · <code>/drive/rest</code> · <code>/drive/resume</code>(서버 시각으로 15분 검사 → 1단계)</td>
 <td>-</td>
 <td>-</td>
 <td>2~3</td>
 <td>P0</td>
 </tr>
 <tr>
-<td><code>routers/detect.py</code> (퀴즈 연결)</td>
-<td><code>/detect</code> 응답에 <code>voice_quiz</code> 싣기 — <b>경고를 먼저 저장한 뒤 문제를 만들고</b> <code>quiz_id</code>와 <code>event_id</code>를 함께 기억</td>
+<td><code>routers/detect.py</code> (퀴즈 연결)</td>
+<td><code>/detect</code> 응답에 <code>voice_quiz</code> 싣기 — <strong>경고를 먼저 저장한 뒤 문제를 만들고</strong> <code>quiz_id</code>와 <code>event_id</code>를 함께 기억</td>
 <td>-</td>
 <td>-</td>
 <td>3</td>
@@ -89,39 +89,39 @@
 </tr>
 <tr>
 <td><code>services/agent_service.py</code></td>
-<td>단계 · 안내문 · 관리자 보고서 · <b>기사 음성 보고</b>(<code>driver_voice</code>, 숫자 검사 → 틀리면 템플릿), 바닥 · 천장 규칙</td>
+<td>단계 · 안내문 · 관리자 보고서 · <strong>기사 음성 보고</strong>(<code>driver_voice</code>, 숫자 검사 → 틀리면 템플릿), 바닥 · 천장 규칙</td>
 <td><code>road_hazard_api/services/agent_service.py</code></td>
 <td>딥러닝 22차시 Agent</td>
 <td>2~3</td>
 <td>P0 / P1 (음성 보고)</td>
 </tr>
 <tr>
-<td><code>routers/quiz.py</code> ✅</td>
-<td><code>POST /quiz/answer</code> — 채점은 B의 <code>voice_quiz_service</code> 호출 → 1번 실패면 <code>next_quiz</code>, 2번 실패면 단계 +1 · 관리자 알림 · <code>reason = no_response</code> 경고 저장</td>
-<td><code>road_hazard_api/routers/chat.py</code> (모양)</td>
+<td><code>routers/quiz.py</code> ✅</td>
+<td><code>POST /quiz/answer</code> — 채점은 B의 <code>voice_quiz_service</code> 호출 → 1번 실패면 <code>next_quiz</code>, 2번 실패면 단계 +1 · 관리자 알림 · <code>reason = no_response</code> 경고 저장</td>
+<td><code>road_hazard_api/routers/chat.py</code> (모양)</td>
 <td>-</td>
 <td>3</td>
 <td>P1</td>
 </tr>
 <tr>
 <td><code>services/drive_timer.py</code></td>
-<td>연속 운전 시간(<b>ping 기준</b>), 휴식 판단(ping 15분 없음도 휴식), 휴게 미준수(<code>rest_overdue</code>)</td>
+<td>연속 운전 시간(<strong>ping 기준</strong>), 휴식 판단(ping 15분 없음도 휴식), 휴게 미준수(<code>rest_overdue</code>)</td>
 <td>(없음)</td>
 <td>-</td>
 <td>4</td>
 <td>P1</td>
 </tr>
 <tr>
-<td><code>config.py</code>, <code>main.py</code>, <code>models/models.py</code> ✅</td>
-<td>서버 기준 숫자 정리 (파일 구조 1-2: <code>PING_SEC</code> · <code>CONFIRM_OPEN_MARGIN</code> 추가, 앱으로 옮긴 상수 · <code>REVERSE_*</code> 삭제), 라우터 등록, DB 표</td>
-<td><code>road_hazard_api/main.py</code>, <code>models/models.py</code></td>
+<td><code>config.py</code>, <code>main.py</code>, <code>models/models.py</code> ✅</td>
+<td>서버 기준 숫자 정리 (파일 구조 1-2: <code>PING_SEC</code> · <code>CONFIRM_OPEN_MARGIN</code> 추가, 앱으로 옮긴 상수 · <code>REVERSE_*</code> 삭제), 라우터 등록, DB 표</td>
+<td><code>road_hazard_api/main.py</code>, <code>models/models.py</code></td>
 <td>-</td>
 <td>1</td>
 <td>P0</td>
 </tr>
 <tr>
-<td><code>pubspec.yaml</code>, <code>AndroidManifest.xml</code>, <code>build.gradle.kts</code> (앱, C에서 이동)</td>
-<td><code>google_mlkit_face_detection ^0.15.1</code> · <code>image ^4.12.0</code> 설치 확인 ✅, <b>minSdk 24로 직접 적기</b> (지금은 <code>flutter.minSdkVersion</code> = 24, ML Kit 21 이상 · 시연 폰 Android 12 OK), 카메라 · 마이크 권한 ✅ → 에뮬레이터 · 폰에서 <code>flutter run</code> 빌드 확인</td>
+<td><code>pubspec.yaml</code>, <code>AndroidManifest.xml</code>, <code>build.gradle.kts</code> (앱, C에서 이동)</td>
+<td><code>google_mlkit_face_detection ^0.15.1</code> · <code>image ^4.12.0</code> 설치 확인 ✅, <strong>minSdk 24로 직접 적기</strong> (지금은 <code>flutter.minSdkVersion</code> = 24, ML Kit 21 이상 · 시연 폰 Android 12 OK), 카메라 · 마이크 권한 ✅ → 에뮬레이터 · 폰에서 <code>flutter run</code> 빌드 확인</td>
 <td><code>road_hazard_app/pubspec.yaml</code></td>
 <td>Flutter 9일차(권한)</td>
 <td>1</td>
@@ -144,79 +144,79 @@
 <td>P0</td>
 </tr>
 </tbody>
-</table>
-<h3><b>A — 눈 판정 (앱 ML Kit + 서버 EAR) · 졸음 규칙 · 정확도 측정</b></h3>
-<table>
+</table></div>
+<h3><strong>A — 눈 판정 (앱 ML Kit + 서버 EAR) · 졸음 규칙 · 정확도 측정</strong></h3>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
-<th><b>작업 파일</b></th>
-<th><b>하는 일</b></th>
-<th><b>참고할 수업 파일</b></th>
-<th><b>수업 자료</b></th>
-<th><b>주차</b></th>
-<th><b>우선</b></th>
+<th><strong>작업 파일</strong></th>
+<th><strong>하는 일</strong></th>
+<th><strong>참고할 수업 파일</strong></th>
+<th><strong>수업 자료</strong></th>
+<th><strong>주차</strong></th>
+<th><strong>우선</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>🆕 ML Kit 동작 시험</td>
-<td>(1) 사진 파일 1장 → 눈 뜸 확률 출력 (2) 에뮬레이터(노트북 웹캠) 영상에서 확률 출력 → <b>판정 방식 확정</b> (안 되면 사진 주기 전송 대안, 기획안 한계와 대비책)</td>
-<td><code>google_mlkit_face_detection</code> 예제</td>
+<td>(1) 사진 파일 1장 → 눈 뜸 확률 출력 (2) 에뮬레이터(노트북 웹캠) 영상에서 확률 출력 → <strong>판정 방식 확정</strong> (안 되면 사진 주기 전송 대안, 기획안 한계와 대비책)</td>
+<td><code>google_mlkit_face_detection</code> 예제</td>
 <td>Flutter 9·10일차(카메라)</td>
 <td>1</td>
 <td>P0</td>
 </tr>
 <tr>
-<td>🆕 <code>lib/services/eye_monitor.dart</code></td>
-<td>ML Kit <code>FaceDetector</code>(분류 켬 · fast · minFaceSize 0.15) → 감김 / 뜸 / <b>모름(null)</b> → 연속 감김 1.5초 · PERCLOS 30초 · 모름 3초 → <code>onSuspect</code> / <code>onCheckCamera</code>, 감긴 프레임 보관, <code>analyzeFile</code> · <code>calibrate</code></td>
+<td>🆕 <code>lib/services/eye_monitor.dart</code></td>
+<td>ML Kit <code>FaceDetector</code>(분류 켬 · fast · minFaceSize 0.15) → 감김 / 뜸 / <strong>모름(null)</strong> → 연속 감김 1.5초 · PERCLOS 30초 · 모름 3초 → <code>onSuspect</code> / <code>onCheckCamera</code>, 감긴 프레임 보관, <code>analyzeFile</code> · <code>calibrate</code></td>
 <td>(없음)</td>
 <td>-</td>
 <td>2~3</td>
 <td>P0 (판정) / P1 (개인 기준)</td>
 </tr>
 <tr>
-<td>🆕 <code>lib/utils/camera_image_utils.dart</code></td>
-<td><code>CameraImage</code> → <code>InputImage</code> (<code>google_mlkit_commons</code> 예제 그대로, Android nv21 먼저) · 감긴 프레임 → jpg</td>
+<td>🆕 <code>lib/utils/camera_image_utils.dart</code></td>
+<td><code>CameraImage</code> → <code>InputImage</code> (<code>google_mlkit_commons</code> 예제 그대로, Android nv21 먼저) · 감긴 프레임 → jpg</td>
 <td>(없음)</td>
 <td>-</td>
 <td>1~2</td>
 <td>P0</td>
 </tr>
 <tr>
-<td>🆕 <code>lib/config.dart</code></td>
+<td>🆕 <code>lib/config.dart</code></td>
 <td>앱 눈 판정 기준 숫자 (0.3 · 1.5초 · 15% · 30초 · 3초 · ping 30초)</td>
-<td>서버 <code>config.py</code> 모양</td>
+<td>서버 <code>config.py</code> 모양</td>
 <td>-</td>
 <td>2</td>
 <td>P0</td>
 </tr>
 <tr>
 <td><code>services/face_service.py</code></td>
-<td><b>서버 확인 판정</b> — MediaPipe 눈 점 → EAR (<code>USE_CNN</code>이면 CNN), 확인 규칙(확실히 뜸이면 취소), 개인 기준 EAR</td>
-<td><code>road_hazard_api/services/yolo_service.py</code> (가짜/진짜/정리 뼈대)</td>
+<td><strong>서버 확인 판정</strong> — MediaPipe 눈 점 → EAR (<code>USE_CNN</code>이면 CNN), 확인 규칙(확실히 뜸이면 취소), 개인 기준 EAR</td>
+<td><code>road_hazard_api/services/yolo_service.py</code> (가짜/진짜/정리 뼈대)</td>
 <td>딥러닝 10차시</td>
 <td>1~2</td>
 <td>P0</td>
 </tr>
 <tr>
-<td><code>services/sleep_state.py</code> ✅</td>
-<td>10분 졸음 횟수 · 단계(<code>set_stage</code> <b>올리기만</b>) · 1단계 자동 해제 · 조치완료 reset (규칙 ✅)</td>
+<td><code>services/sleep_state.py</code> ✅</td>
+<td>10분 졸음 횟수 · 단계(<code>set_stage</code> <strong>올리기만</strong>) · 1단계 자동 해제 · 조치완료 reset (규칙 ✅)</td>
 <td>(없음)</td>
 <td>-</td>
 <td>2</td>
 <td>P0</td>
 </tr>
 <tr>
-<td><code>services/sleep_state.py</code> (추가)</td>
-<td>개인 기준 EAR · 음성 보고용 <code>facts</code>(10분 졸음 횟수 · 마지막 <code>closed_sec</code> · 운행 분) · 휴식 시작 시각 · 퀴즈 실패 횟수 · 마지막 퀴즈 · ping 시각. 연속 감김 · PERCLOS 계산은 <code>eye_monitor</code>로 이동</td>
+<td><code>services/sleep_state.py</code> (추가)</td>
+<td>개인 기준 EAR · 음성 보고용 <code>facts</code>(10분 졸음 횟수 · 마지막 <code>closed_sec</code> · 운행 분) · 휴식 시작 시각 · 퀴즈 실패 횟수 · 마지막 퀴즈 · ping 시각. 연속 감김 · PERCLOS 계산은 <code>eye_monitor</code>로 이동</td>
 <td>(없음)</td>
 <td>-</td>
 <td>3</td>
 <td>P0 (휴식 시각) / P1</td>
 </tr>
 <tr>
-<td><code>requirements.txt</code> · <code>ml_models/</code> ✅</td>
-<td><code>mediapipe==1.1.0</code> ✅ + <code>face_landmarker.task</code> 받기, 사진에 눈 점 찍어 확인</td>
+<td><code>requirements.txt</code> · <code>ml_models/</code> ✅</td>
+<td><code>mediapipe==1.1.0</code> ✅ + <code>face_landmarker.task</code> 받기, 사진에 눈 점 찍어 확인</td>
 <td><code>road_hazard_api/requirements.txt</code></td>
 <td>-</td>
 <td>1</td>
@@ -224,24 +224,24 @@
 </tr>
 <tr>
 <td><code>notebooks/kpi_eye_accuracy.ipynb</code></td>
-<td>KPI (1) 팀 사진 100장 — <b>ML Kit vs 고정 EAR vs 개인 기준 EAR vs CNN</b> → 기준값(0.3 · 1.5초 · 15%) 조정</td>
+<td>KPI (1) 팀 사진 100장 — <strong>ML Kit vs 고정 EAR vs 개인 기준 EAR vs CNN</strong> → 기준값(0.3 · 1.5초 · 15%) 조정</td>
 <td>-</td>
 <td>-</td>
 <td>3~4</td>
 <td>P0</td>
 </tr>
 </tbody>
-</table>
-<h3><b>B — LLM · RAG · 음성 퀴즈 · CNN 학습</b></h3>
-<table>
+</table></div>
+<h3><strong>B — LLM · RAG · 음성 퀴즈 · CNN 학습</strong></h3>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
-<th><b>작업 파일</b></th>
-<th><b>하는 일</b></th>
-<th><b>참고할 수업 파일</b></th>
-<th><b>수업 자료</b></th>
-<th><b>주차</b></th>
-<th><b>우선</b></th>
+<th><strong>작업 파일</strong></th>
+<th><strong>하는 일</strong></th>
+<th><strong>참고할 수업 파일</strong></th>
+<th><strong>수업 자료</strong></th>
+<th><strong>주차</strong></th>
+<th><strong>우선</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -270,16 +270,16 @@
 <td>P0</td>
 </tr>
 <tr>
-<td><code>services/voice_quiz_service.py</code> ✅</td>
-<td>운전 중 음성 퀴즈 <b>출제</b>(따라 말하기 · 받아올림 없는 덧셈, 랜덤 1문제, 정답은 서버 보관, <code>display</code> 반환) + <b>판정</b>(공백 · 문장부호 정리, 유사도 <code>difflib</code>, <b>한글 숫자 → 정수</b>). 거꾸로 말하기 부분 삭제. (부품 B일 때만) 덧셈 보기 4개</td>
-<td>(없음, 수업 <code>_mock</code> / <code>_real</code> / <code>_normalize</code> 방식)</td>
+<td><code>services/voice_quiz_service.py</code> ✅</td>
+<td>운전 중 음성 퀴즈 <strong>출제</strong>(따라 말하기 · 받아올림 없는 덧셈, 랜덤 1문제, 정답은 서버 보관, <code>display</code> 반환) + <strong>판정</strong>(공백 · 문장부호 정리, 유사도 <code>difflib</code>, <strong>한글 숫자 → 정수</strong>). 거꾸로 말하기 부분 삭제. (부품 B일 때만) 덧셈 보기 4개</td>
+<td>(없음, 수업 <code>_mock</code> / <code>_real</code> / <code>_normalize</code> 방식)</td>
 <td>-</td>
 <td>3</td>
 <td>P1</td>
 </tr>
 <tr>
 <td><code>knowledge/voice_quiz/</code></td>
-<td>따라 말하기 문장 10개 (10~15글자), <code>reverse_words.txt</code> 삭제</td>
+<td>따라 말하기 문장 10개 (10~15글자), <code>reverse_words.txt</code> 삭제</td>
 <td>-</td>
 <td>-</td>
 <td>3</td>
@@ -294,23 +294,23 @@
 <td>P1</td>
 </tr>
 <tr>
-<td><code>notebooks/eye_cnn.ipynb</code> (Colab)</td>
-<td>MRL로 눈 뜸/감음 학습 → <code>ml_models/eye_cnn.pt</code> (<b>2일 제한</b>) → 3주차 수요일 A와 채택 결정. <b>주의:</b> (1) MRL은 적외선 흑백 눈 사진 → 서버도 MediaPipe 눈 점으로 눈 자르기 → 흑백 → 64×64, <b>학습과 서버 전처리를 같은 함수로</b> (2) train / val / test는 <b>사람 번호(s0001…)로 나누기</b> (3) 증강(밝기 · 대비 · 흐림 · ±10° 회전 · 좌우 반전)은 학습 데이터에만 (4) 진짜 성능은 팀 사진(KPI (1))으로, 팀 사진은 학습에 안 씀 (5) MRL · <code>.pt</code>는 GitHub · zip에 안 올림 (드라이브 공유), 발표에 출처 표기</td>
+<td><code>notebooks/eye_cnn.ipynb</code> (Colab)</td>
+<td>MRL로 눈 뜸/감음 학습 → <code>ml_models/eye_cnn.pt</code> (<strong>2일 제한</strong>) → 3주차 수요일 A와 채택 결정. <strong>주의:</strong> (1) MRL은 적외선 흑백 눈 사진 → 서버도 MediaPipe 눈 점으로 눈 자르기 → 흑백 → 64×64, <strong>학습과 서버 전처리를 같은 함수로</strong> (2) train / val / test는 <strong>사람 번호(s0001…)로 나누기</strong> (3) 증강(밝기 · 대비 · 흐림 · ±10° 회전 · 좌우 반전)은 학습 데이터에만 (4) 진짜 성능은 팀 사진(KPI (1))으로, 팀 사진은 학습에 안 씀 (5) MRL · <code>.pt</code>는 GitHub · zip에 안 올림 (드라이브 공유), 발표에 출처 표기</td>
 <td>딥러닝 14차시 전이학습 노트북</td>
 <td>딥러닝 8·14차시</td>
 <td>2주차 주말</td>
 <td>P2</td>
 </tr>
 <tr>
-<td><code>services/chat_service.py</code>, <code>lib/screens/chat_screen.dart</code> (앱)</td>
+<td><code>services/chat_service.py</code>, <code>lib/screens/chat_screen.dart</code> (앱)</td>
 <td>규정 도우미 채팅을 졸음운전용으로</td>
-<td><code>road_hazard_api/services/chat_service.py</code>, <code>road_hazard_app/lib/screens/chat_screen.dart</code></td>
+<td><code>road_hazard_api/services/chat_service.py</code>, <code>road_hazard_app/lib/screens/chat_screen.dart</code></td>
 <td>Flutter 12일차</td>
 <td>4</td>
 <td>P2</td>
 </tr>
 <tr>
-<td><code>lib/screens/map_screen.dart</code> (앱)</td>
+<td><code>lib/screens/map_screen.dart</code> (앱)</td>
 <td>졸음쉼터 공공데이터 → 지도 마커 (A에서 이동)</td>
 <td><code>road_hazard_app/lib/screens/map_screen.dart</code></td>
 <td>-</td>
@@ -326,8 +326,8 @@
 <td>P2</td>
 </tr>
 </tbody>
-</table>
-<h3><b>C — 앱 운행 화면 · 경고 화면 · 음성 · 통신</b></h3>
+</table></div>
+<h3><strong>C — 앱 운행 화면 · 경고 화면 · 음성 · 통신</strong></h3>
 <table>
 <thead>
 <tr>
@@ -430,30 +430,31 @@
 </tr>
 </tbody>
 </table>
-<h3><b>D — DB API · 관리자 웹 · 측정 · 휴식 · 보조 화면</b></h3>
-<table>
+
+<h3><strong>D — DB API · 관리자 웹 · 측정 · 휴식 · 보조 화면</strong></h3>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
-<th><b>작업 파일</b></th>
-<th><b>하는 일</b></th>
-<th><b>참고할 수업 파일</b></th>
-<th><b>수업 자료</b></th>
-<th><b>주차</b></th>
-<th><b>우선</b></th>
+<th><strong>작업 파일</strong></th>
+<th><strong>하는 일</strong></th>
+<th><strong>참고할 수업 파일</strong></th>
+<th><strong>수업 자료</strong></th>
+<th><strong>주차</strong></th>
+<th><strong>우선</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>기본 틀 정리</td>
-<td>파일 구조 5-2의 안 쓰는 파일 삭제 (<code>detection_response.dart</code> · <code>hazard.dart</code> · <code>detect_result_screen.dart</code> · <code>my_reports_screen.dart</code> · <code>report_screen.dart</code> · <code>report_draft_screen.dart</code>)</td>
+<td>파일 구조 5-2의 안 쓰는 파일 삭제 (<code>detection_response.dart</code> · <code>hazard.dart</code> · <code>detect_result_screen.dart</code> · <code>my_reports_screen.dart</code> · <code>report_screen.dart</code> · <code>report_draft_screen.dart</code>)</td>
 <td>-</td>
 <td>-</td>
 <td>1</td>
 <td>P0</td>
 </tr>
 <tr>
-<td><code>mock_server.py</code> (C 연결용 가짜 서버)</td>
-<td>기획안 9장 API 모양 그대로, AI · DB 없이 동작 (<code>/dev/scenario</code>로 단계 고르기). <b>고칠 것:</b> 🆕 <code>/drive/ping</code> 추가(응답 <code>stage · status · drive_min · rest_due · rest_message</code>), <code>/detect</code> 입력에 <code>reason · closed_sec · perclos · eye_open_prob</code> 추가. 진짜 서버가 돌면 시연에는 안 씀</td>
+<td><code>mock_server.py</code> (C 연결용 가짜 서버)</td>
+<td>기획안 9장 API 모양 그대로, AI · DB 없이 동작 (<code>/dev/scenario</code>로 단계 고르기). <strong>고칠 것:</strong> 🆕 <code>/drive/ping</code> 추가(응답 <code>stage · status · drive_min · rest_due · rest_message</code>), <code>/detect</code> 입력에 <code>reason · closed_sec · perclos · eye_open_prob</code> 추가. 진짜 서버가 돌면 시연에는 안 씀</td>
 <td>(D가 10/13에 작성)</td>
 <td>-</td>
 <td>1~2</td>
@@ -476,8 +477,8 @@
 <td>P0 / P2 (통계)</td>
 </tr>
 <tr>
-<td><code>schema/request.py</code>, <code>schema/response.py</code> ✅</td>
-<td>요청 · 응답 모양 (<code>VoiceQuizAnswer</code> ✅ + 🆕 <code>DrivePing</code>), 수업용 <code>DirectReport</code> · <code>ReportSubmit</code> 정리</td>
+<td><code>schema/request.py</code>, <code>schema/response.py</code> ✅</td>
+<td>요청 · 응답 모양 (<code>VoiceQuizAnswer</code> ✅ + 🆕 <code>DrivePing</code>), 수업용 <code>DirectReport</code> · <code>ReportSubmit</code> 정리</td>
 <td><code>road_hazard_api/schema/</code></td>
 <td>-</td>
 <td>1, 3</td>
@@ -485,22 +486,22 @@
 </tr>
 <tr>
 <td><code>static/admin.html</code></td>
-<td>모양은 「관리자 (2).html」 확정본 · 졸음 경고 목록 (사진 · 위치 · 단계 · 보고서) + [조치완료] + <b>“음성 응답 없음”(</b><b><code>no_response</code></b><b>) 긴급 표시</b> + 보고서 속 운전 중 퀴즈 · 휴식 시각 + 휴게 미준수</td>
+<td>모양은 「관리자 (2).html」 확정본 · 졸음 경고 목록 (사진 · 위치 · 단계 · 보고서) + [조치완료] + <strong>“음성 응답 없음”(</strong><strong><code>no_response</code></strong><strong>) 긴급 표시</strong> + 보고서 속 운전 중 퀴즈 · 휴식 시각 + 휴게 미준수</td>
 <td><code>road_hazard_api/static/admin.html</code></td>
 <td>-</td>
 <td>2~4</td>
 <td>P0</td>
 </tr>
 <tr>
-<td><code>lib/models/sleep_event.dart</code> ✅ (앱)</td>
-<td>경고 1건 모양, 단계 이름, reason 이름 (<code>no_response</code> · <code>rest_overdue</code>)</td>
+<td><code>lib/models/sleep_event.dart</code> ✅ (앱)</td>
+<td>경고 1건 모양, 단계 이름, reason 이름 (<code>no_response</code> · <code>rest_overdue</code>)</td>
 <td><code>road_hazard_app/lib/models/hazard.dart</code></td>
 <td>-</td>
 <td>2</td>
 <td>P0</td>
 </tr>
 <tr>
-<td><code>lib/screens/home_screen.dart</code>, <code>main_screen.dart</code>, <code>main.dart</code>, <code>theme.dart</code></td>
+<td><code>lib/screens/home_screen.dart</code>, <code>main_screen.dart</code>, <code>main.dart</code>, <code>theme.dart</code></td>
 <td>버튼 · 탭 · 앱 이름 변경, 2단계 주황 색 추가</td>
 <td>같은 이름의 수업 파일</td>
 <td>-</td>
@@ -508,31 +509,31 @@
 <td>P0</td>
 </tr>
 <tr>
-<td><code>lib/screens/rest_screen.dart</code> ✅</td>
-<td><b>휴식 화면:</b> <code>startRest()</code> → 15분 카운트다운 (눈 판정 멈춤, ping은 계속) → [운행 재개] → <code>resumeDrive()</code> → 1단계로 운행 화면 복귀, 🔊 “15분 쉬고 출발하세요” / “주의 단계로 다시 출발합니다” (퀴즈 없음)</td>
-<td><code>road_hazard_app/lib/screens/splash_screen.dart</code> (타이머 · 화면 이동 모양)</td>
+<td><code>lib/screens/rest_screen.dart</code> ✅</td>
+<td><strong>휴식 화면:</strong> <code>startRest()</code> → 15분 카운트다운 (눈 판정 멈춤, ping은 계속) → [운행 재개] → <code>resumeDrive()</code> → 1단계로 운행 화면 복귀, 🔊 “15분 쉬고 출발하세요” / “주의 단계로 다시 출발합니다” (퀴즈 없음)</td>
+<td><code>road_hazard_app/lib/screens/splash_screen.dart</code> (타이머 · 화면 이동 모양)</td>
 <td>-</td>
 <td>3</td>
 <td>P0</td>
 </tr>
 <tr>
-<td><code>lib/screens/calibration_screen.dart</code> ✅</td>
-<td>출발 때 “정면 5초” — <code>takePicture</code> 5장 → A의 <code>eye_monitor.calibrate</code>(앱 기준) + <code>sendCalibration</code>(서버 EAR 기준)</td>
-<td><code>road_hazard_app/lib/screens/upload_screen.dart</code> (사진 전송)</td>
+<td><code>lib/screens/calibration_screen.dart</code> ✅</td>
+<td>출발 때 “정면 5초” — <code>takePicture</code> 5장 → A의 <code>eye_monitor.calibrate</code>(앱 기준) + <code>sendCalibration</code>(서버 EAR 기준)</td>
+<td><code>road_hazard_app/lib/screens/upload_screen.dart</code> (사진 전송)</td>
 <td>-</td>
 <td>3</td>
 <td>P1</td>
 </tr>
 <tr>
-<td><code>lib/screens/quiz_screen.dart</code> (부품 B일 때만)</td>
+<td><code>lib/screens/quiz_screen.dart</code> (부품 B일 때만)</td>
 <td>[운행 재개] 때 복귀 화면 퀴즈 (덧셈 보기 4개 중 고르기) → 통과해야 1단계</td>
-<td><code>road_hazard_app/lib/screens/report_draft_screen.dart</code> (폼 모양)</td>
+<td><code>road_hazard_app/lib/screens/report_draft_screen.dart</code> (폼 모양)</td>
 <td>-</td>
 <td>3</td>
 <td>P1</td>
 </tr>
 <tr>
-<td><code>lib/screens/history_screen.dart</code> ✅</td>
+<td><code>lib/screens/history_screen.dart</code> ✅</td>
 <td>운행 기록, 단계별 보기</td>
 <td><code>road_hazard_app/lib/screens/my_reports_screen.dart</code></td>
 <td>Flutter 12일차</td>
@@ -540,7 +541,7 @@
 <td>P2</td>
 </tr>
 <tr>
-<td><code>Procfile</code>, <code>railpack.json</code></td>
+<td><code>Procfile</code>, <code>railpack.json</code></td>
 <td>Railway 배포 시험</td>
 <td>같은 이름의 수업 파일</td>
 <td>-</td>
@@ -548,14 +549,14 @@
 <td>P2</td>
 </tr>
 </tbody>
-</table>
-<h3><b>발표 때 각자 말할 것 / 발표 준비</b></h3>
-<table>
+</table></div>
+<h3><strong>발표 때 각자 말할 것 / 발표 준비</strong></h3>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
-<th><b>담당</b></th>
-<th><b>발표에서 말할 것</b></th>
-<th><b>발표 준비 (5주차)</b></th>
+<th><strong>담당</strong></th>
+<th><strong>발표에서 말할 것</strong></th>
+<th><strong>발표 준비 (5주차)</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -566,7 +567,7 @@
 </tr>
 <tr>
 <td>A</td>
-<td><b>왜 폰에서 판정하나(7,200장)</b>, ML Kit · EAR · PERCLOS 원리, ML Kit vs 고정 EAR vs 개인 기준 vs CNN 비교</td>
+<td><strong>왜 폰에서 판정하나(7,200장)</strong>, ML Kit · EAR · PERCLOS 원리, ML Kit vs 고정 EAR vs 개인 기준 vs CNN 비교</td>
 <td>정확도 그래프, 딥러닝 슬라이드</td>
 </tr>
 <tr>
@@ -585,8 +586,8 @@
 <td>PPT 디자인 통일, 관리자 웹 시연</td>
 </tr>
 </tbody>
-</table>
-<h3><b>1-2. 팀 규칙</b></h3>
+</table></div>
+<h3><strong>1-2. 팀 규칙</strong></h3>
 <table>
 <thead>
 <tr>
@@ -625,43 +626,44 @@
 </tr>
 </tbody>
 </table>
-<hr />
-<h2><b>2. 일정</b></h2>
-<h3><b>2-1. 우선순위 — 막히면 아래부터 버린다</b></h3>
-<table>
+
+<hr>
+<h2><strong>2. 일정</strong></h2>
+<h3><strong>2-1. 우선순위 — 막히면 아래부터 버린다</strong></h3>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
-<th><b>등급</b></th>
-<th><b>기능</b></th>
-<th><b>기준</b></th>
+<th><strong>등급</strong></th>
+<th><strong>기능</strong></th>
+<th><strong>기준</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><b>P0 꼭</b></td>
-<td>로그인, <b>ML Kit 1차 판정(연속 감김 · PERCLOS) + 서버 EAR 확인</b>, ping(단계 동기화), 졸음 규칙(단계), LLM · RAG · Agent, 앱 단계별 경고 화면, 관리자 웹 목록 + 조치완료, <b>[정차했어요] → 휴식 15분 → 2단계 해제</b>, 사진 1장 테스트</td>
+<td><strong>P0 꼭</strong></td>
+<td>로그인, <strong>ML Kit 1차 판정(연속 감김 · PERCLOS) + 서버 EAR 확인</strong>, ping(단계 동기화), 졸음 규칙(단계), LLM · RAG · Agent, 앱 단계별 경고 화면, 관리자 웹 목록 + 조치완료, <strong>[정차했어요] → 휴식 15분 → 2단계 해제</strong>, 사진 1장 테스트</td>
 <td>없으면 발표 불가</td>
 </tr>
 <tr>
-<td><b>P1 차별점</b></td>
-<td>개인 맞춤 기준, 연속 운전 휴게 알림, <b>TTS 경고 알람 + Agent 기사 음성 보고, 퀴즈 부품 A(운전 중 음성 퀴즈) 또는 B(복귀 화면 퀴즈)</b></td>
+<td><strong>P1 차별점</strong></td>
+<td>개인 맞춤 기준, 연속 운전 휴게 알림, <strong>TTS 경고 알람 + Agent 기사 음성 보고, 퀴즈 부품 A(운전 중 음성 퀴즈) 또는 B(복귀 화면 퀴즈)</strong></td>
 <td>차별점 이야기에 필요</td>
 </tr>
 <tr>
-<td><b>P2 여유 있으면</b></td>
+<td><strong>P2 여유 있으면</strong></td>
 <td>CNN 채택, 졸음쉼터 지도, 규정 채팅, 운행 기록, 통계, Railway 배포, 고개 좌우 회전 필터</td>
 <td>없어도 발표 가능</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <ul>
-<li>그 주에 못 끝낸 P1 · P2는 회의에서 한 단계 아래로 내립니다. <b>P0는 줄이지 않습니다.</b></li>
-<li><b>결정 시점 3개:</b> (1) <b>1주차 끝 — ML Kit 판정 방식 확정</b> (A의 동작 시험. 안 되면 사진 주기 전송 대안으로) (2) <b>2주차 끝 — 퀴즈 부품 A/B</b> (C의 STT 하루 시험) (3) <b>3주차 수요일 — CNN 채택</b> (A · B, KPI (1))</li>
-<li>3주차에는 퀴즈 부품 A/B 중 <b>고른 쪽 하나만</b> 만듭니다. 서버(<code>voice_quiz_service.py</code>, <code>quiz.py</code>) · DB · 단계 규칙 · 휴식 해제는 A/B 모두 같습니다.</li>
-<li>음성(TTS · STT)은 <b>P1</b>입니다. 음성이 안 돼도 화면 경고 · 휴식 해제만으로 P0 흐름은 끝까지 돕니다. TTS 음성 보고는 STT 결과와 상관없이 만듭니다.</li>
+<li>그 주에 못 끝낸 P1 · P2는 회의에서 한 단계 아래로 내립니다. <strong>P0는 줄이지 않습니다.</strong></li>
+<li><strong>결정 시점 3개:</strong> (1) <strong>1주차 끝 — ML Kit 판정 방식 확정</strong> (A의 동작 시험. 안 되면 사진 주기 전송 대안으로) (2) <strong>2주차 끝 — 퀴즈 부품 A/B</strong> (C의 STT 하루 시험) (3) <strong>3주차 수요일 — CNN 채택</strong> (A · B, KPI (1))</li>
+<li>3주차에는 퀴즈 부품 A/B 중 <strong>고른 쪽 하나만</strong> 만듭니다. 서버(<code>voice_quiz_service.py</code>, <code>quiz.py</code>) · DB · 단계 규칙 · 휴식 해제는 A/B 모두 같습니다.</li>
+<li>음성(TTS · STT)은 <strong>P1</strong>입니다. 음성이 안 돼도 화면 경고 · 휴식 해제만으로 P0 흐름은 끝까지 돕니다. TTS 음성 보고는 STT 결과와 상관없이 만듭니다.</li>
 </ul>
-<h3><b>2-2. 주차별 일정</b></h3>
-<p>실제 개발 기간은 <b>2~4주차, 3주</b>입니다. 시험 기간(중간고사 + 자격증)에는 개발하지 않습니다.</p>
+<h3><strong>2-2. 주차별 일정</strong></h3>
+<p>실제 개발 기간은 <strong>2~4주차, 3주</strong>입니다. 시험 기간(중간고사 + 자격증)에는 개발하지 않습니다.</p>
 <table>
 <thead>
 <tr>
@@ -675,7 +677,7 @@
 <tr>
 <td><b>1주차</b> (시험 준비 병행, 하루 1시간)</td>
 <td>준비 + ML Kit 확인</td>
-<td><b>전원:</b> 개발 환경 설치, 서버 · 앱 실행, 기존 DMS 제품 2~3개 조사 (1시간), 시연용 안드로이드 폰 구할 수 있는지 확인<br /><b>팀장:</b> GitHub 저장소 + 첫 커밋 (<code>detect.py</code> 가짜 ✅, <code>models.py</code> ✅, <code>config.py</code> 정리)<br /><b>A:</b> <b>ML Kit 동작 시험</b> (사진 파일 → 에뮬레이터 영상에서 눈 뜸 확률 출력), <code>camera_image_utils.dart</code> 변환, MediaPipe <code>face_landmarker.task</code> + 내 사진에 눈 점 찍기 + EAR 출력<br /><b>B:</b> <code>knowledge/</code> 규정 문서 3개, MRL 받아서 사람 번호 확인, Gemini 임베딩 확인<br /><b>C:</b> <code>splash_screen.dart</code> · <code>login_screen.dart</code> (10/14 D에서 이동, <code>pubspec</code> · minSdk 확인은 팀장 ✅)<br /><b>D:</b> <code>event.py</code> · <code>admin.py</code> · <code>schema/</code>를 졸음용으로, 기본 틀의 안 쓰는 파일 정리</td>
+<td><b>전원:</b> 개발 환경 설치, 서버 · 앱 실행, 기존 DMS 제품 2~3개 조사 (1시간), 시연용 안드로이드 폰 구할 수 있는지 확인<br/><b>팀장:</b> GitHub 저장소 + 첫 커밋 (<code>detect.py</code> 가짜 ✅, <code>models.py</code> ✅, <code>config.py</code> 정리)<br/><b>A:</b> <b>ML Kit 동작 시험</b> (사진 파일 → 에뮬레이터 영상에서 눈 뜸 확률 출력), <code>camera_image_utils.dart</code> 변환, MediaPipe <code>face_landmarker.task</code> + 내 사진에 눈 점 찍기 + EAR 출력<br/><b>B:</b> <code>knowledge/</code> 규정 문서 3개, MRL 받아서 사람 번호 확인, Gemini 임베딩 확인<br/><b>C:</b> <code>splash_screen.dart</code> · <code>login_screen.dart</code> (10/14 D에서 이동, <code>pubspec</code> · minSdk 확인은 팀장 ✅)<br/><b>D:</b> <code>event.py</code> · <code>admin.py</code> · <code>schema/</code>를 졸음용으로, 기본 틀의 안 쓰는 파일 정리</td>
 <td>5명 PC에서 서버 · 앱이 돌고 /docs에서 가짜 졸음 JSON이 나옴 + <b>ML Kit 눈 뜸 확률이 앱 화면에 나옴 → 판정 방식 확정</b></td>
 </tr>
 <tr>
@@ -687,87 +689,88 @@
 <tr>
 <td><b>2주차</b></td>
 <td>가짜 → 진짜</td>
-<td><b>주 시작 전 1시간 킥오프 회의</b><br /><b>A:</b> <code>eye_monitor.dart</code> 연속 감김 · PERCLOS · 모름 · 감긴 프레임 보관, <code>face_service.py</code> 진짜 EAR 확인 판정, <code>sleep_state.py</code> 단계 확인<br /><b>B:</b> <code>llm_service.py</code> · <code>rag_service.py</code> 진짜로<br /><b>C:</b> <code>sleep_response.dart</code> → <code>api_service.dart</code>(<code>sendDetect</code>) → <code>upload_screen.dart</code>(서버 결과 먼저, ML Kit 값은 A의 <code>analyzeFile</code> 뒤) → <code>warning_screen.dart</code> → <code>drive_screen.dart</code>(영상 → <code>eye_monitor</code> → 의심 시 <code>sendDetect</code>), <b>STT 하루 시험 → 퀴즈 부품 A/B 결정</b> (순서 2-4)<br /><b>D:</b> <code>admin.html</code> 졸음 경고 목록, <code>sleep_event.dart</code>, 홈 · 탭<br /><b>팀장:</b> <code>/detect</code> 확인 흐름(reason별), <code>/drive/ping</code>, <code>agent_service.py</code> 진짜로 (도구 사용 + 바닥 · 천장), 합치기<br /><b>주말:</b> B <code>eye_cnn.ipynb</code> CNN 학습 2일</td>
+<td><b>주 시작 전 1시간 킥오프 회의</b><br/><b>A:</b> <code>eye_monitor.dart</code> 연속 감김 · PERCLOS · 모름 · 감긴 프레임 보관, <code>face_service.py</code> 진짜 EAR 확인 판정, <code>sleep_state.py</code> 단계 확인<br/><b>B:</b> <code>llm_service.py</code> · <code>rag_service.py</code> 진짜로<br/><b>C:</b> <code>sleep_response.dart</code> → <code>api_service.dart</code>(<code>sendDetect</code>) → <code>upload_screen.dart</code>(서버 결과 먼저, ML Kit 값은 A의 <code>analyzeFile</code> 뒤) → <code>warning_screen.dart</code> → <code>drive_screen.dart</code>(영상 → <code>eye_monitor</code> → 의심 시 <code>sendDetect</code>), <b>STT 하루 시험 → 퀴즈 부품 A/B 결정</b> (순서 2-4)<br/><b>D:</b> <code>admin.html</code> 졸음 경고 목록, <code>sleep_event.dart</code>, 홈 · 탭<br/><b>팀장:</b> <code>/detect</code> 확인 흐름(reason별), <code>/drive/ping</code>, <code>agent_service.py</code> 진짜로 (도구 사용 + 바닥 · 천장), 합치기<br/><b>주말:</b> B <code>eye_cnn.ipynb</code> CNN 학습 2일</td>
 <td><b>눈 감음 → 앱 의심 → 서버 확인(진짜 AI) → 관리자 웹이 한 바퀴</b> (사진 1장 테스트로도)</td>
 </tr>
 <tr>
 <td><b>3주차</b></td>
 <td>핵심 흐름 + 음성</td>
-<td><b>C:</b> <code>drive_screen.dart</code> ping + 단계 색 완성, <code>voice_service.dart</code> + 경고 알람 · 고정 문구 · 음성 보고 + (부품 A) 운전 중 음성 퀴즈<br /><b>D:</b> <code>event.py</code> · <code>admin.html</code> [조치완료] + “음성 응답 없음” 표시, <code>rest_screen.dart</code>, <code>calibration_screen.dart</code>, (부품 B) <code>quiz_screen.dart</code><br /><b>팀장:</b> <code>/drive/rest</code> · <code>/drive/resume</code>, <code>quiz.py</code>, <code>/detect</code> 퀴즈 연결, <code>driver_voice</code> + 숫자 검사<br /><b>A:</b> <code>eye_monitor.calibrate</code>, <code>sleep_state.py</code> 개인 기준 + <code>facts</code> + 휴식 시각 · 퀴즈 실패 횟수, 팀 사진으로 기준값 1차 조정<br /><b>B:</b> <code>voice_quiz_service.py</code>(출제 · 판정), 따라 말하기 문장 10개, KPI (5) 인식률 측정<br /><b>수요일:</b> 팀 사진으로 ML Kit vs EAR vs CNN 비교 → <b>CNN 채택 결정</b></td>
+<td><b>C:</b> <code>drive_screen.dart</code> ping + 단계 색 완성, <code>voice_service.dart</code> + 경고 알람 · 고정 문구 · 음성 보고 + (부품 A) 운전 중 음성 퀴즈<br/><b>D:</b> <code>event.py</code> · <code>admin.html</code> [조치완료] + “음성 응답 없음” 표시, <code>rest_screen.dart</code>, <code>calibration_screen.dart</code>, (부품 B) <code>quiz_screen.dart</code><br/><b>팀장:</b> <code>/drive/rest</code> · <code>/drive/resume</code>, <code>quiz.py</code>, <code>/detect</code> 퀴즈 연결, <code>driver_voice</code> + 숫자 검사<br/><b>A:</b> <code>eye_monitor.calibrate</code>, <code>sleep_state.py</code> 개인 기준 + <code>facts</code> + 휴식 시각 · 퀴즈 실패 횟수, 팀 사진으로 기준값 1차 조정<br/><b>B:</b> <code>voice_quiz_service.py</code>(출제 · 판정), 따라 말하기 문장 10개, KPI (5) 인식률 측정<br/><b>수요일:</b> 팀 사진으로 ML Kit vs EAR vs CNN 비교 → <b>CNN 채택 결정</b></td>
 <td><b>눈 감으면 1 → 2 → 3단계, 휴식 15분으로 2단계 해제, 관리자가 3단계 해제 → ping으로 앱 반영 (P0 완성)</b></td>
 </tr>
 <tr>
 <td><b>4주차</b></td>
 <td>차별점 + 마감</td>
-<td><b>팀장:</b> <code>drive_timer.py</code> 연속 운전 알림 · 휴게 미준수, KPI (3) 시나리오 12개<br /><b>C:</b> <code>drive_screen.dart</code> 휴게 배너 · 휴게 음성 알림, KPI (2) 경고 시간 · (7) 전송량<br /><b>A:</b> KPI (1) 정확도 최종 (ML Kit vs 고정 EAR vs 개인 기준 vs CNN), 기준값 확정<br /><b>B:</b> (P2) 규정 채팅, 졸음쉼터 지도<br /><b>D:</b> <code>admin.html</code> 휴게 미준수 표시, (P2) <code>history_screen.dart</code> · 배포<br /><b>목요일 기능 동결</b> → 이후 버그 수정, API 키 없이 가짜로 돌아가는지 점검</td>
+<td><b>팀장:</b> <code>drive_timer.py</code> 연속 운전 알림 · 휴게 미준수, KPI (3) 시나리오 12개<br/><b>C:</b> <code>drive_screen.dart</code> 휴게 배너 · 휴게 음성 알림, KPI (2) 경고 시간 · (7) 전송량<br/><b>A:</b> KPI (1) 정확도 최종 (ML Kit vs 고정 EAR vs 개인 기준 vs CNN), 기준값 확정<br/><b>B:</b> (P2) 규정 채팅, 졸음쉼터 지도<br/><b>D:</b> <code>admin.html</code> 휴게 미준수 표시, (P2) <code>history_screen.dart</code> · 배포<br/><b>목요일 기능 동결</b> → 이후 버그 수정, API 키 없이 가짜로 돌아가는지 점검</td>
 <td><b>기능 동결, 정확도 · 전송량 숫자 확보</b></td>
 </tr>
 <tr>
 <td><b>5주차</b></td>
 <td>발표 준비</td>
-<td><b>새 기능 금지.</b> PPT, 시연 영상(비상용), README<br /><b>리허설 2번</b> (주 중반 1번, 주말 1번)</td>
+<td><b>새 기능 금지.</b> PPT, 시연 영상(비상용), README<br/><b>리허설 2번</b> (주 중반 1번, 주말 1번)</td>
 <td>리허설에서 감지 → 경고 → 음성 퀴즈 → 관리자 전송 → 휴식 해제가 끝까지 돈다</td>
 </tr>
 </tbody>
 </table>
+
 <ul>
-<li><b>현실 체크:</b> 3주차가 끝났을 때 <b>P0만 완성돼도 발표는 충분히</b> 됩니다. P1은 차별점 이야기를 위한 것이고, P2는 보너스입니다.</li>
+<li><strong>현실 체크:</strong> 3주차가 끝났을 때 <strong>P0만 완성돼도 발표는 충분히</strong> 됩니다. P1은 차별점 이야기를 위한 것이고, P2는 보너스입니다.</li>
 </ul>
-<h3><b>2-3. 담당별 일정 한눈에 (2-2 표를 사람별로 다시 묶은 것)</b></h3>
-<table>
+<h3><strong>2-3. 담당별 일정 한눈에 (2-2 표를 사람별로 다시 묶은 것)</strong></h3>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
-<th><b>담당</b></th>
-<th><b>1주차</b></th>
-<th><b>2주차</b></th>
-<th><b>3주차</b></th>
-<th><b>4주차</b></th>
-<th><b>5주차</b></th>
+<th><strong>담당</strong></th>
+<th><strong>1주차</strong></th>
+<th><strong>2주차</strong></th>
+<th><strong>3주차</strong></th>
+<th><strong>4주차</strong></th>
+<th><strong>5주차</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><b>팀장</b></td>
-<td>저장소 + 첫 커밋, <code>config.py</code> 정리</td>
-<td><code>/detect</code> 확인 흐름, <code>/drive/ping</code>, <code>agent_service.py</code> 진짜, 합치기</td>
-<td><code>/drive/rest</code> · <code>/drive/resume</code>, <code>quiz.py</code>, 퀴즈 연결, <code>driver_voice</code> 숫자 검사</td>
+<td><strong>팀장</strong></td>
+<td>저장소 + 첫 커밋, <code>config.py</code> 정리</td>
+<td><code>/detect</code> 확인 흐름, <code>/drive/ping</code>, <code>agent_service.py</code> 진짜, 합치기</td>
+<td><code>/drive/rest</code> · <code>/drive/resume</code>, <code>quiz.py</code>, 퀴즈 연결, <code>driver_voice</code> 숫자 검사</td>
 <td><code>drive_timer.py</code>, KPI (3), 목요일 기능 동결</td>
 <td>발표 대본, 질의응답</td>
 </tr>
 <tr>
-<td><b>A</b></td>
-<td><b>ML Kit 동작 시험</b>, 변환 유틸, MediaPipe 눈 점 + EAR</td>
-<td><code>eye_monitor.dart</code> 판정, <code>face_service.py</code> 확인 판정, <code>sleep_state.py</code></td>
-<td><code>calibrate</code>, <code>sleep_state.py</code> 개인 기준 · <code>facts</code> · 휴식 · 퀴즈 실패, 기준값 1차 조정, 수요일 CNN 결정 (B와)</td>
+<td><strong>A</strong></td>
+<td><strong>ML Kit 동작 시험</strong>, 변환 유틸, MediaPipe 눈 점 + EAR</td>
+<td><code>eye_monitor.dart</code> 판정, <code>face_service.py</code> 확인 판정, <code>sleep_state.py</code></td>
+<td><code>calibrate</code>, <code>sleep_state.py</code> 개인 기준 · <code>facts</code> · 휴식 · 퀴즈 실패, 기준값 1차 조정, 수요일 CNN 결정 (B와)</td>
 <td>KPI (1) 최종, 기준값 확정</td>
 <td>정확도 그래프, 딥러닝 슬라이드</td>
 </tr>
 <tr>
-<td><b>B</b></td>
-<td><code>knowledge/</code> 규정 3개, MRL 확인, Gemini 임베딩</td>
-<td><code>llm_service.py</code> · <code>rag_service.py</code> 진짜, 주말 CNN 2일</td>
+<td><strong>B</strong></td>
+<td><code>knowledge/</code> 규정 3개, MRL 확인, Gemini 임베딩</td>
+<td><code>llm_service.py</code> · <code>rag_service.py</code> 진짜, 주말 CNN 2일</td>
 <td><code>voice_quiz_service.py</code>, 문장 10개, KPI (5) (D 도움)</td>
 <td>(P2) 규정 채팅 · 졸음쉼터 지도</td>
 <td>LLM · RAG · 음성 퀴즈 슬라이드, README</td>
 </tr>
 <tr>
-<td><b>C</b></td>
+<td><strong>C</strong></td>
 <td>스플래시 · 로그인 화면</td>
-<td><code>sleep_response</code> → <code>sendDetect</code> → <code>upload_screen</code> → <code>warning_screen</code> → <code>drive_screen</code> 의심 전송, <b>STT 하루 시험 → A/B</b> (2-4)</td>
-<td><code>drive_screen</code> ping + 단계 색, <code>voice_service.dart</code>, 경고 음성, (A) 운전 중 음성 퀴즈</td>
+<td><code>sleep_response</code> → <code>sendDetect</code> → <code>upload_screen</code> → <code>warning_screen</code> → <code>drive_screen</code> 의심 전송, <strong>STT 하루 시험 → A/B</strong> (2-4)</td>
+<td><code>drive_screen</code> ping + 단계 색, <code>voice_service.dart</code>, 경고 음성, (A) 운전 중 음성 퀴즈</td>
 <td>휴게 배너 · 음성, KPI (2) · (7)</td>
 <td>시연 영상(비상용), 앱 시연</td>
 </tr>
 <tr>
-<td><b>D</b></td>
-<td><code>event.py</code> · <code>admin.py</code> · <code>schema/</code>, 기본 틀 정리</td>
-<td><code>admin.html</code> 목록, <code>sleep_event.dart</code>, 홈 · 탭</td>
-<td>[조치완료] + “음성 응답 없음”, <code>rest_screen</code>, <code>calibration_screen</code>, (B) <code>quiz_screen</code></td>
-<td>휴게 미준수 표시, (P2) <code>history_screen</code> · 배포</td>
+<td><strong>D</strong></td>
+<td><code>event.py</code> · <code>admin.py</code> · <code>schema/</code>, 기본 틀 정리</td>
+<td><code>admin.html</code> 목록, <code>sleep_event.dart</code>, 홈 · 탭</td>
+<td>[조치완료] + “음성 응답 없음”, <code>rest_screen</code>, <code>calibration_screen</code>, (B) <code>quiz_screen</code></td>
+<td>휴게 미준수 표시, (P2) <code>history_screen</code> · 배포</td>
 <td>PPT 디자인 통일, 관리자 웹 시연</td>
 </tr>
 <tr>
-<td><b>전원</b></td>
+<td><strong>전원</strong></td>
 <td>개발 환경, DMS 조사, 시연용 안드로이드 폰 확인 → 🔴 시험 기간: 팀 눈 사진 30분</td>
 <td>킥오프 회의</td>
 <td>합치는 날 같이 돌려 보기</td>
@@ -775,28 +778,30 @@
 <td>리허설 2번</td>
 </tr>
 </tbody>
-</table>
-<h3><b>2-4. C 작업 순서 (앱 화면 · 통신 — 한 단계씩, 끝날 때마다 push)</b></h3>
+</table></div>
+<h3><strong>2-4. C 작업 순서 (앱 화면 · 통신 — 한 단계씩, 끝날 때마다 push)</strong></h3>
 <p>앱 화면은 서로 이어져 있어서 <b>아래 순서대로</b> 만듭니다. 서버가 덜 됐어도 D의 <b>mock 서버</b>(<code>python mock_server.py</code>, 앱 주소 <code><a href="http://10.0.2.2:8000">http://10.0.2.2:8000</a></code>)로 바로 확인할 수 있습니다.</p>
-<p><img src="http://localhost:63342/markdownPreview/1173324560/commandRunner/run.png" alt="" /></p>
-<table>
+
+<p><img alt="" src="http://localhost:63342/markdownPreview/1173324560/commandRunner/run.png"/></p>
+
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
-<th><b>순서</b></th>
-<th><b>시기</b></th>
-<th><b>작업 파일</b></th>
-<th><b>복사할 수업 파일</b></th>
-<th><b>완료 확인</b></th>
-<th><b>우선</b></th>
+<th><strong>순서</strong></th>
+<th><strong>시기</strong></th>
+<th><strong>작업 파일</strong></th>
+<th><strong>복사할 수업 파일</strong></th>
+<th><strong>완료 확인</strong></th>
+<th><strong>우선</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1</td>
 <td>1주차 (10/14~15)</td>
-<td><code>splash_screen.dart</code>, <code>login_screen.dart</code></td>
+<td><code>splash_screen.dart</code>, <code>login_screen.dart</code></td>
 <td>같은 이름의 수업 파일 (앱 이름만 “졸음 가드”)</td>
-<td>빨간 줄 0개 → (D의 <code>auth_service</code> · <code>main_screen</code> · <code>main.dart</code> 뒤) 가입 → 로그인 → 다음 화면</td>
+<td>빨간 줄 0개 → (D의 <code>auth_service</code> · <code>main_screen</code> · <code>main.dart</code> 뒤) 가입 → 로그인 → 다음 화면</td>
 <td>P0</td>
 </tr>
 <tr>
@@ -804,37 +809,37 @@
 <td>1주차 끝 또는 2주차 첫날</td>
 <td><code>models/sleep_response.dart</code></td>
 <td><code>models/detection_response.dart</code></td>
-<td>빨간 줄 0개 (칸 이름은 파일 맨 위 주석, <code>is_sleep</code> → <code>isSleep</code>)</td>
+<td>빨간 줄 0개 (칸 이름은 파일 맨 위 주석, <code>is_sleep</code> → <code>isSleep</code>)</td>
 <td>P0</td>
 </tr>
 <tr>
 <td>3</td>
 <td>2주차</td>
-<td><code>services/api_service.dart</code> — <code>sendDetect</code>만</td>
-<td><code>api_service.dart</code>의 <code>uploadProfilePhoto</code></td>
+<td><code>services/api_service.dart</code> — <code>sendDetect</code>만</td>
+<td><code>api_service.dart</code>의 <code>uploadProfilePhoto</code></td>
 <td>빨간 줄 0개</td>
 <td>P0</td>
 </tr>
 <tr>
 <td>4</td>
 <td>2주차</td>
-<td><code>screens/upload_screen.dart</code> (<b>발표 비상용 — 가장 중요</b>)</td>
+<td><code>screens/upload_screen.dart</code> (<strong>발표 비상용 — 가장 중요</strong>)</td>
 <td><code>screens/upload_screen.dart</code></td>
-<td>사진 1장 → 단계 · 요약 · 안내가 화면에 뜸, mock <code>/dev/scenario</code> <code>stage2</code> → 주황</td>
+<td>사진 1장 → 단계 · 요약 · 안내가 화면에 뜸, mock <code>/dev/scenario</code> <code>stage2</code> → 주황</td>
 <td>P0</td>
 </tr>
 <tr>
 <td>5</td>
 <td>2주차</td>
-<td><code>screens/warning_screen.dart</code> (단계별 경고, 운행 화면 위에 겹쳐 띄움)</td>
+<td><code>screens/warning_screen.dart</code> (단계별 경고, 운행 화면 위에 겹쳐 띄움)</td>
 <td><code>screens/detect_result_screen.dart</code></td>
-<td>mock <code>stage1</code> · <code>stage2</code> · <code>stage3</code> → 노랑 · 주황 · 빨강 경고</td>
+<td>mock <code>stage1</code> · <code>stage2</code> · <code>stage3</code> → 노랑 · 주황 · 빨강 경고</td>
 <td>P0</td>
 </tr>
 <tr>
 <td>6</td>
 <td>2주차 끝</td>
-<td><b>STT 하루 시험</b> (시연 폰)</td>
+<td><strong>STT 하루 시험</strong> (시연 폰)</td>
 <td>-</td>
 <td>결과로 퀴즈 부품 A/B 결정 → 팀장에게 바로 공유</td>
 <td>P1</td>
@@ -842,7 +847,7 @@
 <tr>
 <td>7</td>
 <td>2~3주차</td>
-<td><code>models/drive_status.dart</code>, <code>api_service</code> 나머지 (<code>sendPing</code> · <code>startDrive</code> · <code>startRest</code> · <code>resumeDrive</code> · <code>submitAnswer</code> · <code>fetchMyEvents</code>)</td>
+<td><code>models/drive_status.dart</code>, <code>api_service</code> 나머지 (<code>sendPing</code> · <code>startDrive</code> · <code>startRest</code> · <code>resumeDrive</code> · <code>submitAnswer</code> · <code>fetchMyEvents</code>)</td>
 <td><code>api_service.dart</code></td>
 <td>빨간 줄 0개</td>
 <td>P0</td>
@@ -850,15 +855,15 @@
 <tr>
 <td>8</td>
 <td>3주차</td>
-<td><code>screens/drive_screen.dart</code> (카메라 → A의 <code>eye_monitor</code> → 의심 시 <code>sendDetect</code>, 30초 <code>sendPing</code> → 단계 색)</td>
-<td><code>upload_screen.dart</code> (전송), <code>report_screen.dart</code> (위치)</td>
+<td><code>screens/drive_screen.dart</code> (카메라 → A의 <code>eye_monitor</code> → 의심 시 <code>sendDetect</code>, 30초 <code>sendPing</code> → 단계 색)</td>
+<td><code>upload_screen.dart</code> (전송), <code>report_screen.dart</code> (위치)</td>
 <td>눈 감으면 경고 화면, 30초마다 ping</td>
 <td>P0</td>
 </tr>
 <tr>
 <td>9</td>
 <td>3주차</td>
-<td><code>services/voice_service.dart</code> + 경고 음성 · (부품 A) 운전 중 음성 퀴즈</td>
+<td><code>services/voice_service.dart</code> + 경고 음성 · (부품 A) 운전 중 음성 퀴즈</td>
 <td>(없음)</td>
 <td>경고 때 알람 → 고정 문구 → 음성 보고</td>
 <td>P1</td>
@@ -866,16 +871,16 @@
 <tr>
 <td>10</td>
 <td>4주차</td>
-<td><code>drive_screen</code> 휴게 배너 · 휴게 음성, KPI (2) · (7)</td>
+<td><code>drive_screen</code> 휴게 배너 · 휴게 음성, KPI (2) · (7)</td>
 <td>-</td>
-<td><code>rest_due</code> 때 배너 + 음성</td>
+<td><code>rest_due</code> 때 배너 + 음성</td>
 <td>P1</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <ul>
-<li><b>ML Kit 값 표시</b>(4번 화면)는 A의 <code>eye_monitor.analyzeFile</code>이 나온 뒤 한 줄 추가합니다. 그 전에는 서버 결과만 보여 줍니다.</li>
-<li><b>막히면 1시간 안에</b> 화면 캡처해서 단톡에 올립니다 (1-2 팀 규칙).</li>
-<li><b>2주차 끝 점검:</b> 4 · 5번이 동작하지 않으면 9번 음성(P1)은 팀장 또는 여유 있는 팀원과 나눕니다.</li>
+<li><strong>ML Kit 값 표시</strong>(4번 화면)는 A의 <code>eye_monitor.analyzeFile</code>이 나온 뒤 한 줄 추가합니다. 그 전에는 서버 결과만 보여 줍니다.</li>
+<li><strong>막히면 1시간 안에</strong> 화면 캡처해서 단톡에 올립니다 (1-2 팀 규칙).</li>
+<li><strong>2주차 끝 점검:</strong> 4 · 5번이 동작하지 않으면 9번 음성(P1)은 팀장 또는 여유 있는 팀원과 나눕니다.</li>
 </ul>
-<p />
+<p></p>

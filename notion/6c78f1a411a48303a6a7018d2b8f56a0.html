@@ -7,7 +7,9 @@
 <li>RAG 질문 분류에서 [방법] · [대처법] 의 '법' 이 법령으로 가던 문제 수정, [규정 듣기] 요약 문장 원문 대조</li>
 <li>서버는 그대로 <code>eye_cnn_548.pt</code> + 기준 0.4 (모델 결정 · 강사님 보고 11/09)</li>
 </ul>
-</div></div><div class="n-tabs"><div class="n-tabbar"><button class="on">[CNN] 정규화 · 5-fold</button><button class="">[CNN 개인 기준] 숫자 기준</button><button class="">[CNN 개인 기준] 사진 비교 모델</button><button class="">[CNN] 반쯤 감은 눈 추가 학습</button><button class="">[CNN] 최종 시험 규칙</button><button class="">[데이터] 새 시험지</button><button class="">[RAG] 질문 분류 수정</button><button class="">[검토] 규정 듣기 문장</button></div><div class="n-tab on"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><h3><b>결과</b></h3>
+</div></div>
+
+<div class="n-tabs"><div class="n-tabbar"><button class="on">[CNN] 정규화 · 5-fold</button><button class="">[CNN 개인 기준] 숫자 기준</button><button class="">[CNN 개인 기준] 사진 비교 모델</button><button class="">[CNN] 반쯤 감은 눈 추가 학습</button><button class="">[CNN] 최종 시험 규칙</button><button class="">[데이터] 새 시험지</button><button class="">[RAG] 질문 분류 수정</button><button class="">[검토] 규정 듣기 문장</button></div><div class="n-tab on"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><h3><b>결과</b></h3>
 <ul>
 <li>가장 약한 데이터 (AI-Hub 173 적외선 · 한국인) 균형 정확도 ⇒ 지금 정규화 <b>0.942</b> · CLAHE 0.940 · 평활화 0.938 · CLAHE + 해상도 0.936</li>
 <li>같은 fold 끼리 비교해도 다른 정규화가 꾸준히 조금 낮음 ⇒ 지금 정규화 <b><span style="background:rgba(68,131,97,.14);">유지</span></b>, 서버 코드 변경 없음</li>
@@ -24,7 +26,7 @@
 <li>같은 val 을 여러 실험에서 반복 사용</li>
 </ul>
 </div></div><h3>구현</h3>
-<div class="n-tw"><table class="n-table"><tr><th>방법</th><th>내용</th></tr><tr><td>정규화 4가지</td><td>지금 (평균 0 · 표준편차 1) / CLAHE (4×4 칸 대비) / 히스토그램 평활화 / CLAHE + 20px 로 줄였다 64 (해상도)</td></tr><tr><td>사람 단위 5-fold 교차검증</td><td>MRL · 173 · 548 을 사람 단위 5묶음으로, 4묶음 학습 · 1묶음 시험 × 5번, 한 사람은 한 묶음에만</td></tr><tr><td>학습</td><td>세 데이터를 처음부터 같이 (데이터마다 1/3, 감음 · 뜸 반반), 에포크 4 고정 (시험 fold 로 아무것도 고르지 않음)</td></tr><tr><td>원래 시험지 제외</td><td>MRL test · 173 test · 548 Validation 151명 · 팀 사진 · 71421 · CEW 는 fold 에 안 넣음</td></tr><tr><td>판정 규칙 (돌리기 전)</td><td>가장 나쁜 데이터 균형 정확도가 지금 정규화보다 높고, 같은 fold 끼리 짝지은 차이의 표준편차보다 클 때만 채택</td></tr></table></div><hr />
+<div class="n-tw"><table class="n-table"><tr><th>방법</th><th>내용</th></tr><tr><td>정규화 4가지</td><td>지금 (평균 0 · 표준편차 1) / CLAHE (4×4 칸 대비) / 히스토그램 평활화 / CLAHE + 20px 로 줄였다 64 (해상도)</td></tr><tr><td>사람 단위 5-fold 교차검증</td><td>MRL · 173 · 548 을 사람 단위 5묶음으로, 4묶음 학습 · 1묶음 시험 × 5번, 한 사람은 한 묶음에만</td></tr><tr><td>학습</td><td>세 데이터를 처음부터 같이 (데이터마다 1/3, 감음 · 뜸 반반), 에포크 4 고정 (시험 fold 로 아무것도 고르지 않음)</td></tr><tr><td>원래 시험지 제외</td><td>MRL test · 173 test · 548 Validation 151명 · 팀 사진 · 71421 · CEW 는 fold 에 안 넣음</td></tr><tr><td>판정 규칙 (돌리기 전)</td><td>가장 나쁜 데이터 균형 정확도가 지금 정규화보다 높고, 같은 fold 끼리 짝지은 차이의 표준편차보다 클 때만 채택</td></tr></table></div><hr/>
 <h3>(1) 정규화별 균형 정확도</h3>
 <ul>
 <li><b>균형 정확도</b> = (감은 눈 → 감음 비율 + 뜬 눈 → 뜸 비율) / 2, 기준 0.4, 5-fold 평균 ± 표준편차</li>
@@ -77,7 +79,7 @@
 <ul>
 <li>지금 정규화 기준 뜬 눈 → 감음 오판: 173 <b><span style="background:rgba(212,76,71,.13);">7.9%</span></b> · MRL 3.0% · 548 1.2%</li>
 </ul>
-<p>⇒ 가장 약한 건 늘 173 (적외선 · 한국인 운전자)</p><hr />
+<p>⇒ 가장 약한 건 늘 173 (적외선 · 한국인 운전자)</p><hr/>
 <h3>고려사항</h3>
 <ul>
 <li>입력 단계에서 데이터 차이를 줄이는 정규화는 이 세 데이터에서 도움 X ⇒ 사진마다 평균 0 · 표준편차 1 로 충분</li>
@@ -105,7 +107,7 @@
 <li>EAR: 같은 사람도 사진마다 크게 흔들림 ⇒ 반쯤 감은 눈과 뜬 눈이 겹침</li>
 </ul>
 </div></div><h3>구현</h3>
-<div class="n-tw"><table class="n-table"><tr><th>방법</th><th>내용</th></tr><tr><td>데이터</td><td>AI-Hub 548 학습용 val 115명 (고르기용), 서버 판정 결과 CSV <code>result_trainval_eye_cnn_548.csv</code></td></tr><tr><td>운행 전 측정 흉내</td><td>사람마다 정면 뜬 눈 5장 (+ 2점은 감은 눈 2장) 무작위 → 채점에서 뺌, 추첨 시드 0 ~ 4</td></tr><tr><td>서버 규칙 그대로</td><td>취소 = CNN &lt; t − 0.1 그리고 EAR ≥ 기준 + 0.03</td></tr><tr><td>비교 방식</td><td><b>같은 오경보</b>(1 · 2 · 3 · 5%) 에서 반쯤 감은 사진 취소율, 감은 눈 취소 0.5% 이하인 점만</td></tr><tr><td>도구</td><td><code>notebooks/personal_baseline_sim.py</code></td></tr></table></div><hr />
+<div class="n-tw"><table class="n-table"><tr><th>방법</th><th>내용</th></tr><tr><td>데이터</td><td>AI-Hub 548 학습용 val 115명 (고르기용), 서버 판정 결과 CSV <code>result_trainval_eye_cnn_548.csv</code></td></tr><tr><td>운행 전 측정 흉내</td><td>사람마다 정면 뜬 눈 5장 (+ 2점은 감은 눈 2장) 무작위 → 채점에서 뺌, 추첨 시드 0 ~ 4</td></tr><tr><td>서버 규칙 그대로</td><td>취소 = CNN &lt; t − 0.1 그리고 EAR ≥ 기준 + 0.03</td></tr><tr><td>비교 방식</td><td><b>같은 오경보</b>(1 · 2 · 3 · 5%) 에서 반쯤 감은 사진 취소율, 감은 눈 취소 0.5% 이하인 점만</td></tr><tr><td>도구</td><td><code>notebooks/personal_baseline_sim.py</code></td></tr></table></div><hr/>
 <h3>(1) 같은 오경보에서 반쯤 감은 사진 취소</h3>
 <ul>
 <li><b>오경보</b> = 뜬 눈인데 서버가 취소 못 함, <b>반쯤 취소</b> = 낮을수록 목표에 가까움 (시드 5개 평균)</li>
@@ -176,7 +178,7 @@
 <li>지금까지 548 평가는 고정 EAR 0.23, 실제 서버는 개인 기준 EAR ⇒ 548 에서 처음 확인</li>
 <li>운행 전 뜬 눈 EAR 중간값 0.252 ~ 0.459, 115명 중 <b>53명</b>이 상한 0.25 에 걸림 ⇒ 사실상 고정 0.23 과 비슷, 해 없음</li>
 </ul>
-<hr />
+<hr/>
 <h3>고려사항</h3>
 <ul>
 <li>반쯤 감은 눈 한계는 기준값이 아니라 모델이 반쯤 · 뜬 눈을 가르는 힘 ⇒ 반쯤 감은 눈 추가 학습으로</li>
@@ -203,7 +205,7 @@
 <li>얼굴 인증의 '등록 사진과 비교' 와 같은 생각</li>
 </ul>
 </div></div><h3>구현</h3>
-<div class="n-tw"><table class="n-table"><tr><th>방법</th><th>내용</th></tr><tr><td>학습 데이터</td><td>AI-Hub 548 학습용 train 사람, 사람 × 눈 쪽(왼 · 오) 묶음, 반쯤 감은 눈 = 라벨 1</td></tr><tr><td>문제 만들기</td><td>지금 눈 1장 + 같은 사람 · 같은 쪽 기준 사진 (정면 뜬 눈 5 · 감은 눈 2), 문제 눈과 기준은 늘 다른 사진</td></tr><tr><td>모델</td><td>ResNet18 로 사진마다 특징 → (지금 눈, 기준 평균, 차이) → 감음 쪽 확률</td></tr><tr><td>비교 3개</td><td>지금 눈만 (<code>none</code>) / + 뜬 눈 5 (<code>open</code>) / + 뜬 눈 5 · 감은 눈 2 (<code>open_closed</code>) — 같은 데이터 · 같은 학습</td></tr><tr><td>판정 규칙 (돌리기 전)</td><td><code>open_closed</code> 가 오경보 3% 에서 <code>none</code> 보다 반쯤 못 봄 2%p 넘게 낮고 감은 눈 못 봄 ≤ <code>none</code></td></tr><tr><td>채점</td><td>548 학습용 val 중 기준 사진을 만들 수 있는 <b>83명</b>, 사진 단위 (두 눈 평균), 기준 사진 뺌 — 뜸 4,304 · 반쯤 307 · 감음 387</td></tr></table></div><hr />
+<div class="n-tw"><table class="n-table"><tr><th>방법</th><th>내용</th></tr><tr><td>학습 데이터</td><td>AI-Hub 548 학습용 train 사람, 사람 × 눈 쪽(왼 · 오) 묶음, 반쯤 감은 눈 = 라벨 1</td></tr><tr><td>문제 만들기</td><td>지금 눈 1장 + 같은 사람 · 같은 쪽 기준 사진 (정면 뜬 눈 5 · 감은 눈 2), 문제 눈과 기준은 늘 다른 사진</td></tr><tr><td>모델</td><td>ResNet18 로 사진마다 특징 → (지금 눈, 기준 평균, 차이) → 감음 쪽 확률</td></tr><tr><td>비교 3개</td><td>지금 눈만 (<code>none</code>) / + 뜬 눈 5 (<code>open</code>) / + 뜬 눈 5 · 감은 눈 2 (<code>open_closed</code>) — 같은 데이터 · 같은 학습</td></tr><tr><td>판정 규칙 (돌리기 전)</td><td><code>open_closed</code> 가 오경보 3% 에서 <code>none</code> 보다 반쯤 못 봄 2%p 넘게 낮고 감은 눈 못 봄 ≤ <code>none</code></td></tr><tr><td>채점</td><td>548 학습용 val 중 기준 사진을 만들 수 있는 <b>83명</b>, 사진 단위 (두 눈 평균), 기준 사진 뺌 — 뜸 4,304 · 반쯤 307 · 감음 387</td></tr></table></div><hr/>
 <h3>(1) 같은 오경보에서 못 본 비율</h3>
 <ul>
 <li><b>반쯤 못 봄</b> = 반쯤 감은 사진을 감음 쪽으로 못 본 비율 · <b>감은 눈 못 봄</b> (CNN 만, EAR 없음 — 서버라면 '취소')</li>
@@ -254,7 +256,7 @@
 <ul>
 <li>오경보 3% 에서 −2.9%p 지만 1% 에서는 +2.6%p ⇒ 방향이 오경보마다 바뀜</li>
 </ul>
-<p>⇒ 미리 정한 비교 대상이 아니라 경향으로만</p><hr />
+<p>⇒ 미리 정한 비교 대상이 아니라 경향으로만</p><hr/>
 <h3>고려사항</h3>
 <ul>
 <li>숫자 시뮬레이션과 같은 결론 ⇒ 같은 사람 기준 사진을 줘도 반쯤 감은 눈 판단은 안 나아짐</li>
@@ -283,7 +285,7 @@
 <li>기준값만 낮추면 반쯤 취소는 줄지만 그만큼 오경보가 늘어남</li>
 </ul>
 </div></div><h3>구현</h3>
-<div class="n-tw"><table class="n-table"><tr><th>방법</th><th>내용</th></tr><tr><td>반쯤 감은 눈 = 1 (<code>half1</code>)</td><td>548 학습용 train 사람 546명의 반쯤 감은 눈 4,951개를 감음으로 추가 학습</td></tr><tr><td>반쯤 감은 눈 = 0.5 (<code>half05</code>)</td><td>같은 눈을 0.5 (부드러운 라벨)</td></tr><tr><td>focal loss (<code>focal</code>)</td><td>γ 2, 헷갈리는 눈에 무게</td></tr><tr><td>감음 비율 65% (<code>cw65</code>)</td><td>뽑기 비율 감음 65 : 뜸 35 (지금 50 : 50)</td></tr><tr><td>입력 96 (<code>res96</code>)</td><td>64×64 → 96×96, MRL → 173 → 548 처음부터</td></tr><tr><td>공통</td><td>기준 모델(<code>eye_cnn12_k100_100_s0</code>)의 173 단계 가중치에서 548 단계만 다르게 ⇒ 다른 점이 하나씩만, val 115명 · Validation 151명 반쯤 눈은 학습에 안 씀</td></tr></table></div><hr />
+<div class="n-tw"><table class="n-table"><tr><th>방법</th><th>내용</th></tr><tr><td>반쯤 감은 눈 = 1 (<code>half1</code>)</td><td>548 학습용 train 사람 546명의 반쯤 감은 눈 4,951개를 감음으로 추가 학습</td></tr><tr><td>반쯤 감은 눈 = 0.5 (<code>half05</code>)</td><td>같은 눈을 0.5 (부드러운 라벨)</td></tr><tr><td>focal loss (<code>focal</code>)</td><td>γ 2, 헷갈리는 눈에 무게</td></tr><tr><td>감음 비율 65% (<code>cw65</code>)</td><td>뽑기 비율 감음 65 : 뜸 35 (지금 50 : 50)</td></tr><tr><td>입력 96 (<code>res96</code>)</td><td>64×64 → 96×96, MRL → 173 → 548 처음부터</td></tr><tr><td>공통</td><td>기준 모델(<code>eye_cnn12_k100_100_s0</code>)의 173 단계 가중치에서 548 단계만 다르게 ⇒ 다른 점이 하나씩만, val 115명 · Validation 151명 반쯤 눈은 학습에 안 씀</td></tr></table></div><hr/>
 <h3>(1) 고르기 — 548 학습용 val 115명, 서버 판정</h3>
 <ul>
 <li>규칙 그대로: 오경보 ≤ 3% 인 가장 낮은 기준값 (<b>0.20 ~ 0.95</b>), 그 기준값에서 감은 눈 취소 0건</li>
@@ -443,7 +445,7 @@
 </tbody>
 </table>
 <p>⇒ 반쯤 = 1 은 적외선 뜬 눈을 감음으로 많이 봄 ⇒ 최종 시험 · 팀 사진에서 확인</p>
-<hr />
+<hr/>
 <h3>고려사항</h3>
 <ul>
 <li>효과 있는 방향 = 반쯤 감은 눈을 '감음 쪽' 으로 학습 (반쯤 = 1 · 반쯤 = 0.5 · focal loss)</li>
@@ -473,14 +475,14 @@
 <li>같은 val 115명을 여러 실험에서 계속 사용 ⇒ 최종 시험 비중이 큼</li>
 </ul>
 </div></div><h3>구현</h3>
-<div class="n-tw"><table class="n-table"><tr><th>방법</th><th>내용</th></tr><tr><td>기준값 하한</td><td>0.20 ~ 0.95 (취소선이 감음 확률 0.1 이상), 반쯤 감은 눈 추가 학습 결과 보기 전에 수정</td></tr><tr><td>비교</td><td>지금 서버 <code>eye_cnn_548</code> 기준 0.4 vs 최종 후보 1개</td></tr><tr><td>같은 사람끼리 차이</td><td>같은 사진을 두 모델로 판정 → 사람 단위 복원 추출 2,000번 (시드 0) → (후보 − 서버) 차이 95% 범위</td></tr><tr><td>도구</td><td><code><a href="http://aihub548.py">aihub548.py</a> compare</code> (조건 O / X 출력, 151명 · 115명 CSV 는 막음), <code>pick --exp 13 --tmin</code></td></tr><tr><td>반쯤 감은 눈 문구</td><td>[폰이 의심해 서버로 온 반쯤 감은 사진은 취소하지 않는 것이 목표] — 감은 눈 취소와 따로 보고</td></tr></table></div><hr />
+<div class="n-tw"><table class="n-table"><tr><th>방법</th><th>내용</th></tr><tr><td>기준값 하한</td><td>0.20 ~ 0.95 (취소선이 감음 확률 0.1 이상), 반쯤 감은 눈 추가 학습 결과 보기 전에 수정</td></tr><tr><td>비교</td><td>지금 서버 <code>eye_cnn_548</code> 기준 0.4 vs 최종 후보 1개</td></tr><tr><td>같은 사람끼리 차이</td><td>같은 사진을 두 모델로 판정 → 사람 단위 복원 추출 2,000번 (시드 0) → (후보 − 서버) 차이 95% 범위</td></tr><tr><td>도구</td><td><code><a href="http://aihub548.py">aihub548.py</a> compare</code> (조건 O / X 출력, 151명 · 115명 CSV 는 막음), <code>pick --exp 13 --tmin</code></td></tr><tr><td>반쯤 감은 눈 문구</td><td>[폰이 의심해 서버로 온 반쯤 감은 사진은 취소하지 않는 것이 목표] — 감은 눈 취소와 따로 보고</td></tr></table></div><hr/>
 <h3>(1) 교체 조건 (모두 만족할 때만)</h3>
 <div class="n-tw"><table class="n-table"><tr><th>시험지</th><th>조건</th></tr><tr><td>548 <code>TS_G1_2</code> (G1 255명)</td><td>반쯤 취소 2%p 넘게 낮음 + 같은 사람끼리 차이의 95% 범위 &lt; 0 + 감은 눈 취소 안 늘어남 + 오경보 증가 1%p 이하</td></tr><tr><td>71421 Training (45명)</td><td>감은 눈 취소 안 늘어남 + 오경보 증가 1%p 이하 (반쯤 라벨 없음, 사람별 수치 같이)</td></tr><tr><td>173 통제환경 (216명)</td><td><span style="color:#787774;">참고만 (폰 앱과 다른 환경)</span></td></tr></table></div><p>⇒ 하나라도 못 미치면 <code>eye_cnn_548</code> + 0.4 유지, 결과가 나빠도 다시 고르지 않음, 팀 사진 안전 확인은 시험 뒤</p>
 <h3>(2) 도구 확인</h3>
 <ul>
 <li>이미 보고한 151명 결과로 <code>compare</code> 실행 ⇒ 오경보 3.2 → 4.5%, 반쯤 43.6 → 33.6%, 같은 사람끼리 범위 −13.7 ~ −7.2%p ⇒ 보고 숫자와 <b><span style="background:rgba(68,131,97,.14);">같음</span></b></li>
 </ul>
-<hr />
+<hr/>
 <h3>고려사항</h3>
 <ul>
 <li>71421 은 반쯤 라벨이 없어 반쯤 조건은 548 로만</li>
@@ -508,7 +510,7 @@
 <li>548 학습용은 <code>_1</code> 묶음만 받아 썼음</li>
 </ul>
 </div></div><h3>구현</h3>
-<div class="n-tw"><table class="n-table"><tr><th>데이터</th><th>받은 방법 · 고른 방법</th></tr><tr><td>548 <code>TS_G1_2</code></td><td>94GB 받기 → 이름은 .Zip 인데 실제 7z → RGB 138,240장 · <code>meta.xml</code> 만 꺼내 zip 으로 다시 묶음, 평가 <code>eval --set n3</code> (목록 사람만)</td></tr><tr><td>71421 Training</td><td>44조각(각 100GB) 앞부분만 스트리밍, 라벨 규칙 = Validation 과 같음 (두 눈 홍채 없음 + 세로/가로 &lt; 0.15 = 감음), 사람당 감음 · 뜸 최대 50장</td></tr><tr><td>173 통제환경 Training</td><td>원천 9GB, 눈 라벨 없음 1,492 · 두 눈 다름 111 장 뺌, 얼굴 못 찾음은 판정 불가로 따로 셈</td></tr></table></div><hr />
+<div class="n-tw"><table class="n-table"><tr><th>데이터</th><th>받은 방법 · 고른 방법</th></tr><tr><td>548 <code>TS_G1_2</code></td><td>94GB 받기 → 이름은 .Zip 인데 실제 7z → RGB 138,240장 · <code>meta.xml</code> 만 꺼내 zip 으로 다시 묶음, 평가 <code>eval --set n3</code> (목록 사람만)</td></tr><tr><td>71421 Training</td><td>44조각(각 100GB) 앞부분만 스트리밍, 라벨 규칙 = Validation 과 같음 (두 눈 홍채 없음 + 세로/가로 &lt; 0.15 = 감음), 사람당 감음 · 뜸 최대 50장</td></tr><tr><td>173 통제환경 Training</td><td>원천 9GB, 눈 라벨 없음 1,492 · 두 눈 다름 111 장 뺌, 얼굴 못 찾음은 판정 불가로 따로 셈</td></tr></table></div><hr/>
 <h3>(1) 사람 겹침 (숫자로)</h3>
 <ul>
 <li>548: <code>TS_G1_2</code> 안 사람 320명 (G1_331 ~ 661) ∩ 학습 · 고르기 763명 = <b>0</b> · ∩ <code>TS_G1_1</code> = <b>0</b> · ∩ Validation 151명 = <b><span style="background:rgba(212,76,71,.13);">65명</span></b></li>
@@ -543,7 +545,7 @@
 </tbody>
 </table>
 <p>⇒ 적외선 · 졸음 재현 장면 (고개 숙임 · 가림) ⇒ 참고용인 이유</p>
-<hr />
+<hr/>
 <h3>고려사항</h3>
 <ul>
 <li>새 시험지는 다시 학습할 때도 학습에 절대 넣지 않음</li>
@@ -570,9 +572,9 @@
 <li>질문 낱말로 법령 / 일반 자료를 고를 때 '법' 을 글자 포함으로 검사 ⇒ '방법' · '대처법' 의 '법' 에도 걸림</li>
 </ul>
 </div></div><h3>구현</h3>
-<div class="n-tw"><table class="n-table"><tr><th>방법</th><th>내용</th></tr><tr><td>방법 낱말 목록</td><td>방법 · 대처법 · 예방법 · 해결법 · 극복법 · 해소법 · 퇴치법 · 사용법 · 이용법 · 운전법 · 요법 · 비법 ⇒ '법' 검사에서 빼고 일반 자료 낱말로</td></tr><tr><td>일반 자료 낱말 추가</td><td>대처 · 해소</td></tr><tr><td>파일</td><td><code>rag_service._route</code> (<code>METHOD_WORDS</code>)</td></tr></table></div><hr />
+<div class="n-tw"><table class="n-table"><tr><th>방법</th><th>내용</th></tr><tr><td>방법 낱말 목록</td><td>방법 · 대처법 · 예방법 · 해결법 · 극복법 · 해소법 · 퇴치법 · 사용법 · 이용법 · 운전법 · 요법 · 비법 ⇒ '법' 검사에서 빼고 일반 자료 낱말로</td></tr><tr><td>일반 자료 낱말 추가</td><td>대처 · 해소</td></tr><tr><td>파일</td><td><code>rag_service._route</code> (<code>METHOD_WORDS</code>)</td></tr></table></div><hr/>
 <h3>(1) 질문별 분류</h3>
-<div class="n-tw"><table class="n-table"><tr><th>질문</th><th>전</th><th>후</th></tr><tr><td>[졸음운전 예방 방법 알려줘] · [졸음쉼터 이용 방법]</td><td>법령 + 일반</td><td><b><span style="background:rgba(68,131,97,.14);">일반 자료</span></b></td></tr><tr><td>[졸음 대처법] · [졸음 해소법]</td><td>법령</td><td><b><span style="background:rgba(68,131,97,.14);">일반 자료</span></b></td></tr><tr><td>[졸음 대처법이 법에 정해져 있어?]</td><td>법령</td><td>법령 + 일반</td></tr><tr><td>[처벌하는 법 있어?] · [법적으로 휴게시간 정해져 있어?] · [불법 주정차 처벌은?]</td><td>법령</td><td>법령</td></tr></table></div><hr />
+<div class="n-tw"><table class="n-table"><tr><th>질문</th><th>전</th><th>후</th></tr><tr><td>[졸음운전 예방 방법 알려줘] · [졸음쉼터 이용 방법]</td><td>법령 + 일반</td><td><b><span style="background:rgba(68,131,97,.14);">일반 자료</span></b></td></tr><tr><td>[졸음 대처법] · [졸음 해소법]</td><td>법령</td><td><b><span style="background:rgba(68,131,97,.14);">일반 자료</span></b></td></tr><tr><td>[졸음 대처법이 법에 정해져 있어?]</td><td>법령</td><td>법령 + 일반</td></tr><tr><td>[처벌하는 법 있어?] · [법적으로 휴게시간 정해져 있어?] · [불법 주정차 처벌은?]</td><td>법령</td><td>법령</td></tr></table></div><hr/>
 <h3>고려사항</h3>
 <ul>
 <li>KPI (4) 실행 전에 고치고 커밋 (질문 낱말만 기계적으로 대조, 답은 안 봄)</li>
@@ -597,13 +599,13 @@
 <li>문장 [과로로 졸린 상태의 운전은 법으로 금지되어 있습니다] ⇒ '졸린 상태' 를 그대로 금지하는 조문은 아님 ⇒ <b><span style="background:rgba(217,115,13,.13);">조금 단정적</span></b></li>
 <li>제안 [과로로 정상적인 운전이 어려운 상태의 운전은 법으로 금지되어 있습니다]</li>
 </ul>
-<hr />
+<hr/>
 <h4>2단계 <span style="color:#787774;">화물 시행규칙 제22조 제6호 · 여객 시행규칙 제44조의6 제3항</span></h4>
 <ul>
 <li>[화물차와 시외 · 전세버스 기사는 2시간 연속 운전 후 15분 이상 쉬어야 합니다] ⇒ <b><span style="background:rgba(68,131,97,.14);">맞음</span></b></li>
 <li>시내 · 농어촌 · 마을버스는 [1회 운행 종료 후 10분] 이라 빠진 게 맞음, 1시간 연장 → 30분 예외는 요약이라 생략 가능</li>
 </ul>
-<hr />
+<hr/>
 <h4>3단계</h4>
 <ul>
 <li>[안전한 곳에 바로 정차해 주세요] ⇒ 법 내용 없음, 문제 없음</li>

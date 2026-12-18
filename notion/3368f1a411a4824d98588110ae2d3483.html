@@ -6,7 +6,9 @@
 <li>팀 사진 평가 준비 (<code>cnn.csv</code>) · 웹캠 실시간 확인 (프레임당 34ms, 깜빡임까지 감지)</li>
 <li>규정 도우미 채팅 화면 <code>chat_screen.dart</code> 제작 · 실제 서버로 확인, 오류 3건 수정</li>
 </ul>
-</div></div><div class="n-tabs"><div class="n-tabbar"><button class="on">[데이터] AI-Hub 받기</button><button class="">[데이터] 눈 자르기</button><button class="">[CNN] 미세 학습</button><button class="">[CNN] 팀 사진 평가 준비</button><button class="">[CNN] 웹캠 확인</button><button class="">[채팅] 규정 도우미 화면</button></div><div class="n-tab on"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><h3><b>결과</b></h3>
+</div></div>
+
+<div class="n-tabs"><div class="n-tabbar"><button class="on">[데이터] AI-Hub 받기</button><button class="">[데이터] 눈 자르기</button><button class="">[CNN] 미세 학습</button><button class="">[CNN] 팀 사진 평가 준비</button><button class="">[CNN] 웹캠 확인</button><button class="">[채팅] 규정 도우미 화면</button></div><div class="n-tab on"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><h3><b>결과</b></h3>
 <ul>
 <li>AI-Hub 173 「졸음운전 예방을 위한 운전자 상태 정보 영상」 bbox 6개 파일 약 10GB 다운로드 완료</li>
 <li>Colab 다운로드 <b><span style="background:rgba(212,76,71,.13);">불가</span></b> (해외 IP 차단, 502) ⇒ 한국 PC 에서 API 로 받기</li>
@@ -51,7 +53,7 @@
 <ul>
 <li><span style="color:#787774;">안 받은 것</span> keypoint 3종 ⇒ 서버가 MediaPipe 로 눈 점을 찾으므로 불필요, Training 통제환경(9GB) ⇒ 데이터 충분</li>
 </ul>
-<hr />
+<hr/>
 <h3>(1) 라벨 JSON 확인</h3>
 <table>
 <thead>
@@ -129,7 +131,7 @@
 <li><code>crop_eye</code> 오류(눈이 사진 밖) 발견 ⇒ 팀장님이 공용 함수 수정</li>
 </ul>
 </div></div><h3>구현</h3>
-<div class="n-tw"><table class="n-table"><tr><th><b>방법</b></th><th><b>내용</b></th></tr><tr><td>실행 환경</td><td>서버 venv 그대로 (mediapipe 1.1.0 · opencv) ⇒ 서버와 완전히 같은 환경</td></tr><tr><td>사진 읽기</td><td><code>IMREAD_COLOR</code> (흑백 · 적외선도 3채널), 한글 경로라 <code>np.fromfile</code></td></tr><tr><td>눈 점</td><td>MediaPipe Face Landmarker, 0 ~ 1 좌표 × 가로 · 세로 ⇒ 픽셀 좌표</td></tr><tr><td>자르기</td><td>서버 <code>eye_preprocess.crop_eye</code> → 흑백 96×96, 학습 때 <code>prep_eye</code> 로 64×64</td></tr><tr><td>라벨</td><td>JSON <code>Opened</code> 만, JSON 눈 상자는 MediaPipe 가 같은 눈을 찾았는지 확인용 (사방 25% 넓힘)</td></tr><tr><td>장수 줄이기</td><td>Training 실제도로만 운전자당 최대 200장 (이웃 프레임이 거의 같음), 감은 눈 사진은 전부 남김</td></tr><tr><td>저장</td><td>5,000장씩 <code>.npz</code> 28개 + <code>summary.json</code> (1.06GB) ⇒ 본인 드라이브 <code>sleep_detector/aihub_eye/</code></td></tr></table></div><hr />
+<div class="n-tw"><table class="n-table"><tr><th><b>방법</b></th><th><b>내용</b></th></tr><tr><td>실행 환경</td><td>서버 venv 그대로 (mediapipe 1.1.0 · opencv) ⇒ 서버와 완전히 같은 환경</td></tr><tr><td>사진 읽기</td><td><code>IMREAD_COLOR</code> (흑백 · 적외선도 3채널), 한글 경로라 <code>np.fromfile</code></td></tr><tr><td>눈 점</td><td>MediaPipe Face Landmarker, 0 ~ 1 좌표 × 가로 · 세로 ⇒ 픽셀 좌표</td></tr><tr><td>자르기</td><td>서버 <code>eye_preprocess.crop_eye</code> → 흑백 96×96, 학습 때 <code>prep_eye</code> 로 64×64</td></tr><tr><td>라벨</td><td>JSON <code>Opened</code> 만, JSON 눈 상자는 MediaPipe 가 같은 눈을 찾았는지 확인용 (사방 25% 넓힘)</td></tr><tr><td>장수 줄이기</td><td>Training 실제도로만 운전자당 최대 200장 (이웃 프레임이 거의 같음), 감은 눈 사진은 전부 남김</td></tr><tr><td>저장</td><td>5,000장씩 <code>.npz</code> 28개 + <code>summary.json</code> (1.06GB) ⇒ 본인 드라이브 <code>sleep_detector/aihub_eye/</code></td></tr></table></div><hr/>
 <h3>(1) 단계별 장수</h3>
 <table>
 <thead>
@@ -253,7 +255,7 @@
 </ul>
 </li>
 </ul>
-<hr />
+<hr/>
 <h3>고려사항</h3>
 <ul>
 <li>팀장님 분석 [1920×1080 · 0 ~ 1 좌표 · 흑백 · 왼눈 오른눈] 은 이 자르기에 해당 없음 ⇒ AI-Hub bbox 는 720×1280 세로, 처음부터 픽셀 좌표 · 3채널, 짝 확인 완료</li>
@@ -278,7 +280,7 @@
 <li>실제 도로는 뜬 눈이 대부분 (감음 17%, MRL 49%)</li>
 </ul>
 </div></div><h3>구현</h3>
-<div class="n-tw"><table class="n-table"><tr><th><b>방법</b></th><th><b>내용</b></th></tr><tr><td>데이터</td><td>AI-Hub 173 눈 223,872개 (운전자 599명)</td></tr><tr><td>분할</td><td>운전자 단위 70 / 15 / 15, <b>test = 실제 도로 운전자만</b> (눈 33,190개)</td></tr><tr><td>같은 사람 처리</td><td>실제도로 · 통제 양쪽 같은 번호 17명 ⇒ 같은 사람으로 보고 test 에서 제외</td></tr><tr><td>감은 눈 부족</td><td>train 에서 감음 · 뜸 반반 뽑기 (<code>WeightedRandomSampler</code>), pos_weight 는 같이 안 씀 (두 번 보정)</td></tr><tr><td>미세 학습</td><td><code>eye_cnn.pt</code> (MRL, ResNet18) 에서 시작, 학습률 3e-5 (기존의 1/10), 최대 5 에포크 · 조기 종료 2</td></tr><tr><td>비교 모델</td><td>AI-Hub만 = ImageNet 에서 시작, 학습률 3e-4, 최대 12 에포크 · 조기 종료 3</td></tr><tr><td>증강</td><td>MRL 학습과 같음 (크기 · 위치 · 회전 · 좌우반전 · 감마 · 흐림 · 잡음)</td></tr><tr><td>환경</td><td>Colab T4, 에포크당 92 ~ 97초, 시스템 RAM 8.4 / 12.7GB</td></tr></table></div><hr />
+<div class="n-tw"><table class="n-table"><tr><th><b>방법</b></th><th><b>내용</b></th></tr><tr><td>데이터</td><td>AI-Hub 173 눈 223,872개 (운전자 599명)</td></tr><tr><td>분할</td><td>운전자 단위 70 / 15 / 15, <b>test = 실제 도로 운전자만</b> (눈 33,190개)</td></tr><tr><td>같은 사람 처리</td><td>실제도로 · 통제 양쪽 같은 번호 17명 ⇒ 같은 사람으로 보고 test 에서 제외</td></tr><tr><td>감은 눈 부족</td><td>train 에서 감음 · 뜸 반반 뽑기 (<code>WeightedRandomSampler</code>), pos_weight 는 같이 안 씀 (두 번 보정)</td></tr><tr><td>미세 학습</td><td><code>eye_cnn.pt</code> (MRL, ResNet18) 에서 시작, 학습률 3e-5 (기존의 1/10), 최대 5 에포크 · 조기 종료 2</td></tr><tr><td>비교 모델</td><td>AI-Hub만 = ImageNet 에서 시작, 학습률 3e-4, 최대 12 에포크 · 조기 종료 3</td></tr><tr><td>증강</td><td>MRL 학습과 같음 (크기 · 위치 · 회전 · 좌우반전 · 감마 · 흐림 · 잡음)</td></tr><tr><td>환경</td><td>Colab T4, 에포크당 92 ~ 97초, 시스템 RAM 8.4 / 12.7GB</td></tr></table></div><hr/>
 <h3>(1) 세 모델 비교</h3>
 <ul>
 <li><span style="color:#787774;">AI-Hub test 실제 도로, 기준 0.5</span></li>
@@ -287,7 +289,7 @@
 <div class="n-tw"><table class="n-table"><tr><th><b>모델</b></th><th><b>MRL test</b></th><th><b>AI-Hub 정확도</b></th><th><b>균형 정확도</b></th><th><b>감음 / 뜸 재현율</b></th><th><b>감음 정밀도</b></th></tr><tr><td>MRL만 <code>eye_cnn.pt</code></td><td>95.9%</td><td>76.2%</td><td><b><span style="background:rgba(212,76,71,.13);">82.5%</span></b></td><td>91.7% / <b><span style="background:rgba(212,76,71,.13);">73.2%</span></b></td><td><b><span style="background:rgba(212,76,71,.13);">40.0%</span></b></td></tr><tr><td><b>미세 학습</b> <code>eye_cnn_aihub.pt</code></td><td><b>96.2%</b></td><td><b>95.2%</b></td><td><b><span style="background:rgba(68,131,97,.14);">93.8%</span></b></td><td><b>91.7% / 95.9%</b></td><td><b>81.2%</b></td></tr><tr><td>AI-Hub만 <code>eye_cnn_aihub_only.pt</code></td><td>92.9%</td><td>95.0%</td><td>93.4%</td><td>91.1% / 95.8%</td><td>80.8%</td></tr></table></div><ul>
 <li>MRL만 ⇒ 뜬 눈 4개 중 1개 이상을 감음으로 봄, 졸음 경고 10번 중 6번이 틀린 경고</li>
 <li>미세 학습 ⇒ 균형 정확도 +11.3%p, 정밀도 40 → 81%, 감음 91.7% 유지, MRL test 오히려 상승</li>
-<li>AI-Hub만 ⇒ MRL test 92.9% 로 하락<br />⇒ <b><span style="background:rgba(203,145,47,.15);">MRL 에서 시작한 미세 학습 채택 후보</span></b></li>
+<li>AI-Hub만 ⇒ MRL test 92.9% 로 하락<br/>⇒ <b><span style="background:rgba(203,145,47,.15);">MRL 에서 시작한 미세 학습 채택 후보</span></b></li>
 </ul>
 <h3>(2) MRL 만으로는 틀리는 방향도 들쭉날쭉</h3>
 <ul>
@@ -414,7 +416,7 @@
 <li><b><span style="background:rgba(212,76,71,.13);">모델 저장 오류</span></b> ⇒ 결과 숫자를 numpy 숫자로 넣어 서버 <code>torch.load(weights_only=True)</code> 실패 가능 → 일반 숫자로 저장 + 서버 방식으로 다시 읽기 확인</li>
 <li>미세 학습 4 에포크 가중치 최고 (val 손실 0.1475, val 정확도 94.7%), AI-Hub만 1 에포크 최고 → 4 에포크 조기 종료</li>
 </ul>
-<hr />
+<hr/>
 <h3>고려사항</h3>
 <ul>
 <li>AI-Hub 도 적외선 ⇒ [외국인 → 한국인] 은 해결, [적외선 → 폰 카메라] 는 남음 → <b><span style="background:rgba(203,145,47,.15);">채택 결정은 팀 사진(KPI (1)) 점수로</span></b></li>
@@ -469,7 +471,7 @@
 <tbody>
 <tr>
 <td>준비</td>
-<td>main 반영 (<code>456bcde</code>), 서버 venv 에 <code>torch 2.14.1+cpu</code> · torchvision, 모델 두 개 <code>D:\aihub173\models&lt;/code&gt;</td>
+<td>main 반영 (<code>456bcde</code>), 서버 venv 에 <code>torch 2.14.1+cpu</code> · torchvision, 모델 두 개 <code>D:\aihub173\models&lt;/code&gt;</code></td>
 </tr>
 <tr>
 <td>계산</td>
@@ -489,7 +491,7 @@
 </tr>
 </tbody>
 </table>
-<hr />
+<hr/>
 <h3>(1) 진짜 모델 확인 <span style="color:#787774;">AI-Hub 실제 도로 80장, 마스크 제외</span></h3>
 <table>
 <thead>
@@ -541,7 +543,7 @@
 <li>처음 오판 = 웹캠 켠 직후 밝기 조정 ⇒ 1초 제외로 해결</li>
 </ul>
 </div></div><h3>구현 <span style="color:#787774;"><code>D:\scratch\webcam_eye_cnn.py</code></span><span style="color:#787774;">, 저장소 밖</span></h3>
-<div class="n-tw"><table class="n-table"><tr><th><b>방법</b></th><th><b>내용</b></th></tr><tr><td>흐름</td><td>프레임 → MediaPipe 눈 점 → 서버 <code>crop_eye</code> → <code>prep_eye</code> → 두 모델 → 두 눈 평균</td></tr><tr><td>화면</td><td>MRL만(MRL) · 미세 학습(FT) 확률 나란히, 기준 0.4 · 0.5 판정, EAR, 모델이 보는 64×64 눈 두 장</td></tr><tr><td>정답 기록</td><td><code>o</code> 뜸 / <code>h</code> 반쯤 / <code>c</code> 감음 누르고 있기, <code>q</code> 끝 ⇒ 모델 · 기준별 재현율 · 균형 정확도</td></tr><tr><td>저장</td><td>숫자만 CSV <code>D:\aihub173\webcam&lt;/code&gt;, 사진 저장 X</td></tr><tr><td>워밍업</td><td>켜고 1초는 기록 안 함</td></tr></table></div><hr />
+<div class="n-tw"><table class="n-table"><tr><th><b>방법</b></th><th><b>내용</b></th></tr><tr><td>흐름</td><td>프레임 → MediaPipe 눈 점 → 서버 <code>crop_eye</code> → <code>prep_eye</code> → 두 모델 → 두 눈 평균</td></tr><tr><td>화면</td><td>MRL만(MRL) · 미세 학습(FT) 확률 나란히, 기준 0.4 · 0.5 판정, EAR, 모델이 보는 64×64 눈 두 장</td></tr><tr><td>정답 기록</td><td><code>o</code> 뜸 / <code>h</code> 반쯤 / <code>c</code> 감음 누르고 있기, <code>q</code> 끝 ⇒ 모델 · 기준별 재현율 · 균형 정확도</td></tr><tr><td>저장</td><td>숫자만 CSV <code>D:\aihub173\webcam&lt;/code&gt;, 사진 저장 X</code></td></tr><tr><td>워밍업</td><td>켜고 1초는 기록 안 함</td></tr></table></div><hr/>
 <h3>(1) 속도</h3>
 <ul>
 <li>MediaPipe + CNN 두 개, CPU ⇒ 프레임당 약 34ms, 초당 25 ~ 30장</li>
@@ -576,7 +578,7 @@
 </table>
 <ul>
 <li>깜빡임 = 프레임 단위로는 정말 감은 상태 ⇒ 맞게 잡은 것</li>
-<li>CNN 이 깜빡임까지 잡을 만큼 민감<br />⇒ 앱은 <b><span style="background:rgba(203,145,47,.15);">1.5초 연속 감김</span></b>(<code>closedSec</code>)만 미세수면으로 봄 = 깜빡임을 졸음으로 경고하지 않는 설계 근거</li>
+<li>CNN 이 깜빡임까지 잡을 만큼 민감<br/>⇒ 앱은 <b><span style="background:rgba(203,145,47,.15);">1.5초 연속 감김</span></b>(<code>closedSec</code>)만 미세수면으로 봄 = 깜빡임을 졸음으로 경고하지 않는 설계 근거</li>
 </ul>
 <h3>(3) 처음 오판 원인</h3>
 <div class="n-cols"><div class="n-col"><h3>문제</h3>
@@ -609,7 +611,7 @@
 <div class="n-tw"><table class="n-table"><tr><th><b>방법</b></th><th><b>내용</b></th></tr><tr><td>기준</td><td>수업 <code>road_hazard_app</code> 의 <code>chat_screen.dart</code> 구조 그대로 (말풍선 · 추천 질문 바 · 최근 6개 대화 전송 · 전송 버튼 · 오류 문구)</td></tr><tr><td>응답 키</td><td>수업 <code>reply</code> · <code>suggestions</code> → 우리 서버 <code>message</code> / <code>answer</code> · <code>sources</code> · <code>is_real</code></td></tr><tr><td>추천 질문</td><td>서버가 안 줘서 화면 안 4개, 첫 질문 전까지</td></tr><tr><td>근거 규정</td><td>답 아래 카드 ⇒ C 의 <code>regulation_screen.dart</code> 와 같은 모양 (제목 · 하늘색 출처 배지, 누르면 원문)</td></tr><tr><td>AI 실패</td><td><code>is_real: false</code> ⇒ [AI 답변 아님 — 규정 원문] 표시</td></tr><tr><td>위치</td><td>MainScreen 탭 안이라 AppBar 없음, 토큰 <code>AuthService.authHeaders()</code></td></tr><tr><td>서버 호출</td><td><code>api_service.dart</code> 에 <code>chatHello</code> · <code>sendChat</code> 없어 화면 안 함수로 ⇒ 생기면 교체</td></tr></table></div><ul>
 <li>수업 원본은 처음 받은 zip 에 없어 직접 작성 → <code>projects.zip</code> 에서 찾아 원본 구조로 다시 작성</li>
 </ul>
-<hr />
+<hr/>
 <h3>(1) 질문 · 답변</h3>
 <div class="n-tw"><table class="n-table"><tr><th><b>확인</b></th><th><b>결과</b></th></tr><tr><td>첫 인사 + 추천 질문 4개</td><td>정상</td></tr><tr><td>[화물차는 몇 시간 운전하면 쉬어야 해?]</td><td>[2시간 연속운전 후 15분 휴게] + 근거 규정 4건</td></tr><tr><td>이어서 [그럼 버스는?]</td><td>시외버스 기준 답변 ⇒ 앞 대화 전달 정상</td></tr><tr><td>근거 규정 펼치기 · 접기</td><td>정상</td></tr></table></div><h3>(2) 화면 · 오류</h3>
 <table>

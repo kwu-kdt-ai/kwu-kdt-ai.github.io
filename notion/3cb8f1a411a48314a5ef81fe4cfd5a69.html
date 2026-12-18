@@ -1,17 +1,22 @@
-<div class="n-cols"><div class="n-col"><figure class="n-img"><img loading="lazy" src="/notion/img/3cb8f1a411a48314a5ef81fe4cfd5a69_1.png" alt=""></figure></div><div class="n-col"><figure class="n-img"><img loading="lazy" src="/notion/img/3cb8f1a411a48314a5ef81fe4cfd5a69_2.png" alt=""></figure></div><div class="n-col"><figure class="n-img"><img loading="lazy" src="/notion/img/3cb8f1a411a48314a5ef81fe4cfd5a69_3.png" alt=""></figure></div><div class="n-col"><figure class="n-img"><img loading="lazy" src="/notion/img/3cb8f1a411a48314a5ef81fe4cfd5a69_4.png" alt=""></figure></div></div><div class="n-cols"><div class="n-col"><p />
-<figure class="n-img"><img loading="lazy" src="/notion/img/3cb8f1a411a48314a5ef81fe4cfd5a69_5.png" alt=""></figure></div><div class="n-col"><p />
-<figure class="n-img"><img loading="lazy" src="/notion/img/3cb8f1a411a48314a5ef81fe4cfd5a69_6.png" alt=""></figure></div><div class="n-col"><figure class="n-img"><img loading="lazy" src="/notion/img/3cb8f1a411a48314a5ef81fe4cfd5a69_7.png" alt=""></figure></div><div class="n-col"><figure class="n-img"><img loading="lazy" src="/notion/img/3cb8f1a411a48314a5ef81fe4cfd5a69_8.png" alt=""></figure></div></div><h2><code>warning_screen.dart</code></h2>
+<div class="n-cols"><div class="n-col"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3cb8f1a411a48314a5ef81fe4cfd5a69_1.png"/></figure></div><div class="n-col"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3cb8f1a411a48314a5ef81fe4cfd5a69_2.png"/></figure></div><div class="n-col"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3cb8f1a411a48314a5ef81fe4cfd5a69_3.png"/></figure></div><div class="n-col"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3cb8f1a411a48314a5ef81fe4cfd5a69_4.png"/></figure></div></div>
+
+<div class="n-cols"><div class="n-col"><p></p>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3cb8f1a411a48314a5ef81fe4cfd5a69_5.png"/></figure></div><div class="n-col"><p></p>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3cb8f1a411a48314a5ef81fe4cfd5a69_6.png"/></figure></div><div class="n-col"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3cb8f1a411a48314a5ef81fe4cfd5a69_7.png"/></figure></div><div class="n-col"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3cb8f1a411a48314a5ef81fe4cfd5a69_8.png"/></figure></div></div>
+
+<h2><code>warning_screen.dart</code></h2>
 <ul>
 <li><code>warning_screen.dart</code>: 1 노랑 · 2 주황 · 3 빨강 경고 화면 (요약·안내·음성 보고 보라 카드·[규정 보기])</li>
 <li>2단계 [정차했어요] → D님 <code>RestScreen</code> 연결, 닫히면 돌려받은 <code>stage</code>로 색 변경 확인 (주황 → 노랑)</li>
-<li>3단계 &quot;관리자에게 알렸습니다. 안전한 곳에 정차해 주세요.&quot; 표시</li>
+<li>3단계 "관리자에게 알렸습니다. 안전한 곳에 정차해 주세요." 표시</li>
 <li><code>upload_screen</code>: 결과가 1단계 이상이면 [경고 화면 보기] 버튼으로 경고 화면 열림</li>
 <li>mock 서버 <code>/dev/scenario stage1~3</code> → 사진 1장 테스트로 세 화면 확인 완료</li>
 </ul>
 <h2><code>upload_screen.dart</code></h2>
 <p>어제 만든 화면(사진 서버에 보내서 결과 받아오는 코드)에 경고 화면 졸음 1단계 이상일 경우 [경고 화면 보기] 버튼 달기 ( <code>warning_screen.dart</code>와 이어져 경고 화면 졸음 단계별 볼 수 있도록)</p>
 <h2>팀장님 수정사항</h2>
-<p><code>api_service.dart</code> 테스트 결과 눈 사진을 못 찍는 경우가 생겨, 사진이 없어도, 서버에 보낼 수 있도록 수정 완료</p>
-<h4>시행착오 </h4><ul><li><p>Github 미숙지에 따른 작업진행에서의 오류를 겪음</p>
-<p>→ <code>warning_screen.dart</code> 화면의 [정차했어요] 버튼은 팀원D 의 RestScreen(휴식화면)과 연결해야하는데 나의 Github 미숙지로 인해 연결하지 못햇다. </p><p>→ 이후 깃허브 팀 협업과 관련학습 진행(개인 노션페이지에 기록)<br />앞으로 작업전 ‘<b><span style="color:#d44c47;">git pull origin main</span></b>’ 터미널 입력해 팀원 작업물 내컴퓨터로 옮기기 먼저 진행</p>
+<p><code>api_service.dart</code> 테스트 결과 눈 사진을 못 찍는 경우가 생겨, 사진이 없어도, 서버에 보낼 수 있도록 수정 완료</p>
+<h4>시행착오</h4>
+<ul><li><p>Github 미숙지에 따른 작업진행에서의 오류를 겪음</p>
+<p>→ <code>warning_screen.dart</code> 화면의 [정차했어요] 버튼은 팀원D 의 RestScreen(휴식화면)과 연결해야하는데 나의 Github 미숙지로 인해 연결하지 못햇다. </p><p>→ 이후 깃허브 팀 협업과 관련학습 진행(개인 노션페이지에 기록)<br/>앞으로 작업전 ‘<b><span style="color:#d44c47;">git pull origin main</span></b>’ 터미널 입력해 팀원 작업물 내컴퓨터로 옮기기 먼저 진행</p>
 </li></ul>

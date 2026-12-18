@@ -7,7 +7,9 @@
 <li>처음 보는 한국인 데이터(AI-Hub 71421) 한 번 시험 ⇒ <b>지금 모델 유지</b></li>
 <li>CNN 개인 기준 시험 ⇒ 효과 없음, 고정 0.4 유지</li>
 </ul>
-</div></div><div class="n-tabs"><div class="n-tabbar"><button class="on">[CNN] 548 미세 학습</button><button class="">[CNN] 모델 교체</button><button class="">[CNN] 누수 의심 확인</button><button class="">[CNN] 상황 증강 · 앙상블</button><button class="">[CNN] 마지막 시험</button><button class="">[CNN] 개인 기준</button></div><div class="n-tab on"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><h3><b>결과</b></h3>
+</div></div>
+
+<div class="n-tabs"><div class="n-tabbar"><button class="on">[CNN] 548 미세 학습</button><button class="">[CNN] 모델 교체</button><button class="">[CNN] 누수 의심 확인</button><button class="">[CNN] 상황 증강 · 앙상블</button><button class="">[CNN] 마지막 시험</button><button class="">[CNN] 개인 기준</button></div><div class="n-tab on"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><h3><b>결과</b></h3>
 <ul>
 <li>548 val 49명 균형 정확도 76.1% → <b><span style="background:rgba(68,131,97,.14);">97.9%</span></b></li>
 <li>Validation 151명 균형 정확도 83.1% → <b><span style="background:rgba(68,131,97,.14);">99.4%</span></b> (감은 눈 맞힘 66.3% → 99.7%, 뜬 눈 오판 0.1% → 0.8%)</li>
@@ -26,7 +28,7 @@
 <li>기준 0.05 로 낮추면 균형 95% ⇒ 순서는 맞게 매기지만 확률이 낮게 나옴</li>
 </ul>
 </div></div><h3>구현</h3>
-<div class="n-tw"><table class="n-table"><tr><th>방법</th><th>내용</th></tr><tr><td>데이터</td><td>AI-Hub 548 「안구 움직임 영상 데이터」 학습 묶음 <code>TS_G1_1</code> (94.9GB, 한국인 웹캠 RGB 1280×720, 30 · 50cm, 정면 · 좌 · 우)</td></tr><tr><td>Validation 제외</td><td>548 은 사진 단위 분할 ⇒ Validation 151명이 학습 묶음에 전원 포함 ⇒ 사람 번호(그룹 + 번호)로 151명 제외</td></tr><tr><td>분할</td><td>남은 324명 사람 단위 train 275 / val 49 (85 : 15, 시드 0), <code>people_split.json</code> 에 고정</td></tr><tr><td>눈 자르기</td><td>서버와 같은 MediaPipe 눈 점 → <code>crop_eye</code> → 96×96 저장, 학습 입력은 64×64 흑백 <code>prep_eye</code></td></tr><tr><td>사진 고르기</td><td>감음 · 반쯤 감음 전부 + 사람 · 거리마다 뜬 눈 30장</td></tr><tr><td>반쯤 감은 눈</td><td>학습 · val 에서 제외 (라벨 두 가지 유지)</td></tr><tr><td>학습</td><td><code>eye_cnn_aihub.pt</code> 에서 시작, ResNet18, 학습률 3e-5 (1/10), 최대 5 에포크 · patience 2, 감음 · 뜸 반반 뽑기, Colab T4</td></tr><tr><td>저장</td><td><code>eye_cnn_548.pt</code></td></tr></table></div><hr />
+<div class="n-tw"><table class="n-table"><tr><th>방법</th><th>내용</th></tr><tr><td>데이터</td><td>AI-Hub 548 「안구 움직임 영상 데이터」 학습 묶음 <code>TS_G1_1</code> (94.9GB, 한국인 웹캠 RGB 1280×720, 30 · 50cm, 정면 · 좌 · 우)</td></tr><tr><td>Validation 제외</td><td>548 은 사진 단위 분할 ⇒ Validation 151명이 학습 묶음에 전원 포함 ⇒ 사람 번호(그룹 + 번호)로 151명 제외</td></tr><tr><td>분할</td><td>남은 324명 사람 단위 train 275 / val 49 (85 : 15, 시드 0), <code>people_split.json</code> 에 고정</td></tr><tr><td>눈 자르기</td><td>서버와 같은 MediaPipe 눈 점 → <code>crop_eye</code> → 96×96 저장, 학습 입력은 64×64 흑백 <code>prep_eye</code></td></tr><tr><td>사진 고르기</td><td>감음 · 반쯤 감음 전부 + 사람 · 거리마다 뜬 눈 30장</td></tr><tr><td>반쯤 감은 눈</td><td>학습 · val 에서 제외 (라벨 두 가지 유지)</td></tr><tr><td>학습</td><td><code>eye_cnn_aihub.pt</code> 에서 시작, ResNet18, 학습률 3e-5 (1/10), 최대 5 에포크 · patience 2, 감음 · 뜸 반반 뽑기, Colab T4</td></tr><tr><td>저장</td><td><code>eye_cnn_548.pt</code></td></tr></table></div><hr/>
 <h3>(1) 눈 자르기</h3>
 <ul>
 <li><code>notebooks/aihub548.py crop</code></li>
@@ -104,7 +106,7 @@
 <li>151명 사람 단위 95% 범위 99.2 ~ 99.7% <span style="color:#787774;">(기존 79.7 ~ 86.3%)</span></li>
 <li>적외선 · MRL 하락 ⇒ 548 로만 이어서 학습하며 이전 지식을 일부 잊음</li>
 </ul>
-<hr />
+<hr/>
 <h3>고려사항</h3>
 <ul>
 <li>카메라에 맞는 모델 선택 ⇒ 폰 컬러 = <code>eye_cnn_548.pt</code>, 적외선 카메라 = <code>eye_cnn_aihub.pt</code> (보관)</li>
@@ -129,7 +131,7 @@
 <li>선글라스 ⇒ 판별기 안 만들고 발표 한계, A 에게 폰(ML Kit)의 선글라스 뜬 눈 의심 비율 요청</li>
 </ul>
 <h3>구현</h3>
-<div class="n-tw"><table class="n-table"><tr><th>파일</th><th>내용</th></tr><tr><td><code>sleep_detector_api/config.py</code></td><td><code>CNN_MODEL_PATH</code> 변경, 교체 근거 주석</td></tr><tr><td><code>sleep_detector_api/ml_models/README.md</code></td><td><code>eye_cnn_548.pt</code> 추가, <code>eye_cnn_aihub.pt</code> 적외선용 보관</td></tr><tr><td>커밋</td><td><code>bd0d521</code> (push 완료)</td></tr></table></div><hr />
+<div class="n-tw"><table class="n-table"><tr><th>파일</th><th>내용</th></tr><tr><td><code>sleep_detector_api/config.py</code></td><td><code>CNN_MODEL_PATH</code> 변경, 교체 근거 주석</td></tr><tr><td><code>sleep_detector_api/ml_models/README.md</code></td><td><code>eye_cnn_548.pt</code> 추가, <code>eye_cnn_aihub.pt</code> 적외선용 보관</td></tr><tr><td>커밋</td><td><code>bd0d521</code> (push 완료)</td></tr></table></div><hr/>
 <h3>(1) 서버 확인</h3>
 <ul>
 <li>서버가 새 모델로 CNN 판정 ⇒ 팀 감은 눈 사진 감음 확률 0.998</li>
@@ -179,7 +181,7 @@
 </li>
 <li>팀원 사진 비중 ⇒ 학습 0장, 평가 데이터 중 518장 (약 0.9%), 단 기준값 고르기에는 사용</li>
 </ul>
-<hr />
+<hr/>
 <h3>고려사항</h3>
 <ul>
 <li>기준 0.4 · 취소 규칙 그대로 ⇒ KPI 채점 · 웹캠 도구 수정 없음</li>
@@ -208,7 +210,7 @@
 <li>채점 방식 같음 ⇒ 기존 모델 548 val 76% ≈ PC 서버 판정 79 ~ 83%</li>
 </ul>
 </div></div><h3>구현</h3>
-<div class="n-tw"><table class="n-table"><tr><th>방법</th><th>내용</th></tr><tr><td>사람 · 사진 겹침</td><td>train · val · Validation 151명 사람 번호 · 파일 이름 대조</td></tr><tr><td>감은 눈 분포</td><td>val 감은 눈이 몇 사람에게 몰렸는지</td></tr><tr><td>라벨 섞기 시험</td><td>train 라벨만 무작위로 섞어 ResNet18 (ImageNet 시작) 3 에포크 → 진짜 라벨 val 로 채점, 새는 길이 있으면 섞어도 높게 나옴 (약 5분)</td></tr><tr><td>사람 단위 부트스트랩</td><td>151명을 사람 단위로 다시 뽑아 95% 범위</td></tr><tr><td>틀린 사진 직접 보기</td><td><code><a href="http://aihub548.py">aihub548.py</a> wrong</code> ⇒ 틀린 사진의 눈만 모은 그림, 확신하고 틀린 것부터</td></tr><tr><td>Grad-CAM</td><td>마지막 합성곱 층 반응 지도 ⇒ 눈의 어디를 보는지</td></tr></table></div><hr />
+<div class="n-tw"><table class="n-table"><tr><th>방법</th><th>내용</th></tr><tr><td>사람 · 사진 겹침</td><td>train · val · Validation 151명 사람 번호 · 파일 이름 대조</td></tr><tr><td>감은 눈 분포</td><td>val 감은 눈이 몇 사람에게 몰렸는지</td></tr><tr><td>라벨 섞기 시험</td><td>train 라벨만 무작위로 섞어 ResNet18 (ImageNet 시작) 3 에포크 → 진짜 라벨 val 로 채점, 새는 길이 있으면 섞어도 높게 나옴 (약 5분)</td></tr><tr><td>사람 단위 부트스트랩</td><td>151명을 사람 단위로 다시 뽑아 95% 범위</td></tr><tr><td>틀린 사진 직접 보기</td><td><code><a href="http://aihub548.py">aihub548.py</a> wrong</code> ⇒ 틀린 사진의 눈만 모은 그림, 확신하고 틀린 것부터</td></tr><tr><td>Grad-CAM</td><td>마지막 합성곱 층 반응 지도 ⇒ 눈의 어디를 보는지</td></tr></table></div><hr/>
 <h3>(1) 겹침 · 분포</h3>
 <table>
 <thead>
@@ -263,7 +265,7 @@
 <li>548 로만 이어서 학습하며 일반성 일부 상실 · 과한 확신 (기준 0.6 에서도 75.3%)</li>
 <li>주 사용자 한국인 ⇒ 판단 기준은 한국인 데이터, CEW 는 참고만</li>
 </ul>
-<hr />
+<hr/>
 <h3>고려사항</h3>
 <ul>
 <li>발표 표현 ⇒ [우리 환경(한국인 · 폰 컬러) 99%, 다른 환경에서는 낮아질 수 있어 한국인 외부 데이터로 다시 쟀다]</li>
@@ -300,7 +302,7 @@
 <li>전체 밝게 · 대비 몇 배 ⇒ <code>prep_eye</code> 사진마다 정규화로 사라짐 ⇒ 잡음 · 날아감과 묶음</li>
 </ul>
 <p><b>모델</b></p>
-<div class="n-tw"><table class="n-table"><tr><th>이름</th><th>구조</th><th>시작 가중치</th><th>학습</th></tr><tr><td><code>resnet18</code></td><td>ResNet18</td><td><code>eye_cnn_aihub.pt</code></td><td>상황 증강, 학습률 3e-5, 5 에포크 · patience 2</td></tr><tr><td><code>effb0</code></td><td>EfficientNet-B0</td><td>ImageNet</td><td>상황 증강, 학습률 3e-4, 12 에포크 · patience 3</td></tr><tr><td><code>mnv3</code></td><td>MobileNetV3-Large</td><td>ImageNet</td><td>상황 증강, 학습률 3e-4, 12 에포크 · patience 3</td></tr><tr><td>앙상블</td><td>위 3개</td><td>—</td><td>감음 확률 평균</td></tr><tr><td><code>resnet18_ir</code></td><td>ResNet18</td><td><code>eye_cnn_aihub.pt</code></td><td>상황 증강 + AI-Hub 173 적외선 30% 섞기</td></tr></table></div><hr />
+<div class="n-tw"><table class="n-table"><tr><th>이름</th><th>구조</th><th>시작 가중치</th><th>학습</th></tr><tr><td><code>resnet18</code></td><td>ResNet18</td><td><code>eye_cnn_aihub.pt</code></td><td>상황 증강, 학습률 3e-5, 5 에포크 · patience 2</td></tr><tr><td><code>effb0</code></td><td>EfficientNet-B0</td><td>ImageNet</td><td>상황 증강, 학습률 3e-4, 12 에포크 · patience 3</td></tr><tr><td><code>mnv3</code></td><td>MobileNetV3-Large</td><td>ImageNet</td><td>상황 증강, 학습률 3e-4, 12 에포크 · patience 3</td></tr><tr><td>앙상블</td><td>위 3개</td><td>—</td><td>감음 확률 평균</td></tr><tr><td><code>resnet18_ir</code></td><td>ResNet18</td><td><code>eye_cnn_aihub.pt</code></td><td>상황 증강 + AI-Hub 173 적외선 30% 섞기</td></tr></table></div><hr/>
 <h3>(1) 548 val 상황별 시험지</h3>
 <ul>
 <li>548 val 49명 눈에 상황별 증강을 하나씩 적용한 시험지, 기준 0.4 균형 정확도</li>
@@ -450,7 +452,7 @@
 <li>틀린 눈 나눠 보기 ⇒ 안경 1.4% · 안경 없음 0.8%, 거리 · 보는 방향 차이 작음</li>
 <li>MRL(외국인) 섞기 ⇒ 보류</li>
 </ul>
-<hr />
+<hr/>
 <h3>고려사항</h3>
 <ul>
 <li>다른 구조(EfficientNet · MobileNet)는 서버 <code>face_service</code> 수정 필요</li>
@@ -475,7 +477,7 @@
 <li><b>판정 규칙 (시험 전에 정함)</b> ⇒ 감은 눈 취소율 · 뜬 눈 오경보율이 <b>둘 다</b> 지금 모델보다 나쁘지 않을 때만 교체 제안</li>
 </ul>
 <h3>구현</h3>
-<div class="n-tw"><table class="n-table"><tr><th>항목</th><th>내용</th></tr><tr><td>데이터</td><td>AI-Hub 71421 「디스플레이 중심 안구 움직임 영상 데이터」 ⇒ 한국인 150명 · RGB · 스마트폰 · 태블릿 · 노트북 · 차량 LCD · 모니터, 상태 5종 (졸림 15%), 자세 10종</td></tr><tr><td>라벨</td><td>눈꺼풀 다각형 + 홍채 타원, 감음 / 뜸 칸 없음 ⇒ 홍채 없음 + 눈꺼풀 세로/가로 0.15 미만 = 감음, 홍채 있음 + 0.25 이상 = 뜸 (눈으로 확인 일치)</td></tr><tr><td>겹침 확인</td><td>Validation 13명 (149 ~ 161번) · Training 148명 겹침 0</td></tr><tr><td>받기</td><td>Validation 485GB 분할 zip, AI-Hub 가 구간 받기(Range) 무시 ⇒ 조각 5개 앞 6GB 씩 흘려 받으며 골라 저장</td></tr><tr><td>시험 사진</td><td>6명 (149 · 151 · 152 · 154 · 155 · 157) · 감은 눈 261 · 뜬 눈 795장, 노트북 · 모니터 · 차량 LCD · 태블릿</td></tr><tr><td>판정</td><td>PC, 서버 판정 그대로 (<code><a href="http://aihub548.py">aihub548.py</a> extra</code>)</td></tr></table></div><hr />
+<div class="n-tw"><table class="n-table"><tr><th>항목</th><th>내용</th></tr><tr><td>데이터</td><td>AI-Hub 71421 「디스플레이 중심 안구 움직임 영상 데이터」 ⇒ 한국인 150명 · RGB · 스마트폰 · 태블릿 · 노트북 · 차량 LCD · 모니터, 상태 5종 (졸림 15%), 자세 10종</td></tr><tr><td>라벨</td><td>눈꺼풀 다각형 + 홍채 타원, 감음 / 뜸 칸 없음 ⇒ 홍채 없음 + 눈꺼풀 세로/가로 0.15 미만 = 감음, 홍채 있음 + 0.25 이상 = 뜸 (눈으로 확인 일치)</td></tr><tr><td>겹침 확인</td><td>Validation 13명 (149 ~ 161번) · Training 148명 겹침 0</td></tr><tr><td>받기</td><td>Validation 485GB 분할 zip, AI-Hub 가 구간 받기(Range) 무시 ⇒ 조각 5개 앞 6GB 씩 흘려 받으며 골라 저장</td></tr><tr><td>시험 사진</td><td>6명 (149 · 151 · 152 · 154 · 155 · 157) · 감은 눈 261 · 뜬 눈 795장, 노트북 · 모니터 · 차량 LCD · 태블릿</td></tr><tr><td>판정</td><td>PC, 서버 판정 그대로 (<code><a href="http://aihub548.py">aihub548.py</a> extra</code>)</td></tr></table></div><hr/>
 <h3>(1) 결과</h3>
 <table>
 <thead>
@@ -531,7 +533,7 @@
 <li>AI-Hub 651 「운전자 및 탑승자 상태 및 이상행동 모니터링」 ⇒ 졸음 장면 220개 · 눈 깜빡이기 15프레임뿐, 카메라가 천장 쪽이라 앞을 보는 운전자도 감은 눈처럼 찍힘 ⇒ 받기 중단</li>
 <li>CEW ⇒ 외국인 인터넷 사진, 판단 기준에서 제외</li>
 </ul>
-<hr />
+<hr/>
 <h3>고려사항</h3>
 <ul>
 <li>71421 스마트폰 영상 ⇒ 조각 뒤쪽 (조각당 약 45GB 더 받아야 함)</li>
@@ -560,7 +562,7 @@
 <li>CNN = 눈 사진 자체 ⇒ 작은 눈도 뜬 눈이면 0 근처 ⇒ 개인 기준 효과 의문</li>
 </ul>
 </div></div><h3>구현</h3>
-<div class="n-tw"><table class="n-table"><tr><th>항목</th><th>내용</th></tr><tr><td>비교</td><td>여유값 0.2 / 0.25 / 0.3 / 0.35 vs 고정 0.4</td></tr><tr><td>운행 전 사진</td><td>KPI 노트북의 EAR 개인 기준과 같게, 사람마다 뜬 눈 5장 (파일 이름 순 앞 5장)</td></tr><tr><td>채점</td><td>운행 전 5장은 채점에서 제외 (뜬 눈 160 → 135장)</td></tr><tr><td>모델</td><td><code>eye_cnn_548</code>, 서버 취소의 EAR 부분은 고정</td></tr></table></div><hr />
+<div class="n-tw"><table class="n-table"><tr><th>항목</th><th>내용</th></tr><tr><td>비교</td><td>여유값 0.2 / 0.25 / 0.3 / 0.35 vs 고정 0.4</td></tr><tr><td>운행 전 사진</td><td>KPI 노트북의 EAR 개인 기준과 같게, 사람마다 뜬 눈 5장 (파일 이름 순 앞 5장)</td></tr><tr><td>채점</td><td>운행 전 5장은 채점에서 제외 (뜬 눈 160 → 135장)</td></tr><tr><td>모델</td><td><code>eye_cnn_548</code>, 서버 취소의 EAR 부분은 고정</td></tr></table></div><hr/>
 <h3>(1) 결과</h3>
 <ul>
 <li>감음 판정 수</li>
@@ -616,7 +618,7 @@
 <li>반쯤 감은 눈 확률이 양 끝으로 몰림 ⇒ 0.05 미만 20장 · 0.4 이상 78장, 0.25 ~ 0.4 사이 2장</li>
 <li>오판 1장 ⇒ <code>t_dark_open_v05</code> (감음 확률 0.39)</li>
 </ul>
-<hr />
+<hr/>
 <h3>고려사항</h3>
 <ul>
 <li>웃음 규칙(0.8)은 별개로 필요</li>

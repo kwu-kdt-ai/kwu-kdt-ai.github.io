@@ -1,4 +1,4 @@
-<hr />
+<hr>
 <div class="n-tabs"><div class="n-tabbar"><button class="on">GitHub 브랜치 복구</button><button class="">파일 검토 및 문제 수정</button><button class="">ML Kit 동작 확인 및 폰 EAR 추가</button><button class="">KPI (1) 측정 준비</button><button class="">기타 전달 및 커밋 내용</button></div><div class="n-tab on"><p><b>1-1. 문제</b></p>
 <ul>
 <li>venv 가 커밋에 들어가 push 가 거절됨 → 기록을 다시 써서 올리는 과정에서 GitHub 의 <code>a-face</code> 가 <b><code>main</code></b><b> 과 공통 기록이 없는 별개의 기록</b>이 됨 (로컬 기준 ahead 67 / behind 64)</li>
@@ -21,9 +21,9 @@ git pull origin main
 
 # 작업 후: 내 파일만 지정해서 커밋 (git add . 금지 — venv 같은 게 딸려 들어감)
 git add &lt;내 파일들&gt;
-git commit -m &quot;A: ...&quot;
+git commit -m "A: ..."
 git push origin a-face        # 강제 push 없이 평소 push 만
-# → 단톡에 &quot;a-face push 했어요&quot;
+# → 단톡에 "a-face push 했어요"
 </code></pre>
 <ul>
 <li>오후에 팀장이 이미 <code>a-face</code> 를 <code>main</code> 에 합친 뒤에는 <code>git pull --ff-only origin main</code> 으로 받은 다음 그 위에 커밋 → 평소 push 로 해결 (덮어쓰기 필요 없음)</li>
@@ -167,8 +167,8 @@ git push origin a-face        # 강제 push 없이 평소 push 만
 </ul>
 <h3>3-2. 대응 — 폰에서 EAR 같이 계산</h3>
 <pre><code class="language-txt">카메라 영상 → ML Kit (한 번에 두 가지)
-  ├─ 뜸 확률        → &quot;완전히 감음&quot; (지금 계획)
-  └─ 눈 윤곽 점 16개 → 폰 EAR → &quot;반쯤 감음&quot; (🆕)
+  ├─ 뜸 확률        → "완전히 감음" (지금 계획)
+  └─ 눈 윤곽 점 16개 → 폰 EAR → "반쯤 감음" (🆕)
   ↓ 둘 중 하나라도 1.5초 이어지면 → 사진 1장 → 서버 확인   (전송량은 그대로)
 </code></pre>
 <ul>
@@ -345,7 +345,7 @@ python services/face_service.py images
 </tr>
 </tbody>
 </table>
-<hr />
+<hr/>
 <h2>커밋 기록 (<code>a-face</code>)</h2>
 <table>
 <thead>
@@ -393,7 +393,7 @@ python services/face_service.py images
 <li>확인: Dart 분석 경고 0 · 파이썬 문법 · 단계 시나리오 · 서버 확인 규칙 · 노트북 전체 실행</li>
 <li>⚠️ 이 PC 에는 서버 venv 가 없어 <b>MediaPipe · CNN 실제 추론은 아직 실행 못 함</b></li>
 </ul>
-<hr />
+<hr/>
 <h2>팀원에게 전달할 것</h2>
 <p><b>C (drive_screen)</b></p>
 <ul>

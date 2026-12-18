@@ -1,39 +1,41 @@
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb"><p><b><span style="background:rgba(68,131,97,.14);">✅ ML Kit·image 패키지 설치 확인(minSdk)</span></b></p>
 <p><b><span style="background:rgba(68,131,97,.14);">✅ <a href="http://config.py">config.py</a> 작성</span></b></p>
 <p><b><span style="background:rgba(68,131,97,.14);">✅ 서버 흐름 동작 완료 </span></b></p>
-</div></div><h2>⚙️ 협업 환경 구축</h2>
-<hr />
+</div></div>
+
+<h2>⚙️ 협업 환경 구축</h2>
+<hr>
 <ul>
-<li><b>GitHub 저장소 생성 및 초기 세팅:</b> GitHub 저장소 개설 완료 및 서버·앱 전체 파일 구조(기본 틀) 첫 커밋 완료</li>
-<li><b>팀원 환경 구성:</b> 팀원 5명 전원 개발 환경 설치 완료 및 개인 브랜치 생성 완료</li>
+<li><strong>GitHub 저장소 생성 및 초기 세팅:</strong> GitHub 저장소 개설 완료 및 서버·앱 전체 파일 구조(기본 틀) 첫 커밋 완료</li>
+<li><strong>팀원 환경 구성:</strong> 팀원 5명 전원 개발 환경 설치 완료 및 개인 브랜치 생성 완료</li>
 </ul>
 <h2>📳 ML Kit 및 패키지 빌드 검증</h2>
-<hr />
+<hr>
 <ul>
 <li><b><code>minSdk</code></b><b> 설정:</b> <code>android/app/build.gradle.kts</code> 내 <code>minSdk = 24</code> 명시적 설정</li>
 <li><b>디버그 앱 빌드 성공:</b> ML Kit, <code>image</code>, <code>camera</code> 패키지를 불러오는 임시 파일 기반 안드로이드 디버그 앱(<code>app-debug.apk</code>) 빌드 성공</li>
 <li><b>최초 빌드 특이사항:</b> Android SDK 34·35 다운로드로 인해 최초 빌드 약 6분 소요</li>
 </ul>
+
 <h2>🔏 <code>config.py</code> 작성</h2>
-<hr />
+<hr>
 <ul>
-<li><b>코드 이관:</b> 「파일 구조」 문서 1-2 표의 모든 설정값을 코드로 이관 완료</li>
-<li><b>시연 모드(Demo Mode) 구축:</b> <code>.env</code> 내 <code>DEMO_MODE=true</code> 설정 시 주요 시간 기준 자동 단축 (10분→1분, 15분→1분, 2시간→2분)</li>
-<li><b>주요 임계값 및 설정 명시:</b>
-<ul>
-<li><b>서버 확인:</b> <code>EAR_THRESHOLD = 0.20</code>, <code>CONFIRM_OPEN_MARGIN = 0.03</code></li>
-<li><b>CNN 설정:</b> <code>USE_CNN = False</code>, Threshold <code>0.5</code>, Input Size <code>64</code></li>
-<li><b>개인 기준:</b> 5장 · 3장 · <code>0.7</code> · <code>0.15~0.25</code></li>
-<li><b>운전·휴식:</b> 운전 시간 <code>120분</code>, 휴식 시간 <code>15분</code>, <code>PING_SEC = 30</code></li>
-<li><b>음성 퀴즈:</b> 유형 <code>&quot;voice&quot;</code>, 재시도 <code>2회</code>, 제한시간 <code>7초</code>, 일치도 <code>0.8</code></li>
-<li><b>예외 처리:</b> 천장 규칙 적용을 위한 <code>STAGE_MAX = 3</code> 추가 정의</li>
+<li><strong>코드 이관:</strong> 「파일 구조」 문서 1-2 표의 모든 설정값을 코드로 이관 완료</li>
+<li><strong>시연 모드(Demo Mode) 구축:</strong> <code>.env</code> 내 <code>DEMO_MODE=true</code> 설정 시 주요 시간 기준 자동 단축 (10분→1분, 15분→1분, 2시간→2분)</li>
+<li><strong>주요 임계값 및 설정 명시:</strong><ul>
+<li><strong>서버 확인:</strong> <code>EAR_THRESHOLD = 0.20</code>, <code>CONFIRM_OPEN_MARGIN = 0.03</code></li>
+<li><strong>CNN 설정:</strong> <code>USE_CNN = False</code>, Threshold <code>0.5</code>, Input Size <code>64</code></li>
+<li><strong>개인 기준:</strong> 5장 · 3장 · <code>0.7</code> · <code>0.15~0.25</code></li>
+<li><strong>운전·휴식:</strong> 운전 시간 <code>120분</code>, 휴식 시간 <code>15분</code>, <code>PING_SEC = 30</code></li>
+<li><strong>음성 퀴즈:</strong> 유형 <code>"voice"</code>, 재시도 <code>2회</code>, 제한시간 <code>7초</code>, 일치도 <code>0.8</code></li>
+<li><strong>예외 처리:</strong> 천장 규칙 적용을 위한 <code>STAGE_MAX = 3</code> 추가 정의</li>
 </ul>
 </li>
-<li><b>Gemini 및 경로 설정:</b> Gemini API 키·주소·모델은 <code>.env</code> 연동 (미입력 시 기본값 사용), 서버 실행 위치와 무관하게 <code>config.py</code> 위치 기반 절대 경로 산출</li>
-<li><b>팀원 공유 규칙:</b> 모듈 내 <code>from config import EAR_THRESHOLD</code> 형태로 참조 안내</li>
+<li><strong>Gemini 및 경로 설정:</strong> Gemini API 키·주소·모델은 <code>.env</code> 연동 (미입력 시 기본값 사용), 서버 실행 위치와 무관하게 <code>config.py</code> 위치 기반 절대 경로 산출</li>
+<li><strong>팀원 공유 규칙:</strong> 모듈 내 <code>from config import EAR_THRESHOLD</code> 형태로 참조 안내</li>
 </ul>
 <h2>📲 서버 핵심 파일 구축 및 동작 검증</h2>
-<hr />
+<hr>
 <ul>
 <li><b><code>config.py</code></b><b>:</b> 판정 임계값, 시연 모드, 경로 등 프로젝트 전역 설정 관리</li>
 <li><b><code>main.py</code></b><b>:</b> 서버 엔트리포인트 (라우터 등록, 관리자 웹 및 static 사진 파일 연동)</li>

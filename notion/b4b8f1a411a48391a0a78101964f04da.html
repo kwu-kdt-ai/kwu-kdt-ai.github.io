@@ -1,11 +1,13 @@
 <h1>본 앱 + 진짜 서버 전체 시험 (11.02)</h1>
 <blockquote>
-<p>담당: A · 3주차 완료 기준 확인<br />조건: 시연 폰 본 앱 · 진짜 서버 (CNN 미세조정 0.4 · EAR 0.23) · <code>DEMO_MODE</code> (10분 → 1분, 15분 → 1분)</p>
+<p>담당: A · 3주차 완료 기준 확인<br/>조건: 시연 폰 본 앱 · 진짜 서버 (CNN 미세조정 0.4 · EAR 0.23) · <code>DEMO_MODE</code> (10분 → 1분, 15분 → 1분)</p>
 </blockquote>
+
 <h2>1. 연결 방법</h2>
 <ul>
 <li>폰과 PC 네트워크가 달라 USB 로 포트 연결 → 앱은 <code>API_BASE_URL=<a href="http://127.0.0.1:8000">http://127.0.0.1:8000</a></code> 으로 빌드</li>
 </ul>
+
 <pre><code class="language-bash">flutter build apk --release --dart-define=API_BASE_URL=http://127.0.0.1:8000
 adb reverse tcp:8000 tcp:8000
 </code></pre>
@@ -14,7 +16,7 @@ adb reverse tcp:8000 tcp:8000
 <li>시험 계정은 이 PC DB 에만 있음</li>
 </ul>
 <h2>2. 결과</h2>
-<table>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
 <th>항목</th>
@@ -55,13 +57,13 @@ adb reverse tcp:8000 tcp:8000
 <td>0건</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <ul>
 <li>A 파일 (<code>eye_monitor</code> · <code>face_service</code> · <code>sleep_state</code>) 은 이번 시험에서 문제 없음</li>
-<li>시험 시간이 짧음 → “서버가 취소 안 했는데 실제로는 뜬 눈” (B 부탁) 은 이번에 안 나왔지만 <b>없다고 결론 내리지 않음</b></li>
+<li>시험 시간이 짧음 → “서버가 취소 안 했는데 실제로는 뜬 눈” (B 부탁) 은 이번에 안 나왔지만 <strong>없다고 결론 내리지 않음</strong></li>
 </ul>
 <h2>3. 찾은 문제 (담당자에게 전달)</h2>
-<table>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
 <th>담당</th>
@@ -73,7 +75,7 @@ adb reverse tcp:8000 tcp:8000
 <tr>
 <td>팀장</td>
 <td><code>detect.py</code></td>
-<td><b>휴식 중에도 졸음 의심이 확정 · 기록됨.</b> 정차 후 의심 2번 → 둘 다 확정. 이번엔 2단계에 머물렀지만 규칙상 3번째면 3단계 (3번째는 시험 안 함). 서버에서 휴식 중 의심 무시를 제안</td>
+<td><strong>휴식 중에도 졸음 의심이 확정 · 기록됨.</strong> 정차 후 의심 2번 → 둘 다 확정. 이번엔 2단계에 머물렀지만 규칙상 3번째면 3단계 (3번째는 시험 안 함). 서버에서 휴식 중 의심 무시를 제안</td>
 </tr>
 <tr>
 <td>C</td>
@@ -86,10 +88,10 @@ adb reverse tcp:8000 tcp:8000
 <td>운행에서 돌아와도 최근 경고를 다시 안 불러옴 (서버에는 있음), 상태 카드가 <code>stage: 0</code> 고정</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2>4. 시연 폰 관리</h2>
 <ul>
-<li>⚠️ <b>A 실수:</b> 시험 앱 설치 중 폰 상태를 확인하지 않고 <code>adb logcat -c</code> 로 로그를 지움 → 파일 저장에 실패해 로그에만 있던 <b>팀장 STT 시험 결과가 지워졌을 수 있음</b> (이미 꺼내 두었는지 확인 필요)</li>
+<li>⚠️ <strong>A 실수:</strong> 시험 앱 설치 중 폰 상태를 확인하지 않고 <code>adb logcat -c</code> 로 로그를 지움 → 파일 저장에 실패해 로그에만 있던 <strong>팀장 STT 시험 결과가 지워졌을 수 있음</strong> (이미 꺼내 두었는지 확인 필요)</li>
 <li>앞으로 공용 폰에서는 로그 삭제 · 설치 · 앱 삭제 전에 화면과 로그를 먼저 확인하고, 로그는 PC 에 저장</li>
 <li>STT 시험 앱은 삭제함 (전체 시험에 본 앱이 필요, 앱 ID 가 같음)</li>
 <li>시험 앱은 별도 앱 ID (<code>...sleep_detector_app.eyetest</code>) 로 빌드해 본 앱과 나란히 설치 가능 (빌드할 때만 설정을 바꿈, 커밋 안 함)</li>

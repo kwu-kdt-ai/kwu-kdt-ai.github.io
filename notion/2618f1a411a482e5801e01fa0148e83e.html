@@ -1,9 +1,10 @@
 <h1>KPI (1) 최종 — 눈 감김 판정 비교 (11.03)</h1>
 <blockquote>
-<p>담당: A · 커밋 <code>007ec368</code> (노트북)<br />사진: 기본 조건 428장 · 5명 (밝음 · 어두움, 뜸 · 반쯤 · 감음)<br />확정 기준: 앱 ML Kit 0.4 · 서버 EAR 0.23 · CNN 0.4 · 모델 <code>eye_cnn_548.pt</code><br />W&amp;B: <code>eye-kpi1</code> / <code>a_kpi1_1103_final548</code> — <a href="https://forge.coreweave.com/wandb/ccanna95168-kwangwoon-university/eye-kpi1/runs/549q094e">https://forge.coreweave.com/wandb/ccanna95168-kwangwoon-university/eye-kpi1/runs/549q094e</a></p>
+<p>담당: A · 커밋 <code>007ec368</code> (노트북)<br/>사진: 기본 조건 428장 · 5명 (밝음 · 어두움, 뜸 · 반쯤 · 감음)<br/>확정 기준: 앱 ML Kit 0.4 · 서버 EAR 0.23 · CNN 0.4 · 모델 <code>eye_cnn_548.pt</code><br/>W&amp;B: <code>eye-kpi1</code> / <code>a_kpi1_1103_final548</code> — <a href="https://forge.coreweave.com/wandb/ccanna95168-kwangwoon-university/eye-kpi1/runs/549q094e">https://forge.coreweave.com/wandb/ccanna95168-kwangwoon-university/eye-kpi1/runs/549q094e</a></p>
 </blockquote>
+
 <h2>1. 결과</h2>
-<table>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
 <th>방법</th>
@@ -56,22 +57,22 @@
 <td>90.1%</td>
 </tr>
 <tr>
-<td><b>CNN 548 (채택) ≥ 0.4</b></td>
+<td><strong>CNN 548 (채택) ≥ 0.4</strong></td>
 <td>0%</td>
-<td><b>11.6%</b></td>
+<td><strong>11.6%</strong></td>
 <td>0%</td>
 <td>100%</td>
-<td><b>94.2%</b></td>
+<td><strong>94.2%</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <ul>
 <li>개인 기준 EAR: 반쯤 포함 88.8% (얼굴을 잡은 403장 기준) → 고정 기준과 차이 없음</li>
 <li>그래프: <code>D:\kpi_raw\kpi_eye\final\kpi1_miss_rate.png</code> · 표: <code>kpi1_final_table.csv</code></li>
 </ul>
 <h2>2. 서버 취소 규칙 (548)</h2>
-<p>취소 조건: CNN &lt; 0.3 <b>이고</b> EAR ≥ 0.26</p>
-<table>
+<p>취소 조건: CNN &lt; 0.3 <strong>이고</strong> EAR ≥ 0.26</p>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
 <th>항목</th>
@@ -92,13 +93,13 @@
 <td>4/10</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <ul>
 <li>torch · 모델이 없는 PC (EAR 만): 정상 동작 확인. 감은 눈 취소 0/159, 반쯤 38/109, 뜬 눈 걸러 냄 160/160</li>
 </ul>
 <h2>3. 발표 때 함께 말할 한계</h2>
 <ul>
-<li>100% 는 <b>기준값을 정한 그 사진으로 다시 채점</b>한 값이고, 일부러 꽉 감은 눈이라 쉬운 조건임</li>
+<li>100% 는 <strong>기준값을 정한 그 사진으로 다시 채점</strong>한 값이고, 일부러 꽉 감은 눈이라 쉬운 조건임</li>
 <li>사람 수가 적음 (5명)</li>
 <li>개인 기준은 효과가 없었음 (앱은 전부 0.4)</li>
 <li>선글라스는 앱이 대부분 못 잡음 (음성 안내로 대응)</li>

@@ -1,8 +1,10 @@
 <p>제출용 실행 결과물이다. 서버 · 관리자 웹 주소는 2026-11-24에 직접 접속해 확인했고, APK 정보와 사용 순서는 같은 날 main 브랜치 코드(79f78d4)에서 확인했다. 서버를 다시 배포하거나 APK 를 다시 빌드하면 아래 표의 값을 함께 고친다.</p>
 <h2>실행 결과물 제출 목록</h2>
-<div class="n-tw"><table class="n-table"><tr><th>항목</th><th>내용</th></tr><tr><td>서버 URL</td><td><code><a href="https://sleepdetector-production.up.railway.app">https://sleepdetector-production.up.railway.app</a></code> (Railway). API 문서 <code>/docs</code> · 상태 확인 <code>/health</code></td></tr><tr><td>관리자 웹</td><td><code><a href="https://sleepdetector-production.up.railway.app/admin">https://sleepdetector-production.up.railway.app/admin</a></code> (관리자 웹 로그인 화면으로 이동한다)</td></tr><tr><td>APK</td><td><code>app-release.apk</code> (<code>flutter build apk --release</code>, 빌드 방법은 「배포 가이드」 6장). 다운로드 링크: 제출 직전에 최종 빌드를 올린 뒤 이 칸에 넣는다</td></tr></table></div><h2>서버 · 관리자 웹 확인 결과 (2026-11-24)</h2>
+<div class="n-tw"><table class="n-table"><tr><th>항목</th><th>내용</th></tr><tr><td>서버 URL</td><td><code><a href="https://sleepdetector-production.up.railway.app">https://sleepdetector-production.up.railway.app</a></code> (Railway). API 문서 <code>/docs</code> · 상태 확인 <code>/health</code></td></tr><tr><td>관리자 웹</td><td><code><a href="https://sleepdetector-production.up.railway.app/admin">https://sleepdetector-production.up.railway.app/admin</a></code> (관리자 웹 로그인 화면으로 이동한다)</td></tr><tr><td>APK</td><td><code>app-release.apk</code> (<code>flutter build apk --release</code>, 빌드 방법은 「배포 가이드」 6장). 다운로드 링크: 제출 직전에 최종 빌드를 올린 뒤 이 칸에 넣는다</td></tr></table></div>
+
+<h2>서버 · 관리자 웹 확인 결과 (2026-11-24)</h2>
 <p>배포 서버(Railway)의 공개 주소를 직접 불러 확인했다.</p>
-<table>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
 <th>주소</th>
@@ -12,7 +14,7 @@
 <tbody>
 <tr>
 <td>/health</td>
-<td>200. 서버 상태 <code>&quot;status&quot;: &quot;ok&quot;</code></td>
+<td>200. 서버 상태 <code>"status": "ok"</code></td>
 </tr>
 <tr>
 <td>/docs</td>
@@ -31,7 +33,7 @@
 <td>200. 관리자 웹 로그인 · 메인 화면</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>배포 서버의 <code>/health</code> 응답이다. <code>eye.loaded</code> 가 false 이므로 이 서버는 CNN 없이 EAR 만으로 눈을 판정한다.</p>
 <pre><code class="language-json">{
   &quot;status&quot;: &quot;ok&quot;,
@@ -85,6 +87,7 @@
 </tr>
 </tbody>
 </table>
+
 <h2>APK</h2>
 <table>
 <thead>
@@ -128,6 +131,7 @@
 </tr>
 </tbody>
 </table>
+
 <h2>써 보는 순서 (최신 앱 · 최신 코드 서버 기준)</h2>
 <ol>
 <li>앱을 설치하고 [회원가입]을 누른다. 사번 확인부터 한다. 서버의 employees 표가 비어 있으면 서버가 시연용 사번 20개(20260001 ~ 20260020)를 자동으로 등록한다.</li>

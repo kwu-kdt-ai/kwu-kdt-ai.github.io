@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>빅데이터 기반 AI활용 앱&amp;웹 개발자(풀스택)</title>
-<meta name="description" content="K-디지털 트레이닝 · 빅데이터 기반 AI활용 앱&웹 개발자(풀스택) 과정 프로젝트 기록">
+<meta name="description" content="K-디지털 트레이닝 · 빅데이터 기반 AI활용 앱&amp;웹 개발자(풀스택) 과정 프로젝트 기록">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
@@ -333,37 +333,10 @@ footer{border-top:1px solid var(--line);color:var(--sub);font-size:12px;padding:
 
 <script>
 (function(){
-var COURSE='빅데이터 기반 AI활용 앱&웹 개발자(풀스택)';
-var OWN={'전체':['#E6E5E3','#46443F'],'박은비':['#F4D8E4','#6B2F4A'],'김세호':['#D7E6DD','#2E5B43'],'장수연':['#CBE3F7','#2C5A85'],'전지혜':['#E8DBF2','#5B3D73'],'권덕윤':['#F2E3B7','#6B5522']};
-var ST={'완료':['#DBEDDB','#1C3829'],'진행 중':['#D3E5EF','#183347'],'일정':['#E8DEEE','#412454'],'시작 전':['#E3E2E0','#32302C']};
-var TEAM=[['권덕윤','dukyoon13'],['김세호','ccanna95168-hash'],['박은비','eunbipark0223-max'],['장수연','syeonris72'],['전지혜','jihye-jeon2']];
-var STACK=[['Backend',['Python','FastAPI','SQLAlchemy','MySQL','JWT']],['Frontend · Mobile',['HTML5','JavaScript','Kakao Maps','Flutter','Dart','ML Kit']],['AI · ML',['PyTorch','scikit-learn','pandas','OpenCV','MediaPipe','MLflow','W&B']],['LLM · RAG',['Gemini','ChromaDB']],['DevOps · Infra',['Railway','Supabase','Firebase']]];
-var PROJ={
- sleep_detector:{root:'5758f1a411a483edb971017795de5808',
-  title:'AI 기반 상용차 운전자 졸음 감지 및 능동형 안전 대응 앱 서비스',period:'2026.10.12 ~ 11.26',
-  card:'스마트폰 카메라 1차 분석 + 서버 AI 2차 판정으로 운전자의 졸음을 감지하고, 단계별 경고 · 음성 퀴즈 · 휴게 안내 · 관리자 긴급 대응으로 졸음운전 사고 예방',
-  meta:'2026.10.12 ~ 11.26 (6주)',tech:'Flutter · FastAPI · PyTorch',
-  gh:'https://github.com/eunbipark0223-max/sleep_detector',
-  btns:[['배포 사이트 열기 ↗','https://sleepdetector-production-aecd7971.up.railway.app',1],['API 문서 ↗','https://sleepdetector-production-aecd7971.up.railway.app/docs']],
-  kpi:[['94.2%','눈 판정 정확도'],['0.21초','평균 경고 지연'],['16% → 94%','RAG 정답률'],['90% 감소','서버 전송량']],
-  ov:[['프로젝트 배경',['졸음운전 사고 100건당 사망자 13.4명 (과속의 1.9배)','사업용 화물차 사망률은 자가용의 2.8배','휴게 규정(2시간 운전 후 15분 휴식)을 확인할 수단 부재']],
-      ['핵심 기능',['2단계 졸음 판정: 폰 ML Kit → 서버 EAR + CNN','단계별 경고 · 음성 퀴즈 · 졸음쉼터 안내','AI 보고서 · 챗봇 (Gemini · RAG)','관리자 실시간 관제 · 긴급 알림']],
-      ['기술',['Flutter · ML Kit','FastAPI · PyTorch','Gemini · ChromaDB']]],
-  db:[['68d8f1a411a48350962587a2298e3db8','업무 DB']],cal:['68d8f1a411a48350962587a2298e3db8']},
- seoul_bike:{root:'3288f1a411a480cea1bce63bf223a52c',
-  title:'서울시 따릉이 데이터 분석 및 대여소 배치 예측 웹 서비스',period:'',
-  card:'서울시 공공자전거 따릉이의 수요 예측 및 관리자 · 기사 · 일반 회원 맞춤형 대시보드와 재배치 최적화 운영 지원 서비스',
-  meta:'2024년 이력 약 2,820만 행',tech:'FastAPI · scikit-learn · MLflow',
-  gh:'https://github.com/kwu-kdt-ai/seoul_bike',
-  btns:[['배포 사이트 열기 ↗','https://168-110-15-196.sslip.io',1],['API 문서 ↗','https://168-110-15-196.sslip.io/docs'],['발표 자료 ↗','https://github.com/kwu-kdt-ai/seoul_bike/releases/tag/v1.0']],
-  kpi:[['0.489','RMSLE (대여 수요 · Stacking)'],['2.352','RMSE'],['1.412','MAE'],['2,820만 행','2024년 대여 · 반납 이력']],
-  ov:[['프로젝트 배경',['따릉이 이용량이 늘면서 대여소 간 수급 불균형 발생','특정 시간대 · 지역에서 고갈 또는 과포화 반복','마포 · 강서(마곡) · 송파 · 영등포(여의도) 집중 분석']],
-      ['핵심 기능',['MLflow 챔피언 모델로 시간대별 대여 수요 예측','일반 회원: 대여소 지도 · QR 대여 · 반납 · 고장 신고','기사: 배정 지시서 · 경로 지도 · 카카오내비 연동','관리자: 관제 지도 · AI 추천 지시서 · 데이터 분석']],
-      ['기술',['FastAPI · MySQL','scikit-learn · XGBoost · LightGBM','MLflow · Optuna · Supabase','Kakao Maps']]],
-  db:[['3288f1a411a48081a4b7000b01a12b4d','프로젝트 일정'],['3b28f1a411a480ff8a56000baa97007d','프로젝트 문서'],['3348f1a411a48010ae12000bd984b513','프로젝트 정보 및 규칙']],cal:['3288f1a411a48081a4b7000b01a12b4d']}
-};
-var DSALIAS={'3288f1a411a480e68f31000b8f657eb6':[['3348f1a411a48010ae12000bd984b513','프로젝트 정보 및 규칙']],'3288f1a411a48081a4b7000b01a12b4d':[['3288f1a411a48081a4b7000b01a12b4d','프로젝트 일정'],['3b28f1a411a480ff8a56000baa97007d','프로젝트 문서']]};
-var DSNAME={'68d8f1a411a48350962587a2298e3db8':'업무 DB','4328f1a411a483b7bdcb8747d7181fdf':'프로젝트 일정','8ae8f1a411a4820cbaf98715c50acea4':'W&B 실험 관리 기록','3348f1a411a48010ae12000bd984b513':'프로젝트 정보 및 규칙','3288f1a411a48081a4b7000b01a12b4d':'프로젝트 일정','3b28f1a411a480ff8a56000baa97007d':'프로젝트 문서'};
+/* 내용은 content/ 폴더의 글 파일에서 만들어져 아래에 들어갑니다 (tools/build.py) */
+var SITE={"course":"빅데이터 기반 AI활용 앱&웹 개발자(풀스택)","eyebrow":"K-디지털 트레이닝 · 메가스터디AI캠퍼스","info":[["훈련기관","메가스터디AI캠퍼스"],["훈련유형","K-디지털 트레이닝"],["훈련기간","2025.12.29 ~ 2026.12.07"],["NCS 직무","응용SW엔지니어링"]],"team":[["권덕윤","dukyoon13"],["김세호","ccanna95168-hash"],["박은비","eunbipark0223-max"],["장수연","syeonris72"],["전지혜","jihye-jeon2"]],"colors":{"전체":["#E6E5E3","#46443F"],"박은비":["#F4D8E4","#6B2F4A"],"김세호":["#D7E6DD","#2E5B43"],"장수연":["#CBE3F7","#2C5A85"],"전지혜":["#E8DBF2","#5B3D73"],"권덕윤":["#F2E3B7","#6B5522"]},"status_colors":{"완료":["#DBEDDB","#1C3829"],"진행 중":["#D3E5EF","#183347"],"일정":["#E8DEEE","#412454"],"시작 전":["#E3E2E0","#32302C"]},"stack":[["Backend",["Python","FastAPI","SQLAlchemy","MySQL","JWT"]],["Frontend · Mobile",["HTML5","JavaScript","Kakao Maps","Flutter","Dart","ML Kit"]],["AI · ML",["PyTorch","scikit-learn","pandas","OpenCV","MediaPipe","MLflow","W&B"]],["LLM · RAG",["Gemini","ChromaDB"]],["DevOps · Infra",["Railway","Supabase","Firebase"]]],"footer":"K-디지털 트레이닝 · 빅데이터 기반 AI활용 앱&웹 개발자(풀스택) 팀\n노션 기록과 각 저장소 README를 그대로 옮겼습니다. 개인정보가 보이는 이미지는 넣지 않았습니다.","projects":{"sleep_detector":{"root":"5758f1a411a483edb971017795de5808","title":"AI 기반 상용차 운전자 졸음 감지 및 능동형 안전 대응 앱 서비스","period":"2026.10.12 ~ 11.26","card":"스마트폰 카메라 1차 분석 + 서버 AI 2차 판정으로 운전자의 졸음을 감지하고, 단계별 경고 · 음성 퀴즈 · 휴게 안내 · 관리자 긴급 대응으로 졸음운전 사고 예방","meta":"2026.10.12 ~ 11.26 (6주)","tech":"Flutter · FastAPI · PyTorch","gh":"https://github.com/eunbipark0223-max/sleep_detector","btns":[["배포 사이트 열기 ↗","https://sleepdetector-production-aecd7971.up.railway.app",1],["API 문서 ↗","https://sleepdetector-production-aecd7971.up.railway.app/docs"]],"kpi":[{"v":"94.2%","l":"눈 판정 정확도","bar":null,"before":null},{"v":"0.21초","l":"평균 경고 지연","bar":null,"before":null},{"v":"16% → 94%","l":"RAG 정답률","bar":null,"before":null},{"v":"90% 감소","l":"서버 전송량","bar":null,"before":null}],"flow":[],"flow_note":"","ov":[["프로젝트 배경",["졸음운전 사고 100건당 사망자 13.4명 (과속의 1.9배)","사업용 화물차 사망률은 자가용의 2.8배","휴게 규정(2시간 운전 후 15분 휴식)을 확인할 수단 부재"]],["핵심 기능",["2단계 졸음 판정: 폰 ML Kit → 서버 EAR + CNN","단계별 경고 · 음성 퀴즈 · 졸음쉼터 안내","AI 보고서 · 챗봇 (Gemini · RAG)","관리자 실시간 관제 · 긴급 알림"]],["기술",["Flutter · ML Kit","FastAPI · PyTorch","Gemini · ChromaDB"]]],"db":[["68d8f1a411a48350962587a2298e3db8","업무 DB"]],"cal":["68d8f1a411a48350962587a2298e3db8"]},"seoul_bike":{"root":"3288f1a411a480cea1bce63bf223a52c","title":"서울시 따릉이 데이터 분석 및 대여소 배치 예측 웹 서비스","period":"","card":"서울시 공공자전거 따릉이의 수요 예측 및 관리자 · 기사 · 일반 회원 맞춤형 대시보드와 재배치 최적화 운영 지원 서비스","meta":"2024년 이력 약 2,820만 행","tech":"FastAPI · scikit-learn · MLflow","gh":"https://github.com/kwu-kdt-ai/seoul_bike","btns":[["배포 사이트 열기 ↗","https://168-110-15-196.sslip.io",1],["API 문서 ↗","https://168-110-15-196.sslip.io/docs"],["발표 자료 ↗","https://github.com/kwu-kdt-ai/seoul_bike/releases/tag/v1.0"]],"kpi":[{"v":"0.489","l":"RMSLE (대여 수요 · Stacking)","bar":null,"before":null},{"v":"2.352","l":"RMSE","bar":null,"before":null},{"v":"1.412","l":"MAE","bar":null,"before":null},{"v":"2,820만 행","l":"2024년 대여 · 반납 이력","bar":null,"before":null}],"flow":[],"flow_note":"","ov":[["프로젝트 배경",["따릉이 이용량이 늘면서 대여소 간 수급 불균형 발생","특정 시간대 · 지역에서 고갈 또는 과포화 반복","마포 · 강서(마곡) · 송파 · 영등포(여의도) 집중 분석"]],["핵심 기능",["MLflow 챔피언 모델로 시간대별 대여 수요 예측","일반 회원: 대여소 지도 · QR 대여 · 반납 · 고장 신고","기사: 배정 지시서 · 경로 지도 · 카카오내비 연동","관리자: 관제 지도 · AI 추천 지시서 · 데이터 분석"]],["기술",["FastAPI · MySQL","scikit-learn · XGBoost · LightGBM","MLflow · Optuna · Supabase","Kakao Maps"]]],"db":[["3288f1a411a48081a4b7000b01a12b4d","프로젝트 일정"],["3b28f1a411a480ff8a56000baa97007d","프로젝트 문서"],["3348f1a411a48010ae12000bd984b513","프로젝트 정보 및 규칙"]],"cal":["3288f1a411a48081a4b7000b01a12b4d"]}},"dsname":{"68d8f1a411a48350962587a2298e3db8":"업무 DB","4328f1a411a483b7bdcb8747d7181fdf":"프로젝트 일정","8ae8f1a411a4820cbaf98715c50acea4":"W&B 실험 관리 기록","3348f1a411a48010ae12000bd984b513":"프로젝트 정보 및 규칙","3288f1a411a48081a4b7000b01a12b4d":"프로젝트 일정","3b28f1a411a480ff8a56000baa97007d":"프로젝트 문서"},"dsalias":{"3288f1a411a480e68f31000b8f657eb6":[["3348f1a411a48010ae12000bd984b513","프로젝트 정보 및 규칙"]],"3288f1a411a48081a4b7000b01a12b4d":[["3288f1a411a48081a4b7000b01a12b4d","프로젝트 일정"],["3b28f1a411a480ff8a56000baa97007d","프로젝트 문서"]]}};
+var COURSE=SITE.course,OWN=SITE.colors,ST=SITE.status_colors,TEAM=SITE.team,STACK=SITE.stack,DSALIAS=SITE.dsalias,DSNAME=SITE.dsname,PROJ=SITE.projects;
+Object.keys(PROJ).forEach(function(k){var p=PROJ[k];p.kpis=p.kpi;p.kpi=p.kpi.map(function(x){return [x.v,x.l]})});
 var IX=null,KIDS={},ixP=null,cache={};
 function $(s,r){return (r||document).querySelector(s)}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
@@ -384,8 +357,8 @@ function linked(k){return IX[k].n||(KIDS[k]||[]).length}
 
 /* ---------- home ---------- */
 function home(){
-  var h='<div class="eyebrow">K-디지털 트레이닝 · 메가스터디AI캠퍼스</div><h1>'+esc(COURSE)+'</h1>';
-  h+='<div class="box info">'+[['훈련기관','메가스터디AI캠퍼스'],['훈련유형','K-디지털 트레이닝'],['훈련기간','2025.12.29 ~ 2026.12.07'],['NCS 직무','응용SW엔지니어링']].map(function(x){return '<div><div class="k">'+x[0]+'</div><div class="v">'+x[1]+'</div></div>'}).join('')+'</div>';
+  var h='<div class="eyebrow">'+esc(SITE.eyebrow)+'</div><h1>'+esc(COURSE)+'</h1>';
+  h+='<div class="box info">'+SITE.info.map(function(x){return '<div><div class="k">'+esc(x[0])+'</div><div class="v">'+esc(x[1])+'</div></div>'}).join('')+'</div>';
   h+='<h2 class="sh">팀원</h2><div class="team">'+TEAM.map(function(m){var c=OWN[m[0]];return '<div class="box mem"><div class="av" style="background:'+c[0]+';color:'+c[1]+'">'+m[0].slice(1)+'</div><b>'+m[0]+'</b><a class="gh" href="https://github.com/'+m[1]+'" target="_blank" rel="noopener">@'+m[1]+'</a></div>'}).join('')+'</div>';
   h+='<h2 class="sh">프로젝트</h2><div class="pj">'+Object.keys(PROJ).map(function(k){var p=PROJ[k];
     return '<div class="box pc"><a href="#'+k+'"><img class="ic" src="/assets/'+k+'.png" alt=""></a><h3><a href="#'+k+'">'+k+'</a></h3><div><a class="gl" href="'+p.gh+'" target="_blank" rel="noopener">GitHub ↗</a></div><p>'+esc(p.card)+'</p>'+

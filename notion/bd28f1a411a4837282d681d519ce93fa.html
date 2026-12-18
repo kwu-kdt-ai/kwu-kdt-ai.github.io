@@ -1,41 +1,46 @@
-<p><b>슬라이드 제목</b>: 회원가입 · 계정 관리</p>
-<p><b>문제 → 해결</b></p>
+<p><strong>슬라이드 제목</strong>: 회원가입 · 계정 관리</p>
+<p><strong>문제 → 해결</strong></p>
 <ul>
 <li>회원가입에 연락처 없음 → 전화번호 · 차량번호 · 개인정보 동의 추가 (관리자 웹 연락처에 사용)</li>
 <li>이름 · 비밀번호를 바꿀 수 없음 → 내 이름 수정 (<code>PATCH /users/me</code>) · 비밀번호 변경 (<code>PUT /users/me/password</code>, 현재 비밀번호 확인 후) (11/05)</li>
 </ul>
-<p><b>원인 → 결과</b></p>
+<p><strong>원인 → 결과</strong></p>
 <ul>
 <li>앱 검사와 서버 검사가 따로면 어긋남 → 앱 · 서버가 같은 규칙 (전화 <code>010-1234-5678</code> · 차량 <code>12가 3456</code> / <code>서울 12가 3456</code>), 최종 검사는 서버 (422 문구를 그대로 표시)</li>
 <li>비밀번호 규칙 → <code>check_password_rules</code> 로 빼서 가입 · 변경이 같이 씀</li>
 </ul>
-<p><b>알아낸 점 · 깨달은 점</b></p>
+<p><strong>알아낸 점 · 깨달은 점</strong></p>
 <ul>
 <li>DB 칸을 늘리지 않음 → 동의 여부는 저장하지 않고 '동의해야 가입'만 서버가 확인 (<code>privacy_agreed=false</code> → 422)</li>
 <li>구글 계정은 비밀번호 변경 불가 (400)</li>
-<li><b>주의</b>: 동의 문구 (<code>_consentText</code>) 는 초안이었음 → 11/16 에 확정 문구로 교체됨 (아래 '보강 (2026-11-23)' 참고)</li>
+<li><strong>주의</strong>: 동의 문구 (<code>_consentText</code>) 는 초안이었음 → 11/16 에 확정 문구로 교체됨 (아래 '보강 (2026-11-23)' 참고)</li>
 </ul>
-<p><b>파일</b></p>
+<p><strong>파일</strong></p>
 <ul>
 <li><code>sleep_detector_app/lib/screens/signup_screen.dart</code> (회원가입) · <code>profile_screen.dart</code> (내 정보)</li>
 <li><code>sleep_detector_app/lib/services/auth_service.dart</code> (로그인 · 토큰 저장)</li>
 <li><code>sleep_detector_api/routers/user.py</code> (회원 API)</li>
 </ul>
 <p><b>캡처 (완료 · 저장 위치 </b><b><code>발표/캡처/</code></b><b>)</b></p>
+
 <ul>
 <li>회원가입 (전화번호 · 차량번호 · 동의 체크) → <code>앱_회원가입.png</code></li>
 <li>내 정보 → <code>앱_내정보.png</code></li>
 </ul>
-<p><b>캡처 이미지</b> (임시 mock 서버 · 에뮬레이터)</p>
-<figure class="n-img"><img loading="lazy" src="/notion/img/bd28f1a411a4837282d681d519ce93fa_1.png" alt=""></figure><figcaption class="n-cap">앱_회원가입.png</figcaption>
-<figure class="n-img"><img loading="lazy" src="/notion/img/bd28f1a411a4837282d681d519ce93fa_2.png" alt=""></figure><figcaption class="n-cap">앱_내정보.png</figcaption>
-<p><b>보강 (2026-11-11) — 동의 문구 확정 준비 · 남은 일</b></p>
-<p><b>동의 확인 위치 (정확히)</b></p>
+<p><strong>캡처 이미지</strong> (임시 mock 서버 · 에뮬레이터)</p>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/bd28f1a411a4837282d681d519ce93fa_1.png"></figure>
+<figcaption class="n-cap">앱_회원가입.png</figcaption>
+
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/bd28f1a411a4837282d681d519ce93fa_2.png"></figure>
+<figcaption class="n-cap">앱_내정보.png</figcaption>
+
+<p><strong>보강 (2026-11-11) — 동의 문구 확정 준비 · 남은 일</strong></p>
+<p><strong>동의 확인 위치 (정확히)</strong></p>
 <ul>
 <li>앱: 체크하지 않으면 가입 버튼이 동작하지 않음 (<code>signup_screen.dart</code> 의 <code>_agreed</code>)</li>
 <li>서버: <code>privacy_agreed=false</code> 로 보내면 422 · 필드를 아예 안 보내면 통과 (<code>schema/request.py</code>, 선택 값) → 서버 쪽 필수 여부는 미결정</li>
 </ul>
-<p><b>지금 앱에 들어 있는 동의 문구 (초안)</b></p>
+<p><strong>지금 앱에 들어 있는 동의 문구 (초안)</strong></p>
 <p><code>signup_screen.dart</code> 의 <code>_consentText</code></p>
 <pre><code class="language-txt">졸음 가드는 회원가입과 졸음 경고 대응을 위해 아래 개인정보를 수집 · 이용해요.
 
@@ -45,14 +50,14 @@
 
 동의하지 않으면 회원가입을 할 수 없어요.
 </code></pre>
-<p><b>초안에 빠진 것 (코드와 대조)</b></p>
+<p><strong>초안에 빠진 것 (코드와 대조)</strong></p>
 <ul>
 <li>졸음 경고가 날 때 모으는 정보가 없음: 얼굴 사진 1장 (<code>uploads/events/</code>) · 위치 (위도 · 경도) · 눈 감김 측정값 → <code>sleep_events</code> 에 저장</li>
 <li>사진이 외부 AI 로 나가는 사실이 없음: 졸음이 확정되면 그 사진 1장이 AI 상황 요약용으로 Google Gemini API 에 전송됨 (<code>services/llm_service.py</code> 의 <code>_image_part</code> · <code>interpret_situation</code>, <code>routers/detect.py</code> 에서 졸음 확정 뒤 호출) · 서버가 '눈 뜸' 으로 취소한 사진은 보내지 않음</li>
 <li>보관 내용이 '서비스를 이용하는 동안' 뿐: 졸음 사진 30일 뒤 자동 삭제 · 개인 기준 측정 사진은 계산 뒤 바로 삭제 · 경고 기록 (위치 · 요약 · 보고서) 은 지우지 않음 → 이 내용이 없음</li>
 <li>(5) 와 예상 질문의 '사진 30일' 설명과 문구가 어긋남 → 문구를 고치거나 설명을 맞춰야 함</li>
 </ul>
-<p><b>확정안 후보 (팀 확정 전 · [  ] 는 팀이 정할 것)</b></p>
+<p><strong>확정안 후보 (팀 확정 전 · [ ] 는 팀이 정할 것)</strong></p>
 <pre><code class="language-txt">졸음 가드는 회원가입과 졸음 경고 대응을 위해 아래 개인정보를 수집 · 이용해요.
 
 • 수집 항목(가입 때): 이름, 이메일, 비밀번호(암호화해서 저장), 전화번호, 차량번호
@@ -68,31 +73,30 @@
 <li>주의: 법령이 요구하는 고지 항목을 충족하는지는 확인하지 않음 (개인정보 보호법 · 위치정보 관련 확인 필요)</li>
 <li>주의: Gemini 쪽 데이터 보관 · 활용 정책은 확인하지 않음 (코드 주석상 무료 등급 사용) → 팀에서 확인</li>
 </ul>
-<p><b>결정할 것</b></p>
+<p><strong>결정할 것</strong></p>
 <ul>
 <li>[x] 경고 기록 (위치 · 요약 · 보고서) 보관 기간 → 11/16 문구: 계정과 경고 기록은 서비스를 이용하는 동안 보관</li>
 <li>[x] 외부 AI (Gemini) 전송 사실을 문구에 넣을지 → 11/16 문구에 넣음</li>
 <li>[x] (11/16 완료 · <code>fb3e8ee</code>) 확정 문구로 <code>_consentText</code> 교체 (D 가 <code>signup_screen.dart</code> 수정 → 팀장 병합)</li>
 <li>[ ] 슬라이드 · 예상 질문의 사진 보관 설명을 확정 문구와 맞추기</li>
 </ul>
-<p><b>남은 일 · 미결정</b></p>
+<p><strong>남은 일 · 미결정</strong></p>
 <ul>
 <li>서버가 전화번호 · 차량번호 · 동의를 필수로 막을지 미결정 (지금은 앱 화면에서만 요구, 서버는 선택)</li>
 <li>구글 로그인 가입자의 전화번호 입력 안내 미결정 → 관리자 웹에는 '전화번호 없는 기사' 로만 보임</li>
 <li>진짜 서버 (MySQL) + 앱 실기로 가입 → 관리자 기사 목록 확인 미시험 (모의 서버만 확인)</li>
 <li>동의 이력은 DB 에 저장하지 않음 (DB 칸을 늘리지 않는 원칙) → 한계</li>
 </ul>
-<p><b>보강 (2026-11-19) — 이메일 인증 · 관리자 가입</b></p>
+<p><strong>보강 (2026-11-19) — 이메일 인증 · 관리자 가입</strong></p>
 <ul>
 <li>11/17 사번 회원가입의 이메일 인증은 시연용(번호를 화면에 표시)이었음 → 11/19 구글 SMTP 로 진짜 메일 발송 (서버 <code>.env</code> 에 SMTP 값이 있을 때만 · 없으면 시연용 그대로)</li>
 <li>관리자 웹 '사번으로 가입하기' · '내 정보 → 이메일 변경'이 모의 서버에만 있었음 → 진짜 서버에 구현 (<code>POST /admin/signup</code> · <code>/users/me/email/request</code>, 화면 코드는 그대로)</li>
 <li>슬라이드 · 시험 · 캡처 상세는 「(6) 이메일 인증 · 구글 SMTP」 · 작업 정리 <code>[D] 구글 SMTP 이메일 인증 및 관리자 가입 - 2026-11-19</code></li>
 <li>주의: 앱 회원가입 화면에서 진짜 메일을 받아 보는 확인은 아직 안 함 (서버까지만)</li>
 </ul>
-<p><b>보강 (2026-11-23) — 동의 문구 확정 반영 · 지금 가입 흐름 · 계정 API</b></p>
+<p><strong>보강 (2026-11-23) — 동의 문구 확정 반영 · 지금 가입 흐름 · 계정 API</strong></p>
 <ul>
-<li>동의 문구는 11/16 에 확정 문구로 교체됨 (<code>fb3e8ee</code>, 위 '확정안 후보' 와 거의 같음) · 파일 <code>signup_screen.dart</code> 의 <code>_consentText</code>
-<ul>
+<li>동의 문구는 11/16 에 확정 문구로 교체됨 (<code>fb3e8ee</code>, 위 '확정안 후보' 와 거의 같음) · 파일 <code>signup_screen.dart</code> 의 <code>_consentText</code><ul>
 <li>수집 항목: 가입 때 (사번 · 이름 · 이메일 · 비밀번호 · 전화번호 · 차량번호) · 눈 상태 확인 때 얼굴 사진 (졸음이 아니면 바로 삭제) · 졸음이 확인되면 그 순간의 사진 · 위치 · 졸음 기록 (음성은 녹음하지 않음)</li>
 <li>외부 AI 전송: 2단계 이상 졸음이 확인되면 그 사진과 눈 상태 숫자를 구글 Gemini 에 보내 상황 요약을 만듦</li>
 <li>열람: 졸음 사진 · 기록은 기사 본인과 관리자만 · 보관: 졸음 사진 30일 뒤 자동 삭제 · 계정과 경고 기록은 서비스를 이용하는 동안</li>

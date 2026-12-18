@@ -15,14 +15,15 @@ D:\sleep_detector\             ← 🔴 GitHub 저장소 (D:\ 에서 git clone �
 D:\road_hazard_api\, D:\road_hazard_app\   ← 수업 원본 (참고용, 지우지 않기)
 </code></pre>
 <blockquote>
-<p>🔴 Android Studio는 <code>sleep_detector_app</code>, PyCharm은 <code>sleep_detector_api</code> 폴더를 각각 엽니다. 상위 <code>sleep_detector</code> 폴더를 열면 Flutter·가상환경 인식이 꼬입니다.<br /><code>venv&lt;/code&gt;, <code>build&lt;/code&gt;, <code>.dart_tool&lt;/code&gt; 은 저장소에 올리지 않고 각자 PC에서 만듭니다 (<code>python -m venv venv</code>, <code>flutter pub get</code>).</p>
+<p>🔴 Android Studio는 <code>sleep_detector_app</code>, PyCharm은 <code>sleep_detector_api</code> 폴더를 각각 엽니다. 상위 <code>sleep_detector</code> 폴더를 열면 Flutter·가상환경 인식이 꼬입니다.<br/><code>venv&lt;/code&gt;, <code>build&lt;/code&gt;, <code>.dart_tool&lt;/code&gt; 은 저장소에 올리지 않고 각자 PC에서 만듭니다 (<code>python -m venv venv</code>, <code>flutter pub get</code>).</code></code></code></p>
 </blockquote>
-<table>
+
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
-<th><b>표시</b></th>
-<th><b>뜻</b></th>
-<th><b>할 일</b></th>
+<th><strong>표시</strong></th>
+<th><strong>뜻</strong></th>
+<th><strong>할 일</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -57,9 +58,9 @@ D:\road_hazard_api\, D:\road_hazard_app\   ← 수업 원본 (참고용, 지우�
 <td>10.13 기획안 (폰에서 눈 판정)</td>
 </tr>
 </tbody>
-</table>
-<hr />
-<h2><b>0. 한눈에 — 어디서 무엇을 하나</b></h2>
+</table></div>
+<hr>
+<h2><strong>0. 한눈에 — 어디서 무엇을 하나</strong></h2>
 <pre><code class="language-txt">[앱]  카메라 영상 ─▶ eye_monitor (ML Kit 눈 뜸 확률)
                        ├ 연속 감김 1.5초  ─┐
                        └ PERCLOS 30초     ─┴─ 넘으면 &quot;졸음 의심&quot; ─▶ 감긴 프레임 jpg + 숫자 ─▶ POST /detect
@@ -70,12 +71,12 @@ D:\road_hazard_api\, D:\road_hazard_app\   ← 수업 원본 (참고용, 지우�
        /drive/ping ─▶ drive_timer (운전 시간 · 휴게 알림) + sleep_state (지금 단계)
        /quiz/answer ─▶ voice_quiz_service 채점 ─▶ 2번 실패면 단계 +1 · no_response 저장
 </code></pre>
-<table>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
-<th><b>일</b></th>
-<th><b>어디서</b></th>
-<th><b>파일</b></th>
+<th><strong>일</strong></th>
+<th><strong>어디서</strong></th>
+<th><strong>파일</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -125,9 +126,9 @@ D:\road_hazard_api\, D:\road_hazard_app\   ← 수업 원본 (참고용, 지우�
 <td><code>lib/services/eye_monitor.dart</code> (10/28 · 29)</td>
 </tr>
 </tbody>
-</table>
-<hr />
-<h2><b>1. 백엔드 서버 (</b><b><code>sleep_detector_api/</code></b><b>)</b></h2>
+</table></div>
+<hr>
+<h2><strong>1. 백엔드 서버 (</strong><strong><code>sleep_detector_api/</code></strong><strong>)</strong></h2>
 <pre><code class="language-txt">sleep_detector_api/                    ← road_hazard_api 복사
     ├── main.py                 🟡✅ 라우터 등록 (hazard → event, quiz 추가)
     ├── config.py               🔴✅ 서버 기준 숫자 전부 / 시연 모드(DEMO_MODE) / CNN 스위치 / Gemini 설정 / 음성 퀴즈 · ping 설정
@@ -182,14 +183,14 @@ D:\road_hazard_api\, D:\road_hazard_app\   ← 수업 원본 (참고용, 지우�
         ├── profiles/           🟢  (수업 때 사진은 비우기)
         └── events/             🔴  졸음 확정 사진만 저장 (GitHub에 올리지 않기)
 </code></pre>
-<h3><b>1-1. 서버 파일 상세</b></h3>
-<table>
+<h3><strong>1-1. 서버 파일 상세</strong></h3>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
-<th><b>파일</b></th>
-<th><b>표시</b></th>
-<th><b>수업 원본</b></th>
-<th><b>하는 일</b></th>
+<th><strong>파일</strong></th>
+<th><strong>표시</strong></th>
+<th><strong>수업 원본</strong></th>
+<th><strong>하는 일</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -197,13 +198,13 @@ D:\road_hazard_api\, D:\road_hazard_app\   ← 수업 원본 (참고용, 지우�
 <td><code>routers/detect.py</code></td>
 <td>🟡⭐✅</td>
 <td><code>routers/detect.py</code></td>
-<td><b><code>POST /detect</code></b> — 앱이 졸음 의심 때만 보냄 (사진 + <code>reason</code> · <code>closed_sec</code> · <code>perclos</code> · <code>eye_open_prob</code> · 위도·경도). 순서: (1) 로그인·사진 확인 (2) 확인 판정(<code>face_service</code>, 아래 규칙) → 취소면 바로 응답 (3) <code>sleep_state</code>에 졸음 1회 → 규칙 단계 (4) LLM (5) RAG (6) Agent + 바닥·천장 검사 + 음성 보고 숫자 검사 (7) 저장 (8) 음성 퀴즈 1문제(경고 저장 뒤, <code>quiz_id</code>↔<code>event_id</code> 기억). <code>reason</code>이 비어 있으면 <b>사진 1장 테스트</b> → 서버 EAR만으로 판정</td>
+<td><strong><code>POST /detect</code></strong> — 앱이 졸음 의심 때만 보냄 (사진 + <code>reason</code> · <code>closed_sec</code> · <code>perclos</code> · <code>eye_open_prob</code> · 위도·경도). 순서: (1) 로그인·사진 확인 (2) 확인 판정(<code>face_service</code>, 아래 규칙) → 취소면 바로 응답 (3) <code>sleep_state</code>에 졸음 1회 → 규칙 단계 (4) LLM (5) RAG (6) Agent + 바닥·천장 검사 + 음성 보고 숫자 검사 (7) 저장 (8) 음성 퀴즈 1문제(경고 저장 뒤, <code>quiz_id</code>↔<code>event_id</code> 기억). <code>reason</code>이 비어 있으면 <strong>사진 1장 테스트</strong> → 서버 EAR만으로 판정</td>
 </tr>
 <tr>
 <td>〃 (운행 API)</td>
 <td>🟡✅</td>
 <td>-</td>
-<td><code>/drive/start</code>(단계 0, 운전 시간 시작) · <code>/drive/calibrate</code>(사진 5장 → 개인 기준 EAR) · <code>/drive/rest</code>(휴식 시작 시각) · <code>/drive/resume</code>(15분 지났는지 서버 시각으로 검사 → 2단계면 1단계, “휴식완료”) · 🆕 <b><code>/drive/ping</code></b>(30초마다, 응답 <code>stage · status · drive_min · rest_due · rest_message</code>)</td>
+<td><code>/drive/start</code>(단계 0, 운전 시간 시작) · <code>/drive/calibrate</code>(사진 5장 → 개인 기준 EAR) · <code>/drive/rest</code>(휴식 시작 시각) · <code>/drive/resume</code>(15분 지났는지 서버 시각으로 검사 → 2단계면 1단계, “휴식완료”) · 🆕 <strong><code>/drive/ping</code></strong>(30초마다, 응답 <code>stage · status · drive_min · rest_due · rest_message</code>)</td>
 </tr>
 <tr>
 <td><code>config.py</code></td>
@@ -215,7 +216,7 @@ D:\road_hazard_api\, D:\road_hazard_app\   ← 수업 원본 (참고용, 지우�
 <td><code>services/face_service.py</code></td>
 <td>🟡⭐</td>
 <td><code>services/yolo_service.py</code></td>
-<td><b>서버 확인 판정</b> — MediaPipe Face Landmarker(<code>ml_models/face_landmarker.task</code>, 1.1.0은 예전 <code>face_mesh</code> 없음)로 눈 점 12개 → EAR, <code>USE_CNN</code>이면 눈만 잘라 흑백 64×64 → CNN. 결과 <code>감음 / 뜸 / 얼굴 없음</code>. 개인 기준 EAR 계산(사진 5장 중간값 × 0.7, 0.15~0.25). <code>_mock</code>/<code>_real</code>/<code>_normalize</code> 뼈대 그대로 (가짜: 파일 이름에 <code>closed</code>/<code>noface</code>)</td>
+<td><strong>서버 확인 판정</strong> — MediaPipe Face Landmarker(<code>ml_models/face_landmarker.task</code>, 1.1.0은 예전 <code>face_mesh</code> 없음)로 눈 점 12개 → EAR, <code>USE_CNN</code>이면 눈만 잘라 흑백 64×64 → CNN. 결과 <code>감음 / 뜸 / 얼굴 없음</code>. 개인 기준 EAR 계산(사진 5장 중간값 × 0.7, 0.15~0.25). <code>_mock</code>/<code>_real</code>/<code>_normalize</code> 뼈대 그대로 (가짜: 파일 이름에 <code>closed</code>/<code>noface</code>)</td>
 </tr>
 <tr>
 <td>〃 확인 규칙</td>
@@ -227,7 +228,7 @@ D:\road_hazard_api\, D:\road_hazard_app\   ← 수업 원본 (참고용, 지우�
 <td>〃 🆕 CNN 채택 후 (10/28)</td>
 <td></td>
 <td></td>
-<td>판정은 CNN 감음 확률(≥ 0.4), <b>취소는 CNN(0.3 미만) · EAR(0.26 이상) 둘 다 확실히 뜸일 때만</b>. torch · 모델이 없거나 눈을 못 자르면 EAR로 판정</td>
+<td>판정은 CNN 감음 확률(≥ 0.4), <strong>취소는 CNN(0.3 미만) · EAR(0.26 이상) 둘 다 확실히 뜸일 때만</strong>. torch · 모델이 없거나 눈을 못 자르면 EAR로 판정</td>
 </tr>
 <tr>
 <td><code>routers/detect.py</code> 🆕 (10/28)</td>
@@ -239,25 +240,25 @@ D:\road_hazard_api\, D:\road_hazard_app\   ← 수업 원본 (참고용, 지우�
 <td>🆕 <code>services/eye_preprocess.py</code></td>
 <td>🔴✅</td>
 <td>(없음, 딥러닝 8·14차시 전처리)</td>
-<td><b>CNN 전처리 공용 파일</b> — <code>crop_eye(image, eye_points)</code>(A, 서버만: 눈꼬리 폭 W × 1.5 정사각형, 중심은 눈 중심보다 한 변의 3% 위 — MRL 측정값 <code>CROP_SCALE</code> · <code>CROP_SHIFT_UP</code>) → <code>prep_eye(eye_img, size=64)</code>(B ✅, 학습 · 서버 공용: 흑백 → size×size → <b>사진마다 평균 0 · 표준편차 1</b> float32). <code>cv2</code> · <code>numpy</code>만 import (Colab에 파일 하나만 올려 씀), 증강은 넣지 않음 (노트북에서만), size는 <code>CNN_INPUT_SIZE</code>와 같게</td>
+<td><strong>CNN 전처리 공용 파일</strong> — <code>crop_eye(image, eye_points)</code>(A, 서버만: 눈꼬리 폭 W × 1.5 정사각형, 중심은 눈 중심보다 한 변의 3% 위 — MRL 측정값 <code>CROP_SCALE</code> · <code>CROP_SHIFT_UP</code>) → <code>prep_eye(eye_img, size=64)</code>(B ✅, 학습 · 서버 공용: 흑백 → size×size → <strong>사진마다 평균 0 · 표준편차 1</strong> float32). <code>cv2</code> · <code>numpy</code>만 import (Colab에 파일 하나만 올려 씀), 증강은 넣지 않음 (노트북에서만), size는 <code>CNN_INPUT_SIZE</code>와 같게</td>
 </tr>
 <tr>
 <td><code>services/sleep_state.py</code></td>
 <td>🔴⭐</td>
 <td>(없음, 파이썬 dict)</td>
-<td>기사별 메모리: 10분 안 졸음 기록 · 규칙 단계 · <code>set_stage</code>(<b>올리기만</b>) · 1단계 10분 자동 해제 · 조치완료 reset · 개인 기준 EAR(<code>get_ear_threshold(user_id)</code> → 없으면 None, <code>face_service</code>가 부름 / 저장은 <code>set_ear_threshold(user_id, ear)</code>, 10/15 A 확정) · 음성 보고용 <code>facts</code>(10분 졸음 횟수, 마지막 <code>closed_sec</code>, 운행 분) · 휴식 시작 시각 · 퀴즈 실패 횟수 · 마지막 퀴즈 시각 · 마지막 ping 시각. 연속 감김 · PERCLOS 창 · 얼굴 없음 카운트는 앱 <code>eye_monitor</code>가 맡음</td>
+<td>기사별 메모리: 10분 안 졸음 기록 · 규칙 단계 · <code>set_stage</code>(<strong>올리기만</strong>) · 1단계 10분 자동 해제 · 조치완료 reset · 개인 기준 EAR(<code>get_ear_threshold(user_id)</code> → 없으면 None, <code>face_service</code>가 부름 / 저장은 <code>set_ear_threshold(user_id, ear)</code>, 10/15 A 확정) · 음성 보고용 <code>facts</code>(10분 졸음 횟수, 마지막 <code>closed_sec</code>, 운행 분) · 휴식 시작 시각 · 퀴즈 실패 횟수 · 마지막 퀴즈 시각 · 마지막 ping 시각. 연속 감김 · PERCLOS 창 · 얼굴 없음 카운트는 앱 <code>eye_monitor</code>가 맡음</td>
 </tr>
 <tr>
 <td><code>services/drive_timer.py</code></td>
 <td>🔴</td>
 <td>(없음)</td>
-<td>연속 운전 시간 = <code>/drive/start</code> 이후 <b>ping이 계속 들어온 시간</b>. 휴식 인정 = [정차했어요] 후 15분 또는 ping이 15분 이상 안 옴. 2시간이면 <code>rest_due</code> + 안내문(RAG 규정 제목), 15분 안에 안 쉬면 <code>reason = rest_overdue</code> 저장 → ✅ 10/28: RAG에서 ‘2시간’ · ‘휴게/휴식’ 조항 중 화물차 규정을 먼저, 괄호 앞까지 (“화물자동차 운수사업법 시행규칙 제22조”), 진짜 결과만 기억, 실패 시 “운수종사자 휴게시간 규정”</td>
+<td>연속 운전 시간 = <code>/drive/start</code> 이후 <strong>ping이 계속 들어온 시간</strong>. 휴식 인정 = [정차했어요] 후 15분 또는 ping이 15분 이상 안 옴. 2시간이면 <code>rest_due</code> + 안내문(RAG 규정 제목), 15분 안에 안 쉬면 <code>reason = rest_overdue</code> 저장 → ✅ 10/28: RAG에서 ‘2시간’ · ‘휴게/휴식’ 조항 중 화물차 규정을 먼저, 괄호 앞까지 (“화물자동차 운수사업법 시행규칙 제22조”), 진짜 결과만 기억, 실패 시 “운수종사자 휴게시간 규정”</td>
 </tr>
 <tr>
 <td><code>services/voice_quiz_service.py</code></td>
 <td>🔴✅</td>
 <td>(없음, 수업 <code>_normalize</code> 방식)</td>
-<td>(1) 출제 <code>make_quiz(user_id, qtype=None)</code>: 따라 말하기 · 받아올림 없는 덧셈 중 랜덤 1문제 → <code>quiz_id</code> · <code>speak</code> · <code>display</code>, 정답 · <code>event_id</code>는 서버 보관. <code>qtype</code>을 주면 같은 유형 새 문제 (2) 판정: 공백·문장부호 정리 → 따라 말하기 유사도 ≥ 0.8(<code>difflib</code>) · 덧셈은 아라비아 / <b>한글 숫자 → 정수</b> (3) (부품 B일 때만) 덧셈 보기 4개. 🆕 10/29 (STT 시험): 따라 말하기는 <b>가장 비슷한 부분</b>으로 채점(<code>_best_window_distance</code>), 숫자 사이 띄어쓰기는 끊어 읽기(“9 99” → 99)</td>
+<td>(1) 출제 <code>make_quiz(user_id, qtype=None)</code>: 따라 말하기 · 받아올림 없는 덧셈 중 랜덤 1문제 → <code>quiz_id</code> · <code>speak</code> · <code>display</code>, 정답 · <code>event_id</code>는 서버 보관. <code>qtype</code>을 주면 같은 유형 새 문제 (2) 판정: 공백·문장부호 정리 → 따라 말하기 유사도 ≥ 0.8(<code>difflib</code>) · 덧셈은 아라비아 / <strong>한글 숫자 → 정수</strong> (3) (부품 B일 때만) 덧셈 보기 4개. 🆕 10/29 (STT 시험): 따라 말하기는 <strong>가장 비슷한 부분</strong>으로 채점(<code>_best_window_distance</code>), 숫자 사이 띄어쓰기는 끊어 읽기(“9 99” → 99)</td>
 </tr>
 <tr>
 <td>🆕 <code>routers/user.py</code> · <code>schema/</code> (10/29, D)</td>
@@ -356,8 +357,9 @@ D:\road_hazard_api\, D:\road_hazard_app\   ← 수업 원본 (참고용, 지우�
 <td>Railway 배포 (할 수 있으면)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3><b>1-2. </b><b><code>config.py</code></b><b> — 서버 기준 숫자</b></h3>
+
 <table>
 <thead>
 <tr>
@@ -420,7 +422,7 @@ D:\road_hazard_api\, D:\road_hazard_app\   ← 수업 원본 (참고용, 지우�
 <tr>
 <td></td>
 <td><code>QUIZ_MODE</code>, <code>VOICE_QUIZ_GAP_SEC</code>, <code>VOICE_QUIZ_MAX_TRIES</code>, <code>LISTEN_SEC</code>, <code>REPEAT_MIN_SCORE</code>, <code>QUIZ_RETRY_WAIT_MIN</code></td>
-<td><code>&quot;voice&quot;</code>(STT 안 되면 <code>&quot;screen&quot;</code>) · 120 · 2 · 7 · 0.8 · 5(부품 B) → 10/29 부품 A 확정(<code>&quot;voice&quot;</code>), <b><code>LISTEN_SEC</code></b><b> 10</b> (STT 시험, <code>voice_service</code> 만들 때 서버도 바꿈)</td>
+<td><code>"voice"</code>(STT 안 되면 <code>"screen"</code>) · 120 · 2 · 7 · 0.8 · 5(부품 B) → 10/29 부품 A 확정(<code>"voice"</code>), <b><code>LISTEN_SEC</code></b><b> 10</b> (STT 시험, <code>voice_service</code> 만들 때 서버도 바꿈)</td>
 </tr>
 <tr>
 <td>AI · 경로</td>
@@ -439,8 +441,9 @@ D:\road_hazard_api\, D:\road_hazard_app\   ← 수업 원본 (참고용, 지우�
 </tr>
 </tbody>
 </table>
-<hr />
-<h2><b>2. Flutter 앱 (</b><b><code>sleep_detector_app/</code></b><b>)</b></h2>
+
+<hr>
+<h2><strong>2. Flutter 앱 (</strong><strong><code>sleep_detector_app/</code></strong><strong>)</strong></h2>
 <pre><code class="language-txt">sleep_detector_app/                      ← road_hazard_app 복사
 ├── pubspec.yaml                 🟡✅ + camera, wakelock_plus, flutter_tts, speech_to_text (✅)
 │                                      + 🆕 google_mlkit_face_detection, image (감긴 프레임 → jpg)
@@ -491,7 +494,7 @@ lib/
     ├── map_screen.dart          🟡✅ 졸음쉼터 마커 (P2) — 🆕 카카오맵 WebView · 가까운 5곳 · 길찾기 (assets/rest_areas.json, 키는 --dart-define=KAKAO_JS_KEY)
     └── profile_screen.dart      🟢  내 정보 (🆕 전화번호 · 차량번호 입력, 10/29)
 </code></pre>
-<h3><b>2-1. 앱 파일 상세</b></h3>
+<h3><strong>2-1. 앱 파일 상세</strong></h3>
 <table>
 <thead>
 <tr>
@@ -624,19 +627,21 @@ lib/
 </tr>
 </tbody>
 </table>
-<hr />
-<h2><b>3. DB 테이블</b></h2>
-<p>테이블은 2개 [ <code>users</code> / <code>sleep_events</code> ] — <b>칸 추가 없음</b> (<code>models.py</code> ✅ 그대로). ML Kit으로 바뀌어도 DB는 그대로입니다.</p>
+
+<hr>
+<h2><strong>3. DB 테이블</strong></h2>
+<p>테이블은 2개 [ <code>users</code> / <code>sleep_events</code> ] — <strong>칸 추가 없음</strong> (<code>models.py</code> ✅ 그대로). ML Kit으로 바뀌어도 DB는 그대로입니다.</p>
 <blockquote>
-<p>🆕 <b>10/29 유일한 예외 (팀장 결정):</b> <code>users</code>에 <code>phone</code> · <code>vehicle_no</code> 2칸 — 관리자가 졸음 경고를 보고 기사에게 바로 연락하려고. 이미 만든 DB에는 서버가 칸을 자동으로 넣지 않으므로 각자 MySQL에서 한 번: <code>ALTER TABLE users ADD COLUMN phone VARCHAR(20) NULL, ADD COLUMN vehicle_no VARCHAR(20) NULL;</code></p>
+<p>🆕 <strong>10/29 유일한 예외 (팀장 결정):</strong> <code>users</code>에 <code>phone</code> · <code>vehicle_no</code> 2칸 — 관리자가 졸음 경고를 보고 기사에게 바로 연락하려고. 이미 만든 DB에는 서버가 칸을 자동으로 넣지 않으므로 각자 MySQL에서 한 번: <code>ALTER TABLE users ADD COLUMN phone VARCHAR(20) NULL, ADD COLUMN vehicle_no VARCHAR(20) NULL;</code></p>
 </blockquote>
 <p><code>users</code>는 수업 그대로 두고, <code>hazards</code>를 <code>sleep_events</code>로 바꿉니다. <code>role</code> 값(<code>user</code>/<code>admin</code>)도 바꾸지 않습니다. 바꾸면 관리자 로그인 코드까지 고쳐야 합니다.</p>
 <p><b><code>users</code></b><b> (기사·관리자 계정, 모델 클래스 </b><b><code>User</code></b><b>) — 수업 그대로</b></p>
-<table>
+
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
-<th><b>칸</b></th>
-<th><b>설명</b></th>
+<th><strong>칸</strong></th>
+<th><strong>설명</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -685,15 +690,16 @@ lib/
 <td>가입 시각</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><b><code>sleep_events</code></b><b> (졸음 경고 1건, 모델 클래스 </b><b><code>SleepEvent</code></b><b>)</b></p>
-<table>
+
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
-<th><b>칸</b></th>
-<th><b>타입</b></th>
-<th><b>설명</b></th>
-<th><b>수업 hazards에서</b></th>
+<th><strong>칸</strong></th>
+<th><strong>타입</strong></th>
+<th><strong>설명</strong></th>
+<th><strong>수업 hazards에서</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -788,32 +794,32 @@ lib/
 <td>그대로</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>앱이 보낸 눈 숫자 · 운전 중 음성 퀴즈 · 휴식 결과는 새 칸 없이 그 경고의 <code>report</code> JSON에 넣습니다.</p>
 <pre><code class="language-json">&quot;eye&quot;: {&quot;eye_open_prob&quot;: 0.08, &quot;closed_sec&quot;: 2.1},
 &quot;driving_quiz&quot;: [{&quot;type&quot;:&quot;add&quot;,&quot;asked&quot;:&quot;23+45&quot;,&quot;heard&quot;:&quot;육십팔&quot;,&quot;passed&quot;:true,&quot;answer_sec&quot;:2.1}],
 &quot;rest&quot;: {&quot;started&quot;:&quot;03:20&quot;,&quot;resumed&quot;:&quot;03:38&quot;,&quot;minutes&quot;:18}
 </code></pre>
-<p>휴식 시작 시각 · 퀴즈 실패 횟수 · 마지막 ping 같은 <b>진행 중 상태</b>는 DB가 아니라 <code>sleep_state.py</code>(서버 메모리)에 둡니다.</p>
-<hr />
-<h2><b>4. notebooks/ (Colab)</b></h2>
-<table>
+<p>휴식 시작 시각 · 퀴즈 실패 횟수 · 마지막 ping 같은 <strong>진행 중 상태</strong>는 DB가 아니라 <code>sleep_state.py</code>(서버 메모리)에 둡니다.</p>
+<hr>
+<h2><strong>4. notebooks/ (Colab)</strong></h2>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
-<th><b>파일</b></th>
-<th><b>내용</b></th>
-<th><b>우선</b></th>
+<th><strong>파일</strong></th>
+<th><strong>내용</strong></th>
+<th><strong>우선</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>eye_cnn.ipynb</code></td>
-<td>MRL로 눈 뜸/감음 전이학습 → <code>ml_models/eye_cnn.pt</code> (<b>2일 제한</b>, 딥러닝 14차시). 전처리는 <code>services/eye_preprocess.py</code>의 <code>prep_eye</code>를 업로드해 사용</td>
+<td>MRL로 눈 뜸/감음 전이학습 → <code>ml_models/eye_cnn.pt</code> (<strong>2일 제한</strong>, 딥러닝 14차시). 전처리는 <code>services/eye_preprocess.py</code>의 <code>prep_eye</code>를 업로드해 사용</td>
 <td>P2</td>
 </tr>
 <tr>
 <td><code>kpi_eye_accuracy.ipynb</code></td>
-<td>KPI (1) — 팀 사진 100장: <b>ML Kit 눈 뜸 확률</b>(<code>upload_screen</code>으로 측정한 CSV) vs 고정 EAR vs 개인 기준 EAR vs CNN → 기준값 조정 · 서버 확인 방식 결정</td>
+<td>KPI (1) — 팀 사진 100장: <strong>ML Kit 눈 뜸 확률</strong>(<code>upload_screen</code>으로 측정한 CSV) vs 고정 EAR vs 개인 기준 EAR vs CNN → 기준값 조정 · 서버 확인 방식 결정</td>
 <td>P0</td>
 </tr>
 <tr>
@@ -823,7 +829,7 @@ lib/
 </tr>
 <tr>
 <td>🆕 (결과 · 11/02)</td>
-<td><code>eye_cnn.ipynb</code>: 3번 구간 <b>AI-Hub 미세조정</b> → <code>eye_cnn_aihub.pt</code> <b>채택</b> (P2 → 채택), 4번 구간 팀 사진 확률 확인, W&amp;B 기록. <code>kpi_eye_accuracy.ipynb</code>: 확정 기준값 · 서버 규칙(CNN · EAR 둘 다) · W&amp;B 기록. KPI (5)는 노트북 대신 <code>lib/tools/stt_test_main.dart</code>(폰) + <code>tools/stt_score.py</code>(PC 채점)로 시작 (0.8 유지 · 듣기 10초)</td>
+<td><code>eye_cnn.ipynb</code>: 3번 구간 <strong>AI-Hub 미세조정</strong> → <code>eye_cnn_aihub.pt</code> <strong>채택</strong> (P2 → 채택), 4번 구간 팀 사진 확률 확인, W&amp;B 기록. <code>kpi_eye_accuracy.ipynb</code>: 확정 기준값 · 서버 규칙(CNN · EAR 둘 다) · W&amp;B 기록. KPI (5)는 노트북 대신 <code>lib/tools/stt_test_main.dart</code>(폰) + <code>tools/stt_score.py</code>(PC 채점)로 시작 (0.8 유지 · 듣기 10초)</td>
 <td></td>
 </tr>
 <tr>
@@ -832,21 +838,21 @@ lib/
 <td></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <ul>
-<li>학습 데이터(MRL), 팀 얼굴 사진, AI-Hub 원본은 <b>저장소에 넣지 않습니다</b> (Google Drive에만).</li>
+<li>학습 데이터(MRL), 팀 얼굴 사진, AI-Hub 원본은 <strong>저장소에 넣지 않습니다</strong> (Google Drive에만).</li>
 <li>노트북은 실행 결과(출력)를 지우고 올립니다: Colab → 수정 → 모든 출력 지우기.</li>
 <li>🆕 W&amp;B: 개인 무료 계정, B <code>eye-cnn</code> · A <code>eye-kpi1</code>. 숫자 · 표 · 그래프만 (사진 · 사진마다 한 줄인 표 · 키 금지), 키는 <code>wandb login</code> 또는 Colab 🔑 보안 비밀, 결과는 노션.</li>
 </ul>
-<hr />
-<h2><b>5. 정리할 것</b></h2>
-<h3><b>5-1. 수업에서 가져오지 않는 것</b></h3>
-<table>
+<hr>
+<h2><strong>5. 정리할 것</strong></h2>
+<h3><strong>5-1. 수업에서 가져오지 않는 것</strong></h3>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
-<th><b>수업 파일</b></th>
-<th><b>처리</b></th>
-<th><b>이유</b></th>
+<th><strong>수업 파일</strong></th>
+<th><strong>처리</strong></th>
+<th><strong>이유</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -891,13 +897,13 @@ lib/
 <td>모델 직접 학습 안 함</td>
 </tr>
 </tbody>
-</table>
-<h3><b>5-2. 지금 저장소(기본 틀)에서 정리할 파일</b></h3>
-<table>
+</table></div>
+<h3><strong>5-2. 지금 저장소(기본 틀)에서 정리할 파일</strong></h3>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
-<th><b>파일</b></th>
-<th><b>처리</b></th>
+<th><strong>파일</strong></th>
+<th><strong>처리</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -930,13 +936,13 @@ lib/
 <td>이름 확인 — 수업 서버는 <code>.python-version</code>(확장자 없음, 3.11)</td>
 </tr>
 </tbody>
-</table>
-<h3><b>5-3. 이전 기획에서 뺀 것 (다시 넣지 않기)</b></h3>
-<table>
+</table></div>
+<h3><strong>5-3. 이전 기획에서 뺀 것 (다시 넣지 않기)</strong></h3>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
-<th><b>뺀 것</b></th>
-<th><b>이유</b></th>
+<th><strong>뺀 것</strong></th>
+<th><strong>이유</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -958,7 +964,7 @@ lib/
 </tr>
 <tr>
 <td>고개 떨굼 · 하품 · 표정 판정</td>
-<td>눈만 판단 (→ 10/28 예외: <b>고개 숙임 3초</b>만 넣음 — ML Kit이 숙인 얼굴을 감음으로 보고, 졸며 고개가 떨어지는 경우를 잡으려고. 하품 · 표정 · 좌우 각도는 여전히 안 씀)</td>
+<td>눈만 판단 (→ 10/28 예외: <strong>고개 숙임 3초</strong>만 넣음 — ML Kit이 숙인 얼굴을 감음으로 보고, 졸며 고개가 떨어지는 경우를 잡으려고. 하품 · 표정 · 좌우 각도는 여전히 안 씀)</td>
 </tr>
 </tbody>
-</table>
+</table></div>

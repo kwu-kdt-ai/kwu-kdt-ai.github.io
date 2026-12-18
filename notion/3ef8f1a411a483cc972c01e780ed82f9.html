@@ -45,7 +45,7 @@
 </ul>
 <h2>2. 테이블 명세</h2>
 <h3>users (기사 · 관리자 계정)</h3>
-<table>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
 <th>칸</th>
@@ -122,9 +122,9 @@
 <td>가입 시각</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3>sleep_events (졸음 경고 1건)</h3>
-<table>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
 <th>칸</th>
@@ -231,9 +231,9 @@
 <td>경고 시각</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3>값 목록 (문자열 칸)</h3>
-<table>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
 <th>칸</th>
@@ -298,14 +298,14 @@
 <td>가입 방식</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2>3. 관계 · 제약 · 인덱스</h2>
 <ul>
 <li>관계: <code>users</code> 1 : N <code>sleep_events</code> — FK <code>sleep_events.user_id</code> → <code>users.id</code> (ORM 에서 <code>User.sleep_events</code> ↔ <code>SleepEvent.user</code>)</li>
 <li>ON DELETE 규칙 없음 · 계정 삭제 API 없음 (시연 데이터 정리용 <code>tools/seed_demo.py --clear</code> 만 경고 → 기사 순서로 삭제)</li>
 <li>유일값(UK): <code>users.email</code> · <code>users.firebase_uid</code></li>
 <li>인덱스: <code>users.email</code> / <code>sleep_events.user_id</code> · <code>stage</code> · <code>reason</code> · <code>status</code> · <code>created_at</code></li>
-<li>경고 기록은 지우지 않음 — <code>services/photo_cleanup.py</code> 가 N일 지난 사진 파일만 지우고 <code>photo_path</code> 를 비움 (관리자 웹에는 &quot;사진 없음&quot;)</li>
+<li>경고 기록은 지우지 않음 — <code>services/photo_cleanup.py</code> 가 N일 지난 사진 파일만 지우고 <code>photo_path</code> 를 비움 (관리자 웹에는 "사진 없음")</li>
 <li>표는 서버가 켜질 때 <code>main.py</code> 의 <code>create_all</code> 이 자동 생성 — 이미 만든 DB 에는 칸이 추가되지 않음</li>
 </ul>
 <p>주의: <code>phone</code> · <code>vehicle_no</code> 는 나중에 추가된 칸 (팀장 결정 10/29). 예전에 만든 DB 는 MySQL 에서 한 번만 실행.</p>
@@ -363,20 +363,18 @@
     }
 </code></pre>
 <ul>
-<li>경고 원인별로 들어가는 키가 다름
-<ul>
+<li>경고 원인별로 들어가는 키가 다름<ul>
 <li>microsleep · perclos: situation · stage_reason · regulation · recommended_action · location + eye · driving_quiz · facts · is_real (<code>routers/detect.py</code>)</li>
-<li>rest_overdue: situation(&quot;휴게 미준수&quot;) · drive_min</li>
+<li>rest_overdue: situation("휴게 미준수") · drive_min</li>
 <li>no_response: situation · stage_reason · recommended_action · from_event_id (원래 경고 번호)</li>
 </ul>
 </li>
-<li>나중에 덧붙는 키
-<ul>
+<li>나중에 덧붙는 키<ul>
 <li><code>driving_quiz</code>: 퀴즈 답을 낼 때마다 1줄 추가 (<code>routers/quiz.py</code> <code>_append_quiz_record</code>)</li>
 <li><code>rest</code>: 기사가 [운행 재개]를 누를 때 추가 (<code>routers/detect.py</code>)</li>
 </ul>
 </li>
-<li><code>is_real</code>: LLM · RAG · Agent · 음성 문장이 진짜 AI 결과인지 가짜(기본 문장)인지 표시 — 관리자 웹에 &quot;모의&quot; 표시용</li>
+<li><code>is_real</code>: LLM · RAG · Agent · 음성 문장이 진짜 AI 결과인지 가짜(기본 문장)인지 표시 — 관리자 웹에 "모의" 표시용</li>
 </ul>
 <h2>5. DB 밖 저장소 (논리 연결)</h2>
 <p>MySQL 표 2개 외에 경고 흐름이 쓰는 저장소. 외래키는 없고 코드에서만 이어짐.</p>
@@ -403,7 +401,7 @@
     Q -. &quot;event_id (논리 연결)&quot; .-&gt; E
     E -. &quot;서버 시작 시 단계 복원&quot; .-&gt; S
 </code></pre>
-<table>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
 <th>저장소</th>
@@ -444,7 +442,7 @@
 <td><code>knowledge/*.txt</code> 가 바뀌면 다시 만듦</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2>6. 참고 파일</h2>
 <ul>
 <li><code>sleep_detector_api/models/models.py</code> — 테이블 2개 정의</li>

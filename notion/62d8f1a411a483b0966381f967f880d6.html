@@ -1,53 +1,144 @@
-<h2><b>1. 지금 되는 것</b></h2>
-<div class="n-tw"><table class="n-table"><tr><th><b>항목</b></th><th><b>내용</b></th></tr><tr><td>서버와 같은 계산</td><td>서버 <code>crop_eye</code> · <code>prep_eye</code> 를 그대로 불러 씀, 두 눈 평균도 서버와 같음</td></tr><tr><td>두 모델 실시간 비교</td><td>MRL만 vs 미세조정, 기준값 0.4 · 0.5 를 한 화면에서</td></tr><tr><td>CNN 이 보는 눈</td><td>모델 입력 64×64 눈 두 장을 왼쪽 위에 표시 → 발표 &quot;CNN 이 무엇을 보는지&quot;</td></tr><tr><td>EAR 같이 보기</td><td>서버 기준값 <code>config.EAR_THRESHOLD</code> 로 판정 표시 (저장소판은 config 에서 읽음)</td></tr><tr><td>정답 키 채점</td><td><code>o</code> 뜸 / <code>h</code> 반쯤 / <code>c</code> 감음 누르고 있기 → <code>q</code> 로 끝내면 모델 · 기준값별 정확도</td></tr><tr><td>개인정보</td><td>사진 저장 안 함, 숫자만 CSV (<code>사용자 폴더\sleep_detector_webcam&lt;/code&gt;, 저장소 밖)</td></tr><tr><td>켠 직후 처리</td><td>첫 1초(카메라 밝기 조정)는 기록 안 함</td></tr><tr><td>경로</td><td>모델 · 얼굴 점 모델 · 저장 폴더를 옵션으로 받음 (<code>--model_dir</code> · <code>--landmarker</code> · <code>--out_dir</code> · <code>--cam</code>)</td></tr></table></div><hr />
-<h2><b>2. 못 하는 것 (한계)</b></h2>
+<h2><strong>1. 지금 되는 것</strong></h2>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>항목</strong></th>
+<th><strong>내용</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>서버와 같은 계산</td>
+<td>서버 <code>crop_eye</code> · <code>prep_eye</code> 를 그대로 불러 씀, 두 눈 평균도 서버와 같음</td>
+</tr>
+<tr>
+<td>두 모델 실시간 비교</td>
+<td>MRL만 vs 미세조정, 기준값 0.4 · 0.5 를 한 화면에서</td>
+</tr>
+<tr>
+<td>CNN 이 보는 눈</td>
+<td>모델 입력 64×64 눈 두 장을 왼쪽 위에 표시 → 발표 "CNN 이 무엇을 보는지"</td>
+</tr>
+<tr>
+<td>EAR 같이 보기</td>
+<td>서버 기준값 <code>config.EAR_THRESHOLD</code> 로 판정 표시 (저장소판은 config 에서 읽음)</td>
+</tr>
+<tr>
+<td>정답 키 채점</td>
+<td><code>o</code> 뜸 / <code>h</code> 반쯤 / <code>c</code> 감음 누르고 있기 → <code>q</code> 로 끝내면 모델 · 기준값별 정확도</td>
+</tr>
+<tr>
+<td>개인정보</td>
+<td>사진 저장 안 함, 숫자만 CSV (<code>사용자 폴더\sleep_detector_webcam&lt;/code&gt;, 저장소 밖)</code></td>
+</tr>
+<tr>
+<td>켠 직후 처리</td>
+<td>첫 1초(카메라 밝기 조정)는 기록 안 함</td>
+</tr>
+<tr>
+<td>경로</td>
+<td>모델 · 얼굴 점 모델 · 저장 폴더를 옵션으로 받음 (<code>--model_dir</code> · <code>--landmarker</code> · <code>--out_dir</code> · <code>--cam</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2><strong>2. 못 하는 것 (한계)</strong></h2>
 <ul>
-<li><b>KPI (1) 근거로 못 씀</b> — 웹캠은 시연 폰과 해상도 · 렌즈 · 화각 · 보정이 다름 → 기준값은 시연 폰 사진 · 영상으로 정함. 이 도구는 <b>빠른 확인 · 시연용</b></li>
-<li><b>정확도가 부풀려짐</b> — 1초 30프레임을 모두 세서 거의 같은 프레임을 여러 번 채점 (영상 프레임을 1초에 1장만 뽑은 것과 같은 이유)</li>
-<li><b>키 누르는 시점 ≠ 눈 상태</b> — 감으면서 누르면 감는 중인 프레임이 '감음' 으로 기록됨</li>
-<li><b>ML Kit 없음</b> — ML Kit 은 폰 안에서만 돎</li>
-<li><b>판정은 서버와 다름</b> — 감음 확률 · EAR 만 보여 주고, 서버 확인 규칙(감음 / 애매 → 경고 / 확실히 뜸 → 취소)은 안 함</li>
+<li><strong>KPI (1) 근거로 못 씀</strong> — 웹캠은 시연 폰과 해상도 · 렌즈 · 화각 · 보정이 다름 → 기준값은 시연 폰 사진 · 영상으로 정함. 이 도구는 <strong>빠른 확인 · 시연용</strong></li>
+<li><strong>정확도가 부풀려짐</strong> — 1초 30프레임을 모두 세서 거의 같은 프레임을 여러 번 채점 (영상 프레임을 1초에 1장만 뽑은 것과 같은 이유)</li>
+<li><strong>키 누르는 시점 ≠ 눈 상태</strong> — 감으면서 누르면 감는 중인 프레임이 '감음' 으로 기록됨</li>
+<li><strong>ML Kit 없음</strong> — ML Kit 은 폰 안에서만 돎</li>
+<li><strong>판정은 서버와 다름</strong> — 감음 확률 · EAR 만 보여 주고, 서버 확인 규칙(감음 / 애매 → 경고 / 확실히 뜸 → 취소)은 안 함</li>
 </ul>
-<hr />
-<h2><b>3. 더 좋게 쓰는 방법 (추천 순)</b></h2>
+<hr>
+<h2><strong>3. 더 좋게 쓰는 방법 (추천 순)</strong></h2>
 <h3><b>(1) ⭐ 발표용 비상 시연 — 웹캠 → 진짜 서버 </b><b><code>/detect</code></b></h3>
+
 <ul>
-<li>앱 판정(연속 감김 1.5초 → 미세수면)을 붙이고, 졸음이면 그 프레임을 로컬 서버 <code>/detect</code> 로 보냄</li>
+<li>앱 판정(연속 감김 1.5초 → 미세수면)을 붙이고, 졸음이면 그 프레임을 로컬 서버 <code>/detect</code> 로 보냄</li>
 <li>응답(단계 색 · 음성 보고 문장 · 규정)을 화면에 띄움</li>
-<li>→ 폰 없이 노트북 하나로 <b>눈 감음 → 서버 확인 → AI → 경고 1 · 2 · 3단계</b> 실시간 시연</li>
+<li>→ 폰 없이 노트북 하나로 <strong>눈 감음 → 서버 확인 → AI → 경고 1 · 2 · 3단계</strong> 실시간 시연</li>
 <li>관리자 웹을 옆 창에 띄우면 경고가 쌓이는 장면까지</li>
-<li>시연 폰 · 앱이 발표 당일 말썽일 때의 <b>보험</b></li>
+<li>시연 폰 · 앱이 발표 당일 말썽일 때의 <strong>보험</strong></li>
 </ul>
-<h3><b>(2) 판정을 서버와 똑같이</b></h3>
+<h3><strong>(2) 판정을 서버와 똑같이</strong></h3>
 <ul>
 <li>지금: EAR 을 도구 안에서 따로 계산, 서버 확인 규칙은 없음</li>
-<li>바꾸면: 서버 <code>face_service</code> 확인 규칙 + <code>config.py</code> 기준값을 그대로 → 정할 기준값 · 취소 규칙(&quot;둘 다 확실히 뜸일 때만 취소&quot;)을 눈으로 바로 확인</li>
-<li>방법: A 가 <code>face_service</code> 에 사진 배열을 바로 받는 함수 <code>check_eyes_array(bgr)</code> 추가 (지금 <code>check_eyes</code> 는 파일 경로만 받음) → 웹캠 · 시험 코드가 서버 판정을 재사용</li>
+<li>바꾸면: 서버 <code>face_service</code> 확인 규칙 + <code>config.py</code> 기준값을 그대로 → 정할 기준값 · 취소 규칙("둘 다 확실히 뜸일 때만 취소")을 눈으로 바로 확인</li>
+<li>방법: A 가 <code>face_service</code> 에 사진 배열을 바로 받는 함수 <code>check_eyes_array(bgr)</code> 추가 (지금 <code>check_eyes</code> 는 파일 경로만 받음) → 웹캠 · 시험 코드가 서버 판정을 재사용</li>
 </ul>
-<h3><b>(3) 채점을 정직하게 (실험용)</b></h3>
+<h3><strong>(3) 채점을 정직하게 (실험용)</strong></h3>
 <ul>
 <li>1초에 1프레임만 셈</li>
-<li>키 대신 <b>자동 구간 진행</b>: 화면 안내 &quot;open 5초 → half 5초 → closed 5초&quot;, 구간 가운데만 기록</li>
+<li>키 대신 <strong>자동 구간 진행</strong>: 화면 안내 "open 5초 → half 5초 → closed 5초", 구간 가운데만 기록</li>
 <li>→ 시연 폰 촬영 방식(<code>kpi_frames.py</code>: 구간마다 1.5 · 2.5 · 3.5초)과 같아져 같은 기준으로 비교 가능</li>
 </ul>
-<h3><b>(4) 처리 속도 표시</b></h3>
+<h3><strong>(4) 처리 속도 표시</strong></h3>
 <ul>
 <li>MediaPipe · CNN 각각 처리 시간(ms)을 화면에</li>
-<li>발표 숫자: &quot;서버에서 CNN 이 두 눈에 ○○ms&quot;</li>
+<li>발표 숫자: "서버에서 CNN 이 두 눈에 ○○ms"</li>
 </ul>
-<hr />
-<h2><b>4. A 의 일에 쓰면</b></h2>
-<div class="n-tw"><table class="n-table"><tr><th><b>A 의 일</b></th><th><b>웹캠 도구로 할 수 있는 것</b></th></tr><tr><td>EAR 기준값 (0.20 · 여유 0.03)</td><td>(2) 를 넣으면 기준값을 바꿔 가며 &quot;확실히 뜸 / 애매 / 감음&quot; 이 어떻게 갈리는지 바로 확인 (최종 값은 폰 사진으로)</td></tr><tr><td>고개 규칙 (돌림 · 숙임)</td><td>MediaPipe 얼굴 변환 행렬 → 좌우 · 위아래 각도. 몇 ° 에서 판정이 흔들리는지, 언제 얼굴을 놓치는지 실시간 확인</td></tr><tr><td>개인 기준 측정</td><td>정면 5초 → 중간값 × 0.7 을 웹캠에서 흉내 → 사람마다 기준이 얼마나 다른지</td></tr><tr><td>CNN 채택 (11/4)</td><td>회의 때 두 모델을 눈앞에서 비교하는 보조 자료</td></tr></table></div><hr />
-<h2><b>5. 발표에 쓸 때</b></h2>
+<hr>
+<h2><strong>4. A 의 일에 쓰면</strong></h2>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>A 의 일</strong></th>
+<th><strong>웹캠 도구로 할 수 있는 것</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EAR 기준값 (0.20 · 여유 0.03)</td>
+<td>(2) 를 넣으면 기준값을 바꿔 가며 "확실히 뜸 / 애매 / 감음" 이 어떻게 갈리는지 바로 확인 (최종 값은 폰 사진으로)</td>
+</tr>
+<tr>
+<td>고개 규칙 (돌림 · 숙임)</td>
+<td>MediaPipe 얼굴 변환 행렬 → 좌우 · 위아래 각도. 몇 ° 에서 판정이 흔들리는지, 언제 얼굴을 놓치는지 실시간 확인</td>
+</tr>
+<tr>
+<td>개인 기준 측정</td>
+<td>정면 5초 → 중간값 × 0.7 을 웹캠에서 흉내 → 사람마다 기준이 얼마나 다른지</td>
+</tr>
+<tr>
+<td>CNN 채택 (11/4)</td>
+<td>회의 때 두 모델을 눈앞에서 비교하는 보조 자료</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2><strong>5. 발표에 쓸 때</strong></h2>
 <ul>
-<li><b>실시간 시연:</b> (1) 웹캠 → 서버 → 경고 단계 (앱 · 폰이 안 될 때 비상용)</li>
-<li><b>딥러닝 슬라이드:</b> MRL만 vs 미세조정을 같은 눈에 동시에 — 확률 막대 + 64×64 눈</li>
-<li>⚠️ <b>화면 녹화 시 얼굴이 나옴</b> → 찍히는 팀원 동의, 또는 얼굴을 흐리게 하고 64×64 눈 · 숫자만 보이는 옵션 추가</li>
+<li><strong>실시간 시연:</strong> (1) 웹캠 → 서버 → 경고 단계 (앱 · 폰이 안 될 때 비상용)</li>
+<li><strong>딥러닝 슬라이드:</strong> MRL만 vs 미세조정을 같은 눈에 동시에 — 확률 막대 + 64×64 눈</li>
+<li>⚠️ <strong>화면 녹화 시 얼굴이 나옴</strong> → 찍히는 팀원 동의, 또는 얼굴을 흐리게 하고 64×64 눈 · 숫자만 보이는 옵션 추가</li>
 </ul>
-<hr />
-<h2><b>6. 역할/정리</b></h2>
-<div class="n-tw"><table class="n-table"><tr><th><b>누가</b></th><th><b>할 것</b></th></tr><tr><td><b>B</b></td><td>CNN 부분, (3) 채점 · (4) 속도 표시, 녹화용 얼굴 흐림 옵션</td></tr><tr><td><b>A</b></td><td>EAR · 고개 각도, <code>face_service.check_eyes_array(bgr)</code> 추가</td></tr><tr><td><b>팀장</b></td><td>서버 <code>/detect</code> 연결 · 시연 흐름 ((1))</td></tr></table></div><ul>
+<hr>
+<h2><strong>6. 역할/정리</strong></h2>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>누가</strong></th>
+<th><strong>할 것</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>B</strong></td>
+<td>CNN 부분, (3) 채점 · (4) 속도 표시, 녹화용 얼굴 흐림 옵션</td>
+</tr>
+<tr>
+<td><strong>A</strong></td>
+<td>EAR · 고개 각도, <code>face_service.check_eyes_array(bgr)</code> 추가</td>
+</tr>
+<tr>
+<td><strong>팀장</strong></td>
+<td>서버 <code>/detect</code> 연결 · 시연 흐름 ((1))</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
 <li>저장소에 코드만 넣기 (<code>tools/webcam_eye_cnn.py</code>), 경로를 옵션으로, 기록 CSV 는 저장소 밖</li>
-<li>모델(<code>.pt</code>) · <code>face_landmarker.task</code> / 기록 CSV 는 계속 GitHub 밖</li>
-<li>(1) 비상 시연을 따로 만들면 이름은 <code>tools/webcam_demo.py</code> 제안 (지금 도구는 확인용으로 남김)</li>
+<li>모델(<code>.pt</code>) · <code>face_landmarker.task</code> / 기록 CSV 는 계속 GitHub 밖</li>
+<li>(1) 비상 시연을 따로 만들면 이름은 <code>tools/webcam_demo.py</code> 제안 (지금 도구는 확인용으로 남김)</li>
 </ul>

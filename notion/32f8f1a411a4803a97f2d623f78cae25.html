@@ -1,9 +1,12 @@
-<h2><b>프로젝트 주제</b></h2>
+<h2><strong>프로젝트 주제</strong></h2>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb"><p><b><u>서울시 따릉이 데이터 분석 및 대여소 배치 예측</u></b>에 대한 웹서비스</p>
 <p><b><span style="background:rgba(212,76,71,.13);">목표</span></b> 서울시 전역의 따릉이 대여소별 향후 수요 예측 및 따릉이 재배치 전략 최적화</p>
 <p><b><span style="background:rgba(212,76,71,.13);">분석 범위</span></b> 영등포구(여의도 포함), 마포구, 송파구, 강서구(마곡지구) / 1인 이용권</p>
-</div></div><h2>데이터 수집</h2>
+</div></div>
+
+<h2>데이터 수집</h2>
 <h4><b><span style="background:rgba(120,120,120,.12);">데이터 소스</span></b></h4>
+
 <ul>
 <li><b>따릉이 데이터</b>
 <ul>
@@ -40,17 +43,16 @@
 </ul>
 </li>
 </ul>
-<hr />
-<h2><b>데이터 병합 및 전처리</b></h2>
+
+<hr>
+<h2><strong>데이터 병합 및 전처리</strong></h2>
 <ul>
-<li><b>주요 데이터 병합</b>
-<ul>
+<li><strong>주요 데이터 병합</strong><ul>
 <li>실시간 대여소 통합 데이터</li>
 <li>2024년 대여 이력 통합 데이터</li>
 </ul>
 </li>
-<li><b>외부 요인 데이터 병합</b>
-<ul>
+<li><strong>외부 요인 데이터 병합</strong><ul>
 <li>환경 통합 데이터</li>
 <li>인구 통합 데이터</li>
 <li>인프라 통합 데이터</li>
@@ -58,12 +60,14 @@
 </ul>
 </li>
 </ul>
-<hr />
+<hr>
 <h2>프론트엔드</h2>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">💡</div><div class="n-cb"><h2>개발 방향성 </h2><blockquote class="n-quote"><p><b>라이브러리:</b> Bootstrap 5.3.3 / Chart.js /  Kakao Maps API</p>
-</blockquote><p><br /><b>3가지</b> <b>역할 기반 맞춤형 UX</b> <b>: </b> 일반 이용자 / 통합 관리자 / 따릉이 재배치 기사 / 역할에 따른  목적에 맞게 완전히 분리된 3가지 워크플로우</p>
+</blockquote><p><br/><b>3가지</b> <b>역할 기반 맞춤형 UX</b> <b>: </b> 일반 이용자 / 통합 관리자 / 따릉이 재배치 기사 / 역할에 따른  목적에 맞게 완전히 분리된 3가지 워크플로우</p>
 <p><b>반응형웹: </b>모바일 화면에서 지도 가림을 최소화하는 '하단 바텀 시트'와 '카메라 스캐너'를 띄워 마치 네이티브 앱을 쓰는 듯한 경험을 제공함</p>
-<p /></div></div><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb"><h2>주요 기능</h2>
+<p></p></div></div>
+
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb"><h2>주요 기능</h2>
 <h3>⚪ 1. 일반 회원 (User) : 대여·반납 및 현장 신고</h3>
 <ul>
 <li><b><code>[대여소 지도]</code></b><b> - 실시간 대여소 지도</b></li>
@@ -134,7 +138,9 @@
 </li></ul><ul>
 <li><b>프로필 및 설정:</b> 개인 정보 변경 및 아이디/비번 변경 &amp; 전체업무 이력 조회</li>
 </ul>
-</div></div><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🎬</div><div class="n-cb"><h3>상황 별 시나리오 </h3><p><b>A 상황. 일반 회원의 따릉이 대여 / 반납시</b></p>
+</div></div>
+
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🎬</div><div class="n-cb"><h3>상황 별 시나리오 </h3><p><b>A 상황. 일반 회원의 따릉이 대여 / 반납시</b></p>
 <ul>
 <li><b><span style="background:rgba(120,120,120,.12);">[일반 회원]</span></b><b> [</b><b>대여소 지도]</b> 페이지에서 맵핀이나 검색을 통해 대여 대여소를 찾고, “대여하기”을 눌러 따릉이 QR 스캔 or 따릉이 고유 ID 입력하여  자전거 이용</li>
 <li><b><span style="background:rgba(120,120,120,.12);">[일반 회원]</span></b> 자전거 반납시 <b>[대여소 지도]</b> 페이지에서 맵핀이나 검색을 통해 반납 대여소를 찾고 , “반납하기”를 눌러 QR스캔 or 따릉이 고유 ID를 입력하여 자전거 반납</li>
@@ -145,10 +151,12 @@
 </li><li><p><b><span style="color:#448361;">[관리자]</span></b>  ‘고장 따릉이 알리미'가 즉시 울리고, 관리자가 이를 확인하여 <b>[고장 신고 관리]</b> 페이지로 이동해 내역을 조회 ⇒ <b>'고장 따릉이'</b> 지시서를 작성하여 기사에게 발송.</p>
 </li><li><p><b><span style="color:#d9730d;">[기사]</span></b><span style="background:rgba(217,115,13,.13);"> </span> '고장 신고’ 알림이 뜨고,<b>[지시서 목록]</b>페이지에서 업무 확인후 수행 시작을 누릅니다.  <b>[경로 지도]</b>에서 대여소 위치를 확인하고 카카오네비를 통해 현장으로 출동하여 수거를 완료합니다.</p>
 </li></ul><p><b>C 상황. 따릉이 고갈 대여소 발생 (데이터 기반 흐름)</b></p>
-<ul><li><p><b><span style="color:#448361;">[관리자]</span></b><span style="color:#448361;">  </span><b>[관제 지도] </b>페이지<b> &amp; [데이터 분석]</b>페이지를 모니터링하여 특정 대여소가 빨강 고갈 상태로 표시된 것을 확인, <b> [지시서 관리]</b> 페이지에서 <b>[AI 자동 추천]</b> 버튼을 눌러, 여유가 있는 곳에서 고갈된 곳으로 옮기는 최적의 재배치 지시서를 선택하여  기사들에게 일괄 발송합니다. ( 수동 지시서도 작성 가능)</p>
-</li><li><p><b><span style="color:#d9730d;">[재배치 기사]</span></b><b>   ‘긴급’ 알림이 뜨고, </b><b>[지시서 목록]</b> 페이지에서  지시서를 확인 후 <b>&quot;수행 시작&quot;</b> 버튼을 누릅니다. 자전거를 수거하여 부족한 대여소에 채워 넣은 뒤 재배치된 따릉이를 QR 스캔 or 따릉이 고유ID를 입력하여 업무 완료함.</p>
+<ul><li><p><b><span style="color:#448361;">[관리자]</span></b><span style="color:#448361;"> </span><b>[관제 지도] </b>페이지<b> &amp; [데이터 분석]</b>페이지를 모니터링하여 특정 대여소가 빨강 고갈 상태로 표시된 것을 확인, <b> [지시서 관리]</b> 페이지에서 <b>[AI 자동 추천]</b> 버튼을 눌러, 여유가 있는 곳에서 고갈된 곳으로 옮기는 최적의 재배치 지시서를 선택하여  기사들에게 일괄 발송합니다. ( 수동 지시서도 작성 가능)</p>
+</li><li><p><b><span style="color:#d9730d;">[재배치 기사]</span></b><b>   ‘긴급’ 알림이 뜨고, </b><b>[지시서 목록]</b> 페이지에서  지시서를 확인 후 <b>"수행 시작"</b> 버튼을 누릅니다. 자전거를 수거하여 부족한 대여소에 채워 넣은 뒤 재배치된 따릉이를 QR 스캔 or 따릉이 고유ID를 입력하여 업무 완료함.</p>
 </li><li><p><b><span style="color:#448361;">[통합 관리자]</span></b><b> [데이터 분석]</b> 페이지의 <b>'ML 기반 데이터 시각화'</b> 대시보드를 통해, 해당 대여소의 재고 상태가 실시간으로 '적정' 수준으로 회복 및 변경된 것을 확인합니다.</p>
-</li></ul><p /></div></div><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb"><h3>🎬 상황별 프론트엔드 핵심 시나리오 (((( 흠 줄인 버전인데,, 흠흠))))</h3>
+</li></ul><p></p></div></div>
+
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb"><h3>🎬 상황별 프론트엔드 핵심 시나리오 (((( 흠 줄인 버전인데,, 흠흠))))</h3>
 <p><b>A 상황. 따릉이 대여 및 반납 (일반 이용 흐름)</b></p>
 <ul>
 <li><b>[회원] 대여·반납:</b> <code>[대여소 지도]</code> 대여소 검색/선택 ➡️ 대여/반납하기 (QR 스캔 or ID 입력)</li>

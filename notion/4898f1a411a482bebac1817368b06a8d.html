@@ -6,7 +6,9 @@
 <li>졸음쉼터 지도 화면 구현 ⇒ 공공데이터 253곳 · 카카오 지도 · 가까운 5곳 · 길찾기</li>
 <li>시연 폰 (갤럭시 S10 5G) 지도 · 목록 · 카카오맵 앱 길안내 · 브라우저 길찾기 <b><span style="background:rgba(68,131,97,.14);">전부 통과</span></b></li>
 </ul>
-</div></div><div class="n-tabs"><div class="n-tabbar"><button class="on">[CNN 실험 기록] W&B 기록</button><button class="">[CNN 실험 기록] 시드 비교</button><button class="">[졸음쉼터 지도] 화면 구현</button><button class="">[졸음쉼터 지도] 길찾기</button><button class="">[졸음쉼터 지도] 카카오 설정</button><button class="">[졸음쉼터 지도] 시험</button></div><div class="n-tab on"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><h3><b>결과</b></h3>
+</div></div>
+
+<div class="n-tabs"><div class="n-tabbar"><button class="on">[CNN 실험 기록] W&amp;B 기록</button><button class="">[CNN 실험 기록] 시드 비교</button><button class="">[졸음쉼터 지도] 화면 구현</button><button class="">[졸음쉼터 지도] 길찾기</button><button class="">[졸음쉼터 지도] 카카오 설정</button><button class="">[졸음쉼터 지도] 시험</button></div><div class="n-tab on"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><h3><b>결과</b></h3>
 <ul>
 <li>W&amp;B 프로젝트 <code>eye-cnn</code> 에 run 6개 기록 (설정 · 에포크별 학습 곡선 · 시험 결과)</li>
 <li>10/27 학습 3개 (MRL만 · 미세조정 · AI-Hub만) ⇒ <b><span style="background:rgba(68,131,97,.14);">재학습 없이</span></b> 저장된 학습 기록으로 업로드</li>
@@ -27,7 +29,7 @@
 </ul>
 </li>
 </ul>
-<hr />
+<hr/>
 <h3>(1) 기존 학습 3개 기록</h3>
 <table>
 <thead>
@@ -69,7 +71,7 @@
 </table>
 <ul>
 <li>공통: ResNet18 · 64×64 흑백 · <code>prep_eye</code> · batch 256 · val 손실 기준 조기 종료</li>
-<li>MRL만 · AI-Hub만 ⇒ 1 에포크 최고, 이후 train 손실만 ↓ · val 손실 ↑ (과적합)<br />⇒ 조기 종료가 1 에포크 가중치 보존</li>
+<li>MRL만 · AI-Hub만 ⇒ 1 에포크 최고, 이후 train 손실만 ↓ · val 손실 ↑ (과적합)<br/>⇒ 조기 종료가 1 에포크 가중치 보존</li>
 <li>미세조정 ⇒ 작은 학습률로 4 에포크까지 val 손실 꾸준히 ↓ (0.1661 → 0.1475)</li>
 </ul>
 <h3>(2) 표 · 곡선</h3>
@@ -131,7 +133,7 @@
 </ul>
 </li>
 </ul>
-<hr />
+<hr/>
 <h3>고려사항</h3>
 <ul>
 <li>Colab 전체 실행 금지 ⇒ 채택 모델 <code>eye_cnn.pt</code> · <code>eye_cnn_aihub.pt</code> 다시 저장되는 셀 포함, 기록에 필요한 셀만 실행</li>
@@ -161,7 +163,7 @@
 <li>분포가 다르면 학습마다 경계가 달라져 처음 보는 데이터에서 판정 방향이 흔들릴 수 있음</li>
 </ul>
 </div></div><h3>구현</h3>
-<div class="n-tw"><table class="n-table"><tr><th><b>방법</b></th><th><b>내용</b></th></tr><tr><td>바꾼 것</td><td>시드만 (0 · 1 · 2), 나머지 설정 동일</td></tr><tr><td>난수 고정</td><td>torch 시드 + 증강 난수 (torch 에서 뽑음)</td></tr><tr><td>데이터 로더</td><td>시드 바꿀 때마다 로더 새로 생성 (<code>persistent_workers</code> 워커가 이전 난수 유지)</td></tr><tr><td>평가</td><td>MRL test (11명 12,614장) + AI-Hub test (실제 도로 운전자, 눈 33,190개), 기준 0.5</td></tr><tr><td>기록</td><td>W&amp;B run <code>b_mrl_lr3e-4_s1</code> · <code>b_mrl_lr3e-4_s2</code></td></tr></table></div><hr />
+<div class="n-tw"><table class="n-table"><tr><th><b>방법</b></th><th><b>내용</b></th></tr><tr><td>바꾼 것</td><td>시드만 (0 · 1 · 2), 나머지 설정 동일</td></tr><tr><td>난수 고정</td><td>torch 시드 + 증강 난수 (torch 에서 뽑음)</td></tr><tr><td>데이터 로더</td><td>시드 바꿀 때마다 로더 새로 생성 (<code>persistent_workers</code> 워커가 이전 난수 유지)</td></tr><tr><td>평가</td><td>MRL test (11명 12,614장) + AI-Hub test (실제 도로 운전자, 눈 33,190개), 기준 0.5</td></tr><tr><td>기록</td><td>W&amp;B run <code>b_mrl_lr3e-4_s1</code> · <code>b_mrl_lr3e-4_s2</code></td></tr></table></div><hr/>
 <h3>(1) MRL val 학습 곡선</h3>
 <table>
 <thead>
@@ -267,17 +269,17 @@
 <ul>
 <li>감음 재현율 = 실제 감은 눈을 감음으로 맞힌 비율 (낮으면 졸음 놓침)</li>
 <li>감음 정밀도 = '감음' 판정 중 실제 감은 눈 비율 (낮으면 괜한 경고)</li>
-<li>MRL test 최고(s2) = 감은 눈을 거의 가장 많이 놓침<br />⇒ <b><span style="background:rgba(203,145,47,.15);">공개 데이터 test 점수로 모델 선택 X</span></b></li>
-<li>균형 정확도 80 ~ 84% 고정<br />⇒ 원인 = 운 X, 데이터 차이 O ⇒ 한국인 운전자 데이터 미세조정으로 해결</li>
+<li>MRL test 최고(s2) = 감은 눈을 거의 가장 많이 놓침<br/>⇒ <b><span style="background:rgba(203,145,47,.15);">공개 데이터 test 점수로 모델 선택 X</span></b></li>
+<li>균형 정확도 80 ~ 84% 고정<br/>⇒ 원인 = 운 X, 데이터 차이 O ⇒ 한국인 운전자 데이터 미세조정으로 해결</li>
 </ul>
-<hr />
+<hr/>
 <h3>고려사항</h3>
 <ul>
 <li>발표 표현 ⇒ [공개 데이터 점수는 같아도 실제 운전자에서는 학습마다 다르게 틀림]</li>
 <li>[시드가 성능을 결정] 표현 X</li>
 </ul>
 <details class="n-toggle"><summary><b><span style="background:rgba(212,76,71,.13);">한계</span></b></summary><div class="n-tb"><ul>
-<li>s0 = 증강 난수 고정 전 코드, s1 · s2 = 고정 후 ⇒ 엄밀한 시드만 비교 X, &quot;학습마다 흔들림 정도&quot; 로 해석</li>
+<li>s0 = 증강 난수 고정 전 코드, s1 · s2 = 고정 후 ⇒ 엄밀한 시드만 비교 X, "학습마다 흔들림 정도" 로 해석</li>
 <li>미세조정은 시드 0 하나만 학습 ⇒ 미세조정의 시드별 흔들림 미측정</li>
 <li>GPU 연산 차이는 시드로 고정 안 됨 (아주 작음)</li>
 <li>시드 3개 + 런타임 1개, 소규모</li>
@@ -295,7 +297,7 @@
 <li>경고 → 행동 (쉼터 이동) 연결</li>
 </ul>
 <h3>구현</h3>
-<div class="n-tw"><table class="n-table"><tr><th><b>방법</b></th><th><b>내용</b></th></tr><tr><td>데이터</td><td>공공데이터포털 「전국졸음쉼터표준데이터」 253곳 (기준일 2026-02-25) → <code>assets/rest_areas.json</code> (44KB)</td></tr><tr><td>변환</td><td><code>notebooks/rest_areas_json.py</code> ⇒ cp949 · utf-8 읽기, 열 이름으로 찾기, 좌표 비었거나 한국 밖이면 제외 (실제 0줄)</td></tr><tr><td>내 위치</td><td><code>geolocator</code>, 10초 안에 못 잡으면 마지막으로 알던 위치</td></tr><tr><td>거리</td><td>하버사인 직선 거리, 가까운 순 5곳</td></tr><tr><td>지도</td><td>카카오맵 JavaScript SDK 를 WebView 에 표시 (<code>baseUrl = <a href="http://localhost">http://localhost</a></code>)</td></tr><tr><td>키 전달</td><td><code>flutter run --dart-define=KAKAO_JS_KEY=(가림)</code> (코드 · GitHub 에 키 X), <code>.env.example</code> 빈 칸</td></tr><tr><td>화면 파일</td><td><code>lib/screens/map_screen.dart</code>, 단독 실행 <code>lib/tools/map_preview_main.dart</code></td></tr></table></div><hr />
+<div class="n-tw"><table class="n-table"><tr><th><b>방법</b></th><th><b>내용</b></th></tr><tr><td>데이터</td><td>공공데이터포털 「전국졸음쉼터표준데이터」 253곳 (기준일 2026-02-25) → <code>assets/rest_areas.json</code> (44KB)</td></tr><tr><td>변환</td><td><code>notebooks/rest_areas_json.py</code> ⇒ cp949 · utf-8 읽기, 열 이름으로 찾기, 좌표 비었거나 한국 밖이면 제외 (실제 0줄)</td></tr><tr><td>내 위치</td><td><code>geolocator</code>, 10초 안에 못 잡으면 마지막으로 알던 위치</td></tr><tr><td>거리</td><td>하버사인 직선 거리, 가까운 순 5곳</td></tr><tr><td>지도</td><td>카카오맵 JavaScript SDK 를 WebView 에 표시 (<code>baseUrl = <a href="http://localhost">http://localhost</a></code>)</td></tr><tr><td>키 전달</td><td><code>flutter run --dart-define=KAKAO_JS_KEY=(가림)</code> (코드 · GitHub 에 키 X), <code>.env.example</code> 빈 칸</td></tr><tr><td>화면 파일</td><td><code>lib/screens/map_screen.dart</code>, 단독 실행 <code>lib/tools/map_preview_main.dart</code></td></tr></table></div><hr/>
 <h3>(1) 데이터 다듬기</h3>
 <ul>
 <li>이름: 원본 [태인] → [태인 졸음쉼터]</li>
@@ -336,9 +338,9 @@
 </tbody>
 </table>
 <ul>
-<li><b><span style="background:rgba(212,76,71,.13);">버그 수정</span></b> SDK 실패 때 안내 칸이 생기기 전에 안내 코드 실행 ⇒ 흰 화면<br />⇒ 본문 스크립트에서 <code>window.kakao</code> 없으면 안내 표시로 변경</li>
+<li><b><span style="background:rgba(212,76,71,.13);">버그 수정</span></b> SDK 실패 때 안내 칸이 생기기 전에 안내 코드 실행 ⇒ 흰 화면<br/>⇒ 본문 스크립트에서 <code>window.kakao</code> 없으면 안내 표시로 변경</li>
 </ul>
-<hr />
+<hr/>
 <h3>고려사항</h3>
 <ul>
 <li>연결 위치 미정 ⇒ 홈 버튼 · 2단계 경고 화면 [정차했어요] 근처 (C · D 협의)</li>
@@ -368,7 +370,7 @@
 <li>웹 링크 <code>link/to</code> 형식 = 도착지만 전달</li>
 </ul>
 </div></div><h3>구현</h3>
-<div class="n-tw"><table class="n-table"><tr><th><b>순서</b></th><th><b>내용</b></th></tr><tr><td>(1) 카카오맵 앱</td><td><code>kakaomap://route?sp=내 위치&amp;ep=쉼터&amp;by=CAR</code></td></tr><tr><td>(2) 폰 브라우저</td><td><code><a href="https://map.kakao.com/link/from/%EB%82%B4">https://map.kakao.com/link/from/내</a> 위치,위도,경도/to/쉼터,위도,경도</code></td></tr><tr><td>(3) 앱 안 웹 화면</td><td>(1) · (2) 모두 실패 시</td></tr><tr><td>패키지</td><td><code>url_launcher</code> 6.3.3 (외부 앱으로 열기)</td></tr><tr><td>안드로이드 설정</td><td><code>AndroidManifest.xml</code> queries 에 <code>kakaomap</code> · <code>https</code> (안드로이드 11 이상 앱 찾기)</td></tr></table></div><hr />
+<div class="n-tw"><table class="n-table"><tr><th><b>순서</b></th><th><b>내용</b></th></tr><tr><td>(1) 카카오맵 앱</td><td><code>kakaomap://route?sp=내 위치&amp;ep=쉼터&amp;by=CAR</code></td></tr><tr><td>(2) 폰 브라우저</td><td><code><a href="https://map.kakao.com/link/from/%EB%82%B4">https://map.kakao.com/link/from/내</a> 위치,위도,경도/to/쉼터,위도,경도</code></td></tr><tr><td>(3) 앱 안 웹 화면</td><td>(1) · (2) 모두 실패 시</td></tr><tr><td>패키지</td><td><code>url_launcher</code> 6.3.3 (외부 앱으로 열기)</td></tr><tr><td>안드로이드 설정</td><td><code>AndroidManifest.xml</code> queries 에 <code>kakaomap</code> · <code>https</code> (안드로이드 11 이상 앱 찾기)</td></tr></table></div><hr/>
 <h3>(1) 카카오맵 앱 길안내</h3>
 <ul>
 <li>시연 폰 + 카카오맵 앱 설치</li>
@@ -405,7 +407,7 @@
 </tr>
 </tbody>
 </table>
-<hr />
+<hr/>
 <h3>고려사항</h3>
 <ul>
 <li>시연 폰에 카카오맵 앱 설치 ⇒ 브라우저보다 한 단계 짧음</li>
@@ -435,7 +437,7 @@
 <li>무료 쿼터 = 개발자 계정당 카카오맵을 처음 켠 앱 1개 ⇒ 새 앱 [졸음 가드] 는 유료 대상</li>
 </ul>
 </div></div><h3>구현</h3>
-<div class="n-tw"><table class="n-table"><tr><th><b>항목</b></th><th><b>내용</b></th></tr><tr><td>키</td><td>무료 쿼터가 있는 앱의 JavaScript 키 · REST 키로 <code>sleep_detector_api/.env</code> 교체 (<code>KAKAO_JS_KEY</code> · <code>KAKAO_API_KEY</code>)</td></tr><tr><td>도메인</td><td>앱 설정 → 플랫폼 → Web → 사이트 도메인 <code><a href="http://localhost">http://localhost</a></code> (<code>.com</code> · 포트 없이)</td></tr><tr><td>확인</td><td>카카오 SDK 주소에 <code>Referer: <a href="http://localhost">http://localhost</a></code> 로 직접 요청 (키 값 출력 X)</td></tr></table></div><hr />
+<div class="n-tw"><table class="n-table"><tr><th><b>항목</b></th><th><b>내용</b></th></tr><tr><td>키</td><td>무료 쿼터가 있는 앱의 JavaScript 키 · REST 키로 <code>sleep_detector_api/.env</code> 교체 (<code>KAKAO_JS_KEY</code> · <code>KAKAO_API_KEY</code>)</td></tr><tr><td>도메인</td><td>앱 설정 → 플랫폼 → Web → 사이트 도메인 <code><a href="http://localhost">http://localhost</a></code> (<code>.com</code> · 포트 없이)</td></tr><tr><td>확인</td><td>카카오 SDK 주소에 <code>Referer: <a href="http://localhost">http://localhost</a></code> 로 직접 요청 (키 값 출력 X)</td></tr></table></div><hr/>
 <h3>(1) 도메인 등록 위치</h3>
 <ul>
 <li><b><span style="background:rgba(212,76,71,.13);">혼동</span></b> [앱 대표 도메인] 칸에 <code><a href="http://localhost">http://localhost</a></code> ⇒ [유효하지 않은 URL] (공개 URL 용 칸, 지도와 무관)</li>
@@ -469,7 +471,7 @@
 </tr>
 </tbody>
 </table>
-<hr />
+<hr/>
 <h3>고려사항</h3>
 <ul>
 <li>검토한 대안 ⇒ 오픈스트리트맵 (Leaflet, 키 · 결제 없음), 목록 + 길찾기만 ⇒ 키 교체로 해결되어 미사용</li>
@@ -481,7 +483,7 @@
 <li>에뮬레이터 ⇒ 목록 · 권한 · 위치 없음 화면까지, 지도는 너무 느려 확인 X</li>
 </ul>
 </div></div><h3>환경별 결과</h3>
-<div class="n-tw"><table class="n-table"><tr><th><b>환경</b></th><th><b>확인한 것</b></th><th><b>결과</b></th></tr><tr><td>위젯 시험 (폰 화면 크기)</td><td>목록 5곳 · 키 없음 안내 · 위치 없음 · 길찾기 순서 (앱 → 브라우저)</td><td><b><span style="background:rgba(68,131,97,.14);">통과</span></b></td></tr><tr><td>에뮬레이터 Pixel 7</td><td>위치 권한 · 위치 없음 → 다시 시도 · 목록 (청주 기준 옥산 졸음쉼터 4.7km)</td><td><b><span style="background:rgba(217,115,13,.13);">부분 통과</span></b></td></tr><tr><td>PC 브라우저 <code><a href="http://localhost">http://localhost</a></code></td><td>앱 지도 코드 그대로 · 마커 · 목록 누르면 이동</td><td><b><span style="background:rgba(68,131,97,.14);">통과</span></b></td></tr><tr><td>시연 폰 갤럭시 S10 5G</td><td>전부</td><td><b><span style="background:rgba(68,131,97,.14);">통과</span></b></td></tr></table></div><hr />
+<div class="n-tw"><table class="n-table"><tr><th><b>환경</b></th><th><b>확인한 것</b></th><th><b>결과</b></th></tr><tr><td>위젯 시험 (폰 화면 크기)</td><td>목록 5곳 · 키 없음 안내 · 위치 없음 · 길찾기 순서 (앱 → 브라우저)</td><td><b><span style="background:rgba(68,131,97,.14);">통과</span></b></td></tr><tr><td>에뮬레이터 Pixel 7</td><td>위치 권한 · 위치 없음 → 다시 시도 · 목록 (청주 기준 옥산 졸음쉼터 4.7km)</td><td><b><span style="background:rgba(217,115,13,.13);">부분 통과</span></b></td></tr><tr><td>PC 브라우저 <code><a href="http://localhost">http://localhost</a></code></td><td>앱 지도 코드 그대로 · 마커 · 목록 누르면 이동</td><td><b><span style="background:rgba(68,131,97,.14);">통과</span></b></td></tr><tr><td>시연 폰 갤럭시 S10 5G</td><td>전부</td><td><b><span style="background:rgba(68,131,97,.14);">통과</span></b></td></tr></table></div><hr/>
 <h3>(1) 지도 · 목록</h3>
 <ul>
 <li>실제 위치 기준 가까운 5곳 ⇒ 구리남양주 9.3km · 성남 21.0km · 화도 21.1km …</li>
@@ -501,7 +503,7 @@
 <li>소프트웨어 그래픽 ⇒ 매우 느림, [응답 없음] 반복</li>
 <li>첫 GPS 고정 전 위치 없음 화면 ⇒ 에뮬레이터 위치 지정 후 다시 시도로 회복 (오류 화면 동작 확인)</li>
 </ul>
-<hr />
+<hr/>
 <h3>고려사항</h3>
 <ul>
 <li><b><span style="background:rgba(217,115,13,.13);">주의</span></b> 시연 폰 기존 [졸음 가드] = 다른 PC 서명 ⇒ 설치하면서 자동 삭제, 앱 데이터도 삭제 ⇒ 팀원 PC 에서 재설치 필요</li>

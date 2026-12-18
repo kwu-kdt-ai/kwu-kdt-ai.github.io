@@ -100,7 +100,7 @@ class _LoginScreenState extends State&lt;LoginScreen&gt; {
       final credential = GoogleAuthProvider.credential(idToken: idToken);
       final userCred = await FirebaseAuth.instance.signInWithCredential(credential);
       final fbUser = userCred.user!;
-      
+
       await AuthService.loginWithGoogle(
         email: fbUser.email ?? googleUser.email,
         name: fbUser.displayName ?? '구글 사용자',

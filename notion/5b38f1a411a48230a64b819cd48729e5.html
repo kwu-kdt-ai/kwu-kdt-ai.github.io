@@ -1,39 +1,38 @@
-<h2><b>🚀AI 기반 상용차 운전자 졸음 감지 및 능동형 휴식 유도 앱</b></h2>
+<h2><strong>🚀AI 기반 상용차 운전자 졸음 감지 및 능동형 휴식 유도 앱</strong></h2>
 <p>📌<b>한 줄 요약 - </b> 스마트폰 전면 카메라로 기사님의 졸음을 딥러닝으로 감지하고, 졸음이 반복되면 <b>가장 가까운 졸음쉼터로 안내</b>하며, 경로 취소시 <b>AI 퀴즈로 질문</b>하고, 위험 상황은 <b>관리자에게 사진·위치와 AI 조치 보고서로 전달</b>하는 능동형 안전 시스템</p>
-<p>🧭<b>설계 원칙 - 졸음 판단과 경고 단계 결정은 딥러닝 + 규칙이 한다. LLM·RAG·에이전트는 사람을 돕는 역할만 한다.</b> LLM이 실패하거나 이상한 답을 해도 경고 단계는 바뀌지 않으며, 미리 준비한 기본 동작으로 대체된다(수업의 <code>FALLBACK_ON_ERROR</code>, <code>_normalize</code> 원칙)</p>
-<hr />
-<h3><b>💡 1. 프로젝트 주제 선정 이유 (기획 배경)</b></h3>
+
+<p>🧭<strong>설계 원칙 - 졸음 판단과 경고 단계 결정은 딥러닝 + 규칙이 한다. LLM·RAG·에이전트는 사람을 돕는 역할만 한다.</strong> LLM이 실패하거나 이상한 답을 해도 경고 단계는 바뀌지 않으며, 미리 준비한 기본 동작으로 대체된다(수업의 <code>FALLBACK_ON_ERROR</code>, <code>_normalize</code> 원칙)</p>
+<hr>
+<h3><strong>💡 1. 프로젝트 주제 선정 이유 (기획 배경)</strong></h3>
 <ul>
-<li><b>대형 화물차 사고 원인 1위(졸음/주시 태만)</b> 대한민국 물류 산업의 가장 큰 리스크는 대형 화물차 교통사고이며, 압도적 원인 1위는 ‘안전운전불이행(졸음운전 및 전방 주시 태만)’입니다. <i>(도로교통공단 TAAS 2025 통계 기준</i> <a href="https://taas.koroad.or.kr/sta/acs/gus/selectLrgVioltTfcacd.do?menuId=WEB_KMP_OVT_MVT_TAG_LAT">https://taas.koroad.or.kr/sta/acs/gus/selectLrgVioltTfcacd.do?menuId=WEB_KMP_OVT_MVT_TAG_LAT</a><i>)</i></li>
+<li><strong>대형 화물차 사고 원인 1위(졸음/주시 태만)</strong> 대한민국 물류 산업의 가장 큰 리스크는 대형 화물차 교통사고이며, 압도적 원인 1위는 ‘안전운전불이행(졸음운전 및 전방 주시 태만)’입니다. <em>(도로교통공단 TAAS 2025 통계 기준</em> <a href="https://taas.koroad.or.kr/sta/acs/gus/selectLrgVioltTfcacd.do?menuId=WEB_KMP_OVT_MVT_TAG_LAT">https://taas.koroad.or.kr/sta/acs/gus/selectLrgVioltTfcacd.do?menuId=WEB_KMP_OVT_MVT_TAG_LAT</a><em>)</em></li>
 </ul>
-<figure class="n-img"><img loading="lazy" src="/notion/img/5b38f1a411a48230a64b819cd48729e5_1.png" alt=""></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/5b38f1a411a48230a64b819cd48729e5_1.png"></figure>
 <ul>
-<li><b>짧은 순간의 졸음도 치명적</b> 시속 90km로 달릴 때 3초간 눈을 감으면 약 <b>75m</b>를 아무것도 보지 못한 채 이동합니다. 그래서 우리는 기존 기획의 “3초 이상 눈 감김”보다 빠른 <b>2초 기준</b>으로 경고합니다.</li>
-<li><b>사람 중심 운송(자율주행의 한계)</b> 운송 시스템의 핵심은 화물이 아닌 ‘사람(기사님)’입니다. 우리나라는 아직 완전 자율주행(레벨 5)이 불가능한 과도기이므로, <b>인간 운전자의 상태를 AI가 실시간으로 보조/보호하는 시스템</b>이 필수입니다.</li>
-<li><b>기존 DMS의 치명적 단점 극복</b> 기존 DMS(운전자 모니터링 시스템)는 고가(수백만 원대)이면서도, <b>운전자가 알람을 꺼버리면 끝</b>이라는 맹점이 있습니다. 이를 해결하기 위해 <b>스마트폰 카메라만으로 졸음을 감지</b>하고, <b>AI 퀴즈 + 관리자 개입</b>으로 <b>경고를 쉽게 끌 수 없게 만드는</b> <i>능동형 안전 시스템</i>을 구축합니다.</li>
+<li><strong>짧은 순간의 졸음도 치명적</strong> 시속 90km로 달릴 때 3초간 눈을 감으면 약 <strong>75m</strong>를 아무것도 보지 못한 채 이동합니다. 그래서 우리는 기존 기획의 “3초 이상 눈 감김”보다 빠른 <strong>2초 기준</strong>으로 경고합니다.</li>
+<li><strong>사람 중심 운송(자율주행의 한계)</strong> 운송 시스템의 핵심은 화물이 아닌 ‘사람(기사님)’입니다. 우리나라는 아직 완전 자율주행(레벨 5)이 불가능한 과도기이므로, <strong>인간 운전자의 상태를 AI가 실시간으로 보조/보호하는 시스템</strong>이 필수입니다.</li>
+<li><strong>기존 DMS의 치명적 단점 극복</strong> 기존 DMS(운전자 모니터링 시스템)는 고가(수백만 원대)이면서도, <strong>운전자가 알람을 꺼버리면 끝</strong>이라는 맹점이 있습니다. 이를 해결하기 위해 <strong>스마트폰 카메라만으로 졸음을 감지</strong>하고, <strong>AI 퀴즈 + 관리자 개입</strong>으로 <strong>경고를 쉽게 끌 수 없게 만드는</strong> <em>능동형 안전 시스템</em>을 구축합니다.</li>
 </ul>
-<hr />
-<h3><b>📅 2. 프로젝트 개요</b></h3>
+<hr>
+<h3><strong>📅 2. 프로젝트 개요</strong></h3>
 <ul>
-<li><b>진행 기간:</b> 2026.10.12(월) ~ 2026.11.30(월) (총 7주, 11/30 최종 발표)</li>
-<li><b>작업 시간:</b> 주 4일(월~목), 일 5시간</li>
-<li><b>팀 구성:</b> 5명</li>
-<li><b>사용자 구분 (유즈케이스 2종)</b>
-<ul>
-<li><b>기사(운전자):</b> Flutter 앱</li>
-<li><b>관리자(본사 관제):</b> 관리자 웹 (수업 6일차 관리자 웹 확장)</li>
+<li><strong>진행 기간:</strong> 2026.10.12(월) ~ 2026.11.30(월) (총 7주, 11/30 최종 발표)</li>
+<li><strong>작업 시간:</strong> 주 4일(월~목), 일 5시간</li>
+<li><strong>팀 구성:</strong> 5명</li>
+<li><strong>사용자 구분 (유즈케이스 2종)</strong><ul>
+<li><strong>기사(운전자):</strong> Flutter 앱</li>
+<li><strong>관리자(본사 관제):</strong> 관리자 웹 (수업 6일차 관리자 웹 확장)</li>
 </ul>
 </li>
-<li><b>핵심 목표:</b>
-<ol>
-<li>직접 학습한 <b>딥러닝 모델 2개</b>(눈 상태 CNN + 시계열 LSTM)로 졸음 감지</li>
-<li><b>3단계 경고</b>와 <b>졸음쉼터 안내</b>로 휴식 유도</li>
+<li><strong>핵심 목표:</strong><ol>
+<li>직접 학습한 <strong>딥러닝 모델 2개</strong>(눈 상태 CNN + 시계열 LSTM)로 졸음 감지</li>
+<li><strong>3단계 경고</strong>와 <strong>졸음쉼터 안내</strong>로 휴식 유도</li>
 <li>수업에서 배운 **LLM(퀴즈) · RAG(규정 도우미) · 에이전트(관리자 조치 보고서)**를 각자 의미 있는 자리에 활용</li>
 </ol>
 </li>
 </ul>
-<hr />
-<h3><b>🛠️ 3. 개발 환경 및 데이터 소스</b></h3>
+<hr>
+<h3><strong>🛠️ 3. 개발 환경 및 데이터 소스</strong></h3>
 <ul><li><p><b>IDE(통합개발환경)</b></p>
 <ul>
 <li>AI/백엔드: PyCharm <i>(Python 3.11.9, .venv 가상환경 통일)</i></li>
@@ -45,7 +44,11 @@
 </li><li><p><b>Database:</b> MySQL + SQLAlchemy</p>
 </li><li><p><b>배포:</b> Railway</p>
 </li><li><p><b>데이터 소스/외부 API</b><b><span style="color:#d44c47;">  ( 데이터 사용  확정 아님 / 변경할 것임 ) </span></b></p>
-</li></ul><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb"><p>AI-Hub(651) - [운전자 및 탑승자 상태 및 이상행동 모니터링](https://www.aihub.or.kr/aihubdata/data/view.do?pageIndex=2&currMenu=115&topMenu=100&srchOptnCnd=OPTNCND001&searchKeyword=(가림) </p><p>AI-Hub(173) - [졸음운전 예방을 위한 운전자 상태 정보 영상](https://www.aihub.or.kr/aihubdata/data/view.do?currMenu=115&topMenu=100&searchKeyword=(가림) </p><p>캐글 - [Driver Drowsiness Dataset ](https://www.kaggle.com/datasets/ismailnasri20/driver-drowsiness-dataset-ddd)  </p></div></div><table>
+</li></ul>
+
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb"><p>AI-Hub(651) - [운전자 및 탑승자 상태 및 이상행동 모니터링](https://www.aihub.or.kr/aihubdata/data/view.do?pageIndex=2&amp;currMenu=115&amp;topMenu=100&amp;srchOptnCnd=OPTNCND001&amp;searchKeyword=(가림) </p><p>AI-Hub(173) - [졸음운전 예방을 위한 운전자 상태 정보 영상](https://www.aihub.or.kr/aihubdata/data/view.do?currMenu=115&amp;topMenu=100&amp;searchKeyword=(가림) </p><p>캐글 - [Driver Drowsiness Dataset ](https://www.kaggle.com/datasets/ismailnasri20/driver-drowsiness-dataset-ddd)  </p></div></div>
+
+<table>
 <thead>
 <tr>
 <th><b>구분</b></th>
@@ -91,8 +94,13 @@
 </tr>
 </tbody>
 </table>
-<hr />
-<div class="n-tw"><table class="n-table"><tr><th><span style="color:#d44c47;">3개 데이터 비교 </span></th><th><b>173 졸음운전 예방</b></th><th><b>651 이상행동 모니터링</b></th><th><b>DDD (Kaggle)</b></th></tr><tr><td><b>형태</b></td><td>사진 (사람이 골라 뽑음)</td><td>영상 30fps + 사진</td><td>사진 (얼굴만 자름)</td></tr><tr><td><b>색</b></td><td>흑백 적외선</td><td>컬러</td><td>컬러</td></tr><tr><td><b>라벨</b></td><td>눈 뜸/감음 (사진마다), 70점<br />특징점(준통제)</td><td>행동 (꾸벅꾸벅졸다 등)</td><td>졸림 / 안 졸림 (영상 단위)</td></tr><tr><td><b>졸음</b></td><td>연기 (준통제·통제)</td><td>연기</td><td>실제에 가까움</td></tr><tr><td><b>환경</b></td><td>상용차 실제 도로 + 실험실</td><td>승용차</td><td>운전 아님 ,집에서의 모습</td></tr><tr><td><b>받기</b></td><td>승인 필요 (내국인)</td><td>승인 필요 (내국인)</td><td>바로 가능</td></tr><tr><td><b>강점</b></td><td>눈 상태 정답, 야간·마스크·안경</td><td>시간 흐름</td><td>빠른 시작, 컬러</td></tr></table></div><div class="n-tw"><table class="n-table"><tr><th><b><span style="color:#d44c47;"><code>데이터 651 - 가져올 파일명</code></span></b></th><th><b>클립 수</b></th><th><b>라벨</b></th><th><b>우리 프로젝트에서 쓸</b></th></tr><tr><td><b>졸음운전</b><br /><b>(A001) ⭐</b></td><td>샘플 160개 중<br />79개</td><td>영상 + 사진 5장마다 행동(꾸벅꾸벅졸다<br />/ 하품 / 운전하다 / 깨는 행동:<br />뺨을때리다·박수치다 등) + 얼굴·몸 박스</td><td>LSTM 학습 (시간<br />흐름), 고개 떨굼<br />기준 정하기</td></tr><tr><td><b>물건찾기</b><br /><b>(A003)</b></td><td>샘플 30개</td><td>행동(허리굽히다 / 손을뻗다 /<br />무언가를보다 / 몸을돌리다 등) +<br />얼굴·몸 박스</td><td>졸음이 아닌데 고개를<br />숙이는 경우 비교 →<br />오탐 줄이기</td></tr><tr><td><b>음주운전</b><br /><b>(A002)</b></td><td>샘플 49개</td><td>행동(무언가를마시다 / 몸못가누기 /<br />핸들을놓치다 등)</td><td>사용 안 함</td></tr><tr><td><b>통화 ·<br />휴대폰조작</b></td><td>샘플 1개<br />(휴대폰조작)</td><td>행동 + 얼굴·몸 박스</td><td>사용 안 함 (나중에<br />&quot;주시 태만&quot; 도전<br />과제로 검토)</td></tr></table></div><table>
+
+<hr>
+<div class="n-tw"><table class="n-table"><tr><th><span style="color:#d44c47;">3개 데이터 비교 </span></th><th><b>173 졸음운전 예방</b></th><th><b>651 이상행동 모니터링</b></th><th><b>DDD (Kaggle)</b></th></tr><tr><td><b>형태</b></td><td>사진 (사람이 골라 뽑음)</td><td>영상 30fps + 사진</td><td>사진 (얼굴만 자름)</td></tr><tr><td><b>색</b></td><td>흑백 적외선</td><td>컬러</td><td>컬러</td></tr><tr><td><b>라벨</b></td><td>눈 뜸/감음 (사진마다), 70점<br/>특징점(준통제)</td><td>행동 (꾸벅꾸벅졸다 등)</td><td>졸림 / 안 졸림 (영상 단위)</td></tr><tr><td><b>졸음</b></td><td>연기 (준통제·통제)</td><td>연기</td><td>실제에 가까움</td></tr><tr><td><b>환경</b></td><td>상용차 실제 도로 + 실험실</td><td>승용차</td><td>운전 아님 ,집에서의 모습</td></tr><tr><td><b>받기</b></td><td>승인 필요 (내국인)</td><td>승인 필요 (내국인)</td><td>바로 가능</td></tr><tr><td><b>강점</b></td><td>눈 상태 정답, 야간·마스크·안경</td><td>시간 흐름</td><td>빠른 시작, 컬러</td></tr></table></div>
+
+<div class="n-tw"><table class="n-table"><tr><th><b><span style="color:#d44c47;"><code>데이터 651 - 가져올 파일명</code></span></b></th><th><b>클립 수</b></th><th><b>라벨</b></th><th><b>우리 프로젝트에서 쓸</b></th></tr><tr><td><b>졸음운전</b><br/><b>(A001) ⭐</b></td><td>샘플 160개 중<br/>79개</td><td>영상 + 사진 5장마다 행동(꾸벅꾸벅졸다<br/>/ 하품 / 운전하다 / 깨는 행동:<br/>뺨을때리다·박수치다 등) + 얼굴·몸 박스</td><td>LSTM 학습 (시간<br/>흐름), 고개 떨굼<br/>기준 정하기</td></tr><tr><td><b>물건찾기</b><br/><b>(A003)</b></td><td>샘플 30개</td><td>행동(허리굽히다 / 손을뻗다 /<br/>무언가를보다 / 몸을돌리다 등) +<br/>얼굴·몸 박스</td><td>졸음이 아닌데 고개를<br/>숙이는 경우 비교 →<br/>오탐 줄이기</td></tr><tr><td><b>음주운전</b><br/><b>(A002)</b></td><td>샘플 49개</td><td>행동(무언가를마시다 / 몸못가누기 /<br/>핸들을놓치다 등)</td><td>사용 안 함</td></tr><tr><td><b>통화 ·<br/>휴대폰조작</b></td><td>샘플 1개<br/>(휴대폰조작)</td><td>행동 + 얼굴·몸 박스</td><td>사용 안 함 (나중에<br/>"주시 태만" 도전<br/>과제로 검토)</td></tr></table></div>
+
+<table>
 <thead>
 <tr>
 <th><b><span style="color:#d44c47;"><code>데이터 173 - 가져올 파일명</code></span></b></th>
@@ -122,63 +130,68 @@
 </tr>
 </tbody>
 </table>
-<h3><b>📸 4. 딥러닝 데이터 파이프라인 및 전처리 전략</b></h3>
-<h4><b>4-1. 데이터별 역할 (샘플 직접 분석 결과 반영)</b></h4>
-<table>
+
+<h3><strong>📸 4. 딥러닝 데이터 파이프라인 및 전처리 전략</strong></h3>
+<h4><strong>4-1. 데이터별 역할 (샘플 직접 분석 결과 반영)</strong></h4>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
-<th><b>데이터</b></th>
-<th><b>확인한 특징</b></th>
-<th><b>역할</b></th>
+<th><strong>데이터</strong></th>
+<th><strong>확인한 특징</strong></th>
+<th><strong>역할</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><b>173 준통제</b></td>
+<td><strong>173 준통제</strong></td>
 <td>얼굴 특징점 70개, 시나리오 라벨(정상/졸음/하품)</td>
-<td>졸음 vs 정상 <b>EAR 기준값</b> 결정</td>
+<td>졸음 vs 정상 <strong>EAR 기준값</strong> 결정</td>
 </tr>
 <tr>
-<td><b>173 통제 + 실제도로(트럭·버스)</b></td>
-<td>흑백 적외선(야간), 사진마다 <b>눈 뜸/감음</b> + 눈 위치, 마스크·안경 정보</td>
-<td><b>모델 (1) 눈 상태 CNN</b> 학습</td>
+<td><strong>173 통제 + 실제도로(트럭·버스)</strong></td>
+<td>흑백 적외선(야간), 사진마다 <strong>눈 뜸/감음</strong> + 눈 위치, 마스크·안경 정보</td>
+<td><strong>모델 (1) 눈 상태 CNN</strong> 학습</td>
 </tr>
 <tr>
-<td><b>651 졸음운전</b></td>
-<td><b>컬러 1280×720, 30fps 영상</b>, 클립 평균 8.6초, “운전 → 꾸벅꾸벅 → 깨기” 흐름</td>
-<td><b>모델 (2) LSTM</b> 학습</td>
+<td><strong>651 졸음운전</strong></td>
+<td><strong>컬러 1280×720, 30fps 영상</strong>, 클립 평균 8.6초, “운전 → 꾸벅꾸벅 → 깨기” 흐름</td>
+<td><strong>모델 (2) LSTM</strong> 학습</td>
 </tr>
 <tr>
-<td><b>DDD (Kaggle)</b></td>
+<td><strong>DDD (Kaggle)</strong></td>
 <td>컬러 227×227 얼굴 사진 약 4.2만 장, 졸림/안 졸림(영상 단위 라벨)</td>
 <td></td>
 </tr>
 </tbody>
-</table>
-<p>⚠️<b>173 실제도로 사진은 연속 프레임이 아님</b> — 1분 영상에서 사람이 골라 뽑은 20장이라 LSTM에 쓰지 않음시간 흐름 학습은 651 영상으로 시도 …</p>
-<h4><b>4-2. 다운로드 범위</b></h4>
+</table></div>
+<p>⚠️<strong>173 실제도로 사진은 연속 프레임이 아님</strong> — 1분 영상에서 사람이 골라 뽑은 20장이라 LSTM에 쓰지 않음시간 흐름 학습은 651 영상으로 시도 …</p>
+<h4><strong>4-2. 다운로드 범위</strong></h4>
 <ul>
 <li><b>173:</b> 준통제 Keypoint 전체 → 통제 BoundingBox <b>G1(미착용)</b> 우선, 필요 시 G3(선글라스)·G4(모자) → 실제도로 <b>트럭·버스</b> 일부 <b>( G1, G2, G3 는 다운로드 받은 파일명들)</b></li>
 <li><b>651:</b> <b>졸음운전(A001)</b> 전체 + 비교용 <b>물건찾기(A003)</b> 일부만 다운로드 받기 ( <b>A001, A003 파일명들 ) </b></li>
 </ul>
-<h4><b>4-3. 전처리·증강</b></h4>
+
+<h4><strong>4-3. 전처리·증강</strong></h4>
 <ul>
-<li><b>흑백 통일:</b> 173(흑백 적외선)과 651·DDD(컬러)의 차이를 줄이기 위해 학습·추론 모두 흑백으로 변환</li>
-<li><b>눈 영역 잘라내기:</b> 173의 눈 위치 박스 / MediaPipe 특징점으로 눈 사진 생성</li>
-<li><b>증강(Albumentations 또는 torchvision, 수업 8차시):</b> 밝기·대비(야간/역광), 노이즈·블러(흔들림), 부분 가림(안경·손)</li>
-<li><b>프레임 샘플링:</b> 앱은 초당 3~5장만 서버로 전송(가로 640px로 축소) — 30fps를 모두 처리하지 않아 발열·통신 부담을 줄임</li>
+<li><strong>흑백 통일:</strong> 173(흑백 적외선)과 651·DDD(컬러)의 차이를 줄이기 위해 학습·추론 모두 흑백으로 변환</li>
+<li><strong>눈 영역 잘라내기:</strong> 173의 눈 위치 박스 / MediaPipe 특징점으로 눈 사진 생성</li>
+<li><strong>증강(Albumentations 또는 torchvision, 수업 8차시):</strong> 밝기·대비(야간/역광), 노이즈·블러(흔들림), 부분 가림(안경·손)</li>
+<li><strong>프레임 샘플링:</strong> 앱은 초당 3~5장만 서버로 전송(가로 640px로 축소) — 30fps를 모두 처리하지 않아 발열·통신 부담을 줄임</li>
 </ul>
-<h4><b>4-4. 데이터 분할원칙</b></h4>
+<h4><strong>4-4. 데이터 분할원칙</strong></h4>
 <ul>
-<li><b>사람 단위 분할:</b> 같은 사람이 train과 test에 동시에 들어가지 않게 나눈다 (같은 영상의 비슷한 프레임이 섞이면 정확도가 부풀려짐)</li>
+<li><strong>사람 단위 분할:</strong> 같은 사람이 train과 test에 동시에 들어가지 않게 나눈다 (같은 영상의 비슷한 프레임이 섞이면 정확도가 부풀려짐)</li>
 </ul>
-<hr />
+<hr>
 <h3><b>🏗️ 5. 시스템 </b></h3>
-<h4><b>5-1. 전체 구조</b></h4>
-<figure class="n-img"><img loading="lazy" src="/notion/img/5b38f1a411a48230a64b819cd48729e5_2.png" alt=""></figure>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb"><p>[정상] ─────────────→ [1단계: 주의] ─────────────────────────→ [2단계: 휴식 유도]<br />↑                                                                     │ 10분 동안 졸음 없음                                                  │                        │<br />│                                                                    ↓                                                                                       │    쉼터 가는 중 졸음 이벤트<br />└──────────────── [정상으로 복귀]                                                                                 │                       ↓<br />↑                                                                                                                                                               │      [  3단계: 긴급( 관리자에게 연락) ]<br />│                                                                                                                                                               ↓<br />└──── ──────────────            휴식 완료 (쉼터 근처 + 최소 휴식 시간 지남) ←── 2단계 / 3단계</p>
-</div></div><figure class="n-img"><img loading="lazy" src="/notion/img/5b38f1a411a48230a64b819cd48729e5_3.png" alt=""></figure>
-<h4><b>5-2. 개발 원칙</b></h4>
+
+<h4><strong>5-1. 전체 구조</strong></h4>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/5b38f1a411a48230a64b819cd48729e5_2.png"></figure>
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb"><p>[정상] ─────────────→ [1단계: 주의] ─────────────────────────→ [2단계: 휴식 유도]<br/>↑                                                                     │ 10분 동안 졸음 없음                                                  │                        │<br/>│                                                                    ↓                                                                                       │    쉼터 가는 중 졸음 이벤트<br/>└──────────────── [정상으로 복귀]                                                                                 │                       ↓<br/>↑                                                                                                                                                               │      [  3단계: 긴급( 관리자에게 연락) ]<br/>│                                                                                                                                                               ↓<br/>└──── ──────────────            휴식 완료 (쉼터 근처 + 최소 휴식 시간 지남) ←── 2단계 / 3단계</p>
+</div></div>
+
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/5b38f1a411a48230a64b819cd48729e5_3.png"></figure>
+<h4><strong>5-2. 개발 원칙</strong></h4>
 <ul>
 <li><b>원칙 1 (수업 틀 재사용):</b> 로그인(이메일·구글), JWT 인증, DB 연결, 관리자 웹, 디자인 시스템(<code>theme.dart</code>), mock/real 스위치 구조를 수업 프로젝트에서 그대로 가져온다. 팀의 시간은 <b>졸음 감지와 경고 흐름</b>에 집중</li>
 <li><b>원칙 2 (가짜로 먼저 연결):</b> 처음에는 AI를 전부 가짜(mock)로 두고 <b>앱 → 서버 → 관리자 웹 전체 흐름을 먼저 완성</b>한 뒤, 모델이 준비되는 대로 <code>USE_REAL_AI = True</code>로 하나씩 교체한다 (수업 12일 과정과 같은 방식).</li>
@@ -186,8 +199,9 @@
 <li><b>원칙 4 (개인정보 최소 수집):</b> <s>사진은 </s><s><b>2단계 이상 경고 순간에만</b></s><s> 저장하고, 경고 사진은 </s><s><b>관리자만</b></s><s> 볼 수 있다. 첫 실행 시 동의 화면을 둔다.</s></li>
 <li><b>원칙 5 (기사가 쉽게 끌 수 없게):</b> ‘휴식 완료’ 버튼은 <b>쉼터 반경 200m 안 + 최소 15분 휴식</b> 조건을 만족해야 활성화된다.</li>
 </ul>
-<hr />
-<h3><b>🧭 6. 개발 방향성 및 사용 라이브러리</b></h3>
+
+<hr>
+<h3><strong>🧭 6. 개발 방향성 및 사용 라이브러리</strong></h3>
 <table>
 <thead>
 <tr>
@@ -249,8 +263,9 @@
 </tr>
 </tbody>
 </table>
-<hr />
-<h3><b>🧠 7. 딥러닝 메인 예측 모델링 전략</b></h3>
+
+<hr>
+<h3><strong>🧠 7. 딥러닝 메인 예측 모델링 전략</strong></h3>
 <ul><li><p><b>1단계 (프레임마다):</b> MediaPipe로 <b>EAR</b>, <b>고개 숙임 각도</b>를 계산하고, <b>모델 (1) 눈 상태 CNN</b>(직접 학습, 전이학습)으로 눈 감김 확률을 구한다.</p>
 <ul>
 <li>EAR 기준은 사람마다 다르므로 <b>운행 시작 시 10초 측정한 평소 EAR의 75% 아래</b>를 “감김”으로 본다.</li>
@@ -261,10 +276,12 @@
 <li><b>비교: 모델 (2) LSTM</b> — 최근 몇 초의 EAR·눈 감김 확률·고개 각도 변화를 입력해 졸음 여부 판단</li>
 </ul>
 </li><li><p><b>평가:</b> 규칙 vs LSTM, 눈 CNN 사용 vs 미사용을 <b>팀 촬영 영상</b>으로 비교하고, Grad-CAM으로 모델이 보는 부분을 확인한다.</p>
-</li></ul><p>💡<b>모델을 직접 2개 학습시키고 비교</b>하는 것이 핵심이다. MediaPipe만 쓰면 “이미 만들어진 도구를 가져다 쓴 것”으로 보일 수 있음</p>
-<hr />
-<h3><b>⭐ 8. 시스템 핵심 주요 기능 (Key Features)</b></h3>
-<h4><b>8-1. 기사 앱 (Flutter)</b></h4>
+</li></ul>
+
+<p>💡<strong>모델을 직접 2개 학습시키고 비교</strong>하는 것이 핵심이다. MediaPipe만 쓰면 “이미 만들어진 도구를 가져다 쓴 것”으로 보일 수 있음</p>
+<hr>
+<h3><strong>⭐ 8. 시스템 핵심 주요 기능 (Key Features)</strong></h3>
+<h4><strong>8-1. 기사 앱 (Flutter)</strong></h4>
 <table>
 <thead>
 <tr>
@@ -331,14 +348,15 @@
 </tr>
 </tbody>
 </table>
-<p><b>하단 탭 4개:</b> [홈 / 운행 기록 / 규정 도우미 / 내 정보]</p>
-<h4><b>8-2. 관리자 웹</b></h4>
-<table>
+
+<p><strong>하단 탭 4개:</strong> [홈 / 운행 기록 / 규정 도우미 / 내 정보]</p>
+<h4><strong>8-2. 관리자 웹</strong></h4>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
-<th><b>기능</b></th>
-<th><b>내용</b></th>
-<th><b>사용 기술</b></th>
+<th><strong>기능</strong></th>
+<th><strong>내용</strong></th>
+<th><strong>사용 기술</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -349,13 +367,13 @@
 </tr>
 <tr>
 <td>경고 이벤트</td>
-<td>2·3단계 경고의 사진, 위치, <b>눈 감김 그래프(EAR 추세)</b></td>
+<td>2·3단계 경고의 사진, 위치, <strong>눈 감김 그래프(EAR 추세)</strong></td>
 <td></td>
 </tr>
 <tr>
-<td><b>AI 조치 보고서</b></td>
-<td>에이전트가 기사 이력 조회 → 가까운 쉼터 조회 → 규정 검색 후 <b>조치 권고 + 보고서 초안</b> 작성</td>
-<td><b>에이전트</b> (수업 22차시)</td>
+<td><strong>AI 조치 보고서</strong></td>
+<td>에이전트가 기사 이력 조회 → 가까운 쉼터 조회 → 규정 검색 후 <strong>조치 권고 + 보고서 초안</strong> 작성</td>
+<td><strong>에이전트</strong> (수업 22차시)</td>
 </tr>
 <tr>
 <td>처리 상태</td>
@@ -368,50 +386,52 @@
 <td>수업 6일차 통계 패턴</td>
 </tr>
 </tbody>
-</table>
-<h4><b>8-3. LLM · RAG · 에이전트의 차이와 역할</b></h4>
-<table>
+</table></div>
+<h4><strong>8-3. LLM · RAG · 에이전트의 차이와 역할</strong></h4>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
 <th></th>
-<th><b>비유</b></th>
-<th><b>하는 일</b></th>
-<th><b>우리 프로젝트에서</b></th>
+<th><strong>비유</strong></th>
+<th><strong>하는 일</strong></th>
+<th><strong>우리 프로젝트에서</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><b>LLM</b></td>
+<td><strong>LLM</strong></td>
 <td>말 잘하는 신입</td>
 <td>자기가 아는 지식으로 답함 (모르면 지어낼 수 있음)</td>
 <td>퀴즈 출제·채점 (실패 시 문제 은행)</td>
 </tr>
 <tr>
-<td><b>RAG</b></td>
+<td><strong>RAG</strong></td>
 <td>규정집을 찾아보는 신입</td>
-<td>우리가 준 문서를 <b>검색해서 근거로</b> 답함</td>
+<td>우리가 준 문서를 <strong>검색해서 근거로</strong> 답함</td>
 <td>규정 도우미 (기사 앱)</td>
 </tr>
 <tr>
-<td><b>에이전트</b></td>
+<td><strong>에이전트</strong></td>
 <td>일을 처리하는 신입</td>
-<td>상황을 보고 <b>도구를 골라 쓰며</b> 판단·행동</td>
+<td>상황을 보고 <strong>도구를 골라 쓰며</strong> 판단·행동</td>
 <td>관리자 조치 보고서 (관리자 웹)</td>
 </tr>
 </tbody>
-</table>
-<p><b>RAG 문서:</b> (1) 도로교통법(과로 등 정상 운전이 어려운 상태의 운전 금지 조항) (2) 화물자동차·여객자동차 운수사업법(운수종사자 휴게시간 규정) (3) 졸음쉼터 이용 안내(한국도로공사) (4) 가상 회사 안전 운행 매뉴얼(팀 작성, 발표 시 “가상”임을 명시) </p><hr />
-<hr />
+</table></div>
+<p><strong>RAG 문서:</strong> (1) 도로교통법(과로 등 정상 운전이 어려운 상태의 운전 금지 조항) (2) 화물자동차·여객자동차 운수사업법(운수종사자 휴게시간 규정) (3) 졸음쉼터 이용 안내(한국도로공사) (4) 가상 회사 안전 운행 매뉴얼(팀 작성, 발표 시 “가상”임을 명시)</p>
+<hr>
+<hr>
 <h2><b>✅ 발표/평가용 보강 정리 (4가지) </b><b><span style="background:rgba(212,76,71,.13);">( 초기안 )</span></b></h2>
-<h3><b>1) 핵심 KPI/성공 기준 (정량 지표)</b></h3>
-<p>📌모든 성능 수치는 <b>학습에 쓰지 않은 팀 직접 촬영 영상</b>으로 측정합니다. (목표치는 데이터 분석 후 조정 가능)</p>
-<table>
+
+<h3><strong>1) 핵심 KPI/성공 기준 (정량 지표)</strong></h3>
+<p>📌모든 성능 수치는 <strong>학습에 쓰지 않은 팀 직접 촬영 영상</strong>으로 측정합니다. (목표치는 데이터 분석 후 조정 가능)</p>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
-<th><b>영역</b></th>
-<th><b>KPI</b></th>
-<th><b>목표(예시)</b></th>
-<th><b>측정 방법</b></th>
+<th><strong>영역</strong></th>
+<th><strong>KPI</strong></th>
+<th><strong>목표(예시)</strong></th>
+<th><strong>측정 방법</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -482,18 +502,18 @@
 <td>실기기 측정</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote>
-<p><i>필수 최소 KPI(발표용 3개):</i> (1) 위험 졸음 Recall, (2) 탐지 지연시간, (3) 경로 해제 방어 성공률</p>
+<p><em>필수 최소 KPI(발표용 3개):</em> (1) 위험 졸음 Recall, (2) 탐지 지연시간, (3) 경로 해제 방어 성공률</p>
 </blockquote>
-<hr />
-<h3><b>3) 데이터/모델에서 고려해야 할 것 (현실적인 문제와 해결책)</b></h3>
-<table>
+<hr>
+<h3><strong>3) 데이터/모델에서 고려해야 할 것 (현실적인 문제와 해결책)</strong></h3>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
-<th><b>리스크</b></th>
-<th><b>왜 문제인가</b></th>
-<th><b>대응 전략</b></th>
+<th><strong>리스크</strong></th>
+<th><strong>왜 문제인가</strong></th>
+<th><strong>대응 전략</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -510,7 +530,7 @@
 <tr>
 <td>데이터 환경 차이</td>
 <td>173은 흑백 적외선, 651·휴대폰은 컬러</td>
-<td>학습·추론 모두 <b>흑백 통일</b>, 팀 촬영 영상으로 최종 검증</td>
+<td>학습·추론 모두 <strong>흑백 통일</strong>, 팀 촬영 영상으로 최종 검증</td>
 </tr>
 <tr>
 <td>연기된 데이터</td>
@@ -520,12 +540,12 @@
 <tr>
 <td>데이터 누수</td>
 <td>같은 영상의 비슷한 프레임이 train/test에 섞이면 정확도 부풀림</td>
-<td><b>사람 단위 분할</b>, 최종 평가는 팀 촬영 영상만</td>
+<td><strong>사람 단위 분할</strong>, 최종 평가는 팀 촬영 영상만</td>
 </tr>
 <tr>
 <td>카메라 각도/개인차</td>
 <td>EAR 기준이 사람·각도마다 다름</td>
-<td>운행 시작 시 <b>10초 개인 측정</b> (평소 EAR의 75% 기준)</td>
+<td>운행 시작 시 <strong>10초 개인 측정</strong> (평소 EAR의 75% 기준)</td>
 </tr>
 <tr>
 <td>통신 지연</td>
@@ -535,22 +555,22 @@
 <tr>
 <td>LLM 실패·환각</td>
 <td>퀴즈·보고서가 안 나오거나 틀림</td>
-<td>경고 단계는 LLM과 무관, 실패 시 <b>문제 은행·기본 양식</b>, RAG로 근거 제시</td>
+<td>경고 단계는 LLM과 무관, 실패 시 <strong>문제 은행·기본 양식</strong>, RAG로 근거 제시</td>
 </tr>
 <tr>
 <td>운전 중 퀴즈의 위험</td>
 <td>퀴즈 자체가 주의를 흩뜨릴 수 있음</td>
-<td>퀴즈는 <b>기사가 취소를 시도할 때만</b> 등장, 음성 중심 설계(도전 과제)</td>
+<td>퀴즈는 <strong>기사가 취소를 시도할 때만</strong> 등장, 음성 중심 설계(도전 과제)</td>
 </tr>
 <tr>
 <td>개인정보(얼굴/위치)</td>
 <td>민감정보 처리 이슈</td>
-<td>경고 순간만 사진 저장, <b>관리자만 열람</b>, 동의 화면, 저장기간 정책(예: 30일)</td>
+<td>경고 순간만 사진 저장, <strong>관리자만 열람</strong>, 동의 화면, 저장기간 정책(예: 30일)</td>
 </tr>
 <tr>
 <td>오경고로 인한 불만</td>
 <td>불필요한 안내·업무 지연</td>
-<td>2단계는 <b>10분 안 재발</b> 조건, 관리자 화면에 근거(EAR 그래프) 제공</td>
+<td>2단계는 <strong>10분 안 재발</strong> 조건, 관리자 화면에 근거(EAR 그래프) 제공</td>
 </tr>
 <tr>
 <td>데이터 라이선스</td>
@@ -558,4 +578,4 @@
 <td>교육·연구 목적 사용, 출처 명시, 원본 데이터 비공개</td>
 </tr>
 </tbody>
-</table>
+</table></div>

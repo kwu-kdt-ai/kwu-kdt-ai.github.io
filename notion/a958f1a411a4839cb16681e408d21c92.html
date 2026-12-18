@@ -4,17 +4,17 @@
 </blockquote>
 <h2>1. 발견한 문제</h2>
 <ul>
-<li>폰을 손에 든 채 잠깐 시도 → <b>PERCLOS 경고 17초에 3번</b> (15.3 · 15.0 · 15.2%) → 0단계에서 3단계까지 올라감</li>
+<li>폰을 손에 든 채 잠깐 시도 → <strong>PERCLOS 경고 17초에 3번</strong> (15.3 · 15.0 · 15.2%) → 0단계에서 3단계까지 올라감</li>
 <li>원인: 15% 근처를 오가면 내려갔다 다시 넘을 때마다 새 경고로 셈</li>
-<li>손에 든 시도라 <b>괜한 경고 횟수의 근거로는 쓰지 않음</b></li>
+<li>손에 든 시도라 <strong>괜한 경고 횟수의 근거로는 쓰지 않음</strong></li>
 </ul>
 <h2>2. 수정</h2>
 <ul>
-<li>직전 의심 (미세수면 · PERCLOS · 고개 숙임) 뒤 <b>30초 안에는 PERCLOS 를 내지 않음</b> — 창에 같은 눈 감김이 남아 있으므로</li>
+<li>직전 의심 (미세수면 · PERCLOS · 고개 숙임) 뒤 <strong>30초 안에는 PERCLOS 를 내지 않음</strong> — 창에 같은 눈 감김이 남아 있으므로</li>
 <li><code>eye_monitor.dart</code> · <code>inCooldown</code></li>
 </ul>
 <h2>3. 거치 시험 도구</h2>
-<table>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
 <th>파일</th>
@@ -31,10 +31,10 @@
 <td>기록으로 연속 감김 1.0 ~ 2.5초 × PERCLOS 10 ~ 25% 조합별 경고 횟수 표</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>→ 한 번 찍으면 기준값만 바꿔 비교 가능. 계산이 앱의 실제 경고와 맞는지 먼저 검증하는 줄을 출력</p>
 <h2>4. 확인한 것 / 못 한 것</h2>
-<table>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
 <th>항목</th>
@@ -55,23 +55,23 @@
 <td>✅ 문제 없음</td>
 </tr>
 <tr>
-<td><b>폰에서 실제로 경고가 줄어드는지</b></td>
+<td><strong>폰에서 실제로 경고가 줄어드는지</strong></td>
 <td>❌ 내일</td>
 </tr>
 <tr>
-<td><b>새 로그가 실제로 찍히는지 · 계산이 앱과 맞는지</b></td>
+<td><strong>새 로그가 실제로 찍히는지 · 계산이 앱과 맞는지</strong></td>
 <td>❌ 내일</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2>5. 상태 · 다음</h2>
 <ul>
-<li><code>a-face</code> 푸시 완료. PERCLOS 수정은 <b>폰 확인 전</b> → 내일 시험 뒤 합치는 것이 안전</li>
+<li><code>a-face</code> 푸시 완료. PERCLOS 수정은 <strong>폰 확인 전</strong> → 내일 시험 뒤 합치는 것이 안전</li>
 <li>서버 끔. 시연 폰 본 앱은 <code>127.0.0.1:8000</code> 빌드, 시험 도구는 <code>.eyetest</code> 로 따로 설치됨</li>
 </ul>
-<p><b>내일</b></p>
+<p><strong>내일</strong></p>
 <ol>
 <li>거치대 + USB 연결, 5 ~ 10분 평소 자세로 시험 (동작할 때 버튼)</li>
-<li>검증 줄이 “일치” 인지 확인 → 표로 <b>1.5초 · 15% 결정</b></li>
+<li>검증 줄이 “일치” 인지 확인 → 표로 <strong>1.5초 · 15% 결정</strong></li>
 <li>본 앱으로 짧게 서버까지 확인</li>
 </ol>

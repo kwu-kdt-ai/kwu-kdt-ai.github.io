@@ -4,7 +4,9 @@
 <li>두 커밋 모두 <code>c-app</code> 에 올림, <b>main 에는 아직 안 합쳐짐</b></li>
 <li>넓은 카메라 설정(<code>ResolutionPreset.max</code>)은 <b>커밋 전</b> (내 PC · 시연 폰에만 있음)</li>
 </ul>
-</div></div><div class="n-tabs"><div class="n-tabbar"><button class="on">[화면] 스크롤 제거</button><button class="">[화면] 얼굴 따라가기</button><button class="">[음성] 규정 듣기</button><button class="">[경고] 표시 바로잡기</button><button class="">[협업] 결정 · 남은 일</button></div><div class="n-tab on"><p><b>무엇을</b></p>
+</div></div>
+
+<div class="n-tabs"><div class="n-tabbar"><button class="on">[화면] 스크롤 제거</button><button class="">[화면] 얼굴 따라가기</button><button class="">[음성] 규정 듣기</button><button class="">[경고] 표시 바로잡기</button><button class="">[협업] 결정 · 남은 일</button></div><div class="n-tab on"><p><b>무엇을</b></p>
 <ul>
 <li>운행 화면 · 경고 화면을 스크롤 없이 한 화면에 담음</li>
 <li>기사가 운전 중에 화면을 내릴 일이 없게 하기 위함</li>
@@ -121,7 +123,7 @@
 </table>
 <ul>
 <li>결정: C가 제안,  팀장 승인, B 가 규정 원문과 비교해 확인 · 1단계 표현 다듬음</li>
-<li>규정이 없으면 &quot;관련 규정이 없어요.&quot; 유지</li>
+<li>규정이 없으면 "관련 규정이 없어요." 유지</li>
 <li>시연 폰 듣기 확인 O (사용자: 다 잘됨)</li>
 </ul>
 <p><b>이어진 경고의 규정</b></p>
@@ -137,7 +139,7 @@
 <li>1단계 안전 운행하세요 / 2단계 쉼터까지 조심히 가세요 / 3단계 안전한 곳에 정차해 주세요</li>
 </ul>
 <p><b>관련 파일</b>: <code>warning_screen.dart</code> <code>_regulationVoice</code>, <code>drive_screen.dart</code>, <code>sleep_response.dart</code></p>
-</div><div class="n-tab"><p><b>&quot;서버 확인: 취소&quot;</b></p>
+</div><div class="n-tab"><p><b>"서버 확인: 취소"</b></p>
 <ul>
 <li>문제: 어제 사용자 요청으로 카메라 안내와 함께 항상 띄웠더니, 서버가 취소하지 않았을 때도 표시됨 → 틀린 정보</li>
 <li>변경: 서버가 진짜 취소했을 때만 표시 (<code>_cancelNote</code>), 약 5초 유지 (<code>_cancelKeepSec</code>)</li>
@@ -161,7 +163,7 @@
 </tr>
 </tbody>
 </table>
-<p><b>&quot;졸음 확정&quot; 글자</b></p>
+<p><b>"졸음 확정" 글자</b></p>
 <ul>
 <li>단계가 내려가면 지움 (<code>_setStage</code>). 기존에는 초록 화면에도 남을 수 있었음</li>
 </ul>
@@ -169,7 +171,7 @@
 <ul>
 <li>운행 · 경고 화면 코드 맨 위 설명을 지금 동작에 맞게 정리</li>
 </ul>
-<p><b>눈 감으면 &quot;삐삐&quot;만 나던 일 (시연 폰)</b></p>
+<p><b>눈 감으면 "삐삐"만 나던 일 (시연 폰)</b></p>
 <ul>
 <li>상황: 폰의 앱이 다른 PC 빌드였고 서버가 꺼져 있었음</li>
 <li>조치: 앱 다시 설치, 서버 켬 → 경고 흐름 정상</li>

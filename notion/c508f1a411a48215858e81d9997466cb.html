@@ -4,7 +4,9 @@
 <li>서버 답 없을 때 알람 · 경고음 · 화면 배치 · 확인 창은 <b>커밋 전</b> (내 PC 에만 있음)</li>
 <li>시연 폰 + 진짜 서버로 팀장 확인 5가지 시험</li>
 </ul>
-</div></div><div class="n-tabs"><div class="n-tabbar"><button class="on">[기획안] 앱 대조</button><button class="">[앱] 경고 · 휴식</button><button class="">[알림] 경고음 · 알람</button><button class="">[화면] 카메라 안내</button><button class="">[시험] 확인 5가지</button><button class="">[협업] 결정 · 남은 일</button><button class="">Tab 7</button></div><div class="n-tab on"><p><b>무엇을</b></p>
+</div></div>
+
+<div class="n-tabs"><div class="n-tabbar"><button class="on">[기획안] 앱 대조</button><button class="">[앱] 경고 · 휴식</button><button class="">[알림] 경고음 · 알람</button><button class="">[화면] 카메라 안내</button><button class="">[시험] 확인 5가지</button><button class="">[협업] 결정 · 남은 일</button><button class="">Tab 7</button></div><div class="n-tab on"><p><b>무엇을</b></p>
 <ul>
 <li>최종 기획안과 앱 · 서버 코드를 항목별로 대조, 문제점 분류</li>
 <li>기획안에 적힌 내용은 팀장 확인 없이 기획안대로 반영하기로 함 (기획안 작성자가 팀장)</li>
@@ -177,8 +179,8 @@
 </ul>
 <p><b>경고음</b></p>
 <ul>
-<li>기존: TTS 로 높은 음 &quot;삐삐&quot;</li>
-<li>변경: <code>assets/sounds/alarm.wav</code> (&quot;삐-뽀&quot; 3번, 1.32초, 약 116KB)</li>
+<li>기존: TTS 로 높은 음 "삐삐"</li>
+<li>변경: <code>assets/sounds/alarm.wav</code> ("삐-뽀" 3번, 1.32초, 약 116KB)</li>
 <li>소리 파일은 코드로 직접 만듦 → 사용 권한 문제 없음</li>
 <li>패키지 <code>audioplayers</code> 추가</li>
 <li>소리가 끝난 뒤 함수 종료, 3초 안전장치, 실패하면 예전 TTS 로 대체</li>
@@ -196,12 +198,12 @@
 <ul>
 <li>카메라 안내가 거의 안 보임 → 눈에 띄는 배너, 얼굴이 다시 잡힐 때까지 유지</li>
 <li>음성 10초쯤마다 반복 (<code>_cameraRepeatSec</code>)</li>
-<li>취소 문구 &quot;눈 뜸 → 취소&quot; → &quot;서버 확인: 취소&quot; (얼굴을 못 찾은 취소에도 맞게)</li>
+<li>취소 문구 "눈 뜸 → 취소" → "서버 확인: 취소" (얼굴을 못 찾은 취소에도 맞게)</li>
 </ul>
 <p><b>시연 폰 보면서 수정 (커밋 전)</b></p>
 <ul>
 <li>경고 화면에도 배너 표시 (기존에는 음성만 나옴) → <code>CameraBanner</code> 공용 위젯</li>
-<li>&quot;서버 확인: 취소&quot; 위치 변경 과정: 안내 카드 위 → 맨 아래 → <b>화면 맨 아래 고정</b> (<code>ServerCancelText</code>, <code>Scaffold.bottomNavigationBar</code>)</li>
+<li>"서버 확인: 취소" 위치 변경 과정: 안내 카드 위 → 맨 아래 → <b>화면 맨 아래 고정</b> (<code>ServerCancelText</code>, <code>Scaffold.bottomNavigationBar</code>)</li>
 <li>스크롤 없이 항상 보이게, 흰 글자</li>
 <li>배너 자리를 항상 비워 둠 (<code>Visibility</code> maintainSize) → 기본 배치가 위로 쏠리지 않고 배너가 떠도 내용이 안 움직임</li>
 <li>사라지는 순서: 배너 → 1초 뒤 글자 (<code>_cancelClear</code>)</li>
@@ -209,7 +211,7 @@
 </ul>
 <p><b>주의</b></p>
 <ul>
-<li>&quot;서버 확인: 취소&quot; 글자는 사용자 요청으로 배너와 함께 뜸 → 서버가 실제로 취소하지 않았을 때도 나옴</li>
+<li>"서버 확인: 취소" 글자는 사용자 요청으로 배너와 함께 뜸 → 서버가 실제로 취소하지 않았을 때도 나옴</li>
 <li>실제 판정은 서버 <code>[detect]</code> 줄로 봐야 함</li>
 <li>1단계 노란 화면에서 흰 글자가 잘 보이는지 더 볼 필요 있음</li>
 </ul>

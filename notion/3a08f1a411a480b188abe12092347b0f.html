@@ -1,6 +1,8 @@
 <h2>파생 변수 생성</h2>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb"><p>⇒ 파생 변수(v1) 생성 후 연관하여 예측할 수 있는 파생 변수 생성</p>
-<div class="n-tw"><table class="n-table"><tr><td><b>변수</b></td><td><b>설명</b></td></tr><tr><td><code>subway_last_mile_synergy</code></td><td>지하철 막차 시간대 (23~01시)<br />지하철 역 개수와 심야 시간대 여부 (0/1)의 곱</td></tr><tr><td><code>pop_spike_ratio</code></td><td>대여소의 하루 평균 유동인구 대비 현재 시간대에 유동인구 비율 (현재 시간대 유동인구 ÷ 해당 대여소의 하루 평균 유동인구)</td></tr><tr><td><code>population_dynamic_flux</code></td><td>생활인구 유출입량<br />현 시간대 생활인구 합과 1시간 전의 생활인구 합의 차</td></tr></table></div></div></div><h2>모델 성능 비교</h2>
+<div class="n-tw"><table class="n-table"><tr><td><b>변수</b></td><td><b>설명</b></td></tr><tr><td><code>subway_last_mile_synergy</code></td><td>지하철 막차 시간대 (23~01시)<br/>지하철 역 개수와 심야 시간대 여부 (0/1)의 곱</td></tr><tr><td><code>pop_spike_ratio</code></td><td>대여소의 하루 평균 유동인구 대비 현재 시간대에 유동인구 비율 (현재 시간대 유동인구 ÷ 해당 대여소의 하루 평균 유동인구)</td></tr><tr><td><code>population_dynamic_flux</code></td><td>생활인구 유출입량<br/>현 시간대 생활인구 합과 1시간 전의 생활인구 합의 차</td></tr></table></div></div></div>
+
+<h2>모델 성능 비교</h2>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb"><div class="n-tw"><table class="n-table"><tr><td><b>타깃 (Target)</b></td><td><b>모델 (Model)</b></td><td><b>RMSLE</b></td><td>비고</td></tr><tr><td><b><code>general_rent_cnt</code></b></td><td style="color:#d44c47;"><b>v4_XGBoost_general_rent_cnt</b></td><td style="color:#d44c47;"><b>0.5649</b></td><td style="color:#d44c47;"><b>최고 성능(v1+v4)</b></td></tr><tr><td>v4_LightGBM_general_rent_cnt</td><td>0.5754</td></tr><tr><td>LightGBM_Tuning_general_rent_cnt</td><td>0.5822</td></tr><tr><td>XGB_Tuning_general_rent_cnt</td><td>0.5943</td></tr><tr><td><b><code>sprout_rent_cnt</code></b></td><td style="color:#d44c47;"><b>v4_LightGBM_sprout_rent_cnt</b></td><td style="color:#d44c47;"><b>0.1900</b></td><td style="color:#d44c47;"><b>최고 성능(v1+v4)</b></td></tr><tr><td>v4_GradientBoosting_sprout_rent_cnt</td><td>0.1904</td></tr><tr><td>v4_XGBoost_sprout_rent_cnt</td><td>0.1915</td></tr><tr><td>LightGBM_Tuning_sprout_rent_cnt</td><td>0.1946</td></tr><tr><td><b><code>general_rtn_cnt</code></b></td><td style="color:#d44c47;"><b>GBM_Tuning_general_rtn_cnt</b></td><td style="color:#d44c47;"><b>0.5037</b></td></tr><tr><td>v4_XGBoost_general_rtn_cnt</td><td>0.5397</td></tr><tr><td>v4_LightGBM_general_rtn_cnt</td><td>0.5535</td></tr><tr><td>v4_GradientBoosting_general_rtn_cnt</td><td>0.5614</td></tr><tr><td>v4_RandomForest_general_rtn_cnt</td><td>0.5657</td></tr><tr><td><b><code>sprout_rtn_cnt</code></b></td><td style="color:#d44c47;"><b>ElasticNet_sprout_rtn_cnt</b></td><td style="color:#d44c47;"><b>0.0981</b></td></tr><tr><td>v4_GradientBoosting_sprout_rtn_cnt</td><td>0.1866</td></tr><tr><td>v4_LightGBM_sprout_rtn_cnt</td><td>0.1867</td></tr><tr><td>v4_XGBoost_sprout_rtn_cnt</td><td>0.1880</td></tr><tr><td>v4_ElasticNet_sprout_rtn_cnt</td><td>0.1910</td></tr></table></div><ul>
 <li><b>일반 따릉이</b>
 <ul>
@@ -14,7 +16,9 @@
 </ul>
 </li>
 </ul>
-</div></div><h2>피처 중요도</h2>
+</div></div>
+
+<h2>피처 중요도</h2>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb"><ul>
 <li><span style="background:rgba(212,76,71,.13);">중요도 높음 </span></li>
 </ul>

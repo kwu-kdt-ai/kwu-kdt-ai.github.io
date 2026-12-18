@@ -1,5 +1,5 @@
 <h1>코드 해설</h1>
-<table>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
 <th>파일</th>
@@ -39,7 +39,7 @@
 <td>41</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <details class="n-toggle"><summary>[1] 학습 순서 한눈에 보기 (<code>eye_cnn.ipynb</code>)</summary><div class="n-tb"><div class="n-tw"><table class="n-table"><tr><th>단계</th><th>데이터</th><th>설정</th><th>결과</th><th>노트북 구간</th></tr><tr><td><ol start="0">
 <li>데이터 확인</li>
 </ol>
@@ -55,8 +55,10 @@
 </td><td>AI-Hub 548 (한국인 · 컬러)</td><td>2단계 모델에서 이어서, 반쯤 감은 눈 · 151명 뺌</td><td>151명 83.1 → 99.4% → <code>eye_cnn_548.pt</code> (서버)</td><td>7번</td></tr><tr><td><ol start="4">
 <li>개선 실험</li>
 </ol>
-</td><td>같은 데이터</td><td>증강 · 앙상블 · 정규화 · 세로 누르기 · half1 · focal</td><td>모두 탈락, 서버 모델 유지</td><td>8~13번</td></tr></table></div></div></details><details class="n-toggle"><summary>[2] 모델 모양과 증강 (노트북 2-4)</summary><div class="n-tb"><pre><code class="language-py">class EyeCNN(torch.nn.Module):
-    &quot;&quot;&quot;(N, 1, 64, 64) prep_eye 결과 → (N,) 감음 logit. sigmoid 하면 감음 확률&quot;&quot;&quot;
+</td><td>같은 데이터</td><td>증강 · 앙상블 · 정규화 · 세로 누르기 · half1 · focal</td><td>모두 탈락, 서버 모델 유지</td><td>8~13번</td></tr></table></div></div></details>
+
+<details class="n-toggle"><summary>[2] 모델 모양과 증강 (노트북 2-4)</summary><div class="n-tb"><pre><code class="language-py">class EyeCNN(torch.nn.Module):
+    """(N, 1, 64, 64) prep_eye 결과 → (N,) 감음 logit. sigmoid 하면 감음 확률"""
     def __init__(self, pretrained=True):
         super().__init__()
         self.net = torchvision.models.resnet18(weights='IMAGENET1K_V1' if pretrained else None)
@@ -66,7 +68,7 @@
 
 
 def augment(img, rng):
-    &quot;&quot;&quot;원본 눈 사진(uint8) → 증강한 눈 사진(uint8). 정규화는 하지 않음 (prep_eye 가 함)&quot;&quot;&quot;
+    """원본 눈 사진(uint8) → 증강한 눈 사진(uint8). 정규화는 하지 않음 (prep_eye 가 함)"""
     # ...
     h, w = img.shape
     if rng.random() &lt; 0.5:
@@ -87,9 +89,11 @@ def augment(img, rng):
 <li><code>self.net.fc = Linear(..., 1)</code>: 원래 1,000개 사물을 고르던 마지막 층을 '감음 점수' 1개로 바꿨어요.</li>
 <li><code>x.expand(-1, 3, -1, -1)</code>: 흑백 1채널을 3채널로 복사해요. ResNet은 컬러(3채널) 입력을 받기 때문이에요.</li>
 <li>증강: 좌우 반전(50%) · 회전 ±10° · 크기 0.85~1.15배 · 위치 ±5% · 감마 0.6~1.6 · 흐림(30%) · 잡음(30%).</li>
-<li><b>왜 밝기 대신 감마?</b> prep_eye가 사진마다 평균 0 · 표준편차 1로 맞추기 때문에, &quot;전체를 더 밝게&quot; 같은 직선 변화는 정규화하면 사라져요. 감마(곡선)는 남아요.</li>
+<li><b>왜 밝기 대신 감마?</b> prep_eye가 사진마다 평균 0 · 표준편차 1로 맞추기 때문에, "전체를 더 밝게" 같은 직선 변화는 정규화하면 사라져요. 감마(곡선)는 남아요.</li>
 </ul>
-</div></details><details class="n-toggle"><summary>[3] 1:1 샘플링과 균형 정확도 (노트북 3-3 · 7번)</summary><div class="n-tb"><pre><code class="language-py">ytr = AY[AIDX['train']]
+</div></details>
+
+<details class="n-toggle"><summary>[3] 1:1 샘플링과 균형 정확도 (노트북 3-3 · 7번)</summary><div class="n-tb"><pre><code class="language-py">ytr = AY[AIDX['train']]
 w = np.where(ytr == 1, 0.5 / ytr.mean(), 0.5 / (1 - ytr.mean()))
 aloader = {'train': torch.utils.data.DataLoader(AiDS('train'), batch_size=BATCH, num_workers=NUM_WORKERS, pin_memory=(device == 'cuda'),
                                                 sampler=torch.utils.data.WeightedRandomSampler(w, len(w), replacement=True))}
@@ -105,9 +109,11 @@ def metrics(p, y, th=0.5):
 <li><code>ytr.mean()</code> = 학습 데이터 중 감은 눈 비율이에요. 감은 눈이 10%라면 감은 눈 사진 하나의 가중치는 0.5 ÷ 0.1 = 5, 뜬 눈은 0.5 ÷ 0.9 ≈ 0.56이에요.</li>
 <li><code>WeightedRandomSampler</code>: 이 가중치대로 사진을 뽑아서, 학습 중에는 감음 : 뜸이 평균 1 : 1로 보여요. 드문 감은 눈을 여러 번 보여 주는 방식이에요.</li>
 <li><code>rc</code> = 감은 눈 재현율(감은 눈 중 맞힌 비율), <code>ro</code> = 뜬 눈 재현율.</li>
-<li><code>balanced_acc = (rc + ro) / 2</code> → 31쪽 &quot;균형 정확도&quot;가 바로 이 한 줄이에요.</li>
+<li><code>balanced_acc = (rc + ro) / 2</code> → 31쪽 "균형 정확도"가 바로 이 한 줄이에요.</li>
 </ul>
-</div></details><details class="n-toggle"><summary>[4] 학습 루프와 조기 종료 (노트북 2-5)</summary><div class="n-tb"><pre><code class="language-py">model = EyeCNN(PRETRAINED).to(device)
+</div></details>
+
+<details class="n-toggle"><summary>[4] 학습 루프와 조기 종료 (노트북 2-5)</summary><div class="n-tb"><pre><code class="language-py">model = EyeCNN(PRETRAINED).to(device)
 opt = torch.optim.AdamW(model.parameters(), lr=LR, weight_decay=1e-4)
 sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=EPOCHS)
 loss_fn = torch.nn.BCEWithLogitsLoss()
@@ -145,7 +151,9 @@ for ep in range(start, EPOCHS):
 <li>LAST 저장: Colab이 끊겨도 이어서 학습할 수 있게 매 에포크 저장해요.</li>
 <li>autocast · scaler: GPU에서 빠르게 계산하는 장치라 결과 의미와는 관계없어요.</li>
 </ul>
-</div></details><details class="n-toggle"><summary>[5] 미세조정: 앞 단계 모델에서 이어 학습 (노트북 7-2)</summary><div class="n-tb"><pre><code class="language-py">def fit548(init_state, lr, epochs, patience):
+</div></details>
+
+<details class="n-toggle"><summary>[5] 미세조정: 앞 단계 모델에서 이어 학습 (노트북 7-2)</summary><div class="n-tb"><pre><code class="language-py">def fit548(init_state, lr, epochs, patience):
     m = EyeCNN(pretrained=False).to(device)
     m.net.load_state_dict(init_state)
     o = torch.optim.AdamW(m.parameters(), lr=lr, weight_decay=1e-4)
@@ -155,18 +163,20 @@ for ep in range(start, EPOCHS):
                    init='eye_cnn_aihub.pt')
 </code></pre>
 <ul>
-<li><code>pretrained=False</code> + <code>load_state_dict(init_state)</code>: ImageNet이 아니라 앞 단계에서 만든 <code>eye_cnn_aihub.pt</code>(MRL → 173)의 값에서 시작해요. 이게 &quot;단계적 도메인 적응&quot;이에요.</li>
+<li><code>pretrained=False</code> + <code>load_state_dict(init_state)</code>: ImageNet이 아니라 앞 단계에서 만든 <code>eye_cnn_aihub.pt</code>(MRL → 173)의 값에서 시작해요. 이게 "단계적 도메인 적응"이에요.</li>
 <li>lr을 3e-5로 작게 주는 이유: 이미 잘 배운 값을 크게 흔들지 않고 조금만 고치려고요.</li>
-<li><code>wb_start(...)</code>: W&amp;B에 &quot;어떤 데이터로, 무엇에서 시작했는지&quot;를 같이 기록해요(33쪽).</li>
+<li><code>wb_start(...)</code>: W&amp;B에 "어떤 데이터로, 무엇에서 시작했는지"를 같이 기록해요(33쪽).</li>
 </ul>
-</div></details><details class="n-toggle"><summary>[6] 공통 전처리 prep_eye (<code>services/eye_preprocess.py</code>)</summary><div class="n-tb"><pre><code class="language-py">CROP_SCALE = 1.5  # 정사각형 한 변 = 눈꼬리~눈꼬리 폭 W × 1.5 (평균 사진의 눈 폭이 66%)
+</div></details>
+
+<details class="n-toggle"><summary>[6] 공통 전처리 prep_eye (<code>services/eye_preprocess.py</code>)</summary><div class="n-tb"><pre><code class="language-py">CROP_SCALE = 1.5  # 정사각형 한 변 = 눈꼬리~눈꼬리 폭 W × 1.5 (평균 사진의 눈 폭이 66%)
 CROP_SHIFT_UP = 0.03  # 자르기 중심을 눈 중심보다 한 변의 3% 위로 (MRL 은 눈이 위에서 53% 에 있음)
 MIN_STD = 1e-3  # 거의 단색인 사진에서 0 으로 나누지 않게
 MIN_EYE_PX = 8  # 잘라낸 눈이 이보다 작으면 None (CNN 에 넣을 만한 눈이 아님)
 
 
 def prep_eye(eye_img, size=64):
-    &quot;&quot;&quot;눈 사진 → CNN 입력. 흑백 → size×size → 사진마다 정규화.&quot;&quot;&quot;
+    """눈 사진 → CNN 입력. 흑백 → size×size → 사진마다 정규화."""
     img = np.asarray(eye_img)
     if img.ndim == 3 and img.shape[2] == 4:
         img = cv2.cvtColor(img, cv2.COLOR_BGRA2GRAY)
@@ -175,7 +185,7 @@ def prep_eye(eye_img, size=64):
     elif img.ndim == 3 and img.shape[2] == 1:
         img = img[:, :, 0]
     if img.ndim != 2 or img.size == 0:
-        raise ValueError(f&quot;눈 사진 모양이 이상합니다: {np.asarray(eye_img).shape}&quot;)
+        raise ValueError(f"눈 사진 모양이 이상합니다: {np.asarray(eye_img).shape}")
     if img.dtype != np.uint8:  # 학습 · 서버 모두 0~255 정수로 맞춘 뒤 줄인다
         img = np.clip(img, 0, 255).astype(np.uint8)
 
@@ -187,13 +197,15 @@ def prep_eye(eye_img, size=64):
 </code></pre>
 <ul>
 <li>순서: 흑백으로 → 64×64로 크기 맞춤 → 0~1로 → 사진마다 (값 − 평균) ÷ 표준편차.</li>
-<li>마지막 줄이 32쪽 &quot;정규화(평균 0 · 표준편차 1)&quot;예요. 적외선 흑백과 폰 컬러의 밝기 차이를 없애요.</li>
+<li>마지막 줄이 32쪽 "정규화(평균 0 · 표준편차 1)"예요. 적외선 흑백과 폰 컬러의 밝기 차이를 없애요.</li>
 <li><code>CROP_SCALE</code> · <code>CROP_SHIFT_UP</code>: 내가 MRL 평균 눈 사진으로 재서 정한 값이에요(노트북 1-10b). 자르는 함수 crop_eye는 A 담당이에요.</li>
-<li><code>MIN_EYE_PX = 8</code>: &quot;눈이 8px보다 작으면 CNN 없이 EAR만&quot;의 근거예요.</li>
+<li><code>MIN_EYE_PX = 8</code>: "눈이 8px보다 작으면 CNN 없이 EAR만"의 근거예요.</li>
 <li><b>핵심:</b> 이 파일은 cv2 · numpy만 써서 Colab 노트북과 서버가 똑같이 불러 써요 → 458/458 일치.</li>
 </ul>
-</div></details><details class="n-toggle"><summary>[7] 서버가 내 CNN을 쓰는 곳 (<code>services/face_service.py</code>, A 담당)</summary><div class="n-tb"><pre><code class="language-py">def _cnn_closed_prob(image_bgr, eyes_px) -&gt; float | None:
-    &quot;&quot;&quot;얼굴 사진 + 두 눈의 눈 점(픽셀) → 두 눈 평균 감음 확률. 실패하면 None (EAR 로 판정)&quot;&quot;&quot;
+</div></details>
+
+<details class="n-toggle"><summary>[7] 서버가 내 CNN을 쓰는 곳 (<code>services/face_service.py</code>, A 담당)</summary><div class="n-tb"><pre><code class="language-py">def _cnn_closed_prob(image_bgr, eyes_px) -&gt; float | None:
+    """얼굴 사진 + 두 눈의 눈 점(픽셀) → 두 눈 평균 감음 확률. 실패하면 None (EAR 로 판정)"""
     model = _get_cnn()
     if model is None:
         return None
@@ -219,13 +231,15 @@ def prep_eye(eye_img, size=64):
 <li>경고 취소(확실히 뜸)는 CNN 0.3 미만(0.4 − 0.1) <b>그리고</b> EAR ≥ 개인 기준 + 0.03일 때만이에요. 0.3~0.4는 애매하니 경고 쪽으로 둬요(25쪽 내용).</li>
 <li>그래서 71421처럼 눈만 내려 보는 영상에서는 EAR 때문에 취소가 안 돼 오경보가 높게 나와요.</li>
 </ul>
-</div></details><details class="n-toggle"><summary>[8] 음성 퀴즈 채점 (<code>services/voice_quiz_service.py</code>)</summary><div class="n-tb"><pre><code class="language-py">def _normalize_text(text):
-    &quot;&quot;&quot;공백 · 문장부호 제거 ('쉬어 가겠습니다.' = '쉬어가겠습니다').&quot;&quot;&quot;
-    return re.sub(r&quot;[^0-9A-Za-z가-힣]&quot;, &quot;&quot;, str(text or &quot;&quot;))
+</div></details>
+
+<details class="n-toggle"><summary>[8] 음성 퀴즈 채점 (<code>services/voice_quiz_service.py</code>)</summary><div class="n-tb"><pre><code class="language-py">def _normalize_text(text):
+    """공백 · 문장부호 제거 ('쉬어 가겠습니다.' = '쉬어가겠습니다')."""
+    return re.sub(r"[^0-9A-Za-z가-힣]", "", str(text or ""))
 
 
 def _best_window_distance(a, b):
-    &quot;&quot;&quot;a 를 b 의 '가장 비슷한 한 토막' 과 맞춘 편집 거리 — b 앞뒤의 군말은 세지 않는다.&quot;&quot;&quot;
+    """a 를 b 의 '가장 비슷한 한 토막' 과 맞춘 편집 거리 — b 앞뒤의 군말은 세지 않는다."""
     prev = [0] * (len(b) + 1)          # b 의 어디서 시작해도 됨
     for i, ca in enumerate(a, 1):
         cur = [i]
@@ -248,10 +262,10 @@ def check_answer(quiz_id, answer_text):
     with _lock:
         q = _quizzes.pop(quiz_id, None)
     if q is None:
-        raise KeyError(f&quot;없는 퀴즈입니다: {quiz_id}&quot;)
-    if q[&quot;type&quot;] == &quot;repeat&quot;:
-        return repeat_score(q[&quot;answer&quot;], answer_text) &gt;= REPEAT_MIN_SCORE
-    return parse_answer_number(answer_text) == q[&quot;answer&quot;]
+        raise KeyError(f"없는 퀴즈입니다: {quiz_id}")
+    if q["type"] == "repeat":
+        return repeat_score(q["answer"], answer_text) &gt;= REPEAT_MIN_SCORE
+    return parse_answer_number(answer_text) == q["answer"]
 </code></pre>
 <ul>
 <li>유사도 = 1 − (편집 거리 ÷ 문장 글자 수). 편집 거리는 글자를 몇 개 바꾸고 · 넣고 · 빼야 같은 문장이 되는지예요.</li>
@@ -260,40 +274,42 @@ def check_answer(quiz_id, answer_text):
 <li><code>_quizzes.pop</code>: 정답은 서버 메모리에만 있고, 한 번 채점하면 지워서 같은 문제를 두 번 채점하지 않아요.</li>
 <li>9,900쌍 검사(37쪽)는 100문장끼리 서로 repeat_score를 계산해 0.7을 넘는 쌍을 찾은 거예요.</li>
 </ul>
-</div></details><details class="n-toggle"><summary>[9] 법령 검색 (<code>services/rag_service.py</code>)</summary><div class="n-tb"><pre><code class="language-py">LAW_WORDS = (&quot;규정&quot;, &quot;법&quot;, &quot;조항&quot;, &quot;의무&quot;, &quot;위반&quot;, &quot;허용&quot;, &quot;금지&quot;, &quot;되나&quot;, &quot;근거&quot;, &quot;보장&quot;,
-             &quot;쉬는 시간&quot;, &quot;휴게시간&quot;, &quot;휴식시간&quot;, &quot;연장&quot;, &quot;처벌&quot;, &quot;벌금&quot;, &quot;벌칙&quot;, &quot;과태료&quot;, &quot;정해져&quot;)
-GUIDE_WORDS = (&quot;통계&quot;, &quot;치사율&quot;, &quot;예방&quot;, &quot;방법&quot;, &quot;주기&quot;, &quot;어떻게&quot;, &quot;찾&quot;, &quot;요령&quot;, &quot;건수&quot;, &quot;대처&quot;, &quot;해소&quot;)
-METHOD_WORDS = (&quot;방법&quot;, &quot;대처법&quot;, &quot;예방법&quot;, &quot;해결법&quot;, &quot;극복법&quot;, &quot;해소법&quot;, &quot;퇴치법&quot;, &quot;사용법&quot;, &quot;이용법&quot;, &quot;운전법&quot;, &quot;요법&quot;, &quot;비법&quot;)
+</div></details>
+
+<details class="n-toggle"><summary>[9] 법령 검색 (<code>services/rag_service.py</code>)</summary><div class="n-tb"><pre><code class="language-py">LAW_WORDS = ("규정", "법", "조항", "의무", "위반", "허용", "금지", "되나", "근거", "보장",
+             "쉬는 시간", "휴게시간", "휴식시간", "연장", "처벌", "벌금", "벌칙", "과태료", "정해져")
+GUIDE_WORDS = ("통계", "치사율", "예방", "방법", "주기", "어떻게", "찾", "요령", "건수", "대처", "해소")
+METHOD_WORDS = ("방법", "대처법", "예방법", "해결법", "극복법", "해소법", "퇴치법", "사용법", "이용법", "운전법", "요법", "비법")
 
 
 def _route(query):
     plain = query
     for w in METHOD_WORDS:
-        plain = plain.replace(w, &quot; &quot;)
+        plain = plain.replace(w, " ")
     law = any(w in plain for w in LAW_WORDS)
     guide = any(w in query for w in GUIDE_WORDS + METHOD_WORDS)
     if law and not guide:
-        return &quot;law&quot;
+        return "law"
     if guide and not law:
-        return &quot;guide&quot;
-    return &quot;both&quot;
+        return "guide"
+    return "both"
 
 
 def _real_search_by_text(query, k, doc_type=None):
     store = build_index()
     route = doc_type or _route(query)
-    if route == &quot;both&quot;:  # 애매하면 법령 (k-1) + 일반 자료 1
-        law = store.similarity_search_with_score(query, k=10, filter={&quot;doc_type&quot;: &quot;law&quot;})
-        guide = store.similarity_search_with_score(query, k=4, filter={&quot;doc_type&quot;: &quot;guide&quot;})
+    if route == "both":  # 애매하면 법령 (k-1) + 일반 자료 1
+        law = store.similarity_search_with_score(query, k=10, filter={"doc_type": "law"})
+        guide = store.similarity_search_with_score(query, k=4, filter={"doc_type": "guide"})
         picked = _pick(law, k - 1, cap=2) + _pick(guide, 1, cap=2)
     else:
-        hits = store.similarity_search_with_score(query, k=10, filter={&quot;doc_type&quot;: route})
+        hits = store.similarity_search_with_score(query, k=10, filter={"doc_type": route})
         picked = _pick(hits, k, cap=2)
     return [_to_item(m) for m in picked]
 
 
 # gemini-embedding-2 는 task_type 대신 글 앞에 작업을 적는다
-QUERY_PREFIX = &quot;task: search result | query: &quot;
+QUERY_PREFIX = "task: search result | query: "
 </code></pre>
 <ul>
 <li>라우팅(38쪽): 질문에 법령 낱말만 있으면 법령, 일반 낱말만 있으면 일반 자료, 둘 다면 법령 3개 + 일반 자료 1개를 찾아요.</li>
@@ -303,15 +319,17 @@ QUERY_PREFIX = &quot;task: search result | query: &quot;
 <li><code>QUERY_PREFIX</code>: embedding-2로 바꾸면서(39쪽) 검색어 앞에 작업 표시를 붙였어요.</li>
 <li>검색이 실패하면 대표 규정 3개를 <code>is_real: False</code>로 돌려줘서 앱이 멈추지 않아요.</li>
 </ul>
-</div></details><details class="n-toggle"><summary>[10] 규정 도우미 답변 (<code>services/chat_service.py</code>)</summary><div class="n-tb"><pre><code class="language-py">def _check(text, question, sources):
-    &quot;&quot;&quot;정리 → 길이 제한 → 숫자 검사. 통과 못 하면 None.&quot;&quot;&quot;
-    if not isinstance(text, str) or not re.search(r&quot;[가-힣]&quot;, text):
+</div></details>
+
+<details class="n-toggle"><summary>[10] 규정 도우미 답변 (<code>services/chat_service.py</code>)</summary><div class="n-tb"><pre><code class="language-py">def _check(text, question, sources):
+    """정리 → 길이 제한 → 숫자 검사. 통과 못 하면 None."""
+    if not isinstance(text, str) or not re.search(r"[가-힣]", text):
         return None
-    s = LEAD_CITE.sub(&quot;&quot;, text).strip()
+    s = LEAD_CITE.sub("", text).strip()
     if len(s) &gt; ANSWER_MAX_CHARS:
         cut = s[:ANSWER_MAX_CHARS]
-        end = max(cut.rfind(&quot;다.&quot;), cut.rfind(&quot;요.&quot;))
-        s = cut[: end + 2] if end &gt; 0 else cut.rstrip() + &quot;…&quot;
+        end = max(cut.rfind("다."), cut.rfind("요."))
+        s = cut[: end + 2] if end &gt; 0 else cut.rstrip() + "…"
     allowed = _numbers(question) | _numbers(_context(sources)) | {str(n) for n in range(1, len(sources) + 1)}
     if _numbers(s) - allowed:
         return None
@@ -319,17 +337,17 @@ QUERY_PREFIX = &quot;task: search result | query: &quot;
 
 
 def _is_follow_up(message):
-    text = str(message or &quot;&quot;).strip()
-    return len(re.sub(r&quot;[^0-9A-Za-z가-힣]&quot;, &quot;&quot;, text)) &lt;= FOLLOW_UP_MAX_CHARS or text.startswith(FOLLOW_UP_STARTS)
+    text = str(message or "").strip()
+    return len(re.sub(r"[^0-9A-Za-z가-힣]", "", text)) &lt;= FOLLOW_UP_MAX_CHARS or text.startswith(FOLLOW_UP_STARTS)
 
 
 QUERY_WORDS = [
-    ((&quot;버스 기사&quot;, &quot;버스기사&quot;, &quot;버스 운전&quot;, &quot;고속버스&quot;, &quot;관광버스&quot;), &quot;여객자동차 운수종사자 시외버스 전세버스&quot;, ()),
-    ((&quot;화물차&quot;, &quot;트럭&quot;, &quot;화물 기사&quot;, &quot;화물기사&quot;, &quot;용달&quot;), &quot;화물자동차 운수종사자&quot;, ()),
-    ((&quot;쉬어&quot;, &quot;쉬는&quot;, &quot;쉬지&quot;, &quot;쉴 &quot;, &quot;쉬면&quot;), &quot;휴게시간 휴식시간&quot;, ()),
-    ((&quot;넘게&quot;, &quot;계속&quot;, &quot;밤새&quot;, &quot;내리 &quot;, &quot;달렸&quot;), &quot;연속 운전&quot;, ()),
-    ((&quot;피곤&quot;, &quot;지쳐&quot;, &quot;밤새&quot;), &quot;과로&quot;, ()),
-    ((&quot;사장&quot;, &quot;회사&quot;), &quot;운송사업자 보장&quot;, (&quot;쉬&quot;, &quot;시간&quot;)),
+    (("버스 기사", "버스기사", "버스 운전", "고속버스", "관광버스"), "여객자동차 운수종사자 시외버스 전세버스", ()),
+    (("화물차", "트럭", "화물 기사", "화물기사", "용달"), "화물자동차 운수종사자", ()),
+    (("쉬어", "쉬는", "쉬지", "쉴 ", "쉬면"), "휴게시간 휴식시간", ()),
+    (("넘게", "계속", "밤새", "내리 ", "달렸"), "연속 운전", ()),
+    (("피곤", "지쳐", "밤새"), "과로", ()),
+    (("사장", "회사"), "운송사업자 보장", ("쉬", "시간")),
 ]
 
 
@@ -340,21 +358,25 @@ def answer(message, history=None):
     # ... (AI 호출 → _check → 통과 못 하면 기본 문장 + 원문 카드)
 </code></pre>
 <ul>
-<li><code>_check</code> = 38쪽 &quot;코드 검사&quot;. 답에 나온 숫자 중 질문에도 근거에도 없는 숫자가 하나라도 있으면 None을 돌려주고, 그러면 기본 문장 + 규정 원문 카드가 나가요. &quot;프롬프트는 부탁, 코드는 보증&quot;이 이 부분이에요.</li>
-<li><code>_is_follow_up</code>: 글자 8개 이하이거나 &quot;그럼 · 그건&quot;으로 시작하면 짧은 후속 질문으로 보고 직전 질문을 붙여 검색해요.</li>
-<li><code>QUERY_WORDS</code> + <code>_expand</code> = 40쪽 &quot;검색어에 법령 낱말 덧붙이기&quot;. 덧붙인 말은 검색에만 쓰고, AI에는 원래 질문을 그대로 줘요. AI를 한 번 더 부르지 않아 비용이 없어요.</li>
+<li><code>_check</code> = 38쪽 "코드 검사". 답에 나온 숫자 중 질문에도 근거에도 없는 숫자가 하나라도 있으면 None을 돌려주고, 그러면 기본 문장 + 규정 원문 카드가 나가요. "프롬프트는 부탁, 코드는 보증"이 이 부분이에요.</li>
+<li><code>_is_follow_up</code>: 글자 8개 이하이거나 "그럼 · 그건"으로 시작하면 짧은 후속 질문으로 보고 직전 질문을 붙여 검색해요.</li>
+<li><code>QUERY_WORDS</code> + <code>_expand</code> = 40쪽 "검색어에 법령 낱말 덧붙이기". 덧붙인 말은 검색에만 쓰고, AI에는 원래 질문을 그대로 줘요. AI를 한 번 더 부르지 않아 비용이 없어요.</li>
 <li><code>_law_first</code>: 검색 결과에 법령이 하나도 없으면 법령만 한 번 더 찾아 맨 앞에 넣어요.</li>
 <li>규정 도우미만 20초까지 기다리고(경고 보고서는 5초), 실패하면 예비 모델로 한 번 더 시도해요.</li>
 </ul>
-</div></details><details class="n-toggle"><summary>[11] KPI(4) 시험 도구 설계 (<code>tools/kpi4_rag.py</code>)</summary><div class="n-tb"><ul>
+</div></details>
+
+<details class="n-toggle"><summary>[11] KPI(4) 시험 도구 설계 (<code>tools/kpi4_rag.py</code>)</summary><div class="n-tb"><ul>
 <li>두 조건은 같은 모델 · 온도 · 지시문이고, 다른 건 '근거 문서가 있나' 하나뿐이에요. LLM + RAG는 실제 <code>chat_service.answer</code>를 그대로 불러요.</li>
 <li>질문마다 조건별 3번씩 → 53 × 2 × 3 = 318개 답.</li>
 <li><code>review.csv</code>는 순서를 섞고 출처 번호를 지워서, 어느 조건 답인지 모르게 채점해요. 끝난 뒤 <code>key.csv</code>로 맞춰요.</li>
 <li>처음 시험(10문항)은 자료를 보고 질문을 만들어 RAG에 유리했어요. 그래서 본 시험은 팀원이 자료를 보지 않고 쓴 질문 53개로 다시 했어요.</li>
 <li><code>daily</code> 명령 = 40쪽 일상어 시험. 사람이 아니라 자동 채점이에요.</li>
 </ul>
-</div></details><h1>용어 풀이</h1>
-<table>
+</div></details>
+
+<h1>용어 풀이</h1>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
 <th>용어</th>
@@ -665,4 +687,4 @@ def answer(message, history=None):
 <td>41</td>
 </tr>
 </tbody>
-</table>
+</table></div>

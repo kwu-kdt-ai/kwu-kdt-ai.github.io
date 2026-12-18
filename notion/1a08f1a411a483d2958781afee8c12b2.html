@@ -1,6 +1,6 @@
 <p>졸음 가드가 개인정보를 어떻게 수집 · 이용 · 보관하는지 실제 코드(main 브랜치 79f78d4, 2026-11-24 확인)를 기준으로 정리했다. 법적 검토를 대신하는 문서는 아니고, 서비스 설계에서 개인정보를 어떻게 다루는지 정리하는 용도다. 11/26 변경: Gemini 에는 얼굴 사진을 보내지 않고 졸음 판정 숫자만 보내도록 코드를 고쳤다 (아직 main 에 들어가기 전). Gemini 관련 내용은 이 변경을 반영했다.</p>
 <h2>1. 수집 항목</h2>
-<table>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
 <th>항목</th>
@@ -138,9 +138,9 @@
 <td>서버에는 저장하지 않는다. 앱은 폰 보안 저장소, 관리자 웹은 브라우저 localStorage</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2>2. 외부 서비스로 나가는 정보</h2>
-<table>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
 <th>외부 서비스</th>
@@ -199,9 +199,9 @@
 <td>폰에 설치된 서비스를 쓴다. 우리 서버로는 인식된 글자만 보낸다</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2>3. 위험과 대응</h2>
-<table>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
 <th>위험</th>
@@ -258,9 +258,9 @@
 <td>토큰은 12시간 뒤 만료된다. 앱은 폰 보안 저장소에 두고 로그아웃하면 지운다</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2>4. 보관 기간</h2>
-<table>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
 <th>항목</th>
@@ -301,7 +301,7 @@
 <td>12시간. 앱은 로그아웃할 때, 관리자 웹은 로그아웃하거나 로그인이 만료될 때 저장한 토큰을 지운다</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2>5. 동의 절차</h2>
 <ul>
 <li>회원가입 화면 (이메일 가입): '(필수) 개인정보 수집 및 이용에 동의합니다'를 체크해야 가입할 수 있고, 오른쪽 화살표로 동의 내용을 볼 수 있다. 서버도 privacy_agreed 가 false 이면 가입을 거절한다 (422). 동의 여부는 따로 저장하지 않는다 (가입이 곧 동의이고, DB 칸을 늘리지 않는다).</li>

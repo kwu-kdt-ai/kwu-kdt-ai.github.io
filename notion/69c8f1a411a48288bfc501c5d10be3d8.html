@@ -4,7 +4,9 @@
 <li>졸음쉼터 ⇒ 직선 거리 → <b><span style="background:rgba(68,131,97,.14);">도로 시간 순</span></b> (카카오모빌리티 자동차 길찾기, 실제 키 시험 0.2 ~ 0.6초)</li>
 <li>발표 ⇒ PPT 표지 2안 제작 · 팀원 4명에게 발표 자료 정리 요청 메시지 전달</li>
 </ul>
-</div></div><div class="n-tabs"><div class="n-tabbar"><button class="on">[퀴즈] 안전 다짐 문장</button><button class="">[졸음쉼터] 직선 거리 → 도로 시간 순</button><button class="">[발표] PPT 표지 · 팀원 자료 요청</button></div><div class="n-tab on"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><h3>결과</h3>
+</div></div>
+
+<div class="n-tabs"><div class="n-tabbar"><button class="on">[퀴즈] 안전 다짐 문장</button><button class="">[졸음쉼터] 직선 거리 → 도로 시간 순</button><button class="">[발표] PPT 표지 · 팀원 자료 요청</button></div><div class="n-tab on"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><h3>결과</h3>
 <ul>
 <li>문장 100개 전부 '~하겠습니다' 안전 다짐 · 10 ~ 15글자</li>
 <li>다른 문장으로 통과되는 짝 36 ⇒ <b>0</b> (가장 비슷한 짝 0.69 &lt; 기준 0.7)</li>
@@ -22,8 +24,8 @@
 <li>겹치는 문장 22개 다시 씀 → 다시 잼 → 0짝</li>
 </ol>
 <h3>결과</h3>
-<div class="n-tw"><table class="n-table"><tr><th><b>항목</b></th><th><b>고치기 전</b></th><th><b>고친 뒤</b></th></tr><tr><td>다른 문장을 말해도 통과되는 짝</td><td>36짝 (최고 0.92)</td><td style="background:rgba(203,145,47,.15);"><b>0짝</b> (최고 0.69)</td></tr><tr><td>짧은 답 (&quot;쉬어 가겠습니다&quot;)으로 통과</td><td>1문장</td><td style="background:rgba(203,145,47,.15);"><b>0</b></td></tr><tr><td>뜻이 헷갈리는 문장</td><td>2개 (&quot;졸음을 참지 않겠습니다&quot; · &quot;눈길에서는&quot;)</td><td style="background:rgba(203,145,47,.15);"><b>0</b></td></tr><tr><td>채점 확인 (&quot;네, + 문장&quot;)</td><td>—</td><td>300/300 통과</td></tr></table></div><ul>
-<li>(예) &quot;눈길에서는 천천히 가겠습니다&quot; ↔ &quot;젖은 길에서는 천천히 가겠습니다&quot; 0.92 ⇒ &quot;장거리 운행 전 차를 점검하겠습니다&quot; 로 교체</li>
+<div class="n-tw"><table class="n-table"><tr><th><b>항목</b></th><th><b>고치기 전</b></th><th><b>고친 뒤</b></th></tr><tr><td>다른 문장을 말해도 통과되는 짝</td><td>36짝 (최고 0.92)</td><td style="background:rgba(203,145,47,.15);"><b>0짝</b> (최고 0.69)</td></tr><tr><td>짧은 답 ("쉬어 가겠습니다")으로 통과</td><td>1문장</td><td style="background:rgba(203,145,47,.15);"><b>0</b></td></tr><tr><td>뜻이 헷갈리는 문장</td><td>2개 ("졸음을 참지 않겠습니다" · "눈길에서는")</td><td style="background:rgba(203,145,47,.15);"><b>0</b></td></tr><tr><td>채점 확인 ("네, + 문장")</td><td>—</td><td>300/300 통과</td></tr></table></div><ul>
+<li>(예) "눈길에서는 천천히 가겠습니다" ↔ "젖은 길에서는 천천히 가겠습니다" 0.92 ⇒ "장거리 운행 전 차를 점검하겠습니다" 로 교체</li>
 <li><b>파일</b>: <code>sleep_detector_api/knowledge/voice_quiz/repeat_sentences.txt</code> (문장 100개) · <code>sleep_detector_app/lib/tools/stt_test_main.dart</code></li>
 </ul>
 <p>⇒ (팀장님 STT 시험 도구 — 옛 문장 20개 · '앞차' 남아 있던 것도 같게 맞춤)</p><details class="n-toggle"><summary>한계</summary><div class="n-tb"><ul>
@@ -46,7 +48,7 @@
 <li>앱이 직선으로 가까운 8곳 고름</li>
 <li>서버 <code>POST /rest-areas/road-distance</code> ⇒ 카카오모빌리티 자동차 길찾기 동시 요청 (전체 4초 · 5분 캐시 · 키는 서버 .env)</li>
 <li>앱이 걸리는 분 순 (같으면 도로 거리 짧은 순) ⇒ 시간을 못 구한 쉼터는 뒤에 직선 거리 순</li>
-<li><b>음성 안내</b>: &quot;가까운 ○○ 졸음쉼터, 부산방향, 약 14킬로미터, 약 12분&quot;</li>
+<li><b>음성 안내</b>: "가까운 ○○ 졸음쉼터, 부산방향, 약 14킬로미터, 약 12분"</li>
 </ol>
 <h3>결과 (실제 키 시험)</h3>
 <div class="n-tw"><table class="n-table"><tr><th><b>위치 · 쉼터</b></th><th><b>직선</b></th><th><b>도로 · 시간</b></th></tr><tr><td>천안 부근 · 배방 졸음쉼터 (청주방향)</td><td>9.5km · 3위</td><td>26.9km · 24분 → 밀림</td></tr><tr><td>천안 부근 · 입장 졸음쉼터 (부산방향)</td><td>9.5km · 2위</td><td style="background:rgba(203,145,47,.15);">13.3km · 13분 → <b>1위</b></td></tr><tr><td>원주 부근 · 만종 졸음쉼터 춘천 / 부산방향</td><td>둘 다 2.9km</td><td>6.2km / 17.5km → 구분됨</td></tr><tr><td>천안 부근 · 연곡 vs 원곡</td><td>13.9 vs 19.1km</td><td style="background:rgba(203,145,47,.15);">19.1km · 31분 vs 22.1km · <b>18분</b> → 시간 순 채택</td></tr></table></div><ul>
@@ -68,7 +70,7 @@
 <li><b>제목</b>: AI 기반 상용차 운전자 졸음 감지 및 능동형 안전 대응 앱(App)</li>
 <li><b>위</b>: 빅데이터 기반 AI 활용 앱 웹 개발 풀스택</li>
 </ul>
-<div class="n-cols"><div class="n-col"><figure class="n-img"><img loading="lazy" src="/notion/img/69c8f1a411a48288bfc501c5d10be3d8_1.png" alt=""></figure><figcaption class="n-cap">표지 1안 — 부엉이가 운전하는 트럭 정면</figcaption></div><div class="n-col"><figure class="n-img"><img loading="lazy" src="/notion/img/69c8f1a411a48288bfc501c5d10be3d8_2.png" alt=""></figure><figcaption class="n-cap">표지 2안 — 측면 화물 트럭</figcaption></div></div><h3>팀원에게 보낸 메시지 형식</h3>
+<div class="n-cols"><div class="n-col"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/69c8f1a411a48288bfc501c5d10be3d8_1.png"/></figure><figcaption class="n-cap">표지 1안 — 부엉이가 운전하는 트럭 정면</figcaption></div><div class="n-col"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/69c8f1a411a48288bfc501c5d10be3d8_2.png"/></figure><figcaption class="n-cap">표지 2안 — 측면 화물 트럭</figcaption></div></div><h3>팀원에게 보낸 메시지 형식</h3>
 <ul>
 <li>사람마다 따로 · 담당 영역 주제만 (커밋 기록 · 파일 맨 위 <code>담당:</code> 주석으로 정함)</li>
 <li>노션「발표 자료 모음」에 주제별 정리 요청 · 마감 날짜</li>

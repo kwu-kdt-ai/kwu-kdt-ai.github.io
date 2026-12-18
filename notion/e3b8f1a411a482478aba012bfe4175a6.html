@@ -6,7 +6,9 @@
 <li>MRL Eye Dataset 확인 (84,898장 · 37명) ⇒ 사람 단위 분할 · 눈 자르기 범위 <b><span style="background:rgba(203,145,47,.15);">S = 1.5W, 중심 0.03S 위</span></b> 확정</li>
 <li><code>eye_preprocess.prep_eye</code> 작성 (학습 · 서버 공통 전처리) · 일반 자료 원문 대조 · 말하기 각성 근거 조사</li>
 </ul>
-</div></div><div class="n-tabs"><div class="n-tabbar"><button class="on">[RAG] 규정 문서</button><button class="">[RAG] 검색 함수</button><button class="">[LLM] 상황 요약</button><button class="">[퀴즈] 출제 · 채점</button><button class="">[CNN] MRL 데이터 확인</button><button class="">[CNN] 눈 자르기 범위</button><button class="">[전처리] prep_eye</button><button class="">[조사] 원문 대조</button><button class="">[조사] 각성 근거 · 인용</button></div><div class="n-tab on"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><h3><b>결과</b></h3>
+</div></div>
+
+<div class="n-tabs"><div class="n-tabbar"><button class="on">[RAG] 규정 문서</button><button class="">[RAG] 검색 함수</button><button class="">[LLM] 상황 요약</button><button class="">[퀴즈] 출제 · 채점</button><button class="">[CNN] MRL 데이터 확인</button><button class="">[CNN] 눈 자르기 범위</button><button class="">[전처리] prep_eye</button><button class="">[조사] 원문 대조</button><button class="">[조사] 각성 근거 · 인용</button></div><div class="n-tab on"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><h3><b>결과</b></h3>
 <ul>
 <li><code>sleep_detector_api/knowledge/</code> 에 규정 문서 9개 반영 (법령 6 · 일반 자료 요약본 3)</li>
 <li>파일 이름 한글 → 영문, 원본과 md5 <b><span style="background:rgba(68,131,97,.14);">전부 일치</span></b></li>
@@ -28,7 +30,7 @@
 <li>실제 분류 기준 = 파일 이름 X ⇒ <b>첫 줄 머리말 4칸</b> (법령명/자료명 · 조항 · 시행일/발행일 · 출처 URL), 조항 칸 [해당 없음] → 일반 자료</li>
 <li><code>knowledge/README.md</code> 재작성 ⇒ 파일 목록 · 머리말 형식 · 주의사항 (2시간 / 15분 적용 범위, 제45조 = 졸음운전 근거, 요약본 이용 조건)</li>
 </ul>
-<hr />
+<hr/>
 <h3>(1) 분할 재현</h3>
 <ul>
 <li>새 폴더 기준 문서 9 (법령 6) · 조각 27 (법령 16) ⇒ 10.13 보고 수치와 <b><span style="background:rgba(68,131,97,.14);">같음</span></b></li>
@@ -42,7 +44,7 @@
 <li>통계 · 졸음쉼터 자료 ⇒ 채팅 · 지도 (P2)</li>
 </ul>
 </li>
-<li>혼재 문제는 법령 필터로 이미 해결 (10.13 「[RAG 문제 해결] 자료 혼재」)<br />⇒ <b><span style="background:rgba(203,145,47,.15);">파일은 9개 전부 + 쓰는 곳별 검색 범위 제한</span></b></li>
+<li>혼재 문제는 법령 필터로 이미 해결 (10.13 「[RAG 문제 해결] 자료 혼재」)<br/>⇒ <b><span style="background:rgba(203,145,47,.15);">파일은 9개 전부 + 쓰는 곳별 검색 범위 제한</span></b></li>
 </ul>
 <table>
 <thead>
@@ -94,7 +96,7 @@
 <li>임베딩 유사도는 문서 권위(법령인지) 를 반영 X</li>
 </ul>
 </div></div><h3>구현</h3>
-<div class="n-tw"><table class="n-table"><tr><th><b>함수</b></th><th><b>부르는 곳</b></th><th><b>동작</b></th></tr><tr><td><code>search_regulations(summary=&quot;&quot;, vehicle=None, k=3)</code></td><td><code>/detect</code> (5) → Agent</td><td>1번째 = 제45조 (1), 나머지 = 법령 · 휴게 주제에서 검색</td></tr><tr><td><code>search_by_text(query, k=4)</code></td><td>채팅 · Agent 도구</td><td>단어 라우팅 → 법령 / 일반 / 둘 다</td></tr><tr><td><code>build_index(force=False)</code></td><td>첫 검색 때 자동</td><td>knowledge → Chroma, 문서 바뀌면 재구축</td></tr></table></div><ul>
+<div class="n-tw"><table class="n-table"><tr><th><b>함수</b></th><th><b>부르는 곳</b></th><th><b>동작</b></th></tr><tr><td><code>search_regulations(summary="", vehicle=None, k=3)</code></td><td><code>/detect</code> (5) → Agent</td><td>1번째 = 제45조 (1), 나머지 = 법령 · 휴게 주제에서 검색</td></tr><tr><td><code>search_by_text(query, k=4)</code></td><td>채팅 · Agent 도구</td><td>단어 라우팅 → 법령 / 일반 / 둘 다</td></tr><tr><td><code>build_index(force=False)</code></td><td>첫 검색 때 자동</td><td>knowledge → Chroma, 문서 바뀌면 재구축</td></tr></table></div><ul>
 <li>결과 형식 = 수업 21차시 그대로 <code>[{title, source, content, is_real}]</code>, 3층 구조 (스위치 → real / mock → 폴백) · <code>_normalize</code></li>
 <li>조각 메타데이터
 <ul>
@@ -117,7 +119,7 @@
 <li>설정 = <code>_cfg()</code> ⇒ <code>config.py</code> → .env → 기본값 (당시 <code>config.py</code> 가 주석뿐)</li>
 <li>대표 규정 (mock) 3개 = 원문 ⇒ 제45조 (1) · 화물 제22조 제6호 · 여객 제44조의6 (3)2호</li>
 </ul>
-<hr />
+<hr/>
 <h3>(1) 핵심 경로 순서</h3>
 <ol>
 <li>제45조 drowsy 조각 1개 = 메타데이터 조회 (임베딩 호출 없음)</li>
@@ -202,12 +204,12 @@
 <li>팀장 답변 [/detect 에 차종 받을 곳 없음 → 없으면 화물 · 여객 둘 다] ⇒ 되돌림 (<code>9def4b1</code>)</li>
 <li>팀장 요청 <code>is_real</code> ⇒ <b>항목마다</b> 추가 (검색 결과 True / 대표 규정 False)
 <ul>
-<li>리스트 모양 유지 → 앱 [규정 보기] 영향 없음, 보고서에는 <code>결과[0][&quot;is_real&quot;]</code></li>
+<li>리스트 모양 유지 → 앱 [규정 보기] 영향 없음, 보고서에는 <code>결과[0]["is_real"]</code></li>
 <li>mock 원본 dict 는 복사해서 붙임 (오염 없음)</li>
 </ul>
 </li>
 </ul>
-<hr />
+<hr/>
 <div class="n-cols"><div class="n-col"><h3><span style="background:rgba(68,131,97,.14);">잘 된 점</span></h3>
 <ul>
 <li><b>제45조 고정</b> ⇒ 임베딩 없이 메타데이터로 조회, 순위와 무관</li>
@@ -216,8 +218,8 @@
 </ul>
 </div><div class="n-col"><h3><span style="background:rgba(212,76,71,.13);">문제점</span></h3>
 <ul>
-<li><b>차종 오분류</b> ⇒ 제44조의6 (4) 본문에 [시내버스] 단어가 있어 bus_city 로 분류<br />⇒ [노선 여객자동차] 를 먼저 보게 순서 수정</li>
-<li><b>임베딩 오류</b> ⇒ <code>check_embedding_ctx_length=True</code> 면 OpenAI 토큰 번호 전송 → Gemini 불가<br />⇒ False 필수</li>
+<li><b>차종 오분류</b> ⇒ 제44조의6 (4) 본문에 [시내버스] 단어가 있어 bus_city 로 분류<br/>⇒ [노선 여객자동차] 를 먼저 보게 순서 수정</li>
+<li><b>임베딩 오류</b> ⇒ <code>check_embedding_ctx_length=True</code> 면 OpenAI 토큰 번호 전송 → Gemini 불가<br/>⇒ False 필수</li>
 </ul>
 </div></div><h3>고려사항</h3>
 <ul>
@@ -251,7 +253,7 @@
 <li>모델 설정 이유 ⇒ 무료 한도 모델당 하루 약 20회 · 실패한 호출도 한도 포함 · <code>gemini-3.8-flash</code> 는 503 (서버 과부하) · 60초 초과 반복 (10.13)</li>
 <li>허용 숫자 = 입력값 + 반올림 + 소수 1 · 2자리 + perclos × 100 + 기준 숫자 10 · 30</li>
 </ul>
-<hr />
+<hr/>
 <h3>(1) 템플릿 문장</h3>
 <ul>
 <li>가짜 모드 · 실패 · 거부 시 사용</li>
@@ -307,7 +309,7 @@
 </ul>
 <h3>고려사항</h3>
 <ul>
-<li>팀장 <code>detect.py</code> (4) 에서 <code>llm_service.interpret_situation(사진경로, eye)[&quot;summary&quot;]</code> 로 사용</li>
+<li>팀장 <code>detect.py</code> (4) 에서 <code>llm_service.interpret_situation(사진경로, eye)["summary"]</code> 로 사용</li>
 <li>보고서 JSON <code>is_real: {llm, rag, agent, driver_voice}</code> (팀장 확정)</li>
 <li>커밋 <code>cdc4e19</code></li>
 </ul>
@@ -339,7 +341,7 @@
 <li>약속된 이름 · 인자 유지, <code>event_id</code> = 기본값 있는 추가 인자 (기획안 9-6 [문제 낼 때 event_id 함께 기억])</li>
 <li><code>get_quiz</code> 추가 이유 ⇒ <code>quiz.py</code> 의 404 · 같은 유형 다음 문제 · 결과를 붙일 경고 결정</li>
 </ul>
-<hr />
+<hr/>
 <h3>(1) 따라 말하기 문장</h3>
 <ul>
 <li>20개 전부 10 ~ 14글자 (띄어쓰기 제외) · 중복 0, 코드로 검사</li>
@@ -364,7 +366,7 @@
 <li>첫 문제만 [잠을 깨워 볼게요.] 를 앞에 붙임</li>
 <li>같은 기사에게 같은 문장 연달아 금지 ⇒ 200번 출제 시 연속 중복 0 · 20문장 전부 사용</li>
 <li>quiz_id = <code>q_</code> + 6자리 16진수, 10분 지난 문제 자동 정리, 서버 재시작 시 사라짐 → 404</li>
-<li>화면 방식 (<code>QUIZ_MODE=&quot;screen&quot;</code>) ⇒ 덧셈만 + 보기 4개 (정답 · ±1 · ±10 · 자리 바꿈)</li>
+<li>화면 방식 (<code>QUIZ_MODE="screen"</code>) ⇒ 덧셈만 + 보기 4개 (정답 · ±1 · ±10 · 자리 바꿈)</li>
 </ul>
 <h3>(3) 채점 규칙</h3>
 <ul>
@@ -422,16 +424,16 @@
 </tr>
 </tbody>
 </table>
-<hr />
+<hr/>
 <h3>고려사항</h3>
 <ul>
 <li><code>quiz.py</code> 사용 순서</li>
 </ul>
 <pre><code class="language-py">q = voice_quiz_service.get_quiz(body.quiz_id)        # None 이면 404
 passed = voice_quiz_service.check_answer(body.quiz_id, body.answer_text)
-if not passed and q[&quot;attempt&quot;] == 1:
-    next_quiz = voice_quiz_service.make_quiz(q[&quot;user_id&quot;], q[&quot;type&quot;], event_id=q[&quot;event_id&quot;])
-# 결과는 q[&quot;event_id&quot;] 경고의 report.driving_quiz 에
+if not passed and q["attempt"] == 1:
+    next_quiz = voice_quiz_service.make_quiz(q["user_id"], q["type"], event_id=q["event_id"])
+# 결과는 q["event_id"] 경고의 report.driving_quiz 에
 </code></pre>
 <ul>
 <li>커밋 <code>555e09b</code> (문장) · <code>dcb78e9</code> (서비스)</li>
@@ -468,7 +470,7 @@ if not passed and q[&quot;attempt&quot;] == 1:
 </ul>
 </li>
 </ul>
-<hr />
+<hr/>
 <h3>(1) 데이터 구성</h3>
 <ul>
 <li>감음 (sleepy) 41,946 / 뜸 (awake) 42,952</li>
@@ -516,7 +518,7 @@ if not passed and q[&quot;attempt&quot;] == 1:
 <ul>
 <li>저장 ⇒ 드라이브 <code>mrl_check/mrl_person_split.json</code></li>
 </ul>
-<hr />
+<hr/>
 <h3>고려사항</h3>
 <ul>
 <li>학습은 이 분할로만, Kaggle 분할 사용 X</li>
@@ -545,7 +547,7 @@ if not passed and q[&quot;attempt&quot;] == 1:
 <li>첫 측정 방식이 사진 가장자리 비네팅 (어두운 테두리) 을 눈으로 잡음</li>
 </ul>
 </div></div><h3>구현</h3>
-<div class="n-tw"><table class="n-table"><tr><th><b>방법</b></th><th><b>내용</b></th></tr><tr><td>눈으로 보기</td><td>눈 폭 사진 가로의 약 55 ~ 70%, 눈은 가운데보다 약간 아래, 눈썹 포함 사진 많음</td></tr><tr><td>눈 중심</td><td>안쪽 70% 의 가장 어두운 점 (5×5 평균)</td></tr><tr><td>눈 폭</td><td>눈 띠에서 절반 · 20% 깊이 폭 측정</td></tr><tr><td>방식 검증</td><td>정답을 아는 가짜 눈 사진 (정답 53% · 가운데 · 28%)</td></tr></table></div><hr />
+<div class="n-tw"><table class="n-table"><tr><th><b>방법</b></th><th><b>내용</b></th></tr><tr><td>눈으로 보기</td><td>눈 폭 사진 가로의 약 55 ~ 70%, 눈은 가운데보다 약간 아래, 눈썹 포함 사진 많음</td></tr><tr><td>눈 중심</td><td>안쪽 70% 의 가장 어두운 점 (5×5 평균)</td></tr><tr><td>눈 폭</td><td>눈 띠에서 절반 · 20% 깊이 폭 측정</td></tr><tr><td>방식 검증</td><td>정답을 아는 가짜 눈 사진 (정답 53% · 가운데 · 28%)</td></tr></table></div><hr/>
 <h3>(1) 측정 방식 검증</h3>
 <table>
 <thead>
@@ -574,7 +576,7 @@ if not passed and q[&quot;attempt&quot;] == 1:
 <h3>(3) 자르기 범위</h3>
 <ul>
 <li>눈꼬리 폭 W ≈ 사진의 66% ⇒ 사진 한 변 ≈ 1.5W</li>
-<li>눈 중심이 사진 가운데보다 3% 아래 ⇒ 자르기 중심을 0.03S 위로<br />⇒ <b><span style="background:rgba(203,145,47,.15);">S = 1.5W, 중심 0.03S 위</span></b></li>
+<li>눈 중심이 사진 가운데보다 3% 아래 ⇒ 자르기 중심을 0.03S 위로<br/>⇒ <b><span style="background:rgba(203,145,47,.15);">S = 1.5W, 중심 0.03S 위</span></b></li>
 </ul>
 <h3>고려사항</h3>
 <ul>
@@ -617,7 +619,7 @@ if not passed and q[&quot;attempt&quot;] == 1:
 </li>
 <li>W = 눈꼬리 거리 · S = 1.5W · 중심 0.03S 위 · 사진 밖은 가장자리 색 · 반환 = 정사각형 눈 사진</li>
 </ul>
-<hr />
+<hr/>
 <h3>(1) 시험</h3>
 <div class="n-tw"><table class="n-table"><tr><th><b>입력</b></th><th><b>결과</b></th></tr><tr><td>흑백 · BGR · BGRA · 1채널</td><td>(64, 64) float32 · 평균 0 · 표준편차 1 <span style="background:rgba(68,131,97,.14);">통과</span></td></tr><tr><td>52px · 299px</td><td>같음 <span style="background:rgba(68,131,97,.14);">통과</span></td></tr><tr><td>단색</td><td>전부 0 (오류 없음) <span style="background:rgba(68,131,97,.14);">통과</span></td></tr><tr><td>흑백 vs BGR 같은 사진</td><td>결과 같음 <span style="background:rgba(68,131,97,.14);">통과</span></td></tr><tr><td>import 확인</td><td>cv2 · numpy 만 <span style="background:rgba(68,131,97,.14);">통과</span></td></tr></table></div><h3>고려사항</h3>
 <ul>
@@ -649,7 +651,7 @@ if not passed and q[&quot;attempt&quot;] == 1:
 <li>검색 품질 ⇒ 요약본은 [통계] · [예방수칙] 처럼 주제별로 잘려 조각이 깔끔, 원문은 연락처 · 인사말 섞임</li>
 <li>영향 범위 ⇒ 일반 자료는 <code>/detect</code> 핵심 경로에 안 쓰임 (법령만), 채팅 (P2) 전용</li>
 </ul>
-<hr />
+<hr/>
 <h3>(1) 원문 대조</h3>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb"><h4>도로교통공단</h4>
 <ul>
@@ -658,14 +660,14 @@ if not passed and q[&quot;attempt&quot;] == 1:
 <li>3초 = 60km/h 50m · 100km/h 83m</li>
 <li>수면 7 ~ 8시간 · 30 ~ 40분 환기 · 2시간마다 휴식 · 졸음운전 알림이, 원자료 경찰청</li>
 </ul>
-<hr />
+<hr/>
 <h4>소방청</h4>
 <ul>
 <li>2019 ~ 2023년 10,765건 · 100건당 2.9명 (음주 1.5) · 봄철 하루 7건</li>
 <li>치사율 2.6 vs 1.4</li>
 <li>2시간에 한 번 15분 · 30 ~ 40분 환기 · 이산화탄소 설명</li>
 </ul>
-<hr />
+<hr/>
 <h4>국토교통부</h4>
 <ul>
 <li>8월 위험 · 졸음쉼터 정의 · 시설 4 · ROAD PLUS · 내비 검색 · 쉬는 요령 4</li>
@@ -689,7 +691,7 @@ if not passed and q[&quot;attempt&quot;] == 1:
 <li>MRL 출처 표기 = 공식 페이지의 논문 인용 문구</li>
 </ul>
 </div></div><h3>(1) 말하기 각성 효과</h3>
-<div class="n-tw"><table class="n-table"><tr><th><b>연구</b></th><th><b>내용</b></th><th><b>우리 설계 근거</b></th></tr><tr><td>Takayama &amp; Nass (2008, Human Factors, 79명)</td><td>듣기만 vs <b>소리 내어 따라 말하기</b> ⇒ 졸린 운전자는 따라 말할 때 더 안전 · 선호, 안 졸린 운전자 해 없음</td><td><span style="background:rgba(68,131,97,.14);">따라 말하기</span></td></tr><tr><td>Atchley &amp; Chan (2011) · Atchley 외 (2014)</td><td>경계심 최저일 때 말하기 과제 ⇒ 차선 유지 · 뇌파 각성 개선, [필요할 때만 켜는 장치] 제안</td><td>졸음 감지 때만 퀴즈</td></tr><tr><td>Oron-Gilad 외 (2008, 트럭 기사 12명)</td><td>퀴즈 효과 있음, <b>작업기억 과제는 속도 저하 · 피로 증가</b></td><td>받아올림 없는 덧셈</td></tr><tr><td>Gershon 외 (2009)</td><td>효과는 과제가 켜져 있는 동안만</td><td>퀴즈 통과해도 단계 안 내림</td></tr></table></div><ul><li><p><b><span style="background:rgba(217,115,13,.13);">반대 근거</span></b> 핸즈프리도 인지 부담 (AAA · Strayer)<br />⇒ 짧은 듣기 시간 · 최대 2문제</p>
+<div class="n-tw"><table class="n-table"><tr><th><b>연구</b></th><th><b>내용</b></th><th><b>우리 설계 근거</b></th></tr><tr><td>Takayama &amp; Nass (2008, Human Factors, 79명)</td><td>듣기만 vs <b>소리 내어 따라 말하기</b> ⇒ 졸린 운전자는 따라 말할 때 더 안전 · 선호, 안 졸린 운전자 해 없음</td><td><span style="background:rgba(68,131,97,.14);">따라 말하기</span></td></tr><tr><td>Atchley &amp; Chan (2011) · Atchley 외 (2014)</td><td>경계심 최저일 때 말하기 과제 ⇒ 차선 유지 · 뇌파 각성 개선, [필요할 때만 켜는 장치] 제안</td><td>졸음 감지 때만 퀴즈</td></tr><tr><td>Oron-Gilad 외 (2008, 트럭 기사 12명)</td><td>퀴즈 효과 있음, <b>작업기억 과제는 속도 저하 · 피로 증가</b></td><td>받아올림 없는 덧셈</td></tr><tr><td>Gershon 외 (2009)</td><td>효과는 과제가 켜져 있는 동안만</td><td>퀴즈 통과해도 단계 안 내림</td></tr></table></div><ul><li><p><b><span style="background:rgba(217,115,13,.13);">반대 근거</span></b> 핸즈프리도 인지 부담 (AAA · Strayer)<br/>⇒ 짧은 듣기 시간 · 최대 2문제</p>
 </li><li><p>정리 페이지: <a class="n-link" href="#sleep_detector/n/76c8f1a411a4828ca8bc017097986f5d">운전 중 음성 퀴즈의 각성 효과(10.14)</a></p>
 </li></ul><h3>(2) MRL 인용 문구</h3>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb"><p>Fusek, R. (2018). Pupil localization using geodesic distance. <i>Advances in Visual Computing (ISVC 2018)</i>, LNCS 11241, pp. 433–444. doi:10.1007/978-3-030-03801-4_38</p>

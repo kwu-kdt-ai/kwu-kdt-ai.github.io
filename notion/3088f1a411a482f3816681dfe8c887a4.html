@@ -19,7 +19,7 @@
 </ul>
 <div class="n-tw"><table class="n-table"><tr><th>번호</th><th>원인</th><th>처리</th></tr><tr><td>1</td><td>서버 단계가 메모리에만 있어 재시작하면 0단계 → ping 이 0을 주면 경고 화면이 닫히고 음성 중단, 진행 중 퀴즈는 404</td><td>해결 (서버 재시작 복원)</td></tr><tr><td>2</td><td>토큰 12시간 만료 → 401 처리가 로그인 화면으로 전체 화면 제거</td><td>해결 (ping 때 토큰 갱신)</td></tr><tr><td>3</td><td>3단계 30초 반복 음성이 <code>VoiceService.speak</code> 로 STT 를 끊고, 끊긴 빈 답이 퀴즈 실패로 집계</td><td>C 가 main 에서 수정 (음성 · 퀴즈 뒤에 반복 시작)</td></tr><tr><td>4</td><td>경고 화면이 뒤로가기로 닫혀 음성 · 반복 중단</td><td>C 가 main 에서 수정 (2 · 3단계 뒤로 가기 막기)</td></tr><tr><td>5</td><td>3단계 중 새 졸음이 확정되면 경고 화면이 통째로 교체되어 음성이 끊기고 알람부터 재시작</td><td>미해결, 관찰</td></tr><tr><td>6</td><td>관리자 [조치완료] 가 어떤 경고든 그 기사의 단계 전체를 0으로 만듦 (<code>routers/event.py</code>)</td><td>미결정, 팀장 규칙 필요</td></tr></table></div><h2>추가로 발견한 것</h2>
 <ul>
-<li>휴식 중 앱을 끄면 서버에 <code>rest_started_at</code> 이 남아 <code>/detect</code> 가 전부 무시되고, 앱에는 &quot;서버 확인: 취소&quot;로만 보임. main 앱은 <code>/drive/start</code> 를 부르지 않아 풀 방법이 없었음 → [이어서 운행] 으로 해소</li>
+<li>휴식 중 앱을 끄면 서버에 <code>rest_started_at</code> 이 남아 <code>/detect</code> 가 전부 무시되고, 앱에는 "서버 확인: 취소"로만 보임. main 앱은 <code>/drive/start</code> 를 부르지 않아 풀 방법이 없었음 → [이어서 운행] 으로 해소</li>
 <li><code>DEMO_MODE=true</code> 면 졸음 횟수 창이 1분인데 경고 · 퀴즈 중 판정이 약 1분 멈춰 3단계가 구조적으로 어려울 수 있음 (코드로 추정, 실행 확인 못 함)</li>
 </ul>
 <h2>남은 일</h2>

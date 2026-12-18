@@ -3,7 +3,9 @@
 <li>화면 안 보는 음성 방식 ⇒ 도로교통법 제49조 근거</li>
 <li>채점 테스트 54개 통과 · 따라 말하기 기준 0.7</li>
 </ul>
-</div></div><h3>17. 운전 중 음성 퀴즈 설계</h3>
+</div></div>
+
+<h3>17. 운전 중 음성 퀴즈 설계</h3>
 <ul>
 <li>법적 근거: 도로교통법 제49조 제1항 제10호 + 시행령 제29조 → 손 안 쓰는 장치는 예외 ⇒ 음성 방식</li>
 <li>연구 근거: Takayama &amp; Nass (2008, Human Factors, 79명) → 졸린 운전자가 소리 내어 따라 말할 때 더 안전하게 운전</li>
@@ -11,23 +13,22 @@
 <li>효과는 말하는 동안만 ⇒ 퀴즈 통과해도 단계 안 내림 (회복은 휴식)</li>
 <li>문제 2종: 따라 말하기 (<code>sleep_detector_api/knowledge/voice_quiz/repeat_sentences.txt</code> · 10 ~ 15글자 안전 다짐 문장 100개 · 11/09 재미용 문장 빼고 다짐 문장으로만) · 받아올림 없는 덧셈</li>
 <li>거꾸로 말하기 제외 → 음성 인식이 '말이 되는 단어'로 고쳐 들음 ⇒ 깨어 있는 기사도 오답</li>
-<li>문장에 숫자 · 영어 없음 → &quot;두 시간&quot; ↔ &quot;2시간&quot; 바뀜 위험</li>
-<li>채점: <code>sleep_detector_api/services/voice_quiz_service.py</code> (테스트 54개 통과)
-<ul>
-<li>따라 말하기: 1 − 편집 거리 ÷ 글자 수 ≥ <b>0.7</b> (11/02 0.8 → 0.7)</li>
-<li>덧셈: &quot;68&quot; · &quot;육십팔&quot; · &quot;예순여덟&quot; · &quot;60팔&quot; → 모두 68</li>
-<li>[문제 → 해결] &quot;육십팔이요&quot;의 '이' → 2로 읽힘 → 두 자리 이상 수 중 마지막 것만 답</li>
+<li>문장에 숫자 · 영어 없음 → "두 시간" ↔ "2시간" 바뀜 위험</li>
+<li>채점: <code>sleep_detector_api/services/voice_quiz_service.py</code> (테스트 54개 통과)<ul>
+<li>따라 말하기: 1 − 편집 거리 ÷ 글자 수 ≥ <strong>0.7</strong> (11/02 0.8 → 0.7)</li>
+<li>덧셈: "68" · "육십팔" · "예순여덟" · "60팔" → 모두 68</li>
+<li>[문제 → 해결] "육십팔이요"의 '이' → 2로 읽힘 → 두 자리 이상 수 중 마지막 것만 답</li>
 </ul>
 </li>
 <li>정답은 서버에만 · 채점한 문제 삭제 (재전송 방지) · 같은 문장 연달아 안 냄</li>
 </ul>
 <h3>17-2. 헷갈리는 문장 없애기 (11/09)</h3>
 <ul>
-<li>[문제] 채점이 글자 30% 오차를 봐줌 (음성 인식 오차 대비) → 문장 틀이 같으면 다른 문장을 말해도 통과 (예: &quot;눈길에서는 천천히 가겠습니다&quot; ↔ &quot;젖은 길에서는 천천히 가겠습니다&quot; 0.92)</li>
-<li>[원인] &quot;~에서는 천천히 가겠습니다&quot; · &quot;~하면 쉬어 가겠습니다&quot;처럼 앞 2 ~ 4글자만 다른 문장들</li>
+<li>[문제] 채점이 글자 30% 오차를 봐줌 (음성 인식 오차 대비) → 문장 틀이 같으면 다른 문장을 말해도 통과 (예: "눈길에서는 천천히 가겠습니다" ↔ "젖은 길에서는 천천히 가겠습니다" 0.92)</li>
+<li>[원인] "~에서는 천천히 가겠습니다" · "~하면 쉬어 가겠습니다"처럼 앞 2 ~ 4글자만 다른 문장들</li>
 <li>[해결] 서버 채점 (repeat_score · 기준 0.7)으로 100문장 × 99 = 9,900짝 모두 재기 → 겹치는 문장 22개 다시 씀</li>
 </ul>
-<table>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
 <th>항목</th>
@@ -39,31 +40,32 @@
 <tr>
 <td>다른 문장을 말해도 통과되는 짝</td>
 <td>36짝</td>
-<td><b>0짝</b> (가장 비슷한 짝 0.69)</td>
+<td><strong>0짝</strong> (가장 비슷한 짝 0.69)</td>
 </tr>
 <tr>
-<td>짧은 답 (&quot;쉬어 가겠습니다&quot;)으로 통과</td>
+<td>짧은 답 ("쉬어 가겠습니다")으로 통과</td>
 <td>1문장</td>
-<td><b>0</b></td>
+<td><strong>0</strong></td>
 </tr>
 <tr>
 <td>뜻이 헷갈리는 문장</td>
-<td>2개 (&quot;졸음을 참지 않겠습니다&quot; · &quot;눈길에서는&quot;)</td>
-<td><b>0</b></td>
+<td>2개 ("졸음을 참지 않겠습니다" · "눈길에서는")</td>
+<td><strong>0</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <ul>
-<li>[알아낸 점] 오차를 봐주는 채점 ⇒ 문제 문장끼리도 서로 달라야 함 · &quot;비슷하다&quot;는 느낌 ❌ · 모든 짝 점수 ✅</li>
+<li>[알아낸 점] 오차를 봐주는 채점 ⇒ 문제 문장끼리도 서로 달라야 함 · "비슷하다"는 느낌 ❌ · 모든 짝 점수 ✅</li>
 <li>파일: <code>sleep_detector_api/knowledge/voice_quiz/repeat_sentences.txt</code> (안전 다짐 문장 100개) · <code>sleep_detector_api/services/voice_quiz_service.py</code> (repeat_score 채점) · 커밋 d175caa</li>
 <li>그림 → Claude: 고치기 전 · 후 비슷한 짝 표</li>
 <li>2번 실패 → 단계 +1 · 관리자 알림 (<code>sleep_detector_api/config.py</code> VOICE_QUIZ_MAX_TRIES)</li>
 <li>인식률 시험 (KPI (5)): 팀장님 <code>sleep_detector_api/tools/stt_score.py</code> · <code>sleep_detector_app/lib/tools/stt_test_main.dart</code> → <span style="color:#d9730d;">(팀장님 결과 숫자)</span></li>
 <li>그림 → Claude: 퀴즈 흐름도 (읽기 → 듣기 → 채점 → 통과 / 실패)</li>
 </ul>
-<hr />
+
+<hr>
 <h3>17-3. 퀴즈 나오는 때 · 순서 바뀜 (11/16 ~ 18 · main · 팀장 결정)</h3>
-<table>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
 <th>항목</th>
@@ -75,12 +77,12 @@
 <tr>
 <td>나오는 때</td>
 <td>1 · 2단계 · 2분 간격</td>
-<td><b>2단계에 들어갈 때마다 필수</b> (2분 간격 삭제 11/18)</td>
+<td><strong>2단계에 들어갈 때마다 필수</strong> (2분 간격 삭제 11/18)</td>
 </tr>
 <tr>
 <td>쉼터 · 정차 버튼</td>
 <td>퀴즈 전에 [정차했어요] → 퀴즈 건너뜀</td>
-<td><b>퀴즈 통과 뒤에만</b> [가까운 졸음쉼터 안내] · [정차했어요]</td>
+<td><strong>퀴즈 통과 뒤에만</strong> [가까운 졸음쉼터 안내] · [정차했어요]</td>
 </tr>
 <tr>
 <td>2단계에서 또 졸음</td>
@@ -95,13 +97,13 @@
 <tr>
 <td>문구</td>
 <td>—</td>
-<td>시작 &quot;깨어 있는지 확인할게요.&quot; · 통과 &quot;확인했어요. …&quot;</td>
+<td>시작 "깨어 있는지 확인할게요." · 통과 "확인했어요. …"</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <ul>
 <li>[원인] 2분 간격이 실제로 걸리는 건 시연 (휴식 5초) 때뿐 → 다시 2단계가 돼도 퀴즈가 안 나오던 문제</li>
 <li>[알아낸 점] 목적 = 깨우기 · 질문 폭탄은 단계 규칙이 막음 (2단계에서 또 졸면 바로 3단계 · 3단계는 [깨어 있어요])</li>
-<li>KPI (3) 보너스 &quot;2단계 들어갈 때마다 퀴즈&quot; 추가 · 12/12 통과</li>
-<li>PPT: 틀 60쪽 · 테마본 58쪽 / 기존 「운전 중 음성 퀴즈 순서도」 &quot;1 · 2단계 경고&quot; → 2단계만으로 고칠 것</li>
+<li>KPI (3) 보너스 "2단계 들어갈 때마다 퀴즈" 추가 · 12/12 통과</li>
+<li>PPT: 틀 60쪽 · 테마본 58쪽 / 기존 「운전 중 음성 퀴즈 순서도」 "1 · 2단계 경고" → 2단계만으로 고칠 것</li>
 </ul>
