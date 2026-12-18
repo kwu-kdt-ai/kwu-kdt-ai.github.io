@@ -98,10 +98,18 @@ def s(v):
 
 
 def flows(html):
-    """```흐름 (한 줄에 한 단계) → 동그란 단계 + 화살표,  ```mermaid → 그림"""
+    """```흐름 (한 줄에 한 단계, "이름 | 설명") → 번호 단계,  ```mermaid → 그림"""
     def fl(m):
-        steps = [x.strip() for x in m.group(1).split('\n') if x.strip()]
-        return '<div class="fl">' + '<i>→</i>'.join(f'<span>{x}</span>' for x in steps) + '</div>'
+        out = []
+        for x in m.group(1).split('\n'):
+            if not x.strip():
+                continue
+            name, _, desc = x.partition('|')
+            item = f'<b>{name.strip()}</b>'
+            if desc.strip():
+                item += f'<span>{desc.strip()}</span>'
+            out.append(f'<li>{item}</li>')
+        return '<ol class="steps">' + ''.join(out) + '</ol>'
     html = re.sub(r'<pre><code class="language-흐름">(.*?)</code></pre>', fl, html, flags=re.S)
     return re.sub(r'<pre><code class="language-mermaid">(.*?)</code></pre>', r'<pre class="mermaid">\1</pre>', html, flags=re.S)
 
