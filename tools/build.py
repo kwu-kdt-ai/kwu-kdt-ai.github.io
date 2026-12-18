@@ -119,7 +119,7 @@ def load_site():
     site = {
         'course': s(home.get('과정명')),
         'team_gh': s(home.get('팀_깃허브')) or 'https://github.com/kwu-kdt-ai',
-        'team': [[s(m['이름']), s(m['깃허브'])] for m in home.get('팀원', [])],
+        'team': sorted([[s(m['이름']), s(m['깃허브'])] for m in home.get('팀원', [])]),  # 이름 가나다순
         'colors': {s(k): [s(v['배경']), s(v['글자'])] for k, v in home.get('담당자_색', {}).items()},
         'status_colors': {s(k): [s(v['배경']), s(v['글자'])] for k, v in home.get('진행_상태_색', {}).items()},
         'projects': {}, 'dsname': {}, 'dsalias': {},
@@ -135,7 +135,7 @@ def load_site():
         site['projects'][key] = {
             'root': s(m['노션_첫_페이지_id']),
             'title': s(m.get('제목')), 'period': s(m.get('기간')),
-            'team': [[s(x['이름'])] + ([1] if x.get('팀장') else []) for x in m.get('팀원', [])],
+            'team': sorted([[s(x['이름'])] + ([1] if x.get('팀장') else []) for x in m.get('팀원', [])]),  # 이름 가나다순
             'gh': s(m.get('깃허브')), 'btns': btns,
             'ov': flows(md_to_html(body)),
             'cal': [s(x) for x in m.get('일정_DB_id', [])],

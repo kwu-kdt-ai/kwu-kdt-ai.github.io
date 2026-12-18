@@ -325,6 +325,7 @@ function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAl
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function get(u){if(!cache[u])cache[u]=fetch(u).then(function(r){if(!r.ok)throw r.status;return r.text()});return cache[u]}
 function loadIx(){if(!ixP)ixP=get('notion/index.json').then(function(t){IX=JSON.parse(t);
+  Object.keys(IX).forEach(function(k){var w=IX[k].w;if(w&&w.length>1)w.sort(function(x,y){return x==='전체'?-1:y==='전체'?1:x<y?-1:x>y?1:0})});
   Object.keys(IX).forEach(function(k){var p=IX[k].parent;if(p&&IX[p]){(KIDS[p]=KIDS[p]||[]).push(k)}});
   Object.keys(KIDS).forEach(function(k){KIDS[k].sort(function(a,b){var A=IX[a],B=IX[b];if(A.ds||B.ds)return ascCmp(a,b);return A.o-B.o})});return IX});return ixP}
 function ascCmp(a,b){var A=IX[a],B=IX[b];return (A.d||'9').localeCompare(B.d||'9')||(A.o-B.o)||A.t.localeCompare(B.t)}
