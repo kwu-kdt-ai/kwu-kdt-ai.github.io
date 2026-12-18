@@ -208,10 +208,13 @@ ol.steps{list-style:none;margin:8px 0 18px;padding:0;counter-reset:st}
 .cal .x .dn{opacity:.45}
 .agenda{display:none}
 .agenda .mon{font-size:17px;font-weight:800;margin:24px 0 4px}
-.agenda .mon:first-child{margin-top:0}
+.agenda .mon:first-child,.agenda .lg+.mon{margin-top:0}
 .agenda .day{font-weight:700;font-size:13px;color:var(--sub);margin:14px 0 6px}
 .agenda .e{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:14px;margin-bottom:6px}
-.agenda .e .dot{width:8px;height:8px;border-radius:4px;margin-top:7px;flex:none}
+.agenda .e .dot{width:10px;height:10px;border-radius:5px;margin-top:6px;flex:none}
+.agenda .lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--sub);margin:0 0 18px}
+.agenda .lg span{display:inline-flex;align-items:center;gap:5px}
+.agenda .lg i{width:8px;height:8px;border-radius:4px;display:inline-block}
 .agenda .e .t{flex:1;font-weight:600;font-size:13.5px;line-height:1.45;min-width:0}
 .agenda .e .rg{color:var(--faint);font-weight:500;font-size:12px;white-space:nowrap}
 .agenda .e .w{margin-top:4px}
@@ -410,6 +413,8 @@ function dbTable(ds,proj,filter){
   return h+'</div>';
 }
 function owners(ds){var ppl={};Object.keys(IX).forEach(function(k){if(IX[k].ds===ds)IX[k].w.forEach(function(w){if(w!=='전체')ppl[w]=1})});return Object.keys(ppl).sort()}
+var SDOT={'일정':'#D93A2B','진행 중':'#2F80ED','완료':'#27A361','시작 전':'#A3A19C'},SORD=['일정','진행 중','완료','시작 전'];
+function dotC(e){return e.s&&SDOT[e.s]?SDOT[e.s]:evColor(e)[1]}
 function evColor(e){return e.s==='일정'?ST['일정']:(OWN[e.w[0]]||OWN['전체'])}
 function ymd(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function calendar(ds,proj,filter,state){
@@ -430,11 +435,14 @@ function calendar(ds,proj,filter,state){
   for(var i=0;i<cells;i++){var d=new Date(y,mo-1,1-first.getDay()+i),key=ymd(d),list=byDay[key]||[];
     h+='<div class="'+(d.getMonth()!==mo-1?'x':'')+(key===tk?' today':'')+'"><div class="dn">'+d.getDate()+'</div>'+list.slice(0,3).map(evHTML).join('')+(list.length>3?'<div class="more" data-k="'+key+'">+'+(list.length-3)+'개</div>':'')+'</div>'}
   h+='</div>';
-  var a='',lm='',ld='';evs.forEach(function(x){var e=IX[x],d=e.d.slice(0,10),mm=d.slice(0,7);
+  var a='',lm='',ld='',seen={};evs.forEach(function(x){if(IX[x].s)seen[IX[x].s]=1});
+  var lgs=SORD.filter(function(k){return seen[k]});
+  if(lgs.length)a+='<div class="lg">'+lgs.map(function(k){return '<span><i style="background:'+SDOT[k]+'"></i>'+esc(k)+'</span>'}).join('')+'</div>';
+  evs.forEach(function(x){var e=IX[x],d=e.d.slice(0,10),mm=d.slice(0,7);
     if(mm!==lm){a+='<div class="mon">'+mm.slice(0,4)+'년 '+(+mm.slice(5,7))+'월</div>';lm=mm;ld=''}
     if(d!==ld){var dt=new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10));a+='<div class="day">'+(+d.slice(5,7))+'월 '+(+d.slice(8,10))+'일 ('+'일월화수목금토'.charAt(dt.getDay())+')</div>';ld=d}
     var c=evColor(e),rg=e.e&&e.e.slice(0,10)!==d?' <span class="rg">→ '+e.e.slice(5,10).replace('-','.')+'</span>':'';
-    a+=(e.n?'<a href="'+plink(proj,x)+'"':'<div')+' class="e"><span class="dot" style="background:'+c[1]+'"></span><div class="t">'+title(e)+rg+(e.w.length||e.s?'<div class="w">'+e.w.map(function(w){return own(w)}).join('')+st(e.s)+'</div>':'')+'</div>'+(e.n?'</a>':'</div>')});
+    a+=(e.n?'<a href="'+plink(proj,x)+'"':'<div')+' class="e"><span class="dot" style="background:'+dotC(e)+'"'+(e.s?' title="'+esc(e.s)+'"':'')+'></span><div class="t">'+title(e)+rg+(e.w.length?'<div class="w">'+e.w.map(function(w){return own(w)}).join('')+'</div>':'')+'</div>'+(e.n?'</a>':'</div>')});
   return h+'<div class="agenda">'+a+'</div>';
 }
 document.addEventListener('click',function(){$$('.dd.open').forEach(function(x){x.classList.remove('open')})});
