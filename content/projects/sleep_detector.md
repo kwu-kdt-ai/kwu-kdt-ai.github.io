@@ -15,7 +15,7 @@
   주소: https://sleep-detector.168-110-15-196.sslip.io/admin
   강조: true
 - 글자: 앱 웹 시연 ↗
-  주소: https://kwu-kdt-ai.github.io/sleep-guard/app/
+  주소: https://kwu-kdt-ai.github.io/sleep_detector/app/
 - 글자: API 문서 ↗
   주소: https://sleep-detector.168-110-15-196.sslip.io/docs
 - 글자: 노션 ↗
