@@ -12,10 +12,10 @@
 깃허브: https://github.com/kwu-kdt-ai/seoul_bike
 버튼:
 - 글자: 배포 사이트 ↗
-  주소: https://168-110-15-196.sslip.io
+  주소: https://seoul-bike.168-110-15-196.sslip.io
   강조: true
 - 글자: API 문서 ↗
-  주소: https://168-110-15-196.sslip.io/docs
+  주소: https://seoul-bike.168-110-15-196.sslip.io/docs
 - 글자: 발표 자료 ↗
   주소: https://github.com/kwu-kdt-ai/seoul_bike/releases/tag/v1.0
 노션_첫_페이지_id: 3288f1a411a480cea1bce63bf223a52c
