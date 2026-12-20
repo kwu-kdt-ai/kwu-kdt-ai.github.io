@@ -14,6 +14,8 @@
 - 글자: 배포 사이트 ↗
   주소: https://sleepdetector-production-aecd7971.up.railway.app
   강조: true
+- 글자: 앱 웹 시연 ↗
+  주소: https://kwu-kdt-ai.github.io/sleep-guard/app/
 - 글자: API 문서 ↗
   주소: https://sleepdetector-production-aecd7971.up.railway.app/docs
 - 글자: 노션 ↗
