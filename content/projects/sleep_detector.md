@@ -12,12 +12,12 @@
 깃허브: https://github.com/eunbipark0223-max/sleep_detector
 버튼:
 - 글자: 배포 사이트 ↗
-  주소: https://sleepdetector-production-aecd7971.up.railway.app
+  주소: https://sleep-detector.168-110-15-196.sslip.io/admin
   강조: true
 - 글자: 앱 웹 시연 ↗
   주소: https://kwu-kdt-ai.github.io/sleep-guard/app/
 - 글자: API 문서 ↗
-  주소: https://sleepdetector-production-aecd7971.up.railway.app/docs
+  주소: https://sleep-detector.168-110-15-196.sslip.io/docs
 - 글자: 노션 ↗
   주소: https://pitch-stocking-a41.notion.site/AI-App-5758f1a411a483edb971017795de5808
 노션_첫_페이지_id: 5758f1a411a483edb971017795de5808
