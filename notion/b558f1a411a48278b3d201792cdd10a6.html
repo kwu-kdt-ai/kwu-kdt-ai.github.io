@@ -1,0 +1,777 @@
+<p>기준 코드: 앱 <code>voice_service.dart</code> · 시험 앱 <code>lib/tools/stt_test_main.dart</code> / 서버 <code>voice_quiz_service.py</code> · <code>config.py</code> · 채점 도구 <code>tools/stt_score.py</code> (GitHub <code>main</code>)</p>
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><p><strong>평가 대상</strong>: TTS <code>flutter_tts</code> · STT <code>speech_to_text</code> (안드로이드 기본 음성 인식) · 퀴즈 채점</p>
+<p><strong>결과</strong>: 조용한 곳 95% · 주행 소음 67% (따라 말하기 100문장)</p>
+<p><strong>주의</strong>: KPI 5 목표 90% 미달 (주행 소음)</p>
+</div></div>
+
+<h2>1️⃣ 시나리오</h2>
+<h3>💠 1-1. 음성 퀴즈 흐름</h3>
+<pre><code class="language-mermaid">flowchart LR
+  A[&quot;[서버] 퀴즈 내기&lt;br/&gt;문장 · 듣는 시간 10초&quot;] --&gt; B[&quot;[앱] TTS로 문제 읽기&quot;]
+  B --&gt; C[&quot;1초 쉼&quot;]
+  C --&gt; D[&quot;[앱] STT로 대답 듣기&quot;]
+  D --&gt; E{&quot;[서버] 채점&lt;br/&gt;유사도 0.7 이상?&quot;}
+  E -- &quot;통과&quot; --&gt; F[&quot;퀴즈 끝&quot;]
+  E -- &quot;실패&quot; --&gt; G[&quot;한 번 더 (2번째)&quot;]
+  G -- &quot;2번 실패&quot; --&gt; H[&quot;단계 +1&lt;br/&gt;관리자에게 '퀴즈 응답 없음'&quot;]
+</code></pre>
+<p>그림 1-1. 음성 퀴즈 흐름</p>
+<ul>
+<li>폰에 이미 있는 안드로이드 기본 기능(음성 합성 · 음성 인식)을 앱에서 불러 쓴다. 직접 만든 것은 "언제, 어떻게 듣고 말할지" 정하는 코드와 채점 규칙이다.</li>
+</ul>
+<h3>💠 1-2. TTS (말하기)</h3>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>항목</strong></th>
+<th><strong>내용</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>사용한 것</strong></td>
+<td><code>flutter_tts</code> → 폰의 안드로이드 기본 음성 합성</td>
+</tr>
+<tr>
+<td><strong>설정</strong></td>
+<td>한국어(ko-KR). 말이 끝날 때까지 기다린 뒤 다음으로 넘어감</td>
+</tr>
+<tr>
+<td><strong>규칙</strong></td>
+<td>새 음성이 오면 이전 음성을 끊고 최신 것만 말함 (겹쳐 말하지 않게)</td>
+</tr>
+<tr>
+<td><strong>쓰이는 곳</strong></td>
+<td>경고 음성 · 퀴즈 문제 · 휴식 안내 · 휴게 알림 · 눈 기준 측정 안내</td>
+</tr>
+</tbody>
+</table></div>
+<h3>💠 1-3. STT (듣기)</h3>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>항목</strong></th>
+<th><strong>내용</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>사용한 것</strong></td>
+<td><code>speech_to_text</code> → 폰의 안드로이드(구글) 기본 음성 인식</td>
+</tr>
+<tr>
+<td><strong>설정</strong></td>
+<td>한국어(ko_KR) · 받아쓰기 모드 · 중간 결과도 받기</td>
+</tr>
+<tr>
+<td><strong>녹음</strong></td>
+<td>남기지 않음. 들은 글자만 씀</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>시험으로 정한 듣는 방식</strong></p>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>규칙</strong></th>
+<th><strong>내용</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>마이크 켜는 때</strong></td>
+<td>TTS가 끝나고 1초 뒤 (바로 켜면 폰이 자기 목소리를 들음)</td>
+</tr>
+<tr>
+<td><strong>듣는 시간</strong></td>
+<td>최대 10초 (처음 7초 → 시험으로 늘림)</td>
+</tr>
+<tr>
+<td><strong>다시 켜기</strong></td>
+<td>안드로이드 인식기는 3초간 말이 없거나 말하다 1초 쉬면 혼자 꺼짐 ⇒ 10초 안이면 다시 켜서 계속 들음</td>
+</tr>
+<tr>
+<td><strong>따라 말하기</strong></td>
+<td>쉬어도 바로 이어 듣고, 문장과 0.7 이상 비슷해지면 그 자리에서 끝</td>
+</tr>
+<tr>
+<td><strong>최종 글자 기다림</strong></td>
+<td>멈춘 뒤 최대 1.5초 (안 기다리면 "98"이 "9"로 남음)</td>
+</tr>
+<tr>
+<td><strong>두 번째 띠링</strong></td>
+<td>화면에 "다시 한번 말씀해 주세요", 따라 말하기는 10초를 새로 줌</td>
+</tr>
+</tbody>
+</table></div>
+<h3>💠 1-4. 퀴즈 출제와 채점 (서버)</h3>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>항목</strong></th>
+<th><strong>내용</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>출제</strong></td>
+<td>따라 말하기 문장 100개 중 랜덤 1개 (안전 다짐 문장, 직전에 낸 문장은 빼고 고름)</td>
+</tr>
+<tr>
+<td><strong>읽는 말</strong></td>
+<td>"크게 말하세요. (문장)." — 소리 내어 크게 말하게 해 잠을 깨우고, 시끄러운 차 안에서도 잘 들리게</td>
+</tr>
+<tr>
+<td><strong>정답 보관</strong></td>
+<td>서버에만 둠. 앱에는 문제와 듣는 시간(10초)만 보냄</td>
+</tr>
+<tr>
+<td><strong>채점</strong></td>
+<td>AI(LLM) 없이 코드로만 (<code>voice_quiz_service.py</code>)</td>
+</tr>
+<tr>
+<td><strong>기회</strong></td>
+<td>2번. 2번 다 실패하면 단계 +1, 관리자에게 "퀴즈 응답 없음"</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>따라 말하기 채점 순서</strong></p>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>순서</strong></th>
+<th><strong>하는 일</strong></th>
+<th><strong>예</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>① 글자 정리</strong></td>
+<td>정답 문장과 들은 글자에서 띄어쓰기 · 문장부호를 지움</td>
+<td>"쉬어 가겠습니다." = "쉬어가겠습니다"</td>
+</tr>
+<tr>
+<td><strong>② 통째로 들어 있나</strong></td>
+<td>들은 글자 안에 정답 문장이 그대로 있으면 1점 (앞뒤 군말은 무시)</td>
+<td>"네 졸리면 참지 말고 쉬어 가겠습니다 네" → 1.00</td>
+</tr>
+<tr>
+<td><strong>③ 유사도 계산</strong></td>
+<td>들은 글자 중 정답과 가장 비슷한 부분을 찾아, 틀린 글자 수(편집 거리)를 셈. 유사도 = 1 − 틀린 글자 수 ÷ 정답 글자 수</td>
+<td>정답 12글자 중 3글자 틀림 → 0.75</td>
+</tr>
+<tr>
+<td><strong>④ 통과 판정</strong></td>
+<td>유사도 0.7 이상이면 통과</td>
+<td>0.75 → 통과</td>
+</tr>
+<tr>
+<td><strong>무응답</strong></td>
+<td>들은 글자가 없으면 0점, 실패</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>채점 예시 (실제 채점 코드로 계산)</strong></p>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>정답 문장</strong></th>
+<th><strong>들은 글자</strong></th>
+<th><strong>유사도</strong></th>
+<th><strong>판정</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>졸리면 참지 말고 쉬어 가겠습니다</strong></td>
+<td>졸리면 참지 말고 쉬어 가겠습니다.</td>
+<td>1.00</td>
+<td>통과</td>
+</tr>
+<tr>
+<td><strong>충분히 자고 운전하겠습니다</strong></td>
+<td>할머니 자고 운전하겠습니다 자고 운</td>
+<td>0.75</td>
+<td>통과</td>
+</tr>
+<tr>
+<td><strong>기다리는 가족을 생각하겠습니다</strong></td>
+<td>사인은 가족을 생각하겠습니다</td>
+<td>0.71</td>
+<td>통과</td>
+</tr>
+<tr>
+<td><strong>졸리면 참지 말고 쉬어 가겠습니다</strong></td>
+<td>졸리면</td>
+<td>0.21</td>
+<td>실패</td>
+</tr>
+<tr>
+<td><strong>졸리면 참지 말고 쉬어 가겠습니다</strong></td>
+<td>오늘 날씨 좋네요</td>
+<td>0.00</td>
+<td>실패</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>낱말 하나를 비슷한 발음으로 잘못 들은 것은 통과하고, 덜 말하거나 엉뚱한 말은 실패한다.</li>
+</ul>
+<p><strong>덧셈 채점 (3회차까지 시험, 지금은 안 냄)</strong></p>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>항목</strong></th>
+<th><strong>내용</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>문제</strong></td>
+<td>받아올림 없는 두 자리 + 두 자리 (예: 23 + 45). 한글로 읽어 줌 ("이십삼 더하기 사십오")</td>
+</tr>
+<tr>
+<td><strong>숫자 꺼내기</strong></td>
+<td>들은 말에서 아라비아 숫자 · 한자어 · 고유어 숫자를 모두 꺼냄 ("68" · "육십팔" · "예순여덟" → 68)</td>
+</tr>
+<tr>
+<td><strong>답 고르기</strong></td>
+<td>꺼낸 숫자 중 마지막 두 자리 이상 수 ("이십삼 더하기 사십오는 육십팔이요" → 68)</td>
+</tr>
+<tr>
+<td><strong>판정</strong></td>
+<td>정답과 같으면 통과</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2>2️⃣ 평가 방법</h2>
+<h3>💠 2-1. 시험 도구</h3>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>도구</strong></th>
+<th><strong>위치</strong></th>
+<th><strong>하는 일</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>폰: STT 시험 앱</strong></td>
+<td><code>sleep_detector_app/lib/tools/stt_test_main.dart</code></td>
+<td>실제 앱과 같은 듣기 코드(<code>VoiceService</code>)로 문제를 TTS로 읽고 STT로 대답을 들음. 문제마다 한 줄씩 <code>stt_test.csv</code>에 기록</td>
+</tr>
+<tr>
+<td><strong>PC: 채점 도구</strong></td>
+<td><code>sleep_detector_api/tools/stt_score.py</code></td>
+<td>CSV를 서버 퀴즈 채점과 <strong>같은 코드</strong>(<code>voice_quiz_service</code>)로 채점</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>시험 순서</strong></p>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>순서</strong></th>
+<th><strong>하는 일</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>① 준비</strong></td>
+<td>폰에서 시험 앱 실행 → 사람(t) · 환경(조용한 곳 / 주행 소음) 고르기 → [시작]</td>
+</tr>
+<tr>
+<td><strong>② 문제 풀기</strong></td>
+<td>폰이 문제를 읽음 → 1초 뒤 마이크 켜짐 → 대답 → 다음 문제 (문제 사이 1.2초)</td>
+</tr>
+<tr>
+<td><strong>③ 기록</strong></td>
+<td>문제마다 들은 글자 · 걸린 시간 · 상태를 폰의 <code>stt_test.csv</code>에 저장 (저장 실패 시 로그 <code>[stt_csv]</code> 줄로 다시 만듦)</td>
+</tr>
+<tr>
+<td><strong>④ 꺼내기</strong></td>
+<td>adb로 CSV를 PC로 가져옴</td>
+</tr>
+<tr>
+<td><strong>⑤ 채점</strong></td>
+<td><code>stt_score.py</code>로 채점 → 결과 출력</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>CSV에 남기는 것</strong></p>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>칸</strong></th>
+<th><strong>뜻</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>person · cond</strong></td>
+<td>사람 · 환경 (quiet / noise)</td>
+</tr>
+<tr>
+<td><strong>n · type</strong></td>
+<td>문제 번호 · 유형 (repeat 따라 말하기 / add 덧셈)</td>
+</tr>
+<tr>
+<td><strong>display · expected</strong></td>
+<td>화면에 보인 문제 · 정답</td>
+</tr>
+<tr>
+<td><strong>heard</strong></td>
+<td>폰이 들은 글자 그대로</td>
+</tr>
+<tr>
+<td><strong>ms_first · ms_total</strong></td>
+<td>첫 글자까지 걸린 시간 · 듣기 끝까지 걸린 시간 (마이크가 켜진 뒤부터)</td>
+</tr>
+<tr>
+<td><strong>status</strong></td>
+<td>ok (들음) · no_speech (무응답) · unavailable (음성 인식 못 씀)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>녹음은 남기지 않고 들은 글자만 남긴다.</li>
+</ul>
+<p><strong>채점 도구가 보여 주는 것</strong></p>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>출력</strong></th>
+<th><strong>내용</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>유형 × 환경 통과율</strong></td>
+<td>따라 말하기 · 덧셈을 조용한 곳 · 주행 소음별로, 무응답 · 오류 수와 함께</td>
+</tr>
+<tr>
+<td><strong>기준별 통과율</strong></td>
+<td>유사도 기준을 0.6 · 0.7 · 0.8 · 0.9로 바꿔 다시 채점한 통과율 (통과 기준을 정할 때 사용)</td>
+</tr>
+<tr>
+<td><strong>걸린 시간</strong></td>
+<td>듣기 끝까지 · 첫 글자까지 걸린 시간의 중간값 · 최대</td>
+</tr>
+<tr>
+<td><strong>틀린 문제 목록</strong></td>
+<td>문제 → 들은 글자 그대로 · 유사도 (원인을 보고 듣는 방식을 고칠 때 사용)</td>
+</tr>
+<tr>
+<td><strong>판정</strong></td>
+<td>전체 통과율이 90% (KPI 5) 이상인지</td>
+</tr>
+</tbody>
+</table></div>
+<h3>💠 2-2. 조건과 지표</h3>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>항목</strong></th>
+<th><strong>내용</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>환경</strong></td>
+<td>조용한 곳 (quiet)<br /><br />주행 소음 (noise): 팀장 - 50cm - 시연폰 - 약 70cm - 아이패드 ( 화물차 주행 영상 약 65~70dB )  <a href="https://youtu.be/b2uS42_txxI?si=OK-22oNLQN1mEKiD">주행 영상 링크</a></td>
+</tr>
+<tr>
+<td><strong>문제</strong></td>
+<td>1~3회차: 따라 말하기 10 + 덧셈 10 (20문제) / 4회차: 따라 말하기 100문장</td>
+</tr>
+<tr>
+<td><strong>통과율</strong></td>
+<td>통과한 문제 ÷ 전체 문제</td>
+</tr>
+<tr>
+<td><strong>따라 말하기 통과</strong></td>
+<td>들은 글자와 문장의 유사도(0~1)가 기준 이상 (0.8 → 11/02부터 0.7)</td>
+</tr>
+<tr>
+<td><strong>덧셈 통과</strong></td>
+<td>들은 말에서 숫자를 읽어 정답과 같으면 통과</td>
+</tr>
+<tr>
+<td><strong>함께 본 것</strong></td>
+<td>무응답 수 · 걸린 시간 · 기준별(0.6~0.9) 통과율 · 틀린 문제 목록</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2>3️⃣ 평가 결과</h2>
+<h3>💠 3-1. 최종 결과 (4회차 11/19, 따라 말하기 100문장)</h3>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>환경</strong></th>
+<th><strong>통과</strong></th>
+<th><strong>무응답</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>조용한 곳</strong></td>
+<td><strong>95/100 (95%)</strong></td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>주행 소음</strong></td>
+<td><strong>67/100 (67%)</strong></td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>⇒ <strong>KPI 5 (요구사항 NFR-05) 미달</strong>: 주행 소음 67% (목표 90%)</p>
+<h3>💠 3-2. 회차 한눈에 보기</h3>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>회차</strong></th>
+<th><strong>날짜</strong></th>
+<th><strong>환경</strong></th>
+<th><strong>목적</strong></th>
+<th><strong>문제</strong></th>
+<th><strong>결과</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1회차</strong></td>
+<td>10/29</td>
+<td>조용</td>
+<td>베이스라인 잡기 — 조용한 곳에서 듣는 방식을 먼저 정함</td>
+<td>20문제 (따라 말하기 10 + 덧셈 10)</td>
+<td>70% → <strong>95%</strong> (실제 앱 코드로 확인)</td>
+</tr>
+<tr>
+<td><strong>2회차</strong></td>
+<td>11/02</td>
+<td>소음</td>
+<td>주행 소음에서 생긴 문제 고치기</td>
+<td>20문제</td>
+<td>1~8차 합계 <strong>97/151 (64%)</strong></td>
+</tr>
+<tr>
+<td><strong>3회차</strong></td>
+<td>11/19</td>
+<td>조용 · 소음</td>
+<td>고친 방식을 실제 앱 조건으로, 횟수를 늘려 다시 측정</td>
+<td>20문제 × 5회</td>
+<td>조용 <strong>90%</strong> · 소음 <strong>66%</strong> (덧셈 소음 52%)</td>
+</tr>
+<tr>
+<td><strong>4회차</strong></td>
+<td>11/19</td>
+<td>조용 · 소음</td>
+<td>최종 확정한 따라 말하기 100문장으로 마지막 측정</td>
+<td>따라 말하기 100문장</td>
+<td>조용 <strong>95%</strong> · 소음 <strong>67%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>⇒ 3회차에서 덧셈이 가장 약해 (소음 52%, 계산하느라 화면을 보게 됨) <strong>덧셈 퀴즈를 뺐다</strong></p>
+<h3>💠 3-3. 회차별 상세</h3>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>회차</strong></th>
+<th><strong>시험</strong></th>
+<th><strong>환경</strong></th>
+<th><strong>이 시험 전에 바꾼 것</strong></th>
+<th><strong>기준</strong></th>
+<th><strong>따라 말하기</strong></th>
+<th><strong>덧셈</strong></th>
+<th><strong>합계</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1회차 (10/29)</strong></td>
+<td>1차</td>
+<td>조용</td>
+<td>처음 상태: 안드로이드 기본 설정, 7초 동안 한 번만 듣기</td>
+<td>0.8</td>
+<td>8/10</td>
+<td>6/10</td>
+<td>14/20 (70%)</td>
+</tr>
+<tr>
+<td></td>
+<td>2차</td>
+<td>조용</td>
+<td>3초 말이 없으면 인식기가 꺼짐 → 꺼져도 7초까지 다시 켜기</td>
+<td>0.8</td>
+<td>5/10</td>
+<td>10/10</td>
+<td>15/20 (75%)</td>
+</tr>
+<tr>
+<td></td>
+<td>3차</td>
+<td>조용</td>
+<td>문장 중간에 쉬면 뒤가 잘림 → 끊긴 말 이어 붙여 듣기</td>
+<td>0.8</td>
+<td>8/10</td>
+<td>7/10</td>
+<td>15/20 (75%)</td>
+</tr>
+<tr>
+<td></td>
+<td>4차</td>
+<td>조용</td>
+<td>덧셈 답이 한 자리로 잘림 (58 → 5) → 최종 글자를 최대 1.5초 기다림, '바쁨' 오류면 다시 시도</td>
+<td>0.8</td>
+<td>9/10</td>
+<td>5/10</td>
+<td>14/20 (70%)</td>
+</tr>
+<tr>
+<td></td>
+<td>5차</td>
+<td>조용</td>
+<td>'바쁨 → 시간 초과' 반복 → '바쁨'이면 완전히 끄고 0.8초 쉬기</td>
+<td>0.8</td>
+<td>—</td>
+<td>—</td>
+<td>8문제에서 중단</td>
+</tr>
+<tr>
+<td></td>
+<td>6차</td>
+<td>조용</td>
+<td>5차가 멈춤 → 조각 사이 끄고 0.3초 쉬기</td>
+<td>0.8</td>
+<td>8/10</td>
+<td>8/10</td>
+<td>16/20 (80%)</td>
+</tr>
+<tr>
+<td></td>
+<td>7차</td>
+<td>조용</td>
+<td>따라 말하기 뒤를 놓치고 덧셈은 첫 글자만 들음 → 유형별로 다르게 듣기</td>
+<td>0.8</td>
+<td>7/10</td>
+<td>9/10</td>
+<td>16/20 (80%)</td>
+</tr>
+<tr>
+<td></td>
+<td>8차</td>
+<td>조용</td>
+<td>7초에 문장 끝이 잘림 → 듣기 <strong>10초</strong>, 채점 수정 ('9 99'를 999로 읽던 버그)</td>
+<td>0.8</td>
+<td>10/10</td>
+<td>10/10</td>
+<td>20/20 (100%)</td>
+</tr>
+<tr>
+<td></td>
+<td>9차</td>
+<td>조용</td>
+<td>다 말한 뒤에도 3초를 더 들음 → 0.9 이상 비슷해지면 바로 끝, 채점 수정 (가장 비슷한 부분으로)</td>
+<td>0.8</td>
+<td>9/10</td>
+<td>10/10</td>
+<td>19/20 (95%)</td>
+</tr>
+<tr>
+<td></td>
+<td>10차</td>
+<td>조용</td>
+<td>0.8~0.9 사이면 안 끝남 → 두 번째 띠링부터 '다시 한번 말씀해 주세요' + 10초 새로</td>
+<td>0.8</td>
+<td>10/10</td>
+<td>9/10</td>
+<td>19/20 (95%)</td>
+</tr>
+<tr>
+<td></td>
+<td>실제 앱 확인</td>
+<td>조용</td>
+<td>시험 도구의 듣는 방식을 실제 앱 코드(VoiceService)로 옮김, 서버 듣기 시간 10초</td>
+<td>0.8</td>
+<td>10/10</td>
+<td>9/10</td>
+<td><strong>19/20 (95%)</strong></td>
+</tr>
+<tr>
+<td><strong>2회차 (11/02)</strong></td>
+<td>1차</td>
+<td>소음</td>
+<td>바꾼 것 없음 (조용한 곳 방식 그대로). 소음이 커서 11문제에서 중단</td>
+<td>0.8</td>
+<td>1/3</td>
+<td>3/8</td>
+<td>4/11 (36%)</td>
+</tr>
+<tr>
+<td></td>
+<td>2차</td>
+<td>소음</td>
+<td>'바쁨' 20번 · 무응답 7번 → 못 들은 조각 뒤 끄고 쉬기, '바쁨'이 이어지면 쉬는 시간 0.5 → 1 → 1.5초</td>
+<td>0.8</td>
+<td>7/10</td>
+<td>6/10</td>
+<td>13/20 (65%)</td>
+</tr>
+<tr>
+<td></td>
+<td>3차</td>
+<td>소음</td>
+<td>2차와 같음</td>
+<td>0.8</td>
+<td>7/10</td>
+<td>7/10</td>
+<td>14/20 (70%)</td>
+</tr>
+<tr>
+<td></td>
+<td>4차</td>
+<td>소음</td>
+<td>2차와 같음</td>
+<td>0.8</td>
+<td>6/10</td>
+<td>6/10</td>
+<td>12/20 (60%)</td>
+</tr>
+<tr>
+<td></td>
+<td>5차</td>
+<td>소음</td>
+<td>2차와 같음</td>
+<td>0.8</td>
+<td>8/10</td>
+<td>6/10</td>
+<td>14/20 (70%)</td>
+</tr>
+<tr>
+<td></td>
+<td>6차</td>
+<td>소음</td>
+<td>2차와 같음</td>
+<td>0.8</td>
+<td>6/10</td>
+<td>7/10</td>
+<td>13/20 (65%)</td>
+</tr>
+<tr>
+<td></td>
+<td>7차</td>
+<td>소음</td>
+<td>2차와 같음</td>
+<td>0.8</td>
+<td>7/10</td>
+<td>7/10</td>
+<td>14/20 (70%)</td>
+</tr>
+<tr>
+<td></td>
+<td>8차</td>
+<td>소음</td>
+<td>낱말 하나를 비슷한 발음으로 잘못 들어 탈락 → 통과 기준 0.8 → <strong>0.7</strong></td>
+<td>0.7</td>
+<td>7/10</td>
+<td>6/10</td>
+<td>13/20 (65%)</td>
+</tr>
+<tr>
+<td></td>
+<td>합계</td>
+<td>소음</td>
+<td>—</td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>97/151 (64%)</strong></td>
+</tr>
+<tr>
+<td><strong>3회차 (11/19)</strong></td>
+<td>20문제 × 5회</td>
+<td>조용</td>
+<td>덧셈 '칠십팔'을 '칠십'에서 끊음 → 0으로 끝나는 수면 계속 듣기. 질문 앞 안내 '깨어 있는지 확인할게요.', 실제 앱 문장 100개, 20문제 × 5회</td>
+<td>0.7</td>
+<td>49/50 (98%)</td>
+<td>41/50 (82%)</td>
+<td><strong>90/100 (90%)</strong></td>
+</tr>
+<tr>
+<td></td>
+<td>20문제 × 5회</td>
+<td>소음</td>
+<td>위와 같음</td>
+<td>0.7</td>
+<td>40/50 (80%)</td>
+<td>26/50 (52%)</td>
+<td><strong>66/100 (66%)</strong></td>
+</tr>
+<tr>
+<td><strong>4회차 (11/19)</strong></td>
+<td>100문장</td>
+<td>조용</td>
+<td>덧셈 뺌 → 운전 중 퀴즈는 따라 말하기만, 실제 앱 문장 100개를 한 번씩 모두</td>
+<td>0.7</td>
+<td>95/100 (95%)</td>
+<td>—</td>
+<td><strong>95/100 (95%)</strong></td>
+</tr>
+<tr>
+<td></td>
+<td>100문장</td>
+<td>소음</td>
+<td>위와 같음</td>
+<td>0.7</td>
+<td>67/100 (67%)</td>
+<td>—</td>
+<td><strong>67/100 (67%)</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>⇒ 1회차는 조용한 곳에서 <strong>듣는 방식</strong>을, 2회차는 주행 소음에서 <strong>'바쁨' 오류와 통과 기준</strong>을 고쳤다. 3회차에서 덧셈이 가장 약해 빼고, 4회차에서 최종 100문장으로 쟀다</p>
+<hr>
+<h2>4️⃣ 결론</h2>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>항목</strong></th>
+<th><strong>채택</strong></th>
+<th><strong>근거</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>퀴즈 종류</strong></td>
+<td>따라 말하기만 (덧셈 뺌)</td>
+<td>덧셈이 가장 약하고 (소음 52%), 계산하느라 화면을 보게 됨 (3-2 3회차)</td>
+</tr>
+<tr>
+<td><strong>듣는 시간</strong></td>
+<td>10초</td>
+<td>7초에서 문장 끝이 잘림 (3-3 1회차 8차)</td>
+</tr>
+<tr>
+<td><strong>통과 기준</strong></td>
+<td>유사도 0.7</td>
+<td>소음 속 낱말 하나 오인식으로 탈락 (3-3 2회차 8차)</td>
+</tr>
+<tr>
+<td><strong>기회</strong></td>
+<td>2번, 2번 실패면 단계 +1</td>
+<td>주행 소음 67%를 보완 — 못 알아들어도 안전한 쪽(경고 상승)으로 감</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2>5️⃣ 한계</h2>
+<ul>
+<li>주행 소음 67%로 KPI 5 목표 90%에 <strong>미달</strong>이다. 퀴즈 기회 2번과 무응답 시 단계 상승으로 보완했다.</li>
+<li>안드로이드 기본 음성 인식을 그대로 써서, 인식기 자체의 소음 성능은 바꿀 수 없었다.</li>
+<li>통화용 이어폰으로 마이크를 입에 가깝게 하는 방법은 <strong>미측정</strong>이다 (다음 시험 과제).</li>
+</ul>

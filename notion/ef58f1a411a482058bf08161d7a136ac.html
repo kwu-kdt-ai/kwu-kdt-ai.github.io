@@ -1,142 +1,157 @@
-<p>제출용 실행 결과물이다. 서버 · 관리자 웹 주소는 2026-11-24에 직접 접속해 확인했고, APK 정보와 사용 순서는 같은 날 main 브랜치 코드(79f78d4)에서 확인했다. 서버를 다시 배포하거나 APK 를 다시 빌드하면 아래 표의 값을 함께 고친다.</p>
-<h2>실행 결과물 제출 목록</h2>
-<div class="n-tw"><table class="n-table"><tr><th>항목</th><th>내용</th></tr><tr><td>서버 URL</td><td><code><a href="https://sleepdetector-production.up.railway.app">https://sleepdetector-production.up.railway.app</a></code> (Railway). API 문서 <code>/docs</code> · 상태 확인 <code>/health</code></td></tr><tr><td>관리자 웹</td><td><code><a href="https://sleepdetector-production.up.railway.app/admin">https://sleepdetector-production.up.railway.app/admin</a></code> (관리자 웹 로그인 화면으로 이동한다)</td></tr><tr><td>APK</td><td><code>app-release.apk</code> (<code>flutter build apk --release</code>, 빌드 방법은 「배포 가이드」 6장). 다운로드 링크: 제출 직전에 최종 빌드를 올린 뒤 이 칸에 넣는다</td></tr></table></div>
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><p><strong>제출 목록</strong> / <strong>서버 · 관리자 웹 확인</strong> / <strong>APK</strong> / <strong>써 보는 순서</strong></p>
+</div></div>
 
-<h2>서버 · 관리자 웹 확인 결과 (2026-11-24)</h2>
-<p>배포 서버(Railway)의 공개 주소를 직접 불러 확인했다.</p>
+<h2>1️⃣ 실행 결과물 목록</h2>
 <div class="n-tw"><table class="n-table">
 <thead>
 <tr>
-<th>주소</th>
-<th>결과</th>
+<th><strong>항목</strong></th>
+<th><strong>내용</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>/health</td>
-<td>200. 서버 상태 <code>"status": "ok"</code></td>
+<td><strong>서버 주소</strong></td>
+<td><code>https://sleepdetector-production-aecd7971.up.railway.app</code> (Railway 배포)</td>
 </tr>
 <tr>
-<td>/docs</td>
-<td>200. FastAPI 자동 API 문서(Swagger UI)</td>
+<td><strong>API 문서</strong></td>
+<td><code>https://sleepdetector-production-aecd7971.up.railway.app/docs</code></td>
 </tr>
 <tr>
-<td>/openapi.json</td>
-<td>200. API 25개 경로</td>
+<td><strong>관리자 웹</strong></td>
+<td><code>https://sleepdetector-production-aecd7971.up.railway.app/admin</code></td>
 </tr>
 <tr>
-<td>/admin</td>
-<td>307. 관리자 웹 로그인 화면(/static/admin_login.html)으로 이동</td>
+<td><strong>railway운영 기간</strong></td>
+<td>2026.12.26까지 (Railway 요금제 기간). 이후에는 서버가 멈춘다. ( 요금제에 따라 CNN 저장 공간이 부족해지고 , SMTP가 거부됨 ) — 이후에 필요할경우  팀장에게 문의</td>
 </tr>
 <tr>
-<td>/static/admin_login.html · /static/admin.html</td>
-<td>200. 관리자 웹 로그인 · 메인 화면</td>
+<td><strong>APK</strong></td>
+<td>졸음 가드 앱  Android 설치 파일  — 따로 파일 첨부</td>
+</tr>
+<tr>
+<td><strong>github 소스 코드</strong></td>
+<td><a href="https://github.com/eunbipark0223-max/sleep_detector">https://github.com/eunbipark0223-max/sleep_detector</a></td>
 </tr>
 </tbody>
 </table></div>
-<p>배포 서버의 <code>/health</code> 응답이다. <code>eye.loaded</code> 가 false 이므로 이 서버는 CNN 없이 EAR 만으로 눈을 판정한다.</p>
-<pre><code class="language-json">{
-  &quot;status&quot;: &quot;ok&quot;,
-  &quot;demo_mode&quot;: false,
-  &quot;eye&quot;: {
-    &quot;mode&quot;: &quot;real&quot;,
-    &quot;use_cnn&quot;: true,
-    &quot;model&quot;: &quot;eye_cnn_548.pt&quot;,
-    &quot;loaded&quot;: false,
-    &quot;error&quot;: &quot;ModuleNotFoundError&quot;,
-    &quot;closed_prob&quot;: 0.4,
-    &quot;ear_threshold&quot;: 0.23
-  },
-  &quot;judged&quot;: { &quot;cnn&quot;: 0, &quot;ear&quot;: 0, &quot;mlkit&quot;: 0 }
-}
-</code></pre>
-<h2>실행 환경 두 가지</h2>
-<table>
+<hr>
+<h2>2️⃣ 서버 · 관리자 웹 확인 (2026.12.17)</h2>
+<p>배포 서버의 공개 주소를 직접 불러 확인했다.</p>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
-<th>구분</th>
-<th>배포 서버 (Railway)</th>
-<th>시연 PC 서버</th>
+<th><strong>주소</strong></th>
+<th><strong>응답</strong></th>
+<th><strong>내용</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>주소</td>
-<td><code><a href="https://sleepdetector-production.up.railway.app">https://sleepdetector-production.up.railway.app</a></code></td>
-<td><code>http://(PC 주소):8000</code></td>
+<td><strong>/health</strong></td>
+<td>200</td>
+<td>서버 상태 ok · 눈 판정 CNN(<code>eye_cnn_548.pt</code>) 불러옴 · 규정 검색(RAG) 준비됨</td>
 </tr>
 <tr>
-<td>코드 버전</td>
-<td>2026-11-04에 배포한 버전 (API 25개 경로). 그 뒤에 추가된 사번 가입 · 전화 · 이메일 인증 · 계정 찾기 · 관리자 사번 가입 · 운행 리포트 등은 재배포해야 반영된다</td>
-<td>최신 main (API 42개 경로)</td>
+<td><strong>/docs</strong></td>
+<td>200</td>
+<td>API 문서 화면</td>
 </tr>
 <tr>
-<td>눈 판정</td>
-<td>EAR 만 (CNN 모델 파일 · torch 없음)</td>
-<td>EAR + CNN (모델 파일이 있는 PC)</td>
+<td><strong>/openapi.json</strong></td>
+<td>200</td>
+<td>API 43개 경로</td>
 </tr>
 <tr>
-<td>경고 사진</td>
-<td>재배포하면 사라진다</td>
-<td>PC 폴더에 보관 (30일 뒤 자동 삭제)</td>
-</tr>
-<tr>
-<td>비고</td>
-<td>Railway Trial 요금제라 크레딧이 모두 쓰이면 서버가 멈춘다</td>
-<td>발표 시연에 쓴다</td>
+<td><strong>/admin</strong></td>
+<td>307</td>
+<td>관리자 로그인 화면(<code>/static/admin_login.html</code>, 200)으로 이동</td>
 </tr>
 </tbody>
-</table>
-
-<h2>APK</h2>
-<table>
+</table></div>
+<p>⇒ 배포 서버도 PC 서버와 같이 <strong>CNN + EAR</strong>로 눈을 판정한다 (EAR 기준 0.23 · CNN 감음 기준 0.4)</p>
+<hr>
+<h2>3️⃣ APK</h2>
+<div class="n-tw"><table class="n-table">
 <thead>
 <tr>
-<th>항목</th>
-<th>내용</th>
+<th><strong>항목</strong></th>
+<th><strong>내용</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>앱 이름</td>
+<td><strong>앱 이름</strong></td>
 <td>졸음 가드</td>
 </tr>
 <tr>
-<td>패키지 이름</td>
-<td>com.example.sleep_detector_app</td>
+<td><strong>패키지 이름</strong></td>
+<td><code>com.example.sleep_detector_app</code></td>
 </tr>
 <tr>
-<td>버전</td>
-<td>1.0.0+1</td>
+<td><strong>버전</strong></td>
+<td>1.0.0+1 (최종 앱 11/28)</td>
 </tr>
 <tr>
-<td>지원 기기</td>
-<td>Android 7.0 이상 (minSdk 24)</td>
+<td><strong>지원 기기</strong></td>
+<td>Android 7.0 이상 (minSdk 24) · 시연 폰 갤럭시 S10 5G</td>
 </tr>
 <tr>
-<td>빌드 결과 파일</td>
-<td>sleep_detector_app/build/app/outputs/flutter-apk/app-release.apk</td>
+<td><strong>필요한 권한</strong></td>
+<td>카메라 (눈 감김 확인) · 마이크 (음성 퀴즈) · 위치 (경고 위치 · 졸음쉼터) · 인터넷 · 화면 켜짐 유지</td>
 </tr>
 <tr>
-<td>서버 주소</td>
-<td>빌드할 때 <code>--dart-define=API_BASE_URL=주소</code> 로 정한다. 정하지 않으면 안드로이드 에뮬레이터용 <code><a href="http://10.0.2.2:8000">http://10.0.2.2:8000</a></code> 으로 접속한다</td>
+<td><strong>빌드</strong></td>
+<td><code>flutter build apk --release</code>  • 빌드할 때 서버 주소(<code>API_BASE_URL</code>)와 지도 키(<code>KAKAO_JS_KEY</code>)를 <code>--dart-define</code>으로 넣는다. 키 값은 저장소에 없다</td>
 </tr>
 <tr>
-<td>필요한 권한</td>
-<td>카메라 (눈 감김 확인) · 마이크 (음성 퀴즈 답) · 위치 (경고 위치 · 졸음쉼터 찾기) · 인터넷</td>
+<td><strong>결과 파일</strong></td>
+<td><code>sleep_detector_app/build/app/outputs/flutter-apk/app-release.apk</code></td>
 </tr>
 <tr>
-<td>서명</td>
-<td>release 빌드도 debug 키로 서명한다 (시연 · 제출용)</td>
+<td><strong>서명</strong></td>
+<td>release 빌드도 debug 키로 서명 (시연 · 제출용)</td>
 </tr>
 </tbody>
-</table>
-
-<h2>써 보는 순서 (최신 앱 · 최신 코드 서버 기준)</h2>
-<ol>
-<li>앱을 설치하고 [회원가입]을 누른다. 사번 확인부터 한다. 서버의 employees 표가 비어 있으면 서버가 시연용 사번 20개(20260001 ~ 20260020)를 자동으로 등록한다.</li>
-<li>이름 · 이메일 · 비밀번호 · 전화번호 · 차량번호를 넣고, 전화번호와 이메일 인증을 한 뒤 개인정보 수집 동의에 체크하고 가입한다. 서버에 메일 설정이 없으면 인증번호가 화면에 보인다.</li>
-<li>로그인하고 홈에서 [운행 시작]을 누른다. 카메라 · 마이크 · 위치 권한을 허용하고, 정면을 5초 보며 눈 기준을 측정한 뒤 운행 화면으로 들어간다.</li>
-<li>눈을 1.5초 넘게 감으면 앱이 졸음을 의심하고 사진 1장을 서버로 보낸다. 서버가 졸음으로 확정하면 1단계(주의)가 되고, 10분 안에 다시 졸면 2단계(휴식 권고, 음성 퀴즈), 한 번 더 졸거나 퀴즈에 2번 답하지 못하면 3단계(긴급)가 된다.</li>
-<li>관리자 웹(<code>/admin</code>)에 관리자 계정으로 로그인하면 경고가 목록에 나타난다. 경고를 열어 상세를 보고, 3단계는 [조치완료]를 눌러야 풀린다. 관리자 계정은 로그인 화면의 [사번으로 가입하기]로 만들 수 있다 (서버에 인증된 사번이 등록돼 있어야 한다).</li>
-</ol>
+</table></div>
+<hr>
+<h2>4️⃣ 써 보는 순서</h2>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>순서</strong></th>
+<th><strong>기사 앱 / 관리자 웹</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>① 가입</strong></td>
+<td>[회원가입] → 사번 확인. 서버의 사번 목록이 비어 있으면 시연용 사번 20개(20260001 ~ 20260020)가 자동으로 등록된다</td>
+</tr>
+<tr>
+<td><strong>② 정보 입력</strong></td>
+<td>이름 · 이메일 · 비밀번호 · 전화번호 · 차량번호 입력, 전화번호 · 이메일 인증, 개인정보 수집 동의 후 가입. 전화번호 인증은 시연용이라 인증번호가 화면에 나온다</td>
+</tr>
+<tr>
+<td><strong>③ 운행 시작</strong></td>
+<td>로그인 → 홈 [운행 시작] → 카메라 · 마이크 · 위치 허용 → 정면 5초 눈 측정 → 운행 화면</td>
+</tr>
+<tr>
+<td><strong>④ 졸음 경고</strong></td>
+<td>눈을 1.5초 넘게 감으면 1단계(주의), 10분 안에 다시 졸면 2단계(휴식 권고 · 음성 퀴즈 · 졸음쉼터), 한 번 더 졸거나 퀴즈 2번 실패면 3단계(긴급)</td>
+</tr>
+<tr>
+<td><strong>⑤ 휴식</strong></td>
+<td>2단계에서 [정차했어요] → 15분 휴식 → [운행 재개] → 1단계</td>
+</tr>
+<tr>
+<td><strong>⑥ 관리자</strong></td>
+<td>관리자 웹 로그인 → 경고 목록 · 상세 확인. 3단계는 알림음 · 긴급 표시가 뜨고 [조치완료]를 눌러야 풀린다. 관리자 계정은 로그인 화면의 [사번으로 가입하기]로 만든다</td>
+</tr>
+<tr>
+<td><strong>⑦ 운행 종료</strong></td>
+<td>[운행 종료] → 운행 리포트 (졸음 횟수 · 최고 단계 · 휴식 · AI 요약)</td>
+</tr>
+</tbody>
+</table></div>
