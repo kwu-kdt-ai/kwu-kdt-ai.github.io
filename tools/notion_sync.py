@@ -912,6 +912,17 @@ def main():
 
     gone = [rel for rel in old if rel not in files]
     if len(gone) > MAX_DELETE and os.environ.get('ALLOW_BIG_DELETE') != '1':
+        # 어떤 글이 왜 빠지는지 보여 주기: 같은 노션 id 가 새 이름으로 있으면 '이름 바뀜', 없으면 '노션에서 없어짐'
+        new_by_id = {}
+        for rel, text in files.items():
+            m = re.search(r'^id: (\S+)', text, re.M)
+            if m:
+                new_by_id[m.group(1).strip("'\"")] = rel
+        for rel in gone:
+            with open(old[rel], encoding='utf-8') as f:
+                m = re.search(r'^id: (\S+)', f.read(), re.M)
+            pid = m.group(1).strip("'\"") if m else ''
+            print(f'  - {rel}  →  ' + (f'이름 바뀜: {new_by_id[pid]}' if pid in new_by_id else f'노션에서 없어짐 ({pid})'))
         sys.exit(f'멈춤 (아무것도 바꾸지 않음): 한 번에 글 {len(gone)}개가 지워질 뻔했어요 (한도 {MAX_DELETE}개). '
                  '노션에서 정말 지운 게 맞으면 Actions 에서 [노션 백업] 을 직접 실행하고 "많이 지워도 됨" 을 켜 주세요.')
 
