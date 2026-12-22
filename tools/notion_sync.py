@@ -145,6 +145,7 @@ _LABEL_RE = re.compile(
     r'(?:[ \t]|</?(?:td|th|b|code|strong|span)[^>]*>|[:|=：→⇒-])*(?:&quot;|["\'`])?)'
     r'([A-Za-z0-9_\-+/=.]{16,})')
 _LONGHEX_RE = re.compile(r'(?<![0-9A-Za-z])[0-9a-fA-F]{40,}(?![0-9A-Za-z])')
+_SLACK_RE = re.compile(r'https?://[a-z0-9-]+\.(?:enterprise\.)?slack\.com(?:/[^\s"\'<>)]*)?')
 _SUPA_DASH_RE = re.compile(r'https?://(?:app\.)?supabase\.com/dashboard/project/[a-z0-9]+[^\s"\'<]*')
 _EMAIL_OK_DOMAINS = ('example.com', 'example.org', 'test.com', 'localhost', 'users.noreply.github.com')
 _EMAIL_OK_USERS = ('noreply', 'no-reply')
@@ -221,6 +222,11 @@ def redact(text, stats, keep=(), hide=()):
         count('전화번호')
         return '(가림)'
     text = _PHONE_RE.sub(phone, text)
+
+    def slack(m):  # 팀 슬랙 주소 (워크스페이스 · 채널 · 메시지)
+        count('Slack 주소')
+        return '(Slack)'
+    text = _SLACK_RE.sub(slack, text)
 
     def supa_dash(m):
         count('Supabase 주소')
