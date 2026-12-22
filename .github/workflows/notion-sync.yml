@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: '17 * * * *'
   workflow_dispatch:
+    inputs:
+      allow_big_delete:
+        description: '많이 지워도 됨 (노션에서 글을 한꺼번에 지웠을 때만)'
+        type: boolean
+        default: false
   push:  # 시험용: 병합 전에 지움
     branches: [feat/notion-auto-sync]
     paths: ['tools/notion_sync.py', 'tools/notion_sync.yml', '.github/workflows/notion-sync.yml']
@@ -31,6 +36,7 @@ jobs:
       - name: 노션 읽어서 글 파일 만들기
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          ALLOW_BIG_DELETE: ${{ inputs.allow_big_delete && '1' || '0' }}
         run: python tools/notion_sync.py
       - name: 사이트 만들기
         run: python tools/build.py

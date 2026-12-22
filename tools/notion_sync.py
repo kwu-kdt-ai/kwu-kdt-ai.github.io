@@ -37,6 +37,7 @@ STATE_PATH = os.path.join(ROOT, 'tools', 'notion_state.json')
 
 API = 'https://api.notion.com/v1'
 VERSION = '2025-09-03'
+MAX_DELETE = 20  # 한 번에 이보다 많이 지우면 멈춤
 MIN_KEEP_RATIO = 0.7
 
 BG = {
@@ -720,7 +721,7 @@ class Sync:
         else:
             body = Renderer(self, ctx, pid).blocks(self.api.children(pid))
         kids = self.kid_stack.pop()
-        if edited:
+        if edited and not (pid in self.cur and not kids):
             self.cur[pid] = {'수정': edited, '하위': kids}
         n = len(self.cur)
         if n % 50 == 0:
@@ -728,7 +729,11 @@ class Sync:
         return body
 
     def child_page(self, ctx, pid, parent):
-        if pid in self.skip_pages or pid in self.pages:
+        if pid in self.skip_pages:
+            return
+        if pid in self.pages:  # 이미 읽은 글: 하위 목록에만 적음
+            if self.kid_stack:
+                self.kid_stack[-1].append(['p', pid])
             return
         p = self.api.page(pid)
         if p.get('in_trash') or p.get('archived'):
@@ -770,6 +775,8 @@ class Sync:
         for p in self.api.query(dsid):
             pid = nid(p['id'])
             if pid in self.skip_pages or p.get('in_trash') or p.get('archived'):
+                continue
+            if pid in self.pages or pid in self.skipped_rows:  # 같은 DB 가 두 번 보일 때 (두 번째는 건너뜀)
                 continue
             props = p.get('properties', {})
             title = title_of_props(props).strip()
@@ -902,6 +909,11 @@ def main():
                         out.update(re.findall(r'/notion/img/([^"\')\s]+)', f.read()))
         return out
     referenced_before = refs() | set(state.get('그림', {}).values())
+
+    gone = [rel for rel in old if rel not in files]
+    if len(gone) > MAX_DELETE and os.environ.get('ALLOW_BIG_DELETE') != '1':
+        sys.exit(f'멈춤 (아무것도 바꾸지 않음): 한 번에 글 {len(gone)}개가 지워질 뻔했어요 (한도 {MAX_DELETE}개). '
+                 '노션에서 정말 지운 게 맞으면 Actions 에서 [노션 백업] 을 직접 실행하고 "많이 지워도 됨" 을 켜 주세요.')
 
     # 쓰기
     wrote = changed = 0
