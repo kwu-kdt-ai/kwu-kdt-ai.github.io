@@ -1,66 +1,41 @@
 
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb">
-<h3>결과 요약</h3>
+<h3>결과</h3>
 <ul>
-<li>경고 ⇒ 행동 연결 · 빨리 도착하는 졸음쉼터 5곳 (도로 시간 순, 11/09) + 카카오맵 길안내</li>
-<li>시연 휴대폰 확인 · 길안내 21분 · 11.9km ✅</li>
-</ul>
-<pre class="mermaid">flowchart LR
-    A["2단계 (휴식 권고)&lt;br/&gt;경고"] --&gt; B["앱&lt;br/&gt;직선 거리로 8곳 선별"]
-    B --&gt; C["서버&lt;br/&gt;카카오모빌리티 길찾기&lt;br/&gt;도로 거리 · 시간"]
-    C --&gt; D["빨리 도착하는 순&lt;br/&gt;5곳"]
-    D --&gt; E["음성 안내&lt;br/&gt;+ 지도 · 목록"]
-    E --&gt; F["길찾기&lt;br/&gt;카카오맵 앱 ⇒ 브라우저 ⇒ 앱 내 웹 화면"]
-    C -.-&gt;|"실패 시"| G["직선 거리 순 목록"]
-
-    classDef app fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    classDef server fill:#fef9c3,stroke:#ca8a04,color:#713f12
-    classDef out fill:#dcfce7,stroke:#16a34a,color:#14532d
-    classDef fb fill:#f3f4f6,stroke:#6b7280,color:#374151
-    class A,B app
-    class C,D server
-    class E,F out
-    class G fb</pre></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🗺️</div><div class="n-cb">
-<h3>경고 ⇒ 행동 · 가까운 졸음쉼터 안내</h3>
-<h4>1️⃣ 데이터 · 구성</h4>
-<ul>
-<li><b>데이터</b> · 공공데이터포털 「전국졸음쉼터표준데이터」 253곳 (기준일 2026-02-25 · D:\전국졸음쉼터표준데이터.csv)</li>
-<li><b>변환</b> · <code>notebooks/rest_areas_json.py</code> (CSV ⇒ 앱 내장 JSON) ⇒ <code>sleep_detector_app/assets/rest_areas.json</code> ⇒ 인터넷 · API 키 없이 목록 동작</li>
-<li><b>화면</b> · <code>sleep_detector_app/lib/screens/map_screen.dart</code> (상단 카카오맵 · 하단 가까운 5곳) · <code>sleep_detector_app/lib/services/rest_area_service.dart</code> (거리 계산 · 가까운 쉼터)</li>
-<li><b>길찾기 3단계</b> · 카카오맵 앱 ⇒ 휴대폰 브라우저 카카오맵 웹 ⇒ 앱 내 웹 화면</li>
-<li><b>데이터 정제</b> · [태인] ⇒ [태인 졸음쉼터] · [서울기점 + 부산종점] ⇒ [부산방향]</li>
-<li><b>2단계 경고 음성</b> · [가까운 태인 졸음쉼터, 천안방향, 약 11킬로미터] ([km] ⇒ [킬로미터] · TTS 오독 방지)</li>
-</ul>
-<h4>2️⃣ 문제 ⇒ 해결</h4>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>문제</b></th><th><b>해결</b></th></tr></thead><tbody><tr><th><b>앱 내 웹 화면에서 카카오맵 앱 실행 불가 · 목적지 사라짐</b></th><td>휴대폰의 카카오맵 앱 · 브라우저로 전달</td></tr><tr><th><b>브라우저 경로의 출발지 공란</b></th><td>현재 위치를 출발지로 함께 전달</td></tr></tbody></table></div>
-<h4>3️⃣ 확인 · 한계</h4>
-<ul>
-<li><b>시연 휴대폰 (갤럭시 S10 5G)</b> · 가까운 5곳 ✅ · 카카오맵 길안내 21분 · 11.9km ✅</li>
-<li><b>한계 (10/29 당시)</b> · 목록 거리 = 직선 거리 ⇒ 11/09 도로 시간 순으로 해결 ([직선 거리 ⇒ 도로 시간 순])</li>
-<li><b>캡처 계획</b> · 지도 + 목록 화면 · 카카오맵 길안내 · 브라우저 수정 전 · 후 (기존 사진 D:\scratch\작업일지_1029_사진 · ⚠️ 위치 가리기)</li>
+<li>경고 → 행동 ⇒ 빨리 도착하는 5곳 (도로 시간 순, 11/09) + 카카오맵 길안내</li>
+<li>시연 폰 확인: 길안내 21분 · 11.9km ✅</li>
 </ul></div></div>
+<h3>18. 경고 → 행동 — 가까운 졸음쉼터 안내</h3>
+<ul>
+<li>데이터: 공공데이터포털 「전국졸음쉼터표준데이터」 253곳 (기준일 2026-02-25 · D:\전국졸음쉼터표준데이터.csv)</li>
+<li>변환: <code>notebooks/rest_areas_json.py</code> (CSV → 앱 내장 JSON) → <code>sleep_detector_app/assets/rest_areas.json</code> ⇒ 인터넷 · API 키 없이 목록 동작</li>
+<li>화면: <code>sleep_detector_app/lib/screens/map_screen.dart</code> (위 카카오맵 · 아래 가까운 5곳) · <code>sleep_detector_app/lib/services/rest_area_service.dart</code> (거리 계산 · 가까운 쉼터)</li>
+<li>[길찾기] 3단계: 카카오맵 앱 → 폰 브라우저 카카오맵 웹 → 앱 안 웹 화면</li>
+<li>데이터 다듬기: "태인" → "태인 졸음쉼터" · "서울기점 + 부산종점" → "부산방향"</li>
+<li>2단계 경고 음성: "가까운 태인 졸음쉼터, 천안방향, 약 11킬로미터" ('km' → '킬로미터' · TTS 오독 방지)</li>
+<li>[문제 → 해결] 앱 안 웹 화면 → 카카오맵 앱 못 엶 · 목적지 사라짐 → 폰의 카카오맵 앱 · 브라우저로 넘김</li>
+<li>[문제 → 해결] 브라우저 경로 출발지 빈칸 → 내 위치를 출발지로 같이 전달</li>
+<li>시연 폰 (갤럭시 S10 5G): 가까운 5곳 ✅ · 카카오맵 길안내 21분 · 11.9km ✅</li>
+<li>한계 (10/29 당시): 목록 거리 = 직선 거리 → 11/09 도로 시간 순으로 해결 (아래 18-2)</li>
+<li>캡처 → Claude: 지도 + 목록 화면 · 카카오맵 길안내 · 브라우저 수정 전 · 후 (기존 사진 D:\scratch\작업일지_1029_사진 · ⚠️ 위치 가리기)</li>
+</ul>
 <hr/>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🚗</div><div class="n-cb">
-<h3>직선 거리 ⇒ 도로 시간 순 (11/09 · 커밋 d175caa · 623a7de)</h3>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>구분</b></th><th><b>내용</b></th></tr></thead><tbody><tr><th><b>문제</b></th><td>  • 목록이 직선 거리 ⇒ 반대편 차로 쉼터가 가깝게 표시<br/>  • 실제 거리는 기사 위치마다 달라 사전 계산 불가</td></tr><tr><th><b>해결</b></th><td>앱이 직선 거리로 8곳 선별 ⇒ 서버가 카카오모빌리티 자동차 길찾기로 도로 거리 · 시간 산출 ⇒ <b>빨리 도착하는 순</b> 5곳</td></tr><tr><th><b>운영</b></th><td>  • 키는 서버 <code>.env</code>에만 보관 (KAKAO_API_KEY)<br/>  • 동시 요청 · 전체 4초 · 5분 캐시<br/>  • 실패 시 직선 거리</td></tr><tr><th><b>음성 안내</b></th><td>[가까운 ○○ 졸음쉼터, 부산방향, 약 14킬로미터, 약 12분]</td></tr></tbody></table></div>
-<h4>1️⃣ 실제 키 시험 (11/09)</h4>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>쉼터</b></th><th><b>직선</b></th><th><b>도로 · 시간</b></th></tr></thead><tbody><tr><th><b>천안 부근 배방 졸음쉼터 (청주방향)</b></th><td>9.5km (3위)</td><td><b>26.9km</b> · 24분 ⇒ 순위 하락</td></tr><tr><th><b>천안 부근 입장 졸음쉼터 (부산방향)</b></th><td>9.5km (2위)</td><td>13.3km · 13분 ⇒ <b>1위</b></td></tr><tr><th><b>원주 부근 만종 졸음쉼터 춘천 / 부산방향</b></th><td>둘 다 2.9km</td><td>6.2km / <b>17.5km</b> ⇒ 구분 가능</td></tr><tr><th><b>천안 부근 연곡 vs 원곡</b></th><td>13.9km vs 19.1km</td><td>31분 vs <b>18분</b> ⇒ 거리 순 ≠ 빠른 순 ⇒ <b>시간 순 채택</b></td></tr></tbody></table></div>
+<h3>18-2. 직선 거리 → 도로 시간 순 (11/09 · 커밋 d175caa · 623a7de)</h3>
 <ul>
-<li><b>발견 사항</b> · 졸린 기사에게는 가까운 곳보다 <b>빨리 도착하는 곳</b>이 중요</li>
-<li><b>문제 ⇒ 해결</b> · 지도 WebView 크기가 정해지기 전에 범위를 맞춰 지도가 일본까지 축소 ⇒ 크기 확정 후 다시 맞춤</li>
-<li><b>한계</b> · 비상업 무료 쿼터 · 소초 졸음쉼터처럼 양방향 좌표가 같은 데이터는 구분 불가</li>
+<li>[문제] 목록이 직선 거리 → 반대편 차로 쉼터가 가깝게 보임 / 실제 거리는 기사 위치마다 달라 미리 계산 불가</li>
+<li>[해결] 앱이 직선으로 8곳 고름 → 서버가 카카오모빌리티 자동차 길찾기로 도로 거리 · 시간 → <b>빨리 도착하는 순</b> 5곳</li>
+<li>키는 서버 <code>.env</code> 에만 (KAKAO_API_KEY) · 동시 요청 · 전체 4초 · 5분 캐시 · 실패하면 직선 거리</li>
+<li>음성 안내: "가까운 ○○ 졸음쉼터, 부산방향, 약 14킬로미터, 약 12분"</li>
 </ul>
-<h4>2️⃣ 관련 파일</h4>
+<div class="n-tw"><table class="n-table"><thead><tr><th>실제 키 시험 (11/09)</th><th>직선</th><th>도로 · 시간</th></tr></thead><tbody><tr><td>천안 부근 배방 졸음쉼터 (청주방향)</td><td>9.5km (3위)</td><td><b>26.9km</b> · 24분 → 밀림</td></tr><tr><td>천안 부근 입장 졸음쉼터 (부산방향)</td><td>9.5km (2위)</td><td>13.3km · 13분 → <b>1위</b></td></tr><tr><td>원주 부근 만종 졸음쉼터 춘천 / 부산방향</td><td>둘 다 2.9km</td><td>6.2km / <b>17.5km</b> → 구분됨</td></tr><tr><td>천안 부근 연곡 vs 원곡</td><td>13.9km vs 19.1km</td><td>31분 vs <b>18분</b> → 거리 순 ≠ 빠른 순 ⇒ <b>시간 순 채택</b></td></tr></tbody></table></div>
 <ul>
-<li><code>sleep_detector_api/services/route_distance_service.py</code> (카카오 길찾기 호출)</li>
-<li><code>sleep_detector_api/routers/rest_area.py</code> (POST /rest-areas/road-distance)</li>
-<li><code>sleep_detector_app/lib/services/rest_area_service.dart</code> (빨리 도착하는 순 byArrival)</li>
-<li><code>sleep_detector_app/lib/screens/map_screen.dart</code></li>
-<li><code>sleep_detector_app/test/rest_area_service_test.dart</code> (시험 6개)</li>
+<li>[알아낸 점] 졸린 기사에게는 가까운 곳보다 <b>빨리 도착하는 곳</b></li>
+<li>[문제 → 해결] 지도 WebView 크기가 정해지기 전에 범위를 맞춰 지도가 일본까지 축소 → 크기가 정해진 뒤 다시 맞춤</li>
+<li>한계: 비상업 무료 쿼터 · 소초 졸음쉼터처럼 양방향 좌표가 같은 데이터는 구분 안 됨</li>
+<li>파일: <code>sleep_detector_api/services/route_distance_service.py</code> (카카오 길찾기 호출) · <code>sleep_detector_api/routers/rest_area.py</code> (POST /rest-areas/road-distance) · <code>sleep_detector_app/lib/services/rest_area_service.dart</code> (빨리 도착하는 순 byArrival) · <code>sleep_detector_app/lib/screens/map_screen.dart</code> · <code>sleep_detector_app/test/rest_area_service_test.dart</code> (시험 6개)</li>
 </ul>
-<h4>3️⃣ 캡처 (에뮬레이터 Pixel 7 · 위치 천안 부근 고정 · 11/09)</h4>
+<h4>캡처 (에뮬레이터 Pixel 7 · 위치 천안 부근 고정 · 11/09)</h4>
 <div class="n-cols"><div class="n-col"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/23b8f1a411a482f3a2550106704d010c_1.png"/><figcaption class="n-cap">도로 시간 순 목록 — 1위 입장 졸음쉼터 13.3km · 13분</figcaption></figure></div><div class="n-col"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/23b8f1a411a482f3a2550106704d010c_2.png"/><figcaption class="n-cap">목록 누르면 지도 이름표</figcaption></figure></div><div class="n-col"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/23b8f1a411a482f3a2550106704d010c_3.png"/><figcaption class="n-cap">카카오 길찾기가 안 될 때 — 직선 거리로 (목록 아래 '거리는 직선 거리')</figcaption></figure></div></div>
 <ul>
-<li><b>기존 캡처 (10/29 시연 휴대폰)</b> · 카카오맵 앱 길안내 · 브라우저 수정 전 / 후 ⇒ <code>D:\scratch\작업일지_1029_사진\</code> (⚠️ 실제 위치 가리기)</li>
-</ul></div></div>
+<li>기존 캡처 (10/29 시연 폰): 카카오맵 앱 길안내 · 브라우저 수정 전 / 후 → <code>D:\scratch\작업일지_1029_사진\</code> (⚠️ 실제 위치 가리기)</li>
+</ul>

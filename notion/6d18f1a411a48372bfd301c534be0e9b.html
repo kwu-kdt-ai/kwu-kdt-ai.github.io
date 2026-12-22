@@ -1,0 +1,29 @@
+
+<h1>팀원 수정 재시험 (11.03)</h1>
+<blockquote class="n-quote"><p>담당: A · 커밋 <code>65a58693</code> (<code>start_drive</code>)<br/>조건: main + 시연 폰 본 앱 + 이 PC 로컬 서버 · <code>DEMO_MODE</code><br/>이 PC 는 <code>GEMINI_API_KEY</code> 가 없어 LLM · RAG · Agent 는 대체 문구로 동작 → <b>그 품질은 이 시험으로 확인 못 함</b></p></blockquote>
+<h2>1. 결과</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>항목</th><th>결과</th></tr></thead><tbody><tr><td>1 → 2 → 3단계 · 휴식 해제</td><td>✅</td></tr><tr><td>관리자 해제 → ping 으로 앱 반영</td><td>✅</td></tr><tr><td>경고 화면이 해제되면 저절로 닫힘</td><td>✅</td></tr><tr><td>홈 상태 카드 “긴급” 표시</td><td>✅</td></tr><tr><td>운행 시작 때 <code>/drive/start</code> 호출</td><td>✅ (단, 아래 2번)</td></tr></tbody></table></div>
+<h2>2. 운행 재시작 문제</h2>
+<ul>
+<li>시험 중 발견: 새 운행을 시작하면 <b>3단계가 풀림</b> → 차를 껐다 켜면 관리자 조치 없이 해제되는 구멍</li>
+<li>원인: 제가 C 에게 <code>/drive/start</code> 호출 추가를 요청한 뒤 드러남 (서버가 시작 때 단계를 0 으로 지움)</li>
+<li>팀장 결정: <b>재시작해도 2 · 3단계와 졸음 기록 유지</b></li>
+<li>A 수정: <code>sleep_state.start_drive()</code> — 2 · 3단계와 <code>sleep_times</code> 유지, 1단계 이하는 0, 휴식 · 퀴즈 실패 기록 삭제</li>
+</ul>
+<h3>아직 안 끝난 것</h3>
+<ul>
+<li><code>detect.py</code> 가 아직 <code>start_drive()</code> 를 부르지 않음 → <b>수정 효과는 재시험 전</b></li>
+<li>C 가 17:56 <code>c-app</code> 에서 앱의 <code>/drive/start</code> 호출을 되돌림 (<code>f3462f17</code>). 이게 합쳐지면 앱이 시작 신호를 보내지 않아 <code>start_drive()</code> 도 불리지 않음</li>
+<li>호출 없이 갈지, 팀장 안대로 <code>detect.py</code> 를 고쳐 호출할지 <b>정리 필요</b>. 호출이 없으면 1단계 · 휴식 기록도 시작 때 지워지지 않음</li>
+</ul>
+<h2>3. 선글라스 결정</h2>
+<ul>
+<li>앱 의심: 뜬 눈 0/10, 감은 눈 2/10 → 앱이 대부분 못 잡음</li>
+<li>결정: 감지 기능은 만들지 않고 <b>운행 시작 때 항상 음성 안내</b> (C <code>speak()</code>), 발표 때 한계로 설명</li>
+</ul>
+<h2>4. 팀원에게 남은 일</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>담당</th><th>내용</th></tr></thead><tbody><tr><td>팀장</td><td><code>detect.py</code> 시작 처리 정리 · 휴식 중 의심 무시 · <code>allowBackup=false</code> · <code>eye_cnn_548.pt</code> 설정 (<code>bd0d5216</code>) 합치기</td></tr><tr><td>C</td><td>선글라스 음성 안내 · 시작 응답의 단계 사용 여부 (위 정리에 따름)</td></tr><tr><td>C (<code>8865e000</code>, c-app)</td><td>401 → 로그인 화면 · 카메라 안내 지우기 · 사진 1장 테스트 ML Kit 값 → <b>올라옴, 합친 뒤 시험 필요</b></td></tr><tr><td>D</td><td>홈 카드 2단계 유지 확인</td></tr></tbody></table></div>
+<h2>5. 다음</h2>
+<ul>
+<li>팀원 수정이 합쳐진 뒤: 재시작 시 단계 유지 · 휴식 중 눈 감기 재시험</li>
+</ul>

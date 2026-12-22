@@ -1,0 +1,34 @@
+
+<h1>반쯤 판별 표 · 조건 사진 정리 (11.04)</h1>
+<blockquote class="n-quote"><p>담당: A · 코드 수정 없음 (표와 계산만)<br/>전부 팀 사진 · 1명 기록 기준 → <b>시연 확인용</b>, 최종 성능 숫자가 아님</p></blockquote>
+<h2>1. 폰 EAR 비율 — 제외 확정 (팀장)</h2>
+<p>사진 EAR ÷ 내 뜬 눈 EAR 중간값</p>
+<div class="n-tw"><table class="n-table"><thead><tr><th>기준</th><th>사진: 반쯤</th><th>사진: 뜬 눈</th><th>앱 크기: 반쯤</th><th>앱 크기: 뜬 눈</th></tr></thead><tbody><tr><td>&lt; 0.7</td><td>22/50</td><td>0/100</td><td>0/20</td><td>0/20</td></tr><tr><td>&lt; 0.8</td><td>34/50</td><td>0/100</td><td>1/20</td><td>0/20</td></tr><tr><td>&lt; 0.9</td><td>47/50</td><td>8/100</td><td>3/20</td><td>0/20</td></tr></tbody></table></div>
+<ul>
+<li>앱 크기 프레임에서 안 나뉨, a · b · c 는 EAR 자체가 안 나옴</li>
+<li>고개 숙인 뜬 눈도 0.8 기준 8/10 걸림</li>
+</ul>
+<h2>2. ML Kit 뜸 확률</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>기준</th><th>반쯤 잡음 (95% 범위)</th><th>뜬 눈</th><th>감은 눈</th><th>고개 돌림</th></tr></thead><tbody><tr><td>&lt; 0.4 (현재)</td><td>49/109, 45.0% (35.9~54.3)</td><td>0/160</td><td>159/159</td><td>1/20</td></tr><tr><td>&lt; 0.5</td><td>54/109, 49.5% (40.3~58.8)</td><td>0/160</td><td>159/159</td><td>1/20</td></tr><tr><td>&lt; 0.6</td><td>62/109, 56.9% (47.5~65.8)</td><td>0/160</td><td>159/159</td><td>1/20</td></tr><tr><td>&lt; 0.7</td><td>69/109, 63.3% (53.9~71.8)</td><td>0/160</td><td>159/159</td><td>2/20</td></tr><tr><td>&lt; 0.8</td><td>75/109, 68.8% (59.6~76.7)</td><td>0/160</td><td>159/159</td><td>3/20</td></tr><tr><td>&lt; 0.9</td><td>82/109, 75.2% (66.4~82.4)</td><td>0/160</td><td>159/159</td><td>6/20</td></tr></tbody></table></div>
+<h2>3. 거치 기록 재계산 (반쯤 PERCLOS 0.5프레임)</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>방식</th><th>평상시 7.1분</th><th>눈 더 감기 2.3분</th></tr></thead><tbody><tr><td>현재</td><td>3번</td><td>3번</td></tr><tr><td>0.7 구간</td><td>4번</td><td>3번</td></tr><tr><td>0.7 구간, 1초 이상 이어질 때만</td><td>3번</td><td>3번</td></tr></tbody></table></div>
+<p><b>팀장 결정 · 다음</b></p>
+<ul>
+<li>코드는 그대로, 11/05 “눈 가늘게 유지” 기록 (1~2분, 가능하면 2명) 을 더해 비교</li>
+<li>채택 기준 (시험 전에 정함): 가늘게 유지 구간의 경고가 늘고, 평상시 경고가 안 늘 때만</li>
+<li>아니면 코드에 넣지 않고 발표 한계로 정리</li>
+</ul>
+<h2>4. 조건 사진 표 (앱 0.4, 강사 피드백 형식)</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>조건 / 눈</th><th>전체</th><th>판정됨</th><th>판정 불가</th><th>앱 의심 (95% 범위)</th></tr></thead><tbody><tr><td>마스크 뜸</td><td>20</td><td>17</td><td>3</td><td>1/17 (1.0~27.0%)</td></tr><tr><td>마스크 감음</td><td>20</td><td>15</td><td>5</td><td>13/15 (62.1~96.3%)</td></tr><tr><td>선글라스 뜸</td><td>10</td><td>10</td><td>0</td><td>0/10 (0~27.8%)</td></tr><tr><td>선글라스 감음</td><td>10</td><td>10</td><td>0</td><td>2/10 (5.7~51.0%)</td></tr><tr><td>고개 돌림 뜸</td><td>20</td><td>20</td><td>0</td><td>1/20 (0.9~23.6%)</td></tr><tr><td>고개 숙임 뜸</td><td>10</td><td>10</td><td>0</td><td>10/10 (72.2~100%)</td></tr></tbody></table></div>
+<ul>
+<li>판정 불가 8장: 모두 ML Kit 값 없음 (a 6장, b 2장)</li>
+<li>서버 얼굴 못 찾음: 마스크 2장 (뜸 1, 감음 1)</li>
+<li>앱 의심 중 서버 취소: 마스크 감음 1/13, 선글라스 감음 0/2, 고개 돌림 1/1, 고개 숙임 0/10</li>
+<li>발표 문구: “선글라스를 쓰면 눈 감김을 대부분 감지하지 못한다”</li>
+</ul>
+<h2>5. 강사 중간 피드백 반영</h2>
+<ul>
+<li>팀 사진은 “우리 폰 · 조명에서 되는가” 확인용으로 말함</li>
+<li>조건 사진은 위 표 형식으로 보고, 빠진 장수는 이유를 적음</li>
+<li>11/05 웃음 값도 같은 사진으로 고르고 성능을 말하지 않음 → 시연 확인 결과로 표기</li>
+</ul>

@@ -1,22 +1,8 @@
 
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🖼️</div><div class="n-cb">
-<h3>사진 1장 테스트 · 시연 대비 기능</h3>
 <ul>
-<li><b>파일</b> · <code>sleep_detector_app/lib/screens/upload_screen.dart</code> (사진 1장 테스트)</li>
-<li><b>동작</b> · 갤러리 사진 1장 ⇒ ML Kit 눈 뜸 확률 ⇒ 서버 판정 · 단계 표시</li>
-<li><b>목적</b> · 카메라 자동 감지가 동작하지 않을 때의 시연 대비 · MY 탭 내부에 숨김 (시연 · 측정 시에만 사용)</li>
-<li><b>수치 처리</b> · 화면에는 표시하지 않고 서버에 별도 저장 (11/10)</li>
-<li><b>서버 연결</b> · <code>lib/services/api_service.dart</code> (서버 API 호출) · <code>lib/models/sleep_response.dart</code> (서버 응답 형식)</li>
+<li>sleep_detector_app/lib/screens/upload_screen.dart (사진 1장 테스트)</li>
+<li>갤러리 사진 1장 → ML Kit 눈 뜸 확률 → 서버 판정 · 단계 표시</li>
+<li>카메라 자동 감지가 안 될 때 시연 대비 · MY 탭 안에 숨김 (시연 · 측정 때만)</li>
+<li>숫자는 화면에 안 보임, 서버에 따로 저장 (11/10)</li>
+<li>서버 연결: lib/services/api_service.dart (서버 API 호출) · lib/models/sleep_response.dart (서버 응답 모양)</li>
 </ul>
-<pre class="mermaid">flowchart LR
-    A["갤러리 사진 1장"] --&gt; B["ML Kit&lt;br/&gt;눈 뜸 확률"]
-    B --&gt; C["서버 판정&lt;br/&gt;api_service.dart"]
-    C --&gt; D["단계 표시"]
-    C -.-&gt; E["수치 서버 저장&lt;br/&gt;(화면 비표시)"]
-
-    classDef app fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    classDef server fill:#fef9c3,stroke:#ca8a04,color:#713f12
-    classDef out fill:#dcfce7,stroke:#16a34a,color:#14532d
-    class A,B app
-    class C,E server
-    class D out</pre></div></div>

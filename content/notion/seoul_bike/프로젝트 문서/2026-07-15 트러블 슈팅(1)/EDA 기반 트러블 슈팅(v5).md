@@ -99,14 +99,6 @@ for target in TARGET_COLUMNS:
 <hr/>
 <h2>3. 최적화 액션 플랜</h2>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3a08f1a411a480e08d17e8da40a8319a_6.png"/></figure>
-<h2>최종 모델에서 다시 확인</h2>
-<p>MLflow 실험이 Supabase에 남긴 피처 중요도 그래프 기준</p>
-<div class="n-tw"><table class="n-table"><thead><tr><th>v5 피처</th><th>MLflow 그래프에서의 위치</th></tr></thead><tbody><tr><th><code>{target}_station_dow_hour_mean</code></th><td>  • 튜닝된 XGBoost 4개 타깃 모두 1위 (일반 반납 약 0.35 · 일반 대여 약 0.26 · 새싹 반납 약 0.17 · 새싹 대여 약 0.09)<br/>  • 튜닝된 RandomForest 새싹 반납 1위 (약 0.31)<br/>  • 베이스라인 LightGBM 일반 대여 분기 횟수 1위</td></tr><tr><th><code>synergy_biz_weekday</code></th><td>튜닝된 RandomForest 새싹 반납 최하위 (중요도 약 0)</td></tr><tr><th><code>is_biz_hour</code></th><td>튜닝된 RandomForest 새싹 반납 하위 10개</td></tr></tbody></table></div>
-<ul>
-<li>타깃 인코딩이 모든 모델 · 타깃에서 가장 강한 피처로 자리 잡음 ⇒ RMSLE 0.644 ⇒ 0.582 개선과 같은 흐름</li>
-<li>사람이 규칙을 짠 상권 시너지는 최종 모델에서도 거의 쓰이지 않음</li>
-</ul>
-<figure class="n-img"><img alt="" loading="lazy" src="https://(프로젝트).(Supabase)/storage/v1/object/public/mlflow-artifacts/556999428113252672/6ef834e462bf4d14ab639839acf09ebe/artifacts/feature_importances/XGBoost_sprout_rtn_cnt_3_feature_importance.png"/><figcaption class="n-cap">튜닝된 XGBoost 새싹 반납 Top 10 (MLflow 아티팩트)</figcaption></figure>
 <h2>배운 점</h2>
 <ul>
 <li><code>leisure_infra_cnt</code>는 v3 <code>is_riverside_park</code>와 겹치고 중요도도 낮아 제거될 뻔했지만, <code>synergy_leisure_weekend</code>를 만드는 재료라 유지</li>
