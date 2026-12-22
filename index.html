@@ -506,7 +506,10 @@ function enhance(body,proj){
     var list=(DSALIAS[ds]||[[ds,DSNAME[ds]||ttl]]).filter(function(x){return Object.keys(IX).some(function(k){return IX[k].ds===x[0]})});
     if(!list.length)return;
     var wrap=document.createElement('div'),cur=body.parentNode&&body.parentNode.getAttribute('data-id'),ptl=cur&&IX[cur]?IX[cur].t:'';
-    list.forEach(function(x){var b=document.createElement('div');b.className='n-dbbox';wrap.appendChild(b);dbBlock(b,x[0],x[1]===ptl?'':x[1],proj)});
+    var hd='',pv=d.previousElementSibling;  /* 바로 위 제목 (구분선 · 빈 줄 건너뜀) 과 DB 이름이 같으면 DB 이름은 숨김 */
+    while(pv&&(pv.tagName==='HR'||(pv.tagName==='P'&&!pv.textContent.trim())))pv=pv.previousElementSibling;
+    if(pv&&/^H[1-4]$/.test(pv.tagName))hd=pv.textContent.trim();
+    list.forEach(function(x){var b=document.createElement('div');b.className='n-dbbox';wrap.appendChild(b);dbBlock(b,x[0],(x[1]===ptl||x[1]===hd)?'':x[1],proj)});
     d.replaceWith.apply(d,Array.prototype.slice.call(wrap.childNodes))});
   $$('a[href^="http"]',body).forEach(function(a){a.target='_blank';a.rel='noopener'});
 }
