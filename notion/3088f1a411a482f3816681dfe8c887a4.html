@@ -1,3 +1,4 @@
+
 <div class="n-tabs"><div class="n-tabbar"><button class="on">[앱] 3단계 끊김 원인</button><button class="">[서버] 단계 복원 · 토큰</button><button class="">[앱] 이어서 운행</button><button class="">[리뷰] 팀장 요청 반영</button><button class="">[AI] 폴백 동작 확인</button><button class="">[점검] 진행 · 업무 정리</button><button class="">[배포] Railway 서버</button><button class="">[도구] 관리자 계정</button><button class="">[APK] 빌드 준비</button></div><div class="n-tab on"><h2>무엇</h2>
 <ul>
 <li>제보 3건: 경고 3단계에서 갑자기 종료 / 앱을 껐다 켜면 진행 상태가 초기화 / 팀장이 main 에서 실행해도 3단계가 안 됨</li>
@@ -14,10 +15,11 @@
 </ul>
 <h2>결과</h2>
 <ul>
-<li>서버 단계 규칙 자체는 정상: KPI (3) 12/12, 최신 main 기준 보너스 포함 18개 통과</li>
+<li>서버 단계 규칙 자체는 정상: KPI ③ 12/12, 최신 main 기준 보너스 포함 18개 통과</li>
 <li>문제는 규칙 밖의 경로 6개</li>
 </ul>
-<div class="n-tw"><table class="n-table"><tr><th>번호</th><th>원인</th><th>처리</th></tr><tr><td>1</td><td>서버 단계가 메모리에만 있어 재시작하면 0단계 → ping 이 0을 주면 경고 화면이 닫히고 음성 중단, 진행 중 퀴즈는 404</td><td>해결 (서버 재시작 복원)</td></tr><tr><td>2</td><td>토큰 12시간 만료 → 401 처리가 로그인 화면으로 전체 화면 제거</td><td>해결 (ping 때 토큰 갱신)</td></tr><tr><td>3</td><td>3단계 30초 반복 음성이 <code>VoiceService.speak</code> 로 STT 를 끊고, 끊긴 빈 답이 퀴즈 실패로 집계</td><td>C 가 main 에서 수정 (음성 · 퀴즈 뒤에 반복 시작)</td></tr><tr><td>4</td><td>경고 화면이 뒤로가기로 닫혀 음성 · 반복 중단</td><td>C 가 main 에서 수정 (2 · 3단계 뒤로 가기 막기)</td></tr><tr><td>5</td><td>3단계 중 새 졸음이 확정되면 경고 화면이 통째로 교체되어 음성이 끊기고 알람부터 재시작</td><td>미해결, 관찰</td></tr><tr><td>6</td><td>관리자 [조치완료] 가 어떤 경고든 그 기사의 단계 전체를 0으로 만듦 (<code>routers/event.py</code>)</td><td>미결정, 팀장 규칙 필요</td></tr></table></div><h2>추가로 발견한 것</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>번호</th><th>원인</th><th>처리</th></tr></thead><tbody><tr><td>1</td><td>서버 단계가 메모리에만 있어 재시작하면 0단계 → ping 이 0을 주면 경고 화면이 닫히고 음성 중단, 진행 중 퀴즈는 404</td><td>해결 (서버 재시작 복원)</td></tr><tr><td>2</td><td>토큰 12시간 만료 → 401 처리가 로그인 화면으로 전체 화면 제거</td><td>해결 (ping 때 토큰 갱신)</td></tr><tr><td>3</td><td>3단계 30초 반복 음성이 <code>VoiceService.speak</code> 로 STT 를 끊고, 끊긴 빈 답이 퀴즈 실패로 집계</td><td>C 가 main 에서 수정 (음성 · 퀴즈 뒤에 반복 시작)</td></tr><tr><td>4</td><td>경고 화면이 뒤로가기로 닫혀 음성 · 반복 중단</td><td>C 가 main 에서 수정 (2 · 3단계 뒤로 가기 막기)</td></tr><tr><td>5</td><td>3단계 중 새 졸음이 확정되면 경고 화면이 통째로 교체되어 음성이 끊기고 알람부터 재시작</td><td>미해결, 관찰</td></tr><tr><td>6</td><td>관리자 [조치완료] 가 어떤 경고든 그 기사의 단계 전체를 0으로 만듦 (<code>routers/event.py</code>)</td><td>미결정, 팀장 규칙 필요</td></tr></tbody></table></div>
+<h2>추가로 발견한 것</h2>
 <ul>
 <li>휴식 중 앱을 끄면 서버에 <code>rest_started_at</code> 이 남아 <code>/detect</code> 가 전부 무시되고, 앱에는 "서버 확인: 취소"로만 보임. main 앱은 <code>/drive/start</code> 를 부르지 않아 풀 방법이 없었음 → [이어서 운행] 으로 해소</li>
 <li><code>DEMO_MODE=true</code> 면 졸음 횟수 창이 1분인데 경고 · 퀴즈 중 판정이 약 1분 멈춰 3단계가 구조적으로 어려울 수 있음 (코드로 추정, 실행 확인 못 함)</li>
@@ -26,8 +28,7 @@
 <ul>
 <li>번호 5 관찰, 번호 6 팀장 규칙 결정 (예: 3단계나 최신 긴급 경고일 때만 해제)</li>
 <li>시연 서버의 <code>DEMO_MODE</code> 값 팀장 확인</li>
-</ul>
-</div><div class="n-tab"><h2>무엇</h2>
+</ul></div><div class="n-tab"><h2>무엇</h2>
 <ul>
 <li>서버를 다시 켜도 단계(3 · 2 · 1)와 10분 졸음 기록이 유지되게 함</li>
 <li>운행 중 토큰이 만료되지 않게 ping 때 새 토큰을 내려 줌</li>
@@ -55,7 +56,7 @@
 <ul>
 <li>임시 SQLite 시험 41개 전부 통과 (복원 규칙 · 재시작 뒤 ping 이 3단계 유지 · 복원된 3단계는 <code>/drive/start</code> 로도 안 풀림)</li>
 <li>토큰: 남은 12시간이면 새 토큰 없음, 5시간이면 있음, 새 토큰으로 요청 200, 만료된 토큰은 그대로 401</li>
-<li>기존 KPI (3) 12/12 유지</li>
+<li>기존 KPI ③ 12/12 유지</li>
 </ul>
 <h2>결정과 이유</h2>
 <ul>
@@ -66,8 +67,7 @@
 <ul>
 <li>DB 에는 상태가 바뀐 시각이 없어 휴식완료 경고의 생성 시각을 기준으로 삼음. 휴식 직후 생긴 경고가 재시작 때 한 번 빠질 수 있는 드문 경계 사례</li>
 <li>앱을 12시간 넘게 꺼 두었다 켜면 갱신 불가, 이전처럼 로그인 화면</li>
-</ul>
-</div><div class="n-tab"><h2>무엇</h2>
+</ul></div><div class="n-tab"><h2>무엇</h2>
 <ul>
 <li>앱을 껐다 켜도 진행 중인 운행(2 · 3단계, 휴식 중, 최근 ping)을 홈에서 이어서 시작</li>
 <li>측정한 눈 기준을 폰에 저장해 이어서 운행할 때 사용</li>
@@ -107,8 +107,7 @@
 <li><code>flutter analyze</code> 통과. 이 PC 에서는 <code>flutter test</code> 가 실행되지 않아 홈 배너 위젯 시험 못 함</li>
 <li>폰 실기 확인 미실시 (팀장 진행): 3단계 → 앱 종료 → [이어서 운행], 휴식 중 앱 종료 → 남은 시간으로 이어지는지</li>
 <li>저장한 눈 기준이 오래돼도 쓰임 (예: 12시간 지나면 기본값으로 쓰는 보강은 필요할 때)</li>
-</ul>
-</div><div class="n-tab"><h2>무엇</h2>
+</ul></div><div class="n-tab"><h2>무엇</h2>
 <ul>
 <li>팀장 리뷰 3건과 mock 서버 추가 반영, 푸시 <code>edccabe</code></li>
 </ul>
@@ -123,7 +122,7 @@
 <ul>
 <li>종료 전 100분째 운전 → 종료 뒤 다시 ping 해도 100분 유지, 15분 넘게 ping 이 없으면 0부터</li>
 <li>2단계 2건 중 최근 것만 휴식완료 → 0단계, 휴식완료 이후 새 2단계 → 2단계, 휴식완료 이전 3단계 → 3단계</li>
-<li>서버 임시 시험 41개 · mock 시험 8개 · KPI (3) 12/12 통과, 팀장이 main 에 합침 (<code>37cd2c9</code>)</li>
+<li>서버 임시 시험 41개 · mock 시험 8개 · KPI ③ 12/12 통과, 팀장이 main 에 합침 (<code>37cd2c9</code>)</li>
 </ul>
 <h2>결정과 이유</h2>
 <ul>
@@ -132,8 +131,7 @@
 <h2>남은 일</h2>
 <ul>
 <li>폰 확인은 팀장 진행</li>
-</ul>
-</div><div class="n-tab"><h2>무엇</h2>
+</ul></div><div class="n-tab"><h2>무엇</h2>
 <ul>
 <li>CNN · EAR 정보가 없을 때 mock 이 임의로 쓰이는지 확인</li>
 </ul>
@@ -143,32 +141,7 @@
 <li>이 PC 에는 torch 가 없어 CNN 없음이 실제 상태</li>
 </ul>
 <h2>결과</h2>
-<table>
-<thead>
-<tr>
-<th>상황</th>
-<th>동작</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>눈 판정 mock</td>
-<td><code>USE_REAL_AI=False</code> 일 때만 사용 (<code>config.py</code> 는 True 고정)</td>
-</tr>
-<tr>
-<td>CNN 없음 (<code>.pt</code> · torch 없음)</td>
-<td>EAR 만으로 판정, <code>method=ear</code>, 처음 한 번 안내 출력</td>
-</tr>
-<tr>
-<td>EAR 판정 실패</td>
-<td>얼굴 없음과 같이 처리, 앱 판단대로 확정, <code>method=mlkit</code></td>
-</tr>
-<tr>
-<td>LLM · RAG · Agent 실패</td>
-<td>템플릿 문장으로 대체, 보고서 <code>is_real</code> 칸에 표시</td>
-</tr>
-</tbody>
-</table>
+<div class="n-tw"><table class="n-table"><thead><tr><th>상황</th><th>동작</th></tr></thead><tbody><tr><td>눈 판정 mock</td><td><code>USE_REAL_AI=False</code> 일 때만 사용 (<code>config.py</code> 는 True 고정)</td></tr><tr><td>CNN 없음 (<code>.pt</code> · torch 없음)</td><td>EAR 만으로 판정, <code>method=ear</code>, 처음 한 번 안내 출력</td></tr><tr><td>EAR 판정 실패</td><td>얼굴 없음과 같이 처리, 앱 판단대로 확정, <code>method=mlkit</code></td></tr><tr><td>LLM · RAG · Agent 실패</td><td>템플릿 문장으로 대체, 보고서 <code>is_real</code> 칸에 표시</td></tr></tbody></table></div>
 <ul>
 <li>mock 이 켜졌다면 앱이 보내는 <code>frame.jpg</code> 는 파일 이름에 closed 가 없어 항상 뜸이 되어 모든 의심이 취소됨. 실제로는 그런 현상이 없어 mock 은 쓰이지 않음</li>
 </ul>
@@ -177,8 +150,7 @@
 <li>EAR 실패 시 서버 확인 없이 앱 판단이 그대로 확정됨 → 관리자 웹 경고 상세에 EAR 값만 있고 판정 방식(<code>method</code>) · CNN 확률은 안 보임</li>
 <li>개선 후보: 상세에 서버 확인 방식 표시 (선택), <code>/health</code> 에 모델 상태 노출 (A 파일과 협의)</li>
 <li>팀원 PC 에서 <code>USE_REAL_AI</code> 를 로컬로 바꿨거나 앱이 <code>mock_server.py</code> 를 보고 있으면 mock 이 쓰임 (그 PC 설정은 확인 못 함)</li>
-</ul>
-</div><div class="n-tab"><h2>무엇</h2>
+</ul></div><div class="n-tab"><h2>무엇</h2>
 <ul>
 <li>프로젝트 진행 상황 파악, 막힌 곳 정리, D 파트가 할 일 선별</li>
 </ul>
@@ -187,37 +159,7 @@
 <li>git 이력(<code>origin/main</code> · 각 브랜치), 역할 분담 · 일정 문서, 11/03 개발일지, 최신 main 서버 시험 직접 실행</li>
 </ul>
 <h2>진행 상황</h2>
-<table>
-<thead>
-<tr>
-<th>담당</th>
-<th>최근</th>
-<th>남은 것</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>팀장</td>
-<td>병합, 재시작 복원 · 운행 종료 시험 추가</td>
-<td>알람음 · STT 한계, 발표</td>
-</tr>
-<tr>
-<td>A</td>
-<td>11/03 이후 푸시 없음</td>
-<td>마스크 · 선글라스 측정</td>
-</tr>
-<tr>
-<td>B</td>
-<td>CNN 12번 실험 확정 규칙, RAG 임베딩 <code>gemini-embedding-2</code></td>
-<td>지도 다듬기</td>
-</tr>
-<tr>
-<td>C</td>
-<td>사용 동의, 2 · 3단계 뒤로 가기 막기, 휴식 흐름, 카메라 배너</td>
-<td>KPI (2) · (7)</td>
-</tr>
-</tbody>
-</table>
+<div class="n-tw"><table class="n-table"><thead><tr><th>담당</th><th>최근</th><th>남은 것</th></tr></thead><tbody><tr><td>팀장</td><td>병합, 재시작 복원 · 운행 종료 시험 추가</td><td>알람음 · STT 한계, 발표</td></tr><tr><td>A</td><td>11/03 이후 푸시 없음</td><td>마스크 · 선글라스 측정</td></tr><tr><td>B</td><td>CNN 12번 실험 확정 규칙, RAG 임베딩 <code>gemini-embedding-2</code></td><td>지도 다듬기</td></tr><tr><td>C</td><td>사용 동의, 2 · 3단계 뒤로 가기 막기, 휴식 흐름, 카메라 배너</td><td>KPI ② · ⑦</td></tr></tbody></table></div>
 <h2>문제점</h2>
 <ul>
 <li>서버 눈 확인 실패가 관리자 웹에서 안 보임</li>
@@ -241,8 +183,7 @@
 <h2>남은 일</h2>
 <ul>
 <li>위 5개 진행, 4주차 목요일 기능 동결 날짜는 문서에 없어 확인 필요</li>
-</ul>
-</div><div class="n-tab"><h2>무엇</h2>
+</ul></div><div class="n-tab"><h2>무엇</h2>
 <ul>
 <li>서버(API + 관리자 웹)를 Railway 에 GitHub 연결 자동 배포, 앱은 APK 로 따로 빌드</li>
 </ul>
@@ -251,32 +192,7 @@
 <li>선생님 안내: 공모전 제출 시 서버를 Railway 에 올린 뒤 주소를 앱에 넣어 빌드</li>
 </ul>
 <h2>어떻게 · 막힌 것</h2>
-<table>
-<thead>
-<tr>
-<th>증상</th>
-<th>원인</th>
-<th>해결</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>빌드 실패 6초 (Railpack failed to prepare)</td>
-<td>저장소 루트에 파이썬 앱 파일이 없음 (앱은 <code>sleep_detector_api/</code> 안)</td>
-<td>Root Directory 를 <code>/sleep_detector_api</code> 로 지정</td>
-</tr>
-<tr>
-<td><code>detect</code> 라우터 건너뜀, <code>libxcb.so.1</code> 없음</td>
-<td>mediapipe 가 같이 설치하는 <code>opencv-contrib-python</code> 이 리눅스 시스템 라이브러리 요구</td>
-<td><code>railpack.json</code> 의 <code>deploy.aptPackages</code> 에 10개 추가 (<code>b352cae</code>)</td>
-</tr>
-<tr>
-<td>같은 오류 반복</td>
-<td>Redeploy 가 수정 이전 커밋(<code>7361354</code>)을 다시 빌드, 최신 커밋 미배포</td>
-<td>최신 커밋 배포 후 성공</td>
-</tr>
-</tbody>
-</table>
+<div class="n-tw"><table class="n-table"><thead><tr><th>증상</th><th>원인</th><th>해결</th></tr></thead><tbody><tr><td>빌드 실패 6초 (Railpack failed to prepare)</td><td>저장소 루트에 파이썬 앱 파일이 없음 (앱은 <code>sleep_detector_api/</code> 안)</td><td>Root Directory 를 <code>/sleep_detector_api</code> 로 지정</td></tr><tr><td><code>detect</code> 라우터 건너뜀, <code>libxcb.so.1</code> 없음</td><td>mediapipe 가 같이 설치하는 <code>opencv-contrib-python</code> 이 리눅스 시스템 라이브러리 요구</td><td><code>railpack.json</code> 의 <code>deploy.aptPackages</code> 에 10개 추가 (<code>b352cae</code>)</td></tr><tr><td>같은 오류 반복</td><td>Redeploy 가 수정 이전 커밋(<code>7361354</code>)을 다시 빌드, 최신 커밋 미배포</td><td>최신 커밋 배포 후 성공</td></tr></tbody></table></div>
 <ul>
 <li>필요한 라이브러리 목록은 리눅스 휠의 실행 파일(<code>.so</code>)을 직접 분석해 확정
 <ul>
@@ -305,8 +221,7 @@
 <li>배포 서버는 CNN 없이 EAR 만 사용 (모델 파일 · torch 미포함) → 발표에서 설명</li>
 <li>경고 사진은 재배포하면 사라짐, 필요하면 Volume</li>
 <li>재배포 뒤 로그에서 <code>detect</code> 라우터 등록 확인</li>
-</ul>
-</div><div class="n-tab"><h2>무엇</h2>
+</ul></div><div class="n-tab"><h2>무엇</h2>
 <ul>
 <li><code>tools/make_admin.py</code>: 관리자 계정 만들기 · 가입한 계정 승격 · 되돌리기 · 목록</li>
 </ul>
@@ -335,8 +250,7 @@
 <li><code>make_admin.py</code> 는 아직 git 에 없음 (로컬 새 파일), 다른 PC 에서 쓰려면 커밋 · 병합 필요</li>
 <li>Railway 에서 가입 → 관리자 승격 → 관리자 웹 로그인 확인 (Swagger 가입 시 요청 본문이 객체여야 함, 422 문의 대응 중)</li>
 <li>시연 데이터(<code>seed_demo.py</code>) 투입 여부</li>
-</ul>
-</div><div class="n-tab"><h2>무엇</h2>
+</ul></div><div class="n-tab"><h2>무엇</h2>
 <ul>
 <li>서버 공개 주소를 넣어 앱 APK 를 빌드하기 위한 설정 점검</li>
 </ul>
@@ -354,8 +268,7 @@
 <h2>빌드 명령</h2>
 <pre><code class="language-bash">flutter clean
 flutter pub get
-flutter build apk --release --dart-define=API_BASE_URL=https://서버주소 --dart-define=KAKAO_JS_KEY=(가림)
-</code></pre>
+flutter build apk --release --dart-define=API_BASE_URL=https://서버주소 --dart-define=KAKAO_JS_KEY=키</code></pre>
 <ul>
 <li>주소 끝에 <code>/</code> 붙이지 않음, 카카오 JS 키를 빼면 지도가 비어 보임</li>
 </ul>
@@ -363,5 +276,4 @@ flutter build apk --release --dart-define=API_BASE_URL=https://서버주소 --da
 <ul>
 <li>release 서명이 debug 키: 시연 · 제출용으로 충분, 구글 로그인은 빌드한 PC 의 SHA-1 이 Firebase 에 등록돼 있어야 동작 (이메일 로그인은 무관)</li>
 <li>Android 라이선스 동의 후 서버 주소로 빌드, 폰에서 로그인 → 운행 → 경고 → 관리자 조치완료 확인</li>
-</ul>
-</div></div>
+</ul></div></div>

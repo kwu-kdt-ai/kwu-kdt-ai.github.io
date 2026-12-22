@@ -1,3 +1,4 @@
+
 <div class="n-tabs"><div class="n-tabbar"><button class="on">[피드백] 숫자 · 아래 탭</button><button class="">[연결] 인터넷 끊김</button><button class="">[경고] 정차 확인 창</button><button class="">[A] 반쯤 확인 연결</button><button class="">[경고] 졸음쉼터 안내</button><button class="">[디자인] 아이콘 · 시작 화면</button><button class="">[협업] 메시지 · 깃</button><button class="">[남은 일] 내일</button></div><div class="n-tab on"><p><b>무엇을</b></p>
 <ul>
 <li>사진 1장 테스트 화면(<code>upload_screen.dart</code>)에서 숫자 빼기</li>
@@ -23,8 +24,7 @@
 <ul>
 <li>D님께 <code>main_screen.dart</code> 고친 것 알리기 (충돌 방지)</li>
 <li>홈 "최근 경고"의 "눈 감김 비율(PERCLOS) 33%" 글 → 연습 서버(<code>mock_server.py</code>, D)의 가짜 글. 진짜 서버(<code>llm_service.py</code>)는 "눈 감은 비율"로 바꾸지만 % 숫자는 남음 → 빼야 하는지 팀장께 여쭤볼 것</li>
-</ul>
-</div><div class="n-tab"><p><b>무엇을</b></p>
+</ul></div><div class="n-tab"><p><b>무엇을</b></p>
 <ul>
 <li>운행 중 서버와 연결이 안 되면 "인터넷 연결이 끊겼어요" 창 [닫기] [다시 시도] + 음성 한 번</li>
 </ul>
@@ -46,8 +46,7 @@
 <p><b>남은 일</b></p>
 <ul>
 <li>폰에서 연습 서버를 끄고 창 · 음성 확인 (아직 안 해 봄)</li>
-</ul>
-</div><div class="n-tab"><p><b>무엇을</b></p>
+</ul></div><div class="n-tab"><p><b>무엇을</b></p>
 <ul>
 <li>[정차했어요] → "정차하셨나요?" 창이 1분 뒤 저절로 닫히고([취소]와 같음) + 창이 뜨면 음성으로 한 번 읽음</li>
 </ul>
@@ -66,8 +65,7 @@
 <p><b>남은 일</b></p>
 <ul>
 <li>폰에서 1분 자동 닫힘 · 음성 확인 (에뮬레이터는 TTS 연결 안 될 때가 있음)</li>
-</ul>
-</div><div class="n-tab"><p><b>무엇을</b></p>
+</ul></div><div class="n-tab"><p><b>무엇을</b></p>
 <ul>
 <li>부팀장(A) 요청: 반쯤 감은 눈 확인 <code>onHalfCheck</code> 연결</li>
 </ul>
@@ -92,8 +90,7 @@
 <ul>
 <li>11/11 시험에서 켜 보기</li>
 <li>사진 3장 (<code>lastSuspectJpgs</code>) · 칸 이름 <code>files</code> 는 팀장이 11/11 시험 보고 결정</li>
-</ul>
-</div><div class="n-tab"><p><b>무엇을</b></p>
+</ul></div><div class="n-tab"><p><b>무엇을</b></p>
 <ul>
 <li>2단계 경고 때 가까운 졸음쉼터를 음성으로 알려 주고, 경고 화면에 [가까운 졸음쉼터] 버튼</li>
 </ul>
@@ -112,36 +109,7 @@
 <li>연습 서버에는 도로 거리 기능이 없어 직선 거리만 ("약 ○분" 빠짐)</li>
 </ul>
 <p><b>팀장께 보낸 확장안 (답 대기)</b></p>
-<table>
-<thead>
-<tr>
-<th></th>
-<th>음성 (경고음 뒤 한 번)</th>
-<th>버튼</th>
-<th>해제</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>2단계</td>
-<td>고정 문구 → 쉼터 안내 → 음성 보고</td>
-<td>[규정 듣기] [가까운 졸음쉼터 듣기] [정차했어요]</td>
-<td>쉬면 해제 (그대로)</td>
-</tr>
-<tr>
-<td>3단계</td>
-<td>음성 보고 → 쉼터 안내 / 30초 반복은 짧게 그대로</td>
-<td>[규정 듣기] [가까운 졸음쉼터 듣기]</td>
-<td>관리자 조치완료 (그대로)</td>
-</tr>
-<tr>
-<td>2시간 연속 운전</td>
-<td>휴게 안내 → 쉼터 안내</td>
-<td>[닫기] [가까운 졸음쉼터 듣기] [정차했어요]</td>
-<td>쉬면 인정</td>
-</tr>
-</tbody>
-</table>
+<div class="n-tw"><table class="n-table"><thead><tr><th></th><th>음성 (경고음 뒤 한 번)</th><th>버튼</th><th>해제</th></tr></thead><tbody><tr><td>2단계</td><td>고정 문구 → 쉼터 안내 → 음성 보고</td><td>[규정 듣기] [가까운 졸음쉼터 듣기] [정차했어요]</td><td>쉬면 해제 (그대로)</td></tr><tr><td>3단계</td><td>음성 보고 → 쉼터 안내 / 30초 반복은 짧게 그대로</td><td>[규정 듣기] [가까운 졸음쉼터 듣기]</td><td>관리자 조치완료 (그대로)</td></tr><tr><td>2시간 연속 운전</td><td>휴게 안내 → 쉼터 안내</td><td>[닫기] [가까운 졸음쉼터 듣기] [정차했어요]</td><td>쉬면 인정</td></tr></tbody></table></div>
 <ul>
 <li>[가까운 졸음쉼터 듣기] → 다시 들려주고 "길안내를 시작할까요?" [다른 쉼터 보기] [아니요] [네, 길안내]</li>
 <li>[다른 쉼터 보기]: 가장 가까운 곳이 반대편 차로일 수 있어서 (B 주석)</li>
@@ -162,8 +130,7 @@
 <ul>
 <li>팀장 답 받고 3단계 · 2시간 연속 운전 · [듣기] 창 · 돌아오면 자동 창 만들기</li>
 <li>지도 화면(B)의 "카카오 JavaScript 키가 필요해요 (flutter run --dart-define=...)" 글은 개발자용 말 → B님께 알리기</li>
-</ul>
-</div><div class="n-tab"><p><b>무엇을</b></p>
+</ul></div><div class="n-tab"><p><b>무엇을</b></p>
 <ul>
 <li>앱 아이콘 · 시작 화면 2차 시험 (커밋 안 함, 내 컴퓨터 · 에뮬레이터에서만)</li>
 </ul>
@@ -181,10 +148,12 @@
 <li>주의: 앱을 다시 깔아도 폰이 예전 아이콘을 기억할 수 있음 → 홈 화면 앱 다시 켜기 · 폰 재부팅</li>
 </ul>
 <p><b>미결정: 아이콘을 무엇으로</b></p>
-<ul><li><p>팀 확정: 부엉이 + "졸음가드" 글씨 로고 (팀장 · 팀원이 부엉이를 좋아함)</p>
-</li><li><p>지혜 의견: 폰은 아이콘 아래 앱 이름이 따로 나와 글씨가 두 번 + 부엉이가 시작 · 운행 · 경고 화면에 이미 많음 → 아이콘은 글씨 로고로 단순하게, 부엉이는 앱 안에서</p>
-</li><li><p>C제안한 로고</p>
-</li></ul><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/a148f1a411a482ab8e3d81379f04f5a8_1.png"/></figure>
+<ul>
+<li>팀 확정: 부엉이 + "졸음가드" 글씨 로고 (팀장 · 팀원이 부엉이를 좋아함)</li>
+<li>지혜 의견: 폰은 아이콘 아래 앱 이름이 따로 나와 글씨가 두 번 + 부엉이가 시작 · 운행 · 경고 화면에 이미 많음 → 아이콘은 글씨 로고로 단순하게, 부엉이는 앱 안에서</li>
+<li>C제안한 로고 </li>
+</ul>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/a148f1a411a482ab8e3d81379f04f5a8_1.png"/></figure>
 <ul>
 <li>비교 기준: 작게 봐도 알아봄 · 눈 가는 곳 하나 · 뜻 · 다른 앱과 구분 · 앱과 한 가족</li>
 <li>제안 방법: 폰 바탕화면 실제 크기 비교 화면 + 처음 보는 사람 2~3명에게 2초 보여 주고 "무슨 앱 같아? 이름 기억나?"</li>
@@ -194,8 +163,7 @@
 <ul>
 <li>팀 의견 듣고 아이콘 확정 → 그때 커밋 · 푸시</li>
 <li>시작 화면 폰 확인</li>
-</ul>
-</div><div class="n-tab"><p><b>팀 메시지</b></p>
+</ul></div><div class="n-tab"><p><b>팀 메시지</b></p>
 <ul>
 <li>부팀장: 사진 3장 연결 결과 공유 (<code>files</code> 칸은 임시 이름), 반쯤 확인 push 여부 확인</li>
 <li>팀장 컨펌 4가지 → 답: 1번 부엉이 마음대로 / 2번 숫자 빼기 / 3번 다시 시도 간단히 / 4번 정차 창 자동 닫힘 OK</li>
@@ -210,45 +178,6 @@
 </ul>
 <p><b>알아 둔 것</b></p>
 <ul>
-<li>연습 서버 기록에 바깥 인터넷 주소(<code>(외부 주소)</code>)가 들어옴 → 자동 검사 프로그램으로 보임, 404 로 끝남. 이 PC 의 8000 번이 바깥에서 보일 수 있음 → 진짜 서버(.env) 켤 때 주의</li>
+<li>연습 서버 기록에 바깥 인터넷 주소(<code>(내부 주소)</code>)가 들어옴 → 자동 검사 프로그램으로 보임, 404 로 끝남. 이 PC 의 8000 번이 바깥에서 보일 수 있음 → 진짜 서버(.env) 켤 때 주의</li>
 <li>에뮬레이터가 메모리 부족으로 설치 중 멈춤 → 재부팅 후 설치, 빌드 뒤 Gradle 끄기</li>
-</ul>
-</div><div class="n-tab"><table>
-<thead>
-<tr>
-<th>일</th>
-<th>기다리는 것</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>반쯤 확인 켜서 시험</td>
-<td>11/11 팀 시험</td>
-</tr>
-<tr>
-<td>사진 3장 main 반영 · <code>files</code> 칸 이름</td>
-<td>팀장 결정</td>
-</tr>
-<tr>
-<td>졸음쉼터 안내 3단계 · 2시간 연속 운전 · [듣기] 창</td>
-<td>팀장 답</td>
-</tr>
-<tr>
-<td>아이콘 확정 → 커밋</td>
-<td>팀 의견</td>
-</tr>
-<tr>
-<td>폰 시험: 인터넷 끊김 창 · 정차 창 1분 · 음성 · 졸음쉼터 음성 · 시작 화면</td>
-<td>폰</td>
-</tr>
-<tr>
-<td>D님께 <code>main_screen.dart</code> 알리기, B님께 지도 화면 개발자 글 알리기</td>
-<td>-</td>
-</tr>
-<tr>
-<td>발표용 마지막: KPI (2)(7) · 비상 시연 영상</td>
-<td>맨 끝 순서</td>
-</tr>
-</tbody>
-</table>
-</div></div>
+</ul></div><div class="n-tab"><div class="n-tw"><table class="n-table"><thead><tr><th>일</th><th>기다리는 것</th></tr></thead><tbody><tr><td>반쯤 확인 켜서 시험</td><td>11/11 팀 시험</td></tr><tr><td>사진 3장 main 반영 · <code>files</code> 칸 이름</td><td>팀장 결정</td></tr><tr><td>졸음쉼터 안내 3단계 · 2시간 연속 운전 · [듣기] 창</td><td>팀장 답</td></tr><tr><td>아이콘 확정 → 커밋</td><td>팀 의견</td></tr><tr><td>폰 시험: 인터넷 끊김 창 · 정차 창 1분 · 음성 · 졸음쉼터 음성 · 시작 화면</td><td>폰</td></tr><tr><td>D님께 <code>main_screen.dart</code> 알리기, B님께 지도 화면 개발자 글 알리기</td><td>-</td></tr><tr><td>발표용 마지막: KPI ②⑦ · 비상 시연 영상</td><td>맨 끝 순서</td></tr></tbody></table></div></div></div>

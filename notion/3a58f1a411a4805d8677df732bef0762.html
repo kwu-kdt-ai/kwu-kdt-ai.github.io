@@ -1,114 +1,37 @@
-<p><strong>v1 (작성자: 장수연 님)</strong></p>
-<ul>
-<li><b>주요 파생변수:</b>
-<ul>
-<li><b>시간/월 주기성 인코딩:</b><code>hour_sin</code>, <code>hour_cos</code>, <code>month_sin</code>, <code>month_cos</code></li>
-<li><b>조건 및 비율 지표:</b><code>is_rush_hour</code>, <code>is_bad_weather</code>, <code>pm10_grade</code>, <code>flow_to_living_ratio</code> (유동인구 대비 생활인구 비율), <code>infra_density_score</code> (인프라 밀집도 점수)</li>
-<li><b>기초 시계열 변수:</b><code>{target}_lag1h</code>, <code>{target}_lag24h</code>, <code>{target}_roll3h_mean</code></li>
-</ul>
-</li>
-<li><b>중요도 및 영향:</b>
-<ul>
-<li>모델 전반의 뼈대를 잡는 <b>기초 시계열 변수(</b><code>lag1h</code><b>, </b><code>roll3h_mean</code><b>)들이 트리 모델에서 최상위권 중요도</b>를 기록하며 예측력을 하드캐리했습니다.</li>
-<li>반면 <code>pm10_grade</code>, <code>is_bad_weather</code> 같은 기상·환경 기반 단일 플래그들은 트리 모델에서 중요도가 낮게 측정되어 추후 드랍(제거) 대상이 되었습니다.</li>
-</ul>
-</li>
-<li><b>의의:</b>
-<ul>
-<li>24시간과 12개월의 순환적 특성을 삼각함수로 자연스럽게 이어주고, 시계열 기반의 단기 흐름(<code>lag</code>, 이동평균)을 선점하여 <b>수요 예측 모델이 갖추어야 할 가장 기본적인 시계열 뼈대</b>를 완성했습니다.</li>
-</ul>
-</li>
-</ul>
 
-<p><strong>2. v2 (작성자: 지혜 전 님)</strong></p>
+<blockquote class="n-quote"><p>v1 ~ v5 파생변수가 어떻게 쌓여 최종 피처 81개가 되었는지, 비슷한 피처가 왜 다른 결과를 냈는지 정리</p></blockquote>
+<h2>최종 피처 구성</h2>
+<pre class="mermaid">flowchart LR
+  BASE["기본 피처 25개&lt;br&gt;위치 · 인프라 · 기상 · 인구 · 시간"] --&gt; FC["최종 피처&lt;br&gt;81개"]
+  V["v1 ~ v5 파생변수 20개"] --&gt; FC
+  TS["시계열 피처 28개&lt;br&gt;lag · rolling"] --&gt; FC
+  IA["타깃 간 상호작용 4개"] --&gt; FC
+  TE["타겟 인코딩 4개"] --&gt; FC
+  DROP["원본 6개 제거&lt;br&gt;biz_cnt_300m 외"] -.-&gt; FC</pre>
+<div class="n-tw"><table class="n-table"><thead><tr><th>그룹</th><th>개수</th><th>내용</th></tr></thead><tbody><tr><th>기본 피처</th><td>25</td><td>  • 위치 · 인프라 (<code>lat</code>, <code>subway_cnt_300m</code>, <code>dist_river</code> 등)<br/>  • 기상 (<code>temperature</code>, <code>precipitation</code>, <code>pm10</code>)<br/>  • 연령대별 유동 · 생활인구<br/>  • <code>day_of_week</code>, <code>month</code>, <code>hour</code></td></tr><tr><th>v1 ~ v5 파생변수</th><td>20</td><td>  • v1 · v4: 주기 · 도메인 플래그 · 심야 시너지 · 인구 비율 11개<br/>  • v2: 기온 · 계절 · 날짜 4개<br/>  • v3: <code>is_riverside_park</code><br/>  • v5: 인프라 시너지 4개</td></tr><tr><th>시계열 피처</th><td>28</td><td>  • 타깃 4개 × (<code>lag1h</code>, <code>lag24h</code>, <code>lag168h</code>, <code>roll3h_mean</code>, <code>rolling_std_3h</code>, <code>roll24h_mean</code>, <code>roll24h_std</code>)</td></tr><tr><th>타깃 간 상호작용</th><td>4</td><td>  • 1시간 전 반납 ÷ 대여 비율 (일반 · 새싹)<br/>  • 1시간 전 반납 − 대여 차이 (일반 · 새싹)</td></tr><tr><th>타겟 인코딩</th><td>4</td><td>  • <code>{target}_station_dow_hour_mean</code></td></tr></tbody></table></div>
+<hr/>
+<h2>버전별 파생변수</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>버전</th><th>주요 파생변수</th><th>중요도 · 영향</th></tr></thead><tbody><tr><th><a class="n-link" href="#seoul_bike/n/3a08f1a411a4807087edc5b6f27cd478">Untitled</a></th><td>  • 시간 · 월 주기: <code>hour_sin</code>, <code>hour_cos</code>, <code>month_sin</code>, <code>month_cos</code><br/>  • 조건 · 비율: <code>is_rush_hour</code>, <code>is_bad_weather</code>, <code>pm10_grade</code>, <code>flow_to_living_ratio</code>, <code>infra_density_score</code><br/>  • 기초 시계열: <code>lag1h</code>, <code>lag24h</code>, <code>roll3h_mean</code></td><td>  • lag · rolling이 트리 모델 최상위권, 모델의 기본 시계열 뼈대<br/>  • <code>pm10_grade</code> 같은 단일 플래그는 중요도 낮아 제거 대상</td></tr><tr><th><a class="n-link" href="#seoul_bike/n/3a08f1a411a480d39396e33b6ec15a67">Untitled</a></th><td>  • 날짜 · 환경 유형: <code>day_type</code>, <code>is_long_weekend</code>, <code>is_season_change</code>, <code>is_extreme_temp</code><br/>  • 시계열 변동성: <code>rolling_std_3h</code></td><td>  • 날짜 · 환절기 · 극한 기온 플래그는 중요도 낮음<br/>  • <code>rolling_std_3h</code> 4개 타깃 중요도 1위</td></tr><tr><th><a class="n-link" href="#seoul_bike/n/3a08f1a411a4804b89dbed8eb1916219">Untitled</a></th><td>  • 공간 교집합: <code>is_riverside_park</code><br/>  • 장기 시계열: <code>lag168h</code></td><td>  • 수변공원 지역 평균 대여 약 2배<br/>  • <code>lag168h</code> 트리 모델(GBM, XGBoost, RF) 상위권</td></tr><tr><th><a class="n-link" href="#seoul_bike/n/3a08f1a411a48063bd1be9206e718925">Untitled</a></th><td>  • 대중교통 시너지: <code>subway_last_mile_synergy</code><br/>  • 인구 변동: <code>pop_spike_ratio</code><br/>  • 인구 유출입: <code>population_dynamic_flux</code></td><td>  • 심야 시너지는 중요도는 낮지만 심야 수요 보정<br/>  • 인구 급증 구간 RMSLE 0.482 ⇒ 0.364<br/>  • 유출입은 노이즈로 분류</td></tr><tr><th><a class="n-link" href="#seoul_bike/n/3a08f1a411a480e08d17e8da40a8319a">Untitled</a></th><td>  • 상권 · 여가 시너지: <code>is_biz_hour</code>, <code>synergy_biz_weekday</code>, <code>leisure_infra_cnt</code>, <code>synergy_leisure_weekend</code><br/>  • 타겟 인코딩: <code>station_dow_hour_mean</code></td><td>  • 상권 시너지는 모든 모델 최하위권<br/>  • 여가 시너지 관련 피처 중 1위<br/>  • 타겟 인코딩으로 RMSLE 0.582</td></tr></tbody></table></div>
+<hr/>
+<h2>비슷한 피처, 다른 결과</h2>
+<h3>수변공원 vs 여가 인프라 합</h3>
+<div class="n-tw"><table class="n-table"><thead><tr><th>피처</th><th>값의 형태</th><th>결과</th><th>이유</th></tr></thead><tbody><tr><th><code>is_riverside_park</code> (v3)</th><td>0 · 1</td><td>중요 피처</td><td>수변공원인지 아닌지 명확하게 구분</td></tr><tr><th><code>leisure_infra_cnt</code> (v5)</th><td>공원 수 + 하천 수</td><td>노이즈 (0.0000)</td><td>숫자가 커질수록 수요가 어떻게 바뀌는지 모호</td></tr><tr><th><code>synergy_leisure_weekend</code> (v5)</th><td>여가 인프라 합 × 주말(1 · 0)</td><td>관련 피처 중 1위 (0.0189)</td><td>주말 조건이 붙으면서 인프라 값과 수요의 관계가 명확해짐</td></tr></tbody></table></div>
 <ul>
-<li><strong>주요 파생변수:</strong><ul>
-<li><strong>날짜 및 환경 유형:</strong><code>day_type</code> (평일/주말/공휴일 조합), <code>is_long_weekend</code> (연휴 여부), <code>is_season_change</code> (환절기 여부), <code>is_extreme_temp</code> (극한 기온 여부)</li>
-<li><strong>시계열 변동성:</strong><code>{target}_rolling_std_3h</code> (직전 3시간 수요의 표준편차)</li>
+<li><code>is_riverside_park</code>는 평상시 공간 수요, <code>synergy_leisure_weekend</code>는 주말 나들이 같은 특정 상황의 급증 수요를 설명 ⇒ 서로 다른 영역에서 정확도 보완</li>
+<li><code>leisure_infra_cnt</code>는 단독으로는 노이즈지만 <code>synergy_leisure_weekend</code>의 재료라 유지</li>
 </ul>
-</li>
-<li><strong>중요도 및 영향:</strong><ul>
-<li>날짜의 특수성이나 환절기/극한 기온 같은 플래그(<code>is_long_weekend</code>, <code>is_season_change</code>)들은 데이터 내 비중이 적거나 타 변수에 묻혀 중요도가 낮았습니다.</li>
-<li>하지만 <strong>직전 3시간 변동성(</strong><code>rolling_std_3h</code><strong>)은 수요가 급변하는 대여소의 특성을 잡아내는 데 유의미한 기여</strong>를 했습니다.</li>
-</ul>
-</li>
-<li><strong>의의:</strong><ul>
-<li>단순한 달력 정보(주말/평일)를 넘어, 대여소별로 수요가 출렁이는 '변동성(Standard Deviation)'을 수치화함으로써 <strong>급격한 수요 변화를 포착하는 보조적 단서</strong>를 제공했습니다.</li>
-</ul>
-</li>
-</ul>
-<p><strong>3. v3 (작성자: 박은비 님)</strong></p>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3a58f1a411a4805d8677df732bef0762_1.png"/></figure>
+<h3>악천후 vs 적설량</h3>
 <ul>
-<li><strong>주요 파생변수:</strong><ul>
-<li><strong>공간 교집합 인프라:</strong><code>is_riverside_park</code> (공원 500m 이내 <strong>AND</strong> 하천 거리 1km 미만)</li>
-<li><strong>장기 시계열 습관:</strong><code>{target}_lag168h</code> (1주일 전, 즉 168시간 전 동일 대여소의 대여량)</li>
+<li>원본 <code>snowfall</code>은 중요도가 낮아 학습 데이터에서 제거</li>
+<li>대신 <code>is_bad_weather</code> 계산식 안에 들어가 "눈이 오면 타기 어려운 날"이라는 신호로 남음</li>
 </ul>
-</li>
-<li><strong>중요도 및 영향:</strong><ul>
-<li><code>is_riverside_park</code>는 공간적 특성을 보조하는 분기점으로 작용하며 레저 수요의 차이를 명확히 갈라놓았고, <code>lag168h</code>는 트리 모델(GBM, XGBoost, RF)에서 <strong>즉시 중요도 Top 상위권(높음)에 진입</strong>하며 강력한 성능 기여를 했습니다.</li>
-</ul>
-</li>
-<li><strong>의의:</strong><ul>
-<li><strong>[공간적 맥락]</strong> "공원만 많거나 강만 가까운 상태"의 단일 조건 한계를 극복하고, 두 조건을 동시에 만족하는 <strong>'수변공원 교집합'을 통해 레저·산책 수요의 설명력을 약 2배 가까이 극대화</strong>했습니다.</li>
-<li><strong>[시간적 맥락]</strong> 요일이라는 모호한 이름표 대신 <strong>"1주일 전 동시간대 실제 이용량"이라는 구체적인 과거 행동 습관</strong>을 모델에 직접 주입하여 장기 주기성 패턴 예측력을 높였습니다.</li>
-</ul>
-</li>
-</ul>
-<p><strong>4. v4 (작성자: 김세호 님)</strong></p>
-<ul>
-<li><strong>주요 파생변수:</strong><ul>
-<li><strong>대중교통 시너지:</strong><code>subway_last_mile_synergy</code> (지하철 막차 시간대 23~01시 × 지하철 역 개수)</li>
-<li><strong>인구 변동 지표:</strong><code>pop_spike_ratio</code> (하루 평균 유동인구 대비 현재 시간대 유동인구 비율)</li>
-<li><strong>인구 유출입:</strong><code>population_dynamic_flux</code> (생활인구 유출입량 — <em>이후 구현 복잡성으로 미분/변화율 계열은 최종 제외</em>)</li>
-</ul>
-</li>
-<li><strong>중요도 및 영향:</strong><ul>
-<li>심야 시간대 라스트 마일 수요를 타겟팅한 <code>subway_last_mile_synergy</code> 등은 도메인 아이디어였으나, 이미 강력한 시계열 <code>lag</code> 변수들이 선점하고 있는 구조 속에서 상대적으로 낮은 중요도를 보였습니다.</li>
-</ul>
-</li>
-<li><strong>의의:</strong><ul>
-<li>단순한 인프라 개수나 총인구수에 갇히지 않고, <strong>"심야 시간"이라는 시간적 맥락을 결합</strong>하거나 <strong>"평소 대비 얼마나 사람이 급증했는가"를 비율(</strong><code>spike_ratio</code><strong>)로 환산</strong>하려는 도메인 지식 기반 시도의 좋은 선례를 남겼습니다.</li>
-</ul>
-</li>
-</ul>
-<p><strong>5. v5 (작성자: 덕윤 권 님)</strong></p>
-<ul>
-<li><strong>주요 파생변수:</strong><ul>
-<li><strong>상권 및 여가 시너지:</strong><code>is_biz_hour</code> (평일 낮 업무시간), <code>synergy_biz_weekday</code> (상업시설 수 × 평일 업무시간), <code>leisure_infra_cnt</code> (여가 인프라 총합), <code>synergy_leisure_weekend</code> (여가 인프라 × 주말)</li>
-<li><strong>그룹 타겟 인코딩:</strong><code>_station_hour_mean</code> (대여소, 시간, 주말 여부를 묶은 과거 대여/반납 평균값)</li>
-</ul>
-</li>
-<li><strong>중요도 및 영향:</strong><ul>
-<li><code>synergy_biz_weekday</code> 같은 상권 시너지 변수들은 분석된 모든 모델에서 최하위권 중요도로 측정되어 실효성이 낮았습니다.</li>
-<li>반면 대여소별 특성을 시간대별로 묶어 요약한 <strong>타겟 인코딩(</strong><code>_station_hour_mean</code><strong>) 계열은 모델 학습의 안정성</strong>을 뒷받침했습니다.</li>
-</ul>
-</li>
-<li><strong>의의:</strong><ul>
-<li>지역별·시간대별 그룹 특성을 축약하여 반영하려 했으나, 복잡한 교차 곱셈 변수보다는 단순한 구조의 통계적 평균(타겟 인코딩)이 모델 학습에 더 안정적인 영향을 준다는 인사이트를 주었습니다.</li>
-</ul>
-</li>
-</ul>
-<p>&lt;+&gt; 결과분석과 팀원 각각의 스토리</p>
-<ul>
-<li>수연씨의 피처가 핵심피처로 자리잡음 / 공학도로서의 숫자를 보는 시각</li>
-<li>v2은비와 덕윤 v5 →<b>공간 교집합 인프라:</b><code>is_riverside_park</code> (공원 500m 이내 <b>AND</b> 하천 거리 1km 미만)  은비님꺼, 중요한피처<br/>덕윤 leisure_infra_cnt 노이즈 → 각각의차이점과 결과가 갈리게 된원인</li>
-</ul>
-
-<p>그럼에도 불구하고 덕윤이의 leisure_infra_cnt를 남겨둔 이유는 ⇒ synergy_leisure_weekend일 것으로 유추</p>
-<p>leisure_infra_cnt → 이걸 덕윤님은 기획햇지만 일단 은비님의 파생변수 아이디어와 비슷해 우린 이걸 검증할 필요가 딱히 없을거 같고 이건 실제로 노이즈가 맞아</p>
-<p>자 왜 노이즈일까 덕윤이꺼와 은비꺼의 차이가 무엇일까.</p>
-<p>자 은비는 확실하게 이진수로구분할 걸 요햇어. 수변근처인지 1 / 아닌지0</p>
-<p>반면 덕윤인ㄴ 가중치를 부여햇어 인프라총합이 높을수록 점수가 높아지는데 이 숫자가 어떻게 수요랑 연관되는지가 모호해 따라서 노이즈가 된거지</p>
-<p>비슷한데 은비껀 중요한피처로, 덕윤이껀 노이즈로 분류된 로직을 여기다가 적을거야.</p>
-<p>"단순 시설 개수를 합산하는 방식은 수요와의 선형적 관계가 모호하여 모델에게 불필요한 노이즈로 작용했습니다. 반면, 은비 님의 수변공원 변수는 공간적 특성을 명확히 구분(0/1)하여 모델이 강력한 예측 신호를 포착할 수 있게 했습니다. 우리는 이 결과에 따라, 기여도가 낮은 시설 총량 변수는 과감히 드랍하고 예측 성능에 실질적인 도움을 주는 변수들 위주로 최적화를 진행했습니다.” → <span style="color:#448361;">혹시 드랍피처인지 최종 leisure_infra_cnt가 아님 → 자 왜냐면 synergy_leisure_weekend때매</span></p>
-
-<h1><strong>자 근데!! 여기서 중요한게 나와 여긴 덕윤이의 필살기야!!</strong></h1>
-<p>synergy_leisure_weekend → lisure_infra_cnt*is_weekend</p>
-<p>이게 왜 핵심피처가 되엇는가. 자 leisure_infra_cnt는 가중치. 근데 is_weekend는 주말 1 평일0 → 따라서 모호햇던 가중치와 수요량의 관계가 명확해짐</p>
-<p>자 은비와 다른점은 무엇인가. → 무슨 피처가 더 중요할까… 이거 자 흠… 이거 까다로움</p>
-<p><br/>은비 님의 변수가 따릉이 수요의 **공간적 기초 체력(평상시 수요)**을 책임진다면, 덕윤 님의 시너지 변수는 <b>특정 상황(주말 나들이)에서 발생하는 폭발적 수요를 설명</b>하는 핵심 엔진 역할을 했습니다. 두 변수는 서로 다른 영역에서 모델의 정확도를 보완하고 있습니다."<br/><br/></p>
-
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3a58f1a411a4805d8677df732bef0762_1.png"></figure>
-<ul><li><p>세호님의 flux드랍 스토리</p>
-</li><li><p>수연씨의 is_bad_weather과 지혜의 snowfall 이건 어째서 하나는 중요피처로,하나는 드랍피처로 갈리게되엇는가</p>
-</li></ul>
+<pre class="mermaid">flowchart LR
+  SN["snowfall&lt;br&gt;원본 수치"] --&gt;|"학습 데이터에서 제거"| X["단독 피처 없음"]
+  SN --&gt;|"snowfall &gt; 0 조건으로 사용"| BW["is_bad_weather&lt;br&gt;최종 피처 유지"]
+  PR["precipitation &gt; 0"] --&gt; BW
+  PM["pm10_grade ≥ 3"] --&gt; BW</pre>
+<hr/>
+<h2>학습 전에 제거한 원본 컬럼</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>원본 컬럼</th><th>대신 정보를 담는 파생변수</th></tr></thead><tbody><tr><th><code>biz_cnt_300m</code></th><td><code>infra_density_score</code>, <code>synergy_biz_weekday</code></td></tr><tr><th><code>park_cnt_500m</code></th><td><code>is_riverside_park</code>, <code>leisure_infra_cnt</code></td></tr><tr><th><code>snowfall</code></th><td><code>is_bad_weather</code></td></tr><tr><th><code>is_holiday</code></th><td><code>day_type</code>, <code>is_long_weekend</code></td></tr><tr><th><code>is_weekend</code></th><td><code>day_type</code>, <code>is_biz_hour</code>, <code>synergy_leisure_weekend</code></td></tr><tr><th><code>pm10_grade</code></th><td><code>is_bad_weather</code></td></tr></tbody></table></div>
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><p>문서에서 제거하기로 한 <code>month_sin</code> · <code>is_season_change</code> · <code>population_dynamic_flux</code> · <code>synergy_biz_weekday</code>는 최종 레포(<code>serving/constant.py</code>) 피처 목록에 남아 있음</p></div></div>

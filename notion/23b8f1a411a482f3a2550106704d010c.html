@@ -1,10 +1,10 @@
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><h3>결과</h3>
+
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb">
+<h3>결과</h3>
 <ul>
 <li>경고 → 행동 ⇒ 빨리 도착하는 5곳 (도로 시간 순, 11/09) + 카카오맵 길안내</li>
 <li>시연 폰 확인: 길안내 21분 · 11.9km ✅</li>
-</ul>
-</div></div>
-
+</ul></div></div>
 <h3>18. 경고 → 행동 — 가까운 졸음쉼터 안내</h3>
 <ul>
 <li>데이터: 공공데이터포털 「전국졸음쉼터표준데이터」 253곳 (기준일 2026-02-25 · D:\전국졸음쉼터표준데이터.csv)</li>
@@ -19,54 +19,23 @@
 <li>한계 (10/29 당시): 목록 거리 = 직선 거리 → 11/09 도로 시간 순으로 해결 (아래 18-2)</li>
 <li>캡처 → Claude: 지도 + 목록 화면 · 카카오맵 길안내 · 브라우저 수정 전 · 후 (기존 사진 D:\scratch\작업일지_1029_사진 · ⚠️ 위치 가리기)</li>
 </ul>
-<hr>
+<hr/>
 <h3>18-2. 직선 거리 → 도로 시간 순 (11/09 · 커밋 d175caa · 623a7de)</h3>
 <ul>
 <li>[문제] 목록이 직선 거리 → 반대편 차로 쉼터가 가깝게 보임 / 실제 거리는 기사 위치마다 달라 미리 계산 불가</li>
-<li>[해결] 앱이 직선으로 8곳 고름 → 서버가 카카오모빌리티 자동차 길찾기로 도로 거리 · 시간 → <strong>빨리 도착하는 순</strong> 5곳</li>
+<li>[해결] 앱이 직선으로 8곳 고름 → 서버가 카카오모빌리티 자동차 길찾기로 도로 거리 · 시간 → <b>빨리 도착하는 순</b> 5곳</li>
 <li>키는 서버 <code>.env</code> 에만 (KAKAO_API_KEY) · 동시 요청 · 전체 4초 · 5분 캐시 · 실패하면 직선 거리</li>
 <li>음성 안내: "가까운 ○○ 졸음쉼터, 부산방향, 약 14킬로미터, 약 12분"</li>
 </ul>
-<div class="n-tw"><table class="n-table">
-<thead>
-<tr>
-<th>실제 키 시험 (11/09)</th>
-<th>직선</th>
-<th>도로 · 시간</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>천안 부근 배방 졸음쉼터 (청주방향)</td>
-<td>9.5km (3위)</td>
-<td><strong>26.9km</strong> · 24분 → 밀림</td>
-</tr>
-<tr>
-<td>천안 부근 입장 졸음쉼터 (부산방향)</td>
-<td>9.5km (2위)</td>
-<td>13.3km · 13분 → <strong>1위</strong></td>
-</tr>
-<tr>
-<td>원주 부근 만종 졸음쉼터 춘천 / 부산방향</td>
-<td>둘 다 2.9km</td>
-<td>6.2km / <strong>17.5km</strong> → 구분됨</td>
-</tr>
-<tr>
-<td>천안 부근 연곡 vs 원곡</td>
-<td>13.9km vs 19.1km</td>
-<td>31분 vs <strong>18분</strong> → 거리 순 ≠ 빠른 순 ⇒ <strong>시간 순 채택</strong></td>
-</tr>
-</tbody>
-</table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th>실제 키 시험 (11/09)</th><th>직선</th><th>도로 · 시간</th></tr></thead><tbody><tr><td>천안 부근 배방 졸음쉼터 (청주방향)</td><td>9.5km (3위)</td><td><b>26.9km</b> · 24분 → 밀림</td></tr><tr><td>천안 부근 입장 졸음쉼터 (부산방향)</td><td>9.5km (2위)</td><td>13.3km · 13분 → <b>1위</b></td></tr><tr><td>원주 부근 만종 졸음쉼터 춘천 / 부산방향</td><td>둘 다 2.9km</td><td>6.2km / <b>17.5km</b> → 구분됨</td></tr><tr><td>천안 부근 연곡 vs 원곡</td><td>13.9km vs 19.1km</td><td>31분 vs <b>18분</b> → 거리 순 ≠ 빠른 순 ⇒ <b>시간 순 채택</b></td></tr></tbody></table></div>
 <ul>
-<li>[알아낸 점] 졸린 기사에게는 가까운 곳보다 <strong>빨리 도착하는 곳</strong></li>
+<li>[알아낸 점] 졸린 기사에게는 가까운 곳보다 <b>빨리 도착하는 곳</b></li>
 <li>[문제 → 해결] 지도 WebView 크기가 정해지기 전에 범위를 맞춰 지도가 일본까지 축소 → 크기가 정해진 뒤 다시 맞춤</li>
 <li>한계: 비상업 무료 쿼터 · 소초 졸음쉼터처럼 양방향 좌표가 같은 데이터는 구분 안 됨</li>
 <li>파일: <code>sleep_detector_api/services/route_distance_service.py</code> (카카오 길찾기 호출) · <code>sleep_detector_api/routers/rest_area.py</code> (POST /rest-areas/road-distance) · <code>sleep_detector_app/lib/services/rest_area_service.dart</code> (빨리 도착하는 순 byArrival) · <code>sleep_detector_app/lib/screens/map_screen.dart</code> · <code>sleep_detector_app/test/rest_area_service_test.dart</code> (시험 6개)</li>
 </ul>
 <h4>캡처 (에뮬레이터 Pixel 7 · 위치 천안 부근 고정 · 11/09)</h4>
-<div class="n-cols"><div class="n-col"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/23b8f1a411a482f3a2550106704d010c_1.png"/></figure><figcaption class="n-cap">도로 시간 순 목록 — 1위 입장 졸음쉼터 13.3km · 13분</figcaption></div><div class="n-col"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/23b8f1a411a482f3a2550106704d010c_2.png"/></figure><figcaption class="n-cap">목록 누르면 지도 이름표</figcaption></div><div class="n-col"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/23b8f1a411a482f3a2550106704d010c_3.png"/></figure><figcaption class="n-cap">카카오 길찾기가 안 될 때 — 직선 거리로 (목록 아래 '거리는 직선 거리')</figcaption></div></div>
-
+<div class="n-cols"><div class="n-col"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/23b8f1a411a482f3a2550106704d010c_1.png"/><figcaption class="n-cap">도로 시간 순 목록 — 1위 입장 졸음쉼터 13.3km · 13분</figcaption></figure></div><div class="n-col"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/23b8f1a411a482f3a2550106704d010c_2.png"/><figcaption class="n-cap">목록 누르면 지도 이름표</figcaption></figure></div><div class="n-col"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/23b8f1a411a482f3a2550106704d010c_3.png"/><figcaption class="n-cap">카카오 길찾기가 안 될 때 — 직선 거리로 (목록 아래 '거리는 직선 거리')</figcaption></figure></div></div>
 <ul>
-<li>기존 캡처 (10/29 시연 폰): 카카오맵 앱 길안내 · 브라우저 수정 전 / 후 → <code>D:\scratch\작업일지_1029_사진&lt;/code&gt; (⚠️ 실제 위치 가리기)</code></li>
+<li>기존 캡처 (10/29 시연 폰): 카카오맵 앱 길안내 · 브라우저 수정 전 / 후 → <code>D:\scratch\작업일지_1029_사진\</code> (⚠️ 실제 위치 가리기)</li>
 </ul>

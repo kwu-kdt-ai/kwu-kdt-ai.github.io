@@ -1,3 +1,4 @@
+
 <pre><code class="language-dart"># login_screen.dart
 
 import 'package:flutter/material.dart';
@@ -49,7 +50,7 @@ class _LoginScreenState extends State&lt;LoginScreen&gt; {
     try {
       await AuthService.login(
         email: _emailController.text.trim(),
-        password: (가림)),
+        password: _passwordController.text,
       );
       if (mounted) _goHome();
     } catch (e) {
@@ -75,7 +76,7 @@ class _LoginScreenState extends State&lt;LoginScreen&gt; {
     try {
       await AuthService.signup(
           email: _emailController.text.trim(),
-          password: (가림)),
+          password: _passwordController.text,
           name: _nameController.text.trim()
       );
       if (mounted) {
@@ -100,7 +101,7 @@ class _LoginScreenState extends State&lt;LoginScreen&gt; {
       final credential = GoogleAuthProvider.credential(idToken: idToken);
       final userCred = await FirebaseAuth.instance.signInWithCredential(credential);
       final fbUser = userCred.user!;
-
+      
       await AuthService.loginWithGoogle(
         email: fbUser.email ?? googleUser.email,
         name: fbUser.displayName ?? '구글 사용자',
@@ -292,5 +293,4 @@ class _LoginScreenState extends State&lt;LoginScreen&gt; {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
   );
-}
-</code></pre>
+}</code></pre>

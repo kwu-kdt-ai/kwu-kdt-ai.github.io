@@ -2,11 +2,11 @@
 id: 9b98f1a411a4836c8f5781001afeb991
 제목: 화면 login_screen.dart
 상위_페이지_id: dfb8f1a411a482d090f38112db5313cd
-순서: 223
+순서: 700
+형식: html
 ---
 
-```dart
-# login_screen.dart
+<pre><code class="language-dart"># login_screen.dart
 
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -19,10 +19,10 @@ class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
   @override
-  State<LoginScreen> createState() => _LoginScreenState();
+  State&lt;LoginScreen&gt; createState() =&gt; _LoginScreenState();
 }
 
-class _LoginScreenState extends State<LoginScreen> {
+class _LoginScreenState extends State&lt;LoginScreen&gt; {
   bool _isSignup = false;
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
@@ -43,64 +43,64 @@ class _LoginScreenState extends State<LoginScreen> {
   void _goHome() {
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(builder: (_) => const MainScreen()),
+      MaterialPageRoute(builder: (_) =&gt; const MainScreen()),
     );
   }
 
   // 이메일 로그인 (서버 JWT)
-  Future<void> _loginWithEmail() async {
+  Future&lt;void&gt; _loginWithEmail() async {
     if (_emailController.text.isEmpty || _passwordController.text.isEmpty) {
-      setState(() => _error = '이메일과 비밀번호를 입력하세요');
+      setState(() =&gt; _error = '이메일과 비밀번호를 입력하세요');
       return;
     }
     setState(() { _isLoading = true; _error = null; });
     try {
       await AuthService.login(
         email: _emailController.text.trim(),
-        password: (가림)),
+        password: _passwordController.text,
       );
       if (mounted) _goHome();
     } catch (e) {
-      if (mounted) setState(() => _error = e.toString().replaceFirst('Exception: ', ''));
+      if (mounted) setState(() =&gt; _error = e.toString().replaceFirst('Exception: ', ''));
     } finally {
-      if (mounted) setState(() => _isLoading = false);
+      if (mounted) setState(() =&gt; _isLoading = false);
     }
   }
 
   // 회원가입
-  Future<void> _signup() async {
+  Future&lt;void&gt; _signup() async {
     if (_nameController.text.isEmpty ||
         _emailController.text.isEmpty ||
         _passwordController.text.isEmpty) {
-      setState(() => _error = '모든 항목을 입력하세요');
+      setState(() =&gt; _error = '모든 항목을 입력하세요');
       return;
     }
     if (_passwordController.text != _passwordConfirmController.text) {
-      setState(() => _error = '비밀번호가 일치하지 않습니다');
+      setState(() =&gt; _error = '비밀번호가 일치하지 않습니다');
       return;
     }
     setState(() { _isLoading = true; _error = null; });
     try {
       await AuthService.signup(
           email: _emailController.text.trim(),
-          password: (가림)),
+          password: _passwordController.text,
           name: _nameController.text.trim()
       );
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('회원가입 완료! 로그인해주세요')),
         );
-        setState(() => _isSignup = false);
+        setState(() =&gt; _isSignup = false);
       }
     } catch (e) {
-      if (mounted) setState(() => _error = e.toString().replaceFirst('Exception: ', ''));
+      if (mounted) setState(() =&gt; _error = e.toString().replaceFirst('Exception: ', ''));
     } finally {
-      if (mounted) setState(() => _isLoading = false);
+      if (mounted) setState(() =&gt; _isLoading = false);
     }
   }
 
   // 구글 로그인 (Firebase → 서버 JWT)
-  Future<void> _signInWithGoogle() async {
+  Future&lt;void&gt; _signInWithGoogle() async {
     setState(() { _isLoading = true; _error = null; });
     try {
       final googleUser = await GoogleSignIn.instance.authenticate();
@@ -117,12 +117,12 @@ class _LoginScreenState extends State<LoginScreen> {
       if (mounted) _goHome();
     } on GoogleSignInException catch (e) {
       if (e.code != GoogleSignInExceptionCode.canceled) {
-        if (mounted) setState(() => _error = '구글 로그인 실패: ${e.code.name}');
+        if (mounted) setState(() =&gt; _error = '구글 로그인 실패: ${e.code.name}');
       }
     } catch (e) {
-      if (mounted) setState(() => _error = e.toString());
+      if (mounted) setState(() =&gt; _error = e.toString());
     } finally {
-      if (mounted) setState(() => _isLoading = false);
+      if (mounted) setState(() =&gt; _isLoading = false);
     }
   }
 
@@ -152,8 +152,8 @@ class _LoginScreenState extends State<LoginScreen> {
                 children: [
                   Row(
                     children: [
-                      _tab('로그인', !_isSignup, () => setState(() => _isSignup = false)),
-                      _tab('회원가입', _isSignup, () => setState(() => _isSignup = true)),
+                      _tab('로그인', !_isSignup, () =&gt; setState(() =&gt; _isSignup = false)),
+                      _tab('회원가입', _isSignup, () =&gt; setState(() =&gt; _isSignup = true)),
                     ],
                   ),
                   Padding(
@@ -270,13 +270,13 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  Widget _label(String text) => Padding(
+  Widget _label(String text) =&gt; Padding(
     padding: const EdgeInsets.only(bottom: 6),
     child: Text(text, style: const TextStyle(
       fontSize: 13, fontWeight: FontWeight.w500)),
   );
 
-  Widget _divider() => Row(
+  Widget _divider() =&gt; Row(
     children: [
       const Expanded(child: Divider(color: AppColors.cardBorder)),
       Padding(
@@ -288,7 +288,7 @@ class _LoginScreenState extends State<LoginScreen> {
     ],
   );
 
-  Widget _googleButton() => OutlinedButton.icon(
+  Widget _googleButton() =&gt; OutlinedButton.icon(
       onPressed: _signInWithGoogle,
       icon: const Text('G', style: TextStyle(
         fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF4285F4))),
@@ -300,5 +300,4 @@ class _LoginScreenState extends State<LoginScreen> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
   );
-}
-```
+}</code></pre>

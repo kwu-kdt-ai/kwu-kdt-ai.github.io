@@ -1,27 +1,25 @@
+
 <h2>💻 사전 실행 및 서버 가동</h2>
-<hr>
+<hr/>
 <ul>
-<li>
-<p><b>파이참(PyCharm) Mock 서버 연결</b></p>
+<li><b>파이참(PyCharm) Mock 서버 연결</b>
 <ol>
 <li><code>sleep_detector_api</code> 폴더 열기 (상위 <code>sleep_detector</code> 폴더 선택 금지)</li>
 <li>왼쪽 탐색기에서 <code>mock_server.py</code> 우클릭 =&gt; <b>Run 'mock_server'</b> 실행</li>
 <li>콘솔 하단에 <code>Application startup complete.</code> 메시지 확인 (붉은색 <code>INFO</code> 로그는 정상)</li>
-<li>크롬 브라우저에서 <code><a href="http://127.0.0.1:8000/docs">http://127.0.0.1:8000/docs</a></code> 접속 시 API 문서 버튼 목록이 노출되면 정상 구동 완료</li>
+<li>크롬 브라우저에서 <code>[http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)</code> 접속 시 API 문서 버튼 목록이 노출되면 정상 구동 완료</li>
 </ol>
 <ul>
 <li>⚠️ <b>주의사항:</b> 시연 종료 시까지 파이참을 닫지 않으며, 서버는 반드시 1개만 구동할 것.</li>
 </ul>
 </li>
-<li>
-<p><b>안드로이드 스튜디오(Android Studio) 환경 준비</b></p>
+<li><b>안드로이드 스튜디오(Android Studio) 환경 준비</b>
 <ol>
 <li><code>sleep_detector_app</code> 폴더 열기</li>
 <li>하단 Terminal 탭에서 <code>git pull origin main</code> 실행 (<code>Already up to date.</code> 또는 파일 목록 확인)</li>
 </ol>
 </li>
-<li>
-<p><b>에뮬레이터 구동</b></p>
+<li><b>에뮬레이터 구동</b>
 <ol>
 <li>우측 <b>Device Manager</b> ⇒ <code>Pixel 7 API 34</code> ▷ 클릭</li>
 <li>⏳ 홈 화면의 모든 아이콘이 로드될 때까지 1~2분 대기 (로딩 중 <code>Run</code> 클릭 시 "응답 없음" 유발, <b>시연 10분 전 사전 구동 권장</b>)</li>
@@ -31,45 +29,14 @@
 </ul>
 </li>
 </ul>
-
 <h2>🛠️ 안드로이드 스튜디오 예외 응답 대응 요령</h2>
-<hr>
+<hr/>
 <ul>
 <li>에뮬레이터 구동 중 "응답 없음(Not Responding)" 창 발생 시 대처 방안</li>
 </ul>
-<div class="n-tw"><table class="n-table">
-<thead>
-<tr>
-<th><strong>시스템 창 이름</strong></th>
-<th><strong>조치 방법</strong></th>
-<th><strong>결과</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>졸음 가드 isn't responding</strong></td>
-<td><strong>Wait (대기)</strong> 클릭</td>
-<td>앱이 강제 종료되지 않고 유지됨</td>
-</tr>
-<tr>
-<td><strong>Process system isn't responding</strong></td>
-<td><strong>Wait (대기)</strong> 클릭</td>
-<td>가상 기기 강제 재시작 방지</td>
-</tr>
-<tr>
-<td><strong>System UI isn't responding</strong></td>
-<td><strong>Close app (앱 닫기)</strong> 클릭</td>
-<td>시스템 UI가 자동으로 재시작됨</td>
-</tr>
-<tr>
-<td><strong>기타 앱 (Pixel Launcher 등)</strong></td>
-<td><strong>Close app (앱 닫기)</strong> 클릭</td>
-<td>해당 런처 프로세스 재기동</td>
-</tr>
-</tbody>
-</table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>시스템 창 이름</b></th><th><b>조치 방법</b></th><th><b>결과</b></th></tr></thead><tbody><tr><td><b>졸음 가드 isn't responding</b></td><td><b>Wait (대기)</b> 클릭</td><td>앱이 강제 종료되지 않고 유지됨</td></tr><tr><td><b>Process system isn't responding</b></td><td><b>Wait (대기)</b> 클릭</td><td>가상 기기 강제 재시작 방지</td></tr><tr><td><b>System UI isn't responding</b></td><td><b>Close app (앱 닫기)</b> 클릭</td><td>시스템 UI가 자동으로 재시작됨</td></tr><tr><td><b>기타 앱 (Pixel Launcher 등)</b></td><td><b>Close app (앱 닫기)</b> 클릭</td><td>해당 런처 프로세스 재기동</td></tr></tbody></table></div>
 <h2>📱 앱 실행 및 로그인 프로세스</h2>
-<hr>
+<hr/>
 <ol>
 <li><b>실행 타겟 설정:</b> 상단 실행 구성 콤보박스에서 <code>main.dart</code> 선택 (<code>upload_test</code>는 로그인 생략용 개인 테스트용이므로 선택 금지)</li>
 <li><b>디바이스 선택:</b> <code>sdk gphone...</code> 선택 (Chrome 선택 금지, 실기기 시연 시 연결된 폰 이름 선택)</li>
@@ -77,47 +44,45 @@
 <li><b>초기 화면 진입:</b> 스플래시 로고 ⇒ 로그인 화면 도달</li>
 <li><b>로그인 연동</b>
 <ul>
-<li><b>Mock 서버 사용 시:</b> 임의의 이메일 및 비밀번호 입력 (예: <code><a href="mailto:test@test.com">test@test.com</a></code> / <code>1234</code>)</li>
+<li><b>Mock 서버 사용 시:</b> 임의의 이메일 및 비밀번호 입력 (예: <code>test@test.com</code> / <code>1234</code>)</li>
 <li><b>실서버 사용 시:</b> 팀장 시연용 정식 계정 입력</li>
 <li><b>정상 진입 확인:</b> 홈 화면 진입 직후 최근 경고 목록이 정상 로드되면 서버 통신 성공</li>
 </ul>
 </li>
 </ol>
-
 <h2>🚗 주행 및 단계별 경고 시나리오</h2>
-<hr>
-<h3>(1) 운행 시작(<code>🟢 0단계</code>)</h3>
+<hr/>
+<h3>① 운행 시작(<code>🟢 0단계</code>)</h3>
 <ul>
 <li><b>조작:</b> 홈 화면 <code>[운행 시작]</code> ⇒ 측정 화면 <code>[측정 시작]</code> ⇒ 웹캠 정면 주시 5초 ⇒ 위치·카메라 권한 팝업 허용(<code>While using the app</code>)</li>
 <li><b>상태 확인:</b> 주행 화면 진입 시 초록색 테두리 및 👁 <i>"안전 운전 중이에요"</i> 문구 노출. 하단 표에서 내 눈 기준 측정값, 실시간 눈 뜸 확률(숫자 변동 시 카메라 정상), 최근 30초 감은 비율(PERCLOS) 확인</li>
 <li><b>대사:</b> <i>"운행을 시작하면 서버에 출발을 통보(</i><i><code>/drive/start</code></i><i>)하여 0단계부터 시작합니다. 이후 30초마다 서버와 핑(Ping)을 주고받으며 단계를 동기화합니다."</i></li>
 </ul>
-
-<h3>(2) 카메라 이탈 예외 감지</h3>
+<h3>② 카메라 이탈 예외 감지</h3>
 <ul>
-<li><strong>조작:</strong> 카메라를 손으로 3~4초 동안 가리기</li>
-<li><strong>상태 확인:</strong> 화면 하단에 <em>"카메라를 확인하세요"</em> 텍스트 및 TTS 음성 출력</li>
-<li>⚠️ <strong>주의:</strong> 10초 이상 가릴 경우 졸음 상태로 강제 전환됨</li>
+<li><b>조작:</b> 카메라를 손으로 3~4초 동안 가리기</li>
+<li><b>상태 확인:</b> 화면 하단에 <i>"카메라를 확인하세요"</i> 텍스트 및 TTS 음성 출력</li>
+<li>⚠️ <b>주의:</b> 10초 이상 가릴 경우 졸음 상태로 강제 전환됨</li>
 </ul>
-<h3>(3) 1단계 경고 (<code>🟡 주의</code>) 및 음성 퀴즈</h3>
+<h3>③ 1단계 경고 (<code>🟡 주의</code>) 및 음성 퀴즈</h3>
 <ul>
-<li><strong>조작:</strong> 눈을 2초 이상 꾹 감기</li>
-<li><strong>상태 확인:</strong> 🟡 1단계 경고 발동 ⇒ 🔔 알림음 ⇒ 🔊 <em>"일어나세요"</em> 음성 출력 ⇒ 기사 음성 보고 안내 종료 후 🧩 퀴즈 화면 전환 (따라 말하기 또는 덧셈) ⇒ 마이크 권한 허용 후 음성으로 답변 ⇒ <code>←</code> 버튼으로 운행 화면 복귀 ⇒ 🔔 <em>"졸음 주의! 정신 차리고 운전하세요"</em> (노란색 단계 유지)</li>
-<li><strong>대사:</strong> <em>"졸음이 의심되는 순간에만 사진 1장과 눈 수치, 위치 정보를 서버로 전송합니다. 운전 중이므로 퀴즈는 음성으로만 안전하게 대답합니다."</em></li>
+<li><b>조작:</b> 눈을 2초 이상 꾹 감기</li>
+<li><b>상태 확인:</b> 🟡 1단계 경고 발동 ⇒ 🔔 알림음 ⇒ 🔊 <i>"일어나세요"</i> 음성 출력 ⇒ 기사 음성 보고 안내 종료 후 🧩 퀴즈 화면 전환 (따라 말하기 또는 덧셈) ⇒ 마이크 권한 허용 후 음성으로 답변 ⇒ <code>←</code> 버튼으로 운행 화면 복귀 ⇒ 🔔 <i>"졸음 주의! 정신 차리고 운전하세요"</i> (노란색 단계 유지)</li>
+<li><b>대사:</b> <i>"졸음이 의심되는 순간에만 사진 1장과 눈 수치, 위치 정보를 서버로 전송합니다. 운전 중이므로 퀴즈는 음성으로만 안전하게 대답합니다."</i></li>
 </ul>
-<h3>(4) 2단계 경고 (<code>🟠 휴식 권고</code>) 및 휴식 프로세스</h3>
+<h3>④ 2단계 경고 (<code>🟠 휴식 권고</code>) 및 휴식 프로세스</h3>
 <ul>
-<li><strong>조작:</strong> (Mock 서버 기준 1분 이내) 지속적인 졸음 상태 유발</li>
-<li><strong>상태 확인:</strong> 🟠 2단계 경고 발동 ⇒ 🔊 <em>"계속 졸고 있습니다. 가까운 졸음쉼터로 이동하세요"</em> ⇒ <code>[정차했어요]</code> 버튼 터치 ⇒ 휴식 화면(D조 담당) 전환 ⇒ Mock 기준 10초 경과 후 <code>[운행 재개]</code> 전환 ⇒ 1단계 복귀 ⇒ 운행 화면 상단 ☕ <em>"가까운 졸음쉼터로 이동하세요"</em> 표시</li>
+<li><b>조작:</b> (Mock 서버 기준 1분 이내) 지속적인 졸음 상태 유발</li>
+<li><b>상태 확인:</b> 🟠 2단계 경고 발동 ⇒ 🔊 <i>"계속 졸고 있습니다. 가까운 졸음쉼터로 이동하세요"</i> ⇒ <code>[정차했어요]</code> 버튼 터치 ⇒ 휴식 화면(D조 담당) 전환 ⇒ Mock 기준 10초 경과 후 <code>[운행 재개]</code> 전환 ⇒ 1단계 복귀 ⇒ 운행 화면 상단 ☕ <i>"가까운 졸음쉼터로 이동하세요"</i> 표시</li>
 </ul>
-<h3>(5) 3단계 경고 (<code>🔴 긴급</code>) 및 관리자 웹 연동</h3>
+<h3>⑤ 3단계 경고 (<code>🔴 긴급</code>) 및 관리자 웹 연동</h3>
 <ul>
 <li><b>조작:</b> (Mock 서버 기준 1분 이내) 추가 졸음 상태 유발</li>
 <li><b>상태 확인:</b> 🔴 3단계 경고 발동 ⇒ 30초 주기로 🔊 <i>"관리자에게 알렸습니다. 정차해 주세요."</i> 반복 경고 송출</li>
 <li><b>관리자 웹 조치:</b>
 <ol>
-<li>크롬 브라우저에서 <code><a href="http://127.0.0.1:8000/static/admin_login.html">http://127.0.0.1:8000/static/admin_login.html</a></code> 접속</li>
-<li>아이디 <code><a href="mailto:admin@test.com">admin@test.com</a></code>, 비밀번호 임의 입력 후 로그인</li>
+<li>크롬 브라우저에서 <code>[http://127.0.0.1:8000/static/admin_login.html](http://127.0.0.1:8000/static/admin_login.html)</code> 접속</li>
+<li>아이디 <code>admin@test.com</code>, 비밀번호 임의 입력 후 로그인</li>
 <li>붉은색 행의 <code>[상세 보기 및 조치]</code> 클릭 ⇒ 현장 사진, 📍 GPS 위치(위도·경도), AI 보고서, 앱 눈 수치 확인</li>
 <li><code>[조치완료]</code> 버튼 클릭</li>
 <li><b>결과:</b> 앱이 30초 이내에 ping 응답을 통해 경고 화면을 자동으로 해제하고 🟢 초록색 안전 상태로 복귀하며 알림음 중지</li>
@@ -125,12 +90,10 @@
 </li>
 <li><b>대사:</b> <i>"관리자가 웹에서 조치완료를 승인하면 핑(Ping) 통신을 통해 앱이 실시간으로 경고를 해제합니다."</i></li>
 </ul>
-
 <h2>⏱️ 시연용 Mock 서버 시간 배율 안내</h2>
-<hr>
+<hr/>
 <p>시연 원활화를 위해 Mock 서버 환경에서는 주요 시간 간격이 단축되어 있습니다.</p>
-<div class="n-tw"><table class="n-table"><tr><th><b>구분</b></th><th><b>실제 운영 서버 환경</b></th><th><b>시연용 Mock 서버 환경</b></th></tr><tr><th><b>미졸음 시 단계 상승 조건</b></th><td>10분</td><td><b>1분</b></td></tr><tr><th><b>휴식 시간(정차 후)</b></th><td>15분</td><td><b>10초</b></td></tr><tr><th><b>퀴즈 출제 간격</b></th><td>2분</td><td><b>20초</b></td></tr></table></div>
-
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>구분</b></th><th><b>실제 운영 서버 환경</b></th><th><b>시연용 Mock 서버 환경</b></th></tr></thead><tbody><tr><th><b>미졸음 시 단계 상승 조건</b></th><td>10분</td><td><b>1분</b></td></tr><tr><th><b>휴식 시간(정차 후)</b></th><td>15분</td><td><b>10초</b></td></tr><tr><th><b>퀴즈 출제 간격</b></th><td>2분</td><td><b>20초</b></td></tr></tbody></table></div>
 <ul>
-<li>💡 <strong>팁:</strong> 단계를 원활히 올리려면 1분 이내에 연속으로 졸음 상태를 유발해야 하며, 퀴즈를 테스트하려면 졸음 발생 시점 사이에 20초 이상의 간격을 두어야 합니다.</li>
+<li>💡 <b>팁:</b> 단계를 원활히 올리려면 1분 이내에 연속으로 졸음 상태를 유발해야 하며, 퀴즈를 테스트하려면 졸음 발생 시점 사이에 20초 이상의 간격을 두어야 합니다.</li>
 </ul>

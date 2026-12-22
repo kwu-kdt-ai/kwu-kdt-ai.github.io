@@ -2,11 +2,11 @@
 id: 6408f1a411a482f8b00a815faf570757
 제목: 화면 android/app/build.gradle.kts
 상위_페이지_id: 0498f1a411a482f49eb2813b8520dccf
-순서: 149
+순서: 900
+형식: html
 ---
 
-```dart
-plugins {
+<pre><code class="language-dart">plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
@@ -54,5 +54,4 @@ dependencies {
 
 flutter {
     source = "../.."
-}
-```
+}</code></pre>

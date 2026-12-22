@@ -2,15 +2,16 @@
 id: e818f1a411a4823a91cd81271564eb04
 제목: 화면 pubspec.yaml 파일
 상위_페이지_id: dfb8f1a411a482d090f38112db5313cd
-순서: 0
+순서: 680
+형식: html
 ---
 
-- 위치 기능 gps 추가
-- 기획안 요구사항 반영
-- ‘^’ 빼고 버전 고정
-
-```yaml
-name: sleep_detector
+<ul>
+<li>위치 기능 gps 추가</li>
+<li>기획안 요구사항 반영</li>
+<li>‘^’ 빼고 버전 고정</li>
+</ul>
+<pre><code class="language-yaml">name: sleep_detector
 description: "A new Flutter project."
 publish_to: 'none'
 
@@ -52,5 +53,4 @@ dev_dependencies:
   flutter_lints: ^6.0.0
 
 flutter:
-  uses-material-design: true
-```
+  uses-material-design: true</code></pre>

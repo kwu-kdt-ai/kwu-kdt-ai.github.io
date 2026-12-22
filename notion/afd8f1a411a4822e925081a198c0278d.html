@@ -1,19 +1,21 @@
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">✅</div><div class="n-cb"><h3>결론</h3>
+
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">✅</div><div class="n-cb">
+<h3>결론</h3>
 <ul>
-<li>외국인 사진, 한국인 운전자, 컬러 이미지 ⇒<b> </b><b><span style="background:rgba(68,131,97,.14);">[진짜 데이터] 학습 시 성능 매우 향상</span></b></li>
-<li>상황 증강 · 세로 누르기 등 ⇒ <b><span style="background:rgba(212,76,71,.13);">[흉내 낸 사진] 효과 X</span></b></li>
+<li>외국인 사진, 한국인 운전자, 컬러 이미지 ⇒<b> </b><span style="background:rgba(68,131,97,.14);"><b>[진짜 데이터] 학습 시 성능 매우 향상</b></span></li>
+<li>상황 증강 · 세로 누르기 등 ⇒ <span style="background:rgba(212,76,71,.13);"><b>[흉내 낸 사진] 효과 X</b></span></li>
 </ul>
 <hr/>
 <ul>
-<li><b><span style="background:rgba(68,131,97,.14);">완전히 감은 눈은 거의 안 놓침</span></b><b> (</b>팀 사진 0/159, 처음 보는 255명 5/1,530)</li>
+<li><span style="background:rgba(68,131,97,.14);"><b>완전히 감은 눈은 거의 안 놓침</b></span><b> (</b>팀 사진 0/159, 처음 보는 255명 5/1,530)</li>
 <li><span style="background:rgba(212,76,71,.13);">반쯤 감은 눈은 절반 가까이 취소</span> (47.6%)</li>
 <li><span style="background:rgba(212,76,71,.13);">화면을 눈만 내려 보면 경고가 자주 울림</span></li>
-<li><span style="background:rgba(212,76,71,.13);">적외선 카메라 사진에 약함</span> ⇒ 우리 앱은 폰 컬러라 직접 영향은 작음</li>
-</ul>
-<p>⇒ 이 세 가지는 발표 때 <b>한계</b>로 말하기</p></div></div>
-
+<li><span style="background:rgba(212,76,71,.13);">적외선 카메라 사진에 약함</span> ⇒ 우리 앱은 폰 컬러라 직접 영향은 작음
+<p>⇒ 이 세 가지는 발표 때 <b>한계</b>로 말하기</p>
+</li>
+</ul></div></div>
 <h2>🔹 첫 모델 (10/15)</h2>
-<hr>
+<hr/>
 <ul>
 <li><b>모델:</b> <code>eye_cnn</code> (첫 모델 · ResNet18)</li>
 <li><b>데이터:</b> MRL Eye Dataset (외국인 37명 · 적외선 · 눈만 잘린 흑백)</li>
@@ -25,71 +27,60 @@
 <li>[전체를 밝게] 같은 증강은 일부러 뺐음 ⇒ 서버가 사진마다 밝기를 맞추기 때문에</li>
 </ul>
 </li>
-<li><b>결과:</b> 그 데이터 시험에서 <b><span style="background:rgba(68,131,97,.14);">95.9%</span></b></li>
+<li><b>결과:</b> 그 데이터 시험에서 <span style="background:rgba(68,131,97,.14);"><b>95.9%</b></span></li>
 </ul>
-
 <h2>🔹 한국인 실제 운전자 사진 시험 (10/27)</h2>
-<hr>
+<hr/>
 <ul>
 <li><b>계기:</b> 강사님 피드백 ⇒ 한국인 실제 운전자 사진으로 다시 시험</li>
 <li><b>데이터:</b> AI-Hub 173 「졸음운전 예방을 위한 운전자 상태 정보 영상」 (한국인 실제 운전자 · 적외선)</li>
-<li><b>결과:</b> 정확도 <b><span style="background:rgba(212,76,71,.13);">82.5%로 감소</span></b> (공개 데이터 점수가 실제 실력 X)</li>
-</ul>
-
+<li><b>결과:</b> 정확도 <span style="background:rgba(212,76,71,.13);"><b>82.5%로 감소</b></span> (공개 데이터 점수가 실제 실력 X)
 <p>⇒ 이 한국인 운전자 사진으로 <b>미세학습 </b>(기본 증강 그대로)</p>
-
-<ul>
+</li>
 <li><b>모델:</b> <code>eye_cnn_aihub</code> (외국인 → 한국인 적외선 순서로 학습)</li>
-<li><b>결과:</b> 82.5% ⇒ <b><span style="background:rgba(68,131,97,.14);">93.8%</span></b></li>
+<li><b>결과:</b> 82.5% ⇒ <span style="background:rgba(68,131,97,.14);"><b>93.8%</b></span></li>
 </ul>
-
 <h2>🔹 서버에 채택 (10/28)</h2>
-<hr>
+<hr/>
 <ul>
 <li>팀 회의에서 CNN을 서버에 넣기로 결정</li>
 <li><b>모델</b>: <code>eye_cnn_aihub</code> (외국인 적외선 → 한국인 적외선까지만 학습), 기준 0.4</li>
-<li><b>판정 규칙</b>: <b><span style="background:rgba(203,145,47,.15);">CNN과 EAR 둘 다 [확실히 뜸]일 때만 경고 취소</span></b></li>
-</ul>
-
+<li><b>판정 규칙</b>: <span style="background:rgba(203,145,47,.15);"><b>CNN과 EAR 둘 다 [확실히 뜸]일 때만 경고 취소</b></span>
 <p><b>⇒ </b>졸음을 놓치는 게 괜한 경고보다 훨씬 위험하기 때문에</p>
-
+</li>
+</ul>
 <h2>🔹 시드 비교 (10/29)</h2>
-<hr>
+<hr/>
 <ul>
 <li>학습 시작점(시드)만 바꿔서 3번 학습</li>
-<li>외국인 데이터 점수 = 3번 다 비슷함, 그런데 한국인 운전자에서는 매번 틀리는 방향이 달랐음</li>
+<li>외국인 데이터 점수 = 3번 다 비슷함, 그런데 한국인 운전자에서는 매번 틀리는 방향이 달랐음
+<p>⇒ <b>[공개 데이터 점수로 모델을 고르면 안 된다]</b> 규칙 생김</p>
+</li>
 </ul>
-<p>⇒ <strong>[공개 데이터 점수로 모델을 고르면 안 된다]</strong> 규칙 생김</p>
 <h2>🔹 컬러 이미지 테스트 (11/02)</h2>
-<hr>
+<hr/>
 <ul>
 <li>컬러 이미지에 약한지 테스트</li>
 <li><b>데이터:</b> AI-Hub 548 「안구 움직임 영상 데이터」 (한국인 · 웹캠 컬러 · 반쯤 감은 눈 라벨 있음)</li>
-<li><b>결과:</b> 감은 눈을 [감음]으로 본 게 <b><span style="background:rgba(212,76,71,.13);">59.5%</span></b><b>뿐</b> ⇒ 적외선으로만 배워서 컬러에 약했음</li>
+<li><b>결과:</b> 감은 눈을 [감음]으로 본 게 <span style="background:rgba(212,76,71,.13);"><b>59.5%</b></span><b>뿐</b> ⇒ 적외선으로만 배워서 컬러에 약했음</li>
 </ul>
-
 <h2>🔹 컬러 이미지 추가 학습 및 상황별 증강 실험 (11/03)</h2>
-<hr>
-<h3><strong>(1) 컬러 이미지 추가 학습</strong></h3>
+<hr/>
+<h3><b>① 컬러 이미지 추가 학습</b></h3>
 <ul>
 <li><b>모델:</b> <code>eye_cnn_548</code> (외국인 적외선 → 한국인 적외선 → 한국인 컬러 순서로 학습 · 기본 증강)</li>
 <li><b>결과</b>
 <ul>
 <li><b>데이터</b>: AI-Hub 548 「안구 움직임 영상 데이터」(한국인 · 웹캠 컬러 · 뜸/반쯤/감음 라벨 있음)의 Validation 151명</li>
-<li><b>균형 정확도</b>: 83.1% ⇒ <b><span style="background:rgba(68,131,97,.14);">99.4%</span></b></li>
-<li><b>감은 눈 잘못 취소</b>: 9.2% ⇒ <b><span style="background:rgba(68,131,97,.14);">0%</span></b></li>
-<li><b>반쯤 감은 눈 취소</b>: 61.5% ⇒ <b><span style="background:rgba(68,131,97,.14);">43.6%</span></b></li>
+<li><b>균형 정확도</b>: 83.1% ⇒ <span style="background:rgba(68,131,97,.14);"><b>99.4%</b></span></li>
+<li><b>감은 눈 잘못 취소</b>: 9.2% ⇒ <span style="background:rgba(68,131,97,.14);"><b>0%</b></span></li>
+<li><b>반쯤 감은 눈 취소</b>: 61.5% ⇒ <span style="background:rgba(68,131,97,.14);"><b>43.6%</b></span></li>
 </ul>
+<p>⇒ <b>서버 모델 교체</b> <span style="background:rgba(203,145,47,.15);">현재 모델</span></p>
 </li>
+<li>대신 적외선 사진에는 약해짐 (94.1% ⇒ <span style="background:rgba(212,76,71,.13);"><b>83.0%</b></span>) ⇒ <b>[카메라에 맞는 모델을 고른다]</b>로 정리</li>
 </ul>
-
-<p>⇒ <b>서버 모델 교체</b> <span style="color:#787774;">현재 모델</span></p>
-
-<ul>
-<li>대신 적외선 사진에는 약해짐 (94.1% ⇒ <b><span style="background:rgba(212,76,71,.13);">83.0%</span></b>) ⇒ <b>[카메라에 맞는 모델을 고른다]</b>로 정리</li>
-</ul>
-
-<h3><strong>(2) 상황별 증강</strong></h3>
+<h3><b>② 상황별 증강</b></h3>
 <ul>
 <li>색온도(가로등 · 햇빛) · 밤(어둡게 + 잡음) · 역광(하얗게 날아감) · 그림자 · 안경 반사 · 흔들림 · 저화질 · 압축</li>
 <li><b>함께 테스트한 것</b>
@@ -102,24 +93,21 @@
 </li>
 <li><b>결과</b>
 <ul>
-<li><b>흉내 낸 밤 사진 시험</b>: 92.7% ⇒ <b><span style="background:rgba(68,131,97,.14);">96.4%</span></b></li>
+<li><b>흉내 낸 밤 사진 시험</b>: 92.7% ⇒ <span style="background:rgba(68,131,97,.14);"><b>96.4%</b></span>
+<p>⇒ 흉내 낸 시험 = 학습 때 쓴 증강과 같은 방식이라 유리함 ⇒ 진짜 사진에서 확인해야 함</p>
+</li>
+<li><b>진짜 처음 보는 사람에게서는 차이 없음 </b>(99.4% ⇒ 99.2%)</li>
+<li>화면 보는 영상 (AI-Hub 71421 · 6명) 한 번 시험 ⇒ 도전 모델이 더 나쁨
+<p>⇒ <b>증강 모델 탈락, </b><b><code>eye_cnn_548</code></b><b> 유지</b></p>
+</li>
 </ul>
 </li>
 </ul>
-
-<p>⇒ 흉내 낸 시험 = 학습 때 쓴 증강과 같은 방식이라 유리함 ⇒ 진짜 사진에서 확인해야 함</p>
-<ul>
-<li><b>진짜 처음 보는 사람에게서는 차이 없음 </b>(99.4% ⇒ 99.2%)</li>
-<li>화면 보는 영상 (AI-Hub 71421 · 6명) 한 번 시험 ⇒ 도전 모델이 더 나쁨</li>
-</ul>
-
-<p>⇒ <b>증강 모델 탈락, </b><b><code>eye_cnn_548</code></b><b> 유지</b></p>
-
 <h2>🔹 중간 점검 (11/04)</h2>
-<hr>
-<h3><strong>(1) 중간 점검(1)</strong></h3>
+<hr/>
+<h3><b>① 중간 점검(1)</b></h3>
 <ul>
-<li><b>반쯤 감은 눈의 </b><b><span style="background:rgba(212,76,71,.13);">43.6%</span></b><b> ⇒ 서버가 [뜬 눈]으로 보고 취소</b>
+<li><b>반쯤 감은 눈의 </b><span style="background:rgba(212,76,71,.13);"><b>43.6%</b></span><b> ⇒ 서버가 [뜬 눈]으로 보고 취소</b>
 <ul>
 <li><b>데이터</b>: AI-Hub 548 Validation 151명 (한국인 · 웹캠 컬러 · 학습 · 고르기에 안 씀)</li>
 </ul>
@@ -140,23 +128,21 @@
 </ul>
 </li>
 </ul>
-
-<h3><strong>(2) 중간 점검(2)</strong></h3>
+<h3><b>② 중간 점검(2)</b></h3>
 <ul>
 <li><b>세로 누르기 증강 (</b><b><code>vscale</code></b><b>)</b></li>
 <li>눈 사진을 위아래로 눌러 [가늘게 뜬 눈] 학습 ⇒ 반쯤 감은 눈에서 성능 증가 예상</li>
 <li>누르는 정도 5가지 (시드 0) ⇒ 상위 2개 + 기준 모델만 시드 1로 다시, 총 8번 학습</li>
-<li>고르기용 데이터 반쯤 감은 눈 취소율(시드 2개 평균): 기준 모델 32.7% vs 세로 누르기 <b><span style="background:rgba(68,131,97,.14);">29.6%</span></b></li>
+<li>고르기용 데이터 반쯤 감은 눈 취소율(시드 2개 평균): 기준 모델 32.7% vs 세로 누르기 <span style="background:rgba(68,131,97,.14);"><b>29.6%</b></span></li>
 </ul>
-
 <h2>🔹 여러 방법 확인 (11/05)</h2>
-<hr>
+<hr/>
 <ul>
 <li><b>세로 누르기 증강</b>
 <ul>
 <li><code>eye_cnn12_k085_100</code> (세로 85~100%로 누름 · 기준 0.11) vs <code>eye_cnn12_k100_100</code> (안 누름 · 기준 0.12)</li>
 <li><b>데이터</b>: AI-Hub 548 Validation 151명 (한국인 · 웹캠 컬러 · 학습 · 고르기에 안 씀), 한 번만 측정</li>
-<li><b>결과</b>: 반쯤 감은 눈 취소 34.9% vs 33.6% ⇒ 고르기용 결과 <b><span style="background:rgba(212,76,71,.13);">재현 X</span></b>, 오경보 5.1% ⇒ <b><span style="background:rgba(212,76,71,.13);">목표 3% 넘음</span></b></li>
+<li><b>결과</b>: 반쯤 감은 눈 취소 34.9% vs 33.6% ⇒ 고르기용 결과 <span style="background:rgba(212,76,71,.13);"><b>재현 X</b></span>, 오경보 5.1% ⇒ <span style="background:rgba(212,76,71,.13);"><b>목표 3% 넘음</b></span></li>
 </ul>
 </li>
 <li><b>정규화</b>
@@ -165,7 +151,7 @@
 <li><b>데이터:</b> MRL (외국인 · 적외선), AI-Hub 173 (한국인 운전자 · 적외선), AI-Hub 548 (한국인 · 컬러) 같이 학습</li>
 <li><b>결과:</b> 가장 나쁜 데이터 (AI-Hub 173) 균형 정확도 테스트 ⇒ 지금 방식 유지
 <ul>
-<li>지금 방식: <b><span style="background:rgba(68,131,97,.14);">94.2%</span></b></li>
+<li>지금 방식: <span style="background:rgba(68,131,97,.14);"><b>94.2%</b></span></li>
 <li>CLAHE: 94.0%</li>
 <li>평활화: 93.8%</li>
 <li>CLAHE + 해상도: 93.6%</li>
@@ -183,7 +169,7 @@
 <ul>
 <li><b>데이터:</b> 고르기용 AI-Hub 548 Training 중 115명 (학습에 안 씀)</li>
 <li>반쯤 감은 눈을 [감음]으로 학습(<code>eye_cnn13_half1</code>) · 반만 감음으로 · 헷갈리는 눈에 비중 주기(focal) · 감음 비율 높이기 · 사진 크게</li>
-<li><b>결과</b>: 반쯤 감은 눈 학습 · focal ⇒ 효과 O, 반쯤 감은 눈 취소 35% ⇒ <b><span style="background:rgba(68,131,97,.14);">24%</span></b> (나머지 2개는 효과 X)</li>
+<li><b>결과</b>: 반쯤 감은 눈 학습 · focal ⇒ 효과 O, 반쯤 감은 눈 취소 35% ⇒ <span style="background:rgba(68,131,97,.14);"><b>24%</b></span> (나머지 2개는 효과 X)</li>
 </ul>
 </li>
 <li><b>최종 시험 규칙</b>
@@ -193,11 +179,11 @@
 </ul>
 </li>
 </ul>
-
 <h2>🔹 최종 시험지 준비 (11/06)</h2>
-<hr>
+<hr/>
 <ul>
-<li>처음 보는 사람들로 시험지 확정<ul>
+<li>처음 보는 사람들로 시험지 확정
+<ul>
 <li>AI-Hub 548 TS_G1_2 255명 (한국인 · 웹캠 컬러)</li>
 <li>AI-Hub 71421 Training 47명 (화면 보는 영상)</li>
 </ul>
@@ -205,33 +191,28 @@
 <li>Colab GPU 한도 ⇒ 시드 1 재확인 다음날로</li>
 </ul>
 <h2>🔹 최종 시험 (11/07)</h2>
-<hr>
+<hr/>
 <ul>
-<li><code>eye_cnn13_half1</code>이 시드 1에서도 <b><span style="background:rgba(68,131,97,.14);">같은 결과</span></b> (24.3% / 23.8%) ⇒ 운이 아니라 실력 ⇒ <b>최종 후보</b></li>
+<li><code>eye_cnn13_half1</code>이 시드 1에서도 <span style="background:rgba(68,131,97,.14);"><b>같은 결과</b></span> (24.3% / 23.8%) ⇒ 운이 아니라 실력 ⇒ <b>최종 후보</b></li>
 <li><b>최종 시험</b>
 <ul>
 <li><code>eye_cnn_548</code> (지금 서버 · 0.4) vs <code>eye_cnn13_half1_s0</code> (반쯤 감은 눈을 감음으로 학습 · 0.48)</li>
-<li><b>반쯤 감은 눈 취소</b>: 47.6% ⇒ <b><span style="background:rgba(68,131,97,.14);">33.2%</span></b></li>
-</ul>
+<li><b>반쯤 감은 눈 취소</b>: 47.6% ⇒ <span style="background:rgba(68,131,97,.14);"><b>33.2%</b></span>
+<p>⇒ 대부분 [감음] 판단이 늘어난 효과, 오경보를 같게 맞추면 차이 2~4%p뿐</p>
+</li>
+<li><b>뜬 눈 오경보</b>: 3.4% ⇒ <span style="background:rgba(212,76,71,.13);"><b>6.2%</b></span></li>
+<li><b>화면 보는 영상 오경보</b>: 29.1% ⇒ <span style="background:rgba(212,76,71,.13);"><b>37.5%</b></span>
+<p>⇒ 기준 [오경보 1%p 넘게 증가] ⇒ <span style="background:rgba(212,76,71,.13);"><b>탈락</b></span></p>
 </li>
 </ul>
-
-<p>⇒ 대부분 [감음] 판단이 늘어난 효과, 오경보를 같게 맞추면 차이 2~4%p뿐</p>
-<ul>
-<li><b>뜬 눈 오경보</b>: 3.4% ⇒ <b><span style="background:rgba(212,76,71,.13);">6.2%</span></b></li>
-<li><b>화면 보는 영상 오경보</b>: 29.1% ⇒ <b><span style="background:rgba(212,76,71,.13);">37.5%</span></b></li>
-</ul>
-
-<p>⇒ 기준 [오경보 1%p 넘게 증가] ⇒ <b><span style="background:rgba(212,76,71,.13);">탈락</span></b></p>
-
-<ul>
+</li>
 <li><b>추가 확인</b>
 <ul>
 <li><b>사진 1장 vs 3장</b>: 차이 작음 ⇒ A · C에게 비용을 물어보고 결정</li>
 <li><b>화면 보다가 울리는 경고</b>: 원인은 고개가 아니라 <b>시선</b></li>
 </ul>
 </li>
-<li><b><span class="n-mention">@eunbi P</span></b><b> 결정</b>
+<li><b><span class="n-mention">@박은비</span></b><b> 결정</b>
 <ul>
 <li>서버는 <b><code>eye_cnn_548</code></b><b> + 0.4 그대로</b></li>
 <li>추가 학습 X</li>

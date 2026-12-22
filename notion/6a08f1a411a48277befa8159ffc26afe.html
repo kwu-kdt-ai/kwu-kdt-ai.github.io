@@ -1,690 +1,71 @@
-<p>기준 코드: 앱 <code>eye_monitor.dart</code> · <code>config.dart</code> / 서버 <code>face_service.py</code> · <code>sleep_state.py</code> (GitHub <code>main</code>)</p>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><p><strong>결과</strong>: <strong>완전히 감은 눈</strong> 판정 성공률 100% (159/159), 뜬 눈 오탐 0/160. <strong>반쯤 감은 눈 포함</strong> 성공률은 채택한 CNN 548이 88.4% (237/268), 균형 정확도 94.2%. 서버 2차 확인이 진짜 졸음을 잘못 취소한 경우는 0/159였다.</p>
-<p><strong>기능 테스트</strong>: 시연 폰 테스트 23건 중 통과 18건, 한계 2건, 미측정 1건, 시험 후 채택하지 않음 2건. 처음에 실패한 9건 중 8건은 원인을 찾아 고친 뒤 다시 시험해 통과했다. T15는 고쳤지만 시연 폰 재시험을 하지 못했다.</p>
-<p><strong>주의</strong>: 팀원 5명의 사진 · 영상 프레임과 시연 폰 1대, 실내, 팀원 1~3명이 직접 해 본 시험이다. 성능 보장이 아니라 시연 확인용 숫자다.</p>
-</div></div>
 
-<p>⇒ <strong>KPI 1 (요구사항 NFR-01)</strong> "판정 방식별 정확도를 비교하고, 진짜 졸음을 잘못 취소하지 않는다" ⇒ <strong>충족</strong> (판정 방식 6가지 비교, 진짜 졸음 잘못 취소 0/159)</p>
-<hr>
+<p>기준 코드: 앱 <code>eye_monitor.dart</code> · <code>config.dart</code> / 서버 <code>face_service.py</code> · <code>sleep_state.py</code> (GitHub <code>main</code>)</p>
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><p><b>결과</b>: <b>완전히 감은 눈</b> 판정 성공률 100% (159/159), 뜬 눈 오탐 0/160. <b>반쯤 감은 눈 포함</b> 성공률은 채택한 CNN 548이 88.4% (237/268), 균형 정확도 94.2%. 서버 2차 확인이 진짜 졸음을 잘못 취소한 경우는 0/159였다.<br/><b>기능 테스트</b>: 시연 폰 테스트 23건 중 통과 18건, 한계 2건, 미측정 1건, 시험 후 채택하지 않음 2건. 처음에 실패한 9건 중 8건은 원인을 찾아 고친 뒤 다시 시험해 통과했다. T15는 고쳤지만 시연 폰 재시험을 하지 못했다.<br/><b>주의</b>: 팀원 5명의 사진 · 영상 프레임과 시연 폰 1대, 실내, 팀원 1~3명이 직접 해 본 시험이다. 성능 보장이 아니라 시연 확인용 숫자다.</p></div></div>
+<p>⇒ <b>KPI 1 (요구사항 NFR-01)</b> "판정 방식별 정확도를 비교하고, 진짜 졸음을 잘못 취소하지 않는다" ⇒ <b>충족</b> (판정 방식 6가지 비교, 진짜 졸음 잘못 취소 0/159)</p>
+<hr/>
 <h2>1️⃣ 무엇을 재나</h2>
 <h3>💠 지표</h3>
 <p>졸음 감지에서 가장 먼저 확인해야 할 건 "눈을 감았을 때 감았다고 맞히는가"다. 그래서 감은 눈 사진 중 몇 장을 '감음'으로 맞혔는지를 성공률로 보고, 뜬 눈을 잘못 잡는 오탐도 함께 잰다. 성공률만 높이면 모든 사진을 '감음'이라고 해도 100%가 되기 때문이다.</p>
-<div class="n-tw"><table class="n-table">
-<thead>
-<tr>
-<th><strong>지표</strong></th>
-<th><strong>뜻</strong></th>
-<th><strong>실수하면</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>눈 감음 판정 성공률</strong></td>
-<td>감은 눈 사진 중 '감음'으로 맞힌 비율 (감음 재현율)</td>
-<td>-</td>
-</tr>
-<tr>
-<td><strong>놓침</strong></td>
-<td>감은 눈을 '뜸'으로 봄</td>
-<td>졸음을 놓침 (더 위험)</td>
-</tr>
-<tr>
-<td><strong>오탐</strong></td>
-<td>뜬 눈을 '감음'으로 봄</td>
-<td>헛경고</td>
-</tr>
-</tbody>
-</table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>지표</b></th><th><b>뜻</b></th><th><b>실수하면</b></th></tr></thead><tbody><tr><td><b>눈 감음 판정 성공률</b></td><td>감은 눈 사진 중 '감음'으로 맞힌 비율 (감음 재현율)</td><td>-</td></tr><tr><td><b>놓침</b></td><td>감은 눈을 '뜸'으로 봄</td><td>졸음을 놓침 (더 위험)</td></tr><tr><td><b>오탐</b></td><td>뜬 눈을 '감음'으로 봄</td><td>헛경고</td></tr></tbody></table></div>
 <p>⇒ 사진 성공률만으로는 실제 앱에서 생기는 문제(계기판 보기, 웃음, 경고 뒤 처리)가 보이지 않아서, 시연 폰으로 기능 테스트 23건을 따로 했다 (5장)</p>
 <h3>💠 용어</h3>
-<div class="n-tw"><table class="n-table">
-<thead>
-<tr>
-<th><strong>용어</strong></th>
-<th><strong>뜻</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>ML Kit</strong></td>
-<td>구글의 폰용 얼굴 인식 도구. 앱이 매 프레임 '눈 뜸 확률'(0~1)을 받아 0.4 미만이면 감은 눈으로 본다</td>
-</tr>
-<tr>
-<td><strong>MediaPipe</strong></td>
-<td>구글의 얼굴 점 찾기 도구. 서버가 눈 둘레 점을 찾아 EAR을 계산한다</td>
-</tr>
-<tr>
-<td><strong>EAR</strong></td>
-<td>눈 세로 길이 ÷ 가로 길이. 눈을 감으면 0에 가까워진다</td>
-</tr>
-<tr>
-<td><strong>CNN 548</strong></td>
-<td>우리 팀이 학습한 눈 사진 분류 모델. AI-Hub 548 데이터로 추가 학습한 최종 모델 (<a href="#sleep_detector/n/2808f1a411a4824bbe1901d1ff8b70c9">CNN 데이터셋 설명서</a>)</td>
-</tr>
-<tr>
-<td><strong>미세수면</strong></td>
-<td>눈을 1.5초 넘게 계속 감는 짧은 졸음</td>
-</tr>
-<tr>
-<td><strong>PERCLOS</strong></td>
-<td>최근 30초 중 눈을 감고 있던 시간의 비율. 15% 이상이면 피로 의심</td>
-</tr>
-<tr>
-<td><strong>의심 · 확정 · 취소</strong></td>
-<td>앱이 졸음으로 보면 '의심'으로 사진을 서버에 보낸다. 서버가 졸음으로 보면 '확정'(경고), 확실히 뜬 눈이면 '취소'</td>
-</tr>
-<tr>
-<td><strong>재전송</strong></td>
-<td>서버가 취소했는데도 계속 눈을 감거나 고개를 숙이고 있으면 앱이 다시 보내 확정을 받는 것</td>
-</tr>
-<tr>
-<td><strong>반쯤 확정</strong></td>
-<td>반쯤 감은 눈 확인으로 피로를 확정한 것</td>
-</tr>
-<tr>
-<td><strong>봐주기</strong></td>
-<td>경고 화면을 닫은 뒤 10초 동안 새 의심을 내지 않는 것 (눈 비비기 등으로 단계가 오르지 않게)</td>
-</tr>
-<tr>
-<td><strong>균형 정확도</strong></td>
-<td>(감은 눈을 맞힌 비율 + 뜬 눈을 맞힌 비율) ÷ 2. 감은 눈과 뜬 눈 장수가 달라도 공정하게 비교하려고 쓴다</td>
-</tr>
-<tr>
-<td><strong>95% 범위</strong></td>
-<td>사진 수가 적어서 생기는 오차 범위 (95% 신뢰구간). 같은 시험을 다시 해도 결과가 대부분 이 안에 든다</td>
-</tr>
-<tr>
-<td><strong>시험 앱 · 본 앱</strong></td>
-<td>시험 앱은 앱과 따로 실행하는 측정 화면 (로그인 · 서버 없이 폰 안에서 판정 숫자를 화면에 띄움). 본 앱은 실제 졸음 가드 앱</td>
-</tr>
-</tbody>
-</table></div>
-<hr>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>용어</b></th><th><b>뜻</b></th></tr></thead><tbody><tr><td><b>ML Kit</b></td><td>구글의 폰용 얼굴 인식 도구. 앱이 매 프레임 '눈 뜸 확률'(0~1)을 받아 0.4 미만이면 감은 눈으로 본다</td></tr><tr><td><b>MediaPipe</b></td><td>구글의 얼굴 점 찾기 도구. 서버가 눈 둘레 점을 찾아 EAR을 계산한다</td></tr><tr><td><b>EAR</b></td><td>눈 세로 길이 ÷ 가로 길이. 눈을 감으면 0에 가까워진다</td></tr><tr><td><b>CNN 548</b></td><td>우리 팀이 학습한 눈 사진 분류 모델. AI-Hub 548 데이터로 추가 학습한 최종 모델 (<a href="../03_%EA%B0%9C%EB%B0%9C/05_CNN_%EB%8D%B0%EC%9D%B4%ED%84%B0%EC%85%8B_%EC%84%A4%EB%AA%85%EC%84%9C.md">CNN 데이터셋 설명서</a>)</td></tr><tr><td><b>미세수면</b></td><td>눈을 1.5초 넘게 계속 감는 짧은 졸음</td></tr><tr><td><b>PERCLOS</b></td><td>최근 30초 중 눈을 감고 있던 시간의 비율. 15% 이상이면 피로 의심</td></tr><tr><td><b>의심 · 확정 · 취소</b></td><td>앱이 졸음으로 보면 '의심'으로 사진을 서버에 보낸다. 서버가 졸음으로 보면 '확정'(경고), 확실히 뜬 눈이면 '취소'</td></tr><tr><td><b>재전송</b></td><td>서버가 취소했는데도 계속 눈을 감거나 고개를 숙이고 있으면 앱이 다시 보내 확정을 받는 것</td></tr><tr><td><b>반쯤 확정</b></td><td>반쯤 감은 눈 확인으로 피로를 확정한 것</td></tr><tr><td><b>봐주기</b></td><td>경고 화면을 닫은 뒤 10초 동안 새 의심을 내지 않는 것 (눈 비비기 등으로 단계가 오르지 않게)</td></tr><tr><td><b>균형 정확도</b></td><td>(감은 눈을 맞힌 비율 + 뜬 눈을 맞힌 비율) ÷ 2. 감은 눈과 뜬 눈 장수가 달라도 공정하게 비교하려고 쓴다</td></tr><tr><td><b>95% 범위</b></td><td>사진 수가 적어서 생기는 오차 범위 (95% 신뢰구간). 같은 시험을 다시 해도 결과가 대부분 이 안에 든다</td></tr><tr><td><b>시험 앱 · 본 앱</b></td><td>시험 앱은 앱과 따로 실행하는 측정 화면 (로그인 · 서버 없이 폰 안에서 판정 숫자를 화면에 띄움). 본 앱은 실제 졸음 가드 앱</td></tr></tbody></table></div>
+<hr/>
 <h2>2️⃣ 우리 시스템의 판정 흐름</h2>
-<div class="n-tw"><table class="n-table">
-<thead>
-<tr>
-<th><strong>단계</strong></th>
-<th><strong>하는 일</strong></th>
-<th><strong>결과</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>앱 1차 (ML Kit)</strong></td>
-<td>1.5초 감김, 30초 중 15%, 고개 숙임 3초 → 의심일 때만 사진 전송</td>
-<td>완전히 감은 눈 놓침 0</td>
-</tr>
-<tr>
-<td><strong>서버 2차 (CNN 548 + EAR)</strong></td>
-<td>둘 다 '확실히 뜸'일 때만 취소</td>
-<td>진짜 졸음 취소 0/159, 뜬 눈 걸러 냄 159/160, 반쯤 감음 취소 22.9%</td>
-</tr>
-<tr>
-<td><strong>반쯤 감은 눈 확인</strong></td>
-<td>10초마다 1장 → 평소 EAR × 0.85 미만이 4번 중 3번</td>
-<td><a href="#sleep_detector/n/97d8f1a411a482abb3a281d3c5ecf334">EAR 개인 기준 테스트</a> 4-3</td>
-</tr>
-</tbody>
-</table></div>
-<pre><code class="language-mermaid">flowchart LR
-  CAM[&quot;폰 카메라 (매 프레임)&quot;] --&gt; APP{&quot;앱 1차 · ML Kit&lt;br/&gt;1.5초 감김 · 30초 중 15% · 고개 숙임 3초&quot;}
-  APP -- &quot;의심 · 사진 전송&quot; --&gt; SRV{&quot;서버 2차&lt;br/&gt;CNN 548 + EAR&quot;}
-  SRV -- &quot;그 밖&quot; --&gt; OK[&quot;졸음 확정 · 경고&quot;]
-  SRV -- &quot;둘 다 확실히 뜸&quot; --&gt; CANCEL[&quot;취소&quot;]
-  CANCEL -- &quot;계속 감음 · 숙임 (6초 · 10초)&quot; --&gt; RE[&quot;재전송&quot;] --&gt; OK
-  CAM -- &quot;눈 뜬 동안 10초마다 1장&quot; --&gt; HALF{&quot;반쯤 감은 눈 확인&lt;br/&gt;평소 EAR × 0.85 미만&quot;}
-  HALF -- &quot;최근 4번 중 3번&quot; --&gt; OK
-</code></pre>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>단계</b></th><th><b>하는 일</b></th><th><b>결과</b></th></tr></thead><tbody><tr><td><b>앱 1차 (ML Kit)</b></td><td>1.5초 감김, 30초 중 15%, 고개 숙임 3초 → 의심일 때만 사진 전송</td><td>완전히 감은 눈 놓침 0</td></tr><tr><td><b>서버 2차 (CNN 548 + EAR)</b></td><td>둘 다 '확실히 뜸'일 때만 취소</td><td>진짜 졸음 취소 0/159, 뜬 눈 걸러 냄 159/160, 반쯤 감음 취소 22.9%</td></tr><tr><td><b>반쯤 감은 눈 확인</b></td><td>10초마다 1장 → 평소 EAR × 0.85 미만이 4번 중 3번</td><td><a href="02_EAR_%EA%B0%9C%EC%9D%B8_%EA%B8%B0%EC%A4%80_%ED%85%8C%EC%8A%A4%ED%8A%B8.md">EAR 개인 기준 테스트</a> 4-3</td></tr></tbody></table></div>
+<pre class="mermaid">flowchart LR
+  CAM["폰 카메라 (매 프레임)"] --&gt; APP{"앱 1차 · ML Kit&lt;br/&gt;1.5초 감김 · 30초 중 15% · 고개 숙임 3초"}
+  APP -- "의심 · 사진 전송" --&gt; SRV{"서버 2차&lt;br/&gt;CNN 548 + EAR"}
+  SRV -- "그 밖" --&gt; OK["졸음 확정 · 경고"]
+  SRV -- "둘 다 확실히 뜸" --&gt; CANCEL["취소"]
+  CANCEL -- "계속 감음 · 숙임 (6초 · 10초)" --&gt; RE["재전송"] --&gt; OK
+  CAM -- "눈 뜬 동안 10초마다 1장" --&gt; HALF{"반쯤 감은 눈 확인&lt;br/&gt;평소 EAR × 0.85 미만"}
+  HALF -- "최근 4번 중 3번" --&gt; OK</pre>
 <p>그림 2-1. 졸음 판정 흐름</p>
 <p>예를 들어 눈을 2초 감으면, 폰이 1.5초에 의심하고 감은 순간의 사진을 보낸다. 서버는 CNN과 EAR을 보고, 둘 다 확실히 뜬 눈이라고 할 때만 취소한다. 반대로 눈을 반쯤만 감고 있으면 폰은 의심하지 않지만, 10초마다 가는 사진으로 서버가 평소보다 눈이 작아진 걸 보고 약 30초 뒤 피로로 확정한다.</p>
-<hr>
+<hr/>
 <h2>3️⃣ 측정 데이터와 환경</h2>
 <h3>💠 사진 성공률 (4장)</h3>
-<div class="n-tw"><table class="n-table">
-<thead>
-<tr>
-<th><strong>항목</strong></th>
-<th><strong>내용</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>사람</strong></td>
-<td>5명 · a 김세호 팀원 · b 장수연 팀원 · c 전지혜 팀원 · d 권덕윤 팀원 · t 박은비 팀장 (이 문서의 사람 표기는 모두 a~t)</td>
-</tr>
-<tr>
-<td><strong>기본</strong></td>
-<td>428장 = 뜬 눈 160 · 반쯤 감음 109 · 완전히 감음 159</td>
-</tr>
-<tr>
-<td><strong>조건</strong></td>
-<td>90장 (마스크 · 선글라스 · 고개 숙임 · 고개 돌림)</td>
-</tr>
-<tr>
-<td><strong>촬영</strong></td>
-<td>사진 250장 + 영상 프레임 178장. 영상 프레임은 시연 폰 앱에서 찍히는 눈 크기(눈 폭 약 19px)에 맞춰서 실제 운행 환경에 가깝다</td>
-</tr>
-<tr>
-<td><strong>기록</strong></td>
-<td>얼굴 사진은 구글 드라이브에만 두고, 채점 결과 숫자만 W&amp;B <code>eye-kpi1</code>에 올렸다</td>
-</tr>
-</tbody>
-</table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>내용</b></th></tr></thead><tbody><tr><td><b>사람</b></td><td>5명 · a 김세호 팀원 · b 장수연 팀원 · c 전지혜 팀원 · d 권덕윤 팀원 · t 박은비 팀장 (이 문서의 사람 표기는 모두 a~t)</td></tr><tr><td><b>기본</b></td><td>428장 = 뜬 눈 160 · 반쯤 감음 109 · 완전히 감음 159</td></tr><tr><td><b>조건</b></td><td>90장 (마스크 · 선글라스 · 고개 숙임 · 고개 돌림)</td></tr><tr><td><b>촬영</b></td><td>사진 250장 + 영상 프레임 178장. 영상 프레임은 시연 폰 앱에서 찍히는 눈 크기(눈 폭 약 19px)에 맞춰서 실제 운행 환경에 가깝다</td></tr><tr><td><b>기록</b></td><td>얼굴 사진은 구글 드라이브에만 두고, 채점 결과 숫자만 W&amp;B <code>eye-kpi1</code>에 올렸다</td></tr></tbody></table></div>
 <ul>
-<li>사람별 · 촬영 방식별 장수는 <a href="#sleep_detector/n/08a8f1a411a483f3a7498169058da6b8">AI 성능 평가 보고서 1( MLKit MediaPipe CNN )</a> 1-2에 있다.</li>
+<li>사람별 · 촬영 방식별 장수는 <a href="03_AI_%EC%84%B1%EB%8A%A5_%ED%8F%89%EA%B0%80_%EB%B3%B4%EA%B3%A0%EC%84%9C_1.md">AI 성능 평가 보고서 1( MLKit MediaPipe CNN )</a> 1-2에 있다.</li>
 </ul>
 <h3>💠 시연 폰 기능 테스트 (5장)</h3>
-<div class="n-tw"><table class="n-table">
-<thead>
-<tr>
-<th><strong>항목</strong></th>
-<th><strong>내용</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>폰</strong></td>
-<td>갤럭시 S10 5G (팀 공용 시연 폰), 전면 카메라 medium 720×480</td>
-</tr>
-<tr>
-<td><strong>앱 처리 속도</strong></td>
-<td>ML Kit 1프레임 62~120ms, 6.3~9.7fps. 폰이 37~39°C로 데워지면 75ms에서 120ms까지 느려짐. 1.5초 동안 9~14프레임을 봄</td>
-</tr>
-<tr>
-<td><strong>서버</strong></td>
-<td>FastAPI 로컬 서버 (MediaPipe EAR + CNN 548). 재전송 시험만 눈 판정을 일부러 취소하게 바꾼 서버 사용</td>
-</tr>
-<tr>
-<td><strong>장소</strong></td>
-<td>실내, 거치대에 폰을 고정하고 운전석 자세</td>
-</tr>
-<tr>
-<td><strong>기록</strong></td>
-<td>logcat (안드로이드 로그), 서버 로그 (숫자만). 사진과 영상은 구글 드라이브에만 보관</td>
-</tr>
-<tr>
-<td><strong>기간</strong></td>
-<td>2026-10-29 ~ 11-16 (11/23, 12/01 내용 점검)</td>
-</tr>
-</tbody>
-</table></div>
-<hr>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>내용</b></th></tr></thead><tbody><tr><td><b>폰</b></td><td>갤럭시 S10 5G (팀 공용 시연 폰), 전면 카메라 medium 720×480</td></tr><tr><td><b>앱 처리 속도</b></td><td>ML Kit 1프레임 62~120ms, 6.3~9.7fps. 폰이 37~39°C로 데워지면 75ms에서 120ms까지 느려짐. 1.5초 동안 9~14프레임을 봄</td></tr><tr><td><b>서버</b></td><td>FastAPI 로컬 서버 (MediaPipe EAR + CNN 548). 재전송 시험만 눈 판정을 일부러 취소하게 바꾼 서버 사용</td></tr><tr><td><b>장소</b></td><td>실내, 거치대에 폰을 고정하고 운전석 자세</td></tr><tr><td><b>기록</b></td><td>logcat (안드로이드 로그), 서버 로그 (숫자만). 사진과 영상은 구글 드라이브에만 보관</td></tr><tr><td><b>기간</b></td><td>2026-10-29 ~ 11-16 (11/23, 12/01 내용 점검)</td></tr></tbody></table></div>
+<hr/>
 <h2>4️⃣ 눈 감음 판정 성공률 (채택한 구성, 기본 428장)</h2>
-<div class="n-tw"><table class="n-table">
-<thead>
-<tr>
-<th><strong>단계</strong></th>
-<th><strong>방법</strong></th>
-<th><strong>완전히 감음 성공률</strong></th>
-<th><strong>반쯤 포함 성공률</strong></th>
-<th><strong>반쯤 감은 눈만</strong></th>
-<th><strong>뜬 눈 오탐</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>앱 1차</strong></td>
-<td>ML Kit (0.4 미만)</td>
-<td>100%</td>
-<td>77.6%</td>
-<td>49/109 (45.0%)</td>
-<td>0%</td>
-</tr>
-<tr>
-<td><strong>서버 2차</strong></td>
-<td><strong>CNN 548</strong></td>
-<td><strong>100%</strong> (159/159, 95% 범위 97.6~100%)</td>
-<td><strong>88.4%</strong> (237/268, 95% 범위 84.0~91.7%)</td>
-<td><strong>78/109 (71.6%)</strong></td>
-<td>0%</td>
-</tr>
-</tbody>
-</table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>단계</b></th><th><b>방법</b></th><th><b>완전히 감음 성공률</b></th><th><b>반쯤 포함 성공률</b></th><th><b>반쯤 감은 눈만</b></th><th><b>뜬 눈 오탐</b></th></tr></thead><tbody><tr><td><b>앱 1차</b></td><td>ML Kit (0.4 미만)</td><td>100%</td><td>77.6%</td><td>49/109 (45.0%)</td><td>0%</td></tr><tr><td><b>서버 2차</b></td><td><b>CNN 548</b></td><td><b>100%</b> (159/159, 95% 범위 97.6~100%)</td><td><b>88.4%</b> (237/268, 95% 범위 84.0~91.7%)</td><td><b>78/109 (71.6%)</b></td><td>0%</td></tr></tbody></table></div>
 <p>⇒ 완전히 감은 눈은 앱과 서버 모두 놓치지 않았다. 차이는 반쯤 감은 눈에서 난다</p>
 <ul>
-<li>다른 방법(서버 EAR, CNN MRL만, CNN 미세조정, 폰 EAR)과의 비교, 혼동 행렬, 값 분포는 <a href="#sleep_detector/n/08a8f1a411a483f3a7498169058da6b8">AI 성능 평가 보고서 1( MLKit MediaPipe CNN )</a> 2장에 있다.</li>
-<li>앱과 서버를 합친 반쯤 감은 눈 최종 성공률은 <strong>미측정</strong>이다. 앱이 사진을 보내는 순간과 반쯤 확인이 따로 돌아서, 사진 한 장 단위로는 합쳐 셀 수 없기 때문이다. 대신 시연 폰 기능 테스트(T11, T12)로 확인했다.</li>
+<li>다른 방법(서버 EAR, CNN MRL만, CNN 미세조정, 폰 EAR)과의 비교, 혼동 행렬, 값 분포는 <a href="03_AI_%EC%84%B1%EB%8A%A5_%ED%8F%89%EA%B0%80_%EB%B3%B4%EA%B3%A0%EC%84%9C_1.md">AI 성능 평가 보고서 1( MLKit MediaPipe CNN )</a> 2장에 있다.</li>
+<li>앱과 서버를 합친 반쯤 감은 눈 최종 성공률은 <b>미측정</b>이다. 앱이 사진을 보내는 순간과 반쯤 확인이 따로 돌아서, 사진 한 장 단위로는 합쳐 셀 수 없기 때문이다. 대신 시연 폰 기능 테스트(T11, T12)로 확인했다.</li>
 </ul>
-<hr>
+<hr/>
 <h2>5️⃣ 시연 폰 기능 테스트</h2>
 <p>처음에는 사진으로 기준값만 정하면 될 줄 알았다. 그런데 시연 폰에 올려 실제로 써 보니 사진 시험에서는 안 보이던 문제가 계속 나왔다. 계기판을 잠깐 내려다봐도 경고가 울리고, 웃으면 눈을 감았다고 보고, 경고 화면을 닫자마자 다음 단계로 올라가는 식이었다. 그래서 기능 하나를 고칠 때마다 시연 폰을 거치대에 고정하고 운전석 자세로 직접 해 보는 방식으로 시험했다.</p>
 <p>시험 전에 "이 정도면 통과"라는 기준을 먼저 정해 두고 시험했다. 결과를 보고 나서 기준을 맞추면 무엇이든 통과로 보이기 때문이다. 기준을 넘지 못한 규칙은 코드에 넣지 않았다 (T17, T18).</p>
-<div class="n-tw"><table class="n-table">
-<thead>
-<tr>
-<th><strong>묶음</strong></th>
-<th><strong>케이스</strong></th>
-<th><strong>✅ 통과</strong></th>
-<th><strong>⚠️ 한계</strong></th>
-<th><strong>⏸️ 미측정</strong></th>
-<th><strong>❌ 채택 안 함</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>기본 판정과 오경보</strong></td>
-<td>T01 ~ T06, T19 ~ T21</td>
-<td>9</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-</tr>
-<tr>
-<td><strong>서버 취소 뒤 재전송</strong></td>
-<td>T07, T08, T09, T22</td>
-<td>4</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-</tr>
-<tr>
-<td><strong>경고 뒤 처리</strong></td>
-<td>T10, T13, T15</td>
-<td>2</td>
-<td>-</td>
-<td>1</td>
-<td>-</td>
-</tr>
-<tr>
-<td><strong>반쯤 감은 눈</strong></td>
-<td>T11, T12</td>
-<td>1</td>
-<td>1</td>
-<td>-</td>
-<td>-</td>
-</tr>
-<tr>
-<td><strong>기준값 확인과 후보 규칙</strong></td>
-<td>T16, T17, T18</td>
-<td>1</td>
-<td>-</td>
-<td>-</td>
-<td>2</td>
-</tr>
-<tr>
-<td><strong>조건과 처리 속도</strong></td>
-<td>T14, T23</td>
-<td>1</td>
-<td>1</td>
-<td>-</td>
-<td>-</td>
-</tr>
-<tr>
-<td><strong>합계</strong></td>
-<td>23건</td>
-<td><strong>18</strong></td>
-<td><strong>2</strong></td>
-<td><strong>1</strong></td>
-<td><strong>2</strong></td>
-</tr>
-</tbody>
-</table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>묶음</b></th><th><b>케이스</b></th><th><b>✅ 통과</b></th><th><b>⚠️ 한계</b></th><th><b>⏸️ 미측정</b></th><th><b>❌ 채택 안 함</b></th></tr></thead><tbody><tr><td><b>기본 판정과 오경보</b></td><td>T01 ~ T06, T19 ~ T21</td><td>9</td><td>-</td><td>-</td><td>-</td></tr><tr><td><b>서버 취소 뒤 재전송</b></td><td>T07, T08, T09, T22</td><td>4</td><td>-</td><td>-</td><td>-</td></tr><tr><td><b>경고 뒤 처리</b></td><td>T10, T13, T15</td><td>2</td><td>-</td><td>1</td><td>-</td></tr><tr><td><b>반쯤 감은 눈</b></td><td>T11, T12</td><td>1</td><td>1</td><td>-</td><td>-</td></tr><tr><td><b>기준값 확인과 후보 규칙</b></td><td>T16, T17, T18</td><td>1</td><td>-</td><td>-</td><td>2</td></tr><tr><td><b>조건과 처리 속도</b></td><td>T14, T23</td><td>1</td><td>1</td><td>-</td><td>-</td></tr><tr><td><b>합계</b></td><td>23건</td><td><b>18</b></td><td><b>2</b></td><td><b>1</b></td><td><b>2</b></td></tr></tbody></table></div>
 <h3>💠 기본 판정과 오경보</h3>
-<div class="n-tw"><table class="n-table">
-<thead>
-<tr>
-<th><strong>ID</strong></th>
-<th><strong>기능</strong></th>
-<th><strong>테스트 방법</strong></th>
-<th><strong>기대 결과</strong></th>
-<th><strong>결과</strong></th>
-<th><strong>판정</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>T01</strong></td>
-<td>미세수면 (눈 1.5초 감김)</td>
-<td>눈 감고 고개 떨구기</td>
-<td>약 1.5초에 의심, 서버 확정</td>
-<td>6/6 감지 (11/05, 시험 앱 3번 + 본 앱 3번). 전날 시연 폰 3/3, 약 1.5초 (11/04)</td>
-<td>✅ 통과</td>
-</tr>
-<tr>
-<td><strong>T02</strong></td>
-<td>얼굴 가림 오경보</td>
-<td>손으로 얼굴 4초 가리기</td>
-<td>경고 없음</td>
-<td>경고 0번 (11/04)</td>
-<td>✅ 통과 (수정 후)</td>
-</tr>
-<tr>
-<td><strong>T03</strong></td>
-<td>PERCLOS (30초 중 15%) 연속 경고</td>
-<td>15% 근처로 눈을 자주 감기</td>
-<td>같은 감김으로 다시 경고하지 않음</td>
-<td>처음 시험(11/03)에서 PERCLOS 의심이 17초에 3번 나와 0단계에서 3단계까지 오름. 고친 뒤 같은 기록을 다시 계산하니 12번에서 6번으로 줄어듦</td>
-<td>✅ 통과 (수정 후)</td>
-</tr>
-<tr>
-<td><strong>T04</strong></td>
-<td>고개 숙임 3초</td>
-<td>계기판 보기, 졸아서 숙이기</td>
-<td>계기판은 경고 없음, 졸면 경고</td>
-<td>1.5초일 때 계기판 경고 3번, 3초로 바꾼 뒤 계기판 경고 없음 (11/11)</td>
-<td>✅ 통과 (수정 후)</td>
-</tr>
-<tr>
-<td><strong>T05</strong></td>
-<td>웃음 오판</td>
-<td>크게 웃는 얼굴 96장</td>
-<td>감김으로 세지 않음</td>
-<td>오판 24건에서 0건, 감은 눈이 빠진 경우 0/159</td>
-<td>✅ 통과 (수정 후)</td>
-</tr>
-<tr>
-<td><strong>T06</strong></td>
-<td>정면 웃음 + 고개 숙임</td>
-<td>정면에서 14초 웃기</td>
-<td>숙임으로 세지 않음</td>
-<td>숙임 0번 (11/09)</td>
-<td>✅ 통과 (수정 후)</td>
-</tr>
-<tr>
-<td><strong>T19</strong></td>
-<td>시선만 아래</td>
-<td>고개는 그대로 두고 눈만 아래로 (3명, 각 10초)</td>
-<td>감김으로 거의 안 셈</td>
-<td>0.4 미만 프레임 0~1.2% (11/09)</td>
-<td>✅ 통과</td>
-</tr>
-<tr>
-<td><strong>T20</strong></td>
-<td>평소 운전 자세</td>
-<td>5분 동안 평소처럼 앉아 있기 (1명, 고개 돌림 4번, 내비 보기 5번 포함)</td>
-<td>서버로 의심을 보내지 않음</td>
-<td>본 앱 의심 0번. 시험 앱은 계기판 3.6초 보기로 숙임 1번 (규칙대로 동작) (11/09)</td>
-<td>✅ 통과</td>
-</tr>
-<tr>
-<td><strong>T21</strong></td>
-<td>눈 뜬 채 오래 숙이기</td>
-<td>바닥의 물건 찾기, 휴대폰 오래 보기 (6초 이상)</td>
-<td>경고 (의도한 동작)</td>
-<td>경고 남 (11/04). 졸음은 아니지만 운전 중 6초 넘게 앞을 안 보는 상황이라 경고가 맞다고 판단</td>
-<td>✅ 통과</td>
-</tr>
-</tbody>
-</table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>ID</b></th><th><b>기능</b></th><th><b>테스트 방법</b></th><th><b>기대 결과</b></th><th><b>결과</b></th><th><b>판정</b></th></tr></thead><tbody><tr><td><b>T01</b></td><td>미세수면 (눈 1.5초 감김)</td><td>눈 감고 고개 떨구기</td><td>약 1.5초에 의심, 서버 확정</td><td>6/6 감지 (11/05, 시험 앱 3번 + 본 앱 3번). 전날 시연 폰 3/3, 약 1.5초 (11/04)</td><td>✅ 통과</td></tr><tr><td><b>T02</b></td><td>얼굴 가림 오경보</td><td>손으로 얼굴 4초 가리기</td><td>경고 없음</td><td>경고 0번 (11/04)</td><td>✅ 통과 (수정 후)</td></tr><tr><td><b>T03</b></td><td>PERCLOS (30초 중 15%) 연속 경고</td><td>15% 근처로 눈을 자주 감기</td><td>같은 감김으로 다시 경고하지 않음</td><td>처음 시험(11/03)에서 PERCLOS 의심이 17초에 3번 나와 0단계에서 3단계까지 오름. 고친 뒤 같은 기록을 다시 계산하니 12번에서 6번으로 줄어듦</td><td>✅ 통과 (수정 후)</td></tr><tr><td><b>T04</b></td><td>고개 숙임 3초</td><td>계기판 보기, 졸아서 숙이기</td><td>계기판은 경고 없음, 졸면 경고</td><td>1.5초일 때 계기판 경고 3번, 3초로 바꾼 뒤 계기판 경고 없음 (11/11)</td><td>✅ 통과 (수정 후)</td></tr><tr><td><b>T05</b></td><td>웃음 오판</td><td>크게 웃는 얼굴 96장</td><td>감김으로 세지 않음</td><td>오판 24건에서 0건, 감은 눈이 빠진 경우 0/159</td><td>✅ 통과 (수정 후)</td></tr><tr><td><b>T06</b></td><td>정면 웃음 + 고개 숙임</td><td>정면에서 14초 웃기</td><td>숙임으로 세지 않음</td><td>숙임 0번 (11/09)</td><td>✅ 통과 (수정 후)</td></tr><tr><td><b>T19</b></td><td>시선만 아래</td><td>고개는 그대로 두고 눈만 아래로 (3명, 각 10초)</td><td>감김으로 거의 안 셈</td><td>0.4 미만 프레임 0~1.2% (11/09)</td><td>✅ 통과</td></tr><tr><td><b>T20</b></td><td>평소 운전 자세</td><td>5분 동안 평소처럼 앉아 있기 (1명, 고개 돌림 4번, 내비 보기 5번 포함)</td><td>서버로 의심을 보내지 않음</td><td>본 앱 의심 0번. 시험 앱은 계기판 3.6초 보기로 숙임 1번 (규칙대로 동작) (11/09)</td><td>✅ 통과</td></tr><tr><td><b>T21</b></td><td>눈 뜬 채 오래 숙이기</td><td>바닥의 물건 찾기, 휴대폰 오래 보기 (6초 이상)</td><td>경고 (의도한 동작)</td><td>경고 남 (11/04). 졸음은 아니지만 운전 중 6초 넘게 앞을 안 보는 상황이라 경고가 맞다고 판단</td><td>✅ 통과</td></tr></tbody></table></div>
 <h3>💠 서버 취소 뒤 재전송</h3>
-<div class="n-tw"><table class="n-table">
-<thead>
-<tr>
-<th><strong>ID</strong></th>
-<th><strong>기능</strong></th>
-<th><strong>테스트 방법</strong></th>
-<th><strong>기대 결과</strong></th>
-<th><strong>결과</strong></th>
-<th><strong>판정</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>T07</strong></td>
-<td>서버 취소 뒤 재전송 (숙임, 얼굴 안 보임)</td>
-<td>숙인 채 얼굴이 화면 밖으로</td>
-<td>숙임 시작부터 약 6초에 사진 없이 재전송, 확정</td>
-<td>6.01초 (11/11)</td>
-<td>✅ 통과</td>
-</tr>
-<tr>
-<td><strong>T08</strong></td>
-<td>서버 취소 뒤 재전송 (숙임, 얼굴 보임)</td>
-<td>눈 뜬 채 계속 숙이기</td>
-<td>10초에 재전송, 그 사이 "고개를 들고 앞을 봐 주세요" 안내</td>
-<td>10.07초 (11/11)</td>
-<td>✅ 통과 (수정 후)</td>
-</tr>
-<tr>
-<td><strong>T09</strong></td>
-<td>서버 취소 뒤 재전송 (눈 계속 감음)</td>
-<td>서버가 취소하게 해 두고 계속 감기</td>
-<td>감기 시작부터 약 6초에 재전송</td>
-<td>6.04초 (11/11)</td>
-<td>✅ 통과</td>
-</tr>
-<tr>
-<td><strong>T22</strong></td>
-<td>재전송 오작동</td>
-<td>평소 자세와 거치 시험 기록 약 76분을 다시 계산</td>
-<td>졸지 않았는데 재전송하지 않음</td>
-<td>재전송 후보 0번. c 실눈 유지 3.8분에서는 서버가 취소했을 때만 6번 (11/10)</td>
-<td>✅ 통과</td>
-</tr>
-</tbody>
-</table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>ID</b></th><th><b>기능</b></th><th><b>테스트 방법</b></th><th><b>기대 결과</b></th><th><b>결과</b></th><th><b>판정</b></th></tr></thead><tbody><tr><td><b>T07</b></td><td>서버 취소 뒤 재전송 (숙임, 얼굴 안 보임)</td><td>숙인 채 얼굴이 화면 밖으로</td><td>숙임 시작부터 약 6초에 사진 없이 재전송, 확정</td><td>6.01초 (11/11)</td><td>✅ 통과</td></tr><tr><td><b>T08</b></td><td>서버 취소 뒤 재전송 (숙임, 얼굴 보임)</td><td>눈 뜬 채 계속 숙이기</td><td>10초에 재전송, 그 사이 "고개를 들고 앞을 봐 주세요" 안내</td><td>10.07초 (11/11)</td><td>✅ 통과 (수정 후)</td></tr><tr><td><b>T09</b></td><td>서버 취소 뒤 재전송 (눈 계속 감음)</td><td>서버가 취소하게 해 두고 계속 감기</td><td>감기 시작부터 약 6초에 재전송</td><td>6.04초 (11/11)</td><td>✅ 통과</td></tr><tr><td><b>T22</b></td><td>재전송 오작동</td><td>평소 자세와 거치 시험 기록 약 76분을 다시 계산</td><td>졸지 않았는데 재전송하지 않음</td><td>재전송 후보 0번. c 실눈 유지 3.8분에서는 서버가 취소했을 때만 6번 (11/10)</td><td>✅ 통과</td></tr></tbody></table></div>
 <h3>💠 경고 뒤 처리</h3>
-<div class="n-tw"><table class="n-table">
-<thead>
-<tr>
-<th><strong>ID</strong></th>
-<th><strong>기능</strong></th>
-<th><strong>테스트 방법</strong></th>
-<th><strong>기대 결과</strong></th>
-<th><strong>결과</strong></th>
-<th><strong>판정</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>T10</strong></td>
-<td>경고 뒤 10초 봐주기</td>
-<td>경고 화면을 닫고 눈 비비기 / 10초 뒤 2초 감기 / 계속 감기</td>
-<td>비비기는 단계 그대로, 10초 뒤 감기와 계속 감기는 다음 단계</td>
-<td>세 가지 모두 기대대로 (11/11)</td>
-<td>✅ 통과 (수정 후)</td>
-</tr>
-<tr>
-<td><strong>T13</strong></td>
-<td>휴식, 경고 음성 중 숙이기</td>
-<td>경고나 휴식 화면이 뜬 동안 숙이기</td>
-<td>새 경고 없음</td>
-<td>의심 6번 모두 앱이 버림 (11/05)</td>
-<td>✅ 통과</td>
-</tr>
-<tr>
-<td><strong>T15</strong></td>
-<td>1단계 알림 뒤 계속 감음</td>
-<td>1단계 알림 뒤 눈을 계속 감기</td>
-<td>약 6초에 재전송, 2단계</td>
-<td>11/16 버그를 발견해 고침, 11/17 팀장이 최종 코드에 반영. 시연 폰 시험은 아직 안 함</td>
-<td>⏸️ 미측정</td>
-</tr>
-</tbody>
-</table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>ID</b></th><th><b>기능</b></th><th><b>테스트 방법</b></th><th><b>기대 결과</b></th><th><b>결과</b></th><th><b>판정</b></th></tr></thead><tbody><tr><td><b>T10</b></td><td>경고 뒤 10초 봐주기</td><td>경고 화면을 닫고 눈 비비기 / 10초 뒤 2초 감기 / 계속 감기</td><td>비비기는 단계 그대로, 10초 뒤 감기와 계속 감기는 다음 단계</td><td>세 가지 모두 기대대로 (11/11)</td><td>✅ 통과 (수정 후)</td></tr><tr><td><b>T13</b></td><td>휴식, 경고 음성 중 숙이기</td><td>경고나 휴식 화면이 뜬 동안 숙이기</td><td>새 경고 없음</td><td>의심 6번 모두 앱이 버림 (11/05)</td><td>✅ 통과</td></tr><tr><td><b>T15</b></td><td>1단계 알림 뒤 계속 감음</td><td>1단계 알림 뒤 눈을 계속 감기</td><td>약 6초에 재전송, 2단계</td><td>11/16 버그를 발견해 고침, 11/17 팀장이 최종 코드에 반영. 시연 폰 시험은 아직 안 함</td><td>⏸️ 미측정</td></tr></tbody></table></div>
 <ul>
 <li>T15 미측정 이유: 고친 날(11/16)은 시연 폰을 팀장이 쓰고 있었고, 11/17 최종 코드에 반영한 뒤에도 시연 폰으로 따로 시험하지 못했다. 코드 동작은 서버 규칙(1단계에서 또 졸면 최소 2단계)과 앱 재전송 로직으로 확인했다.</li>
 <li>2단계 경고 뒤 같은 감김이 10초 이어지면 3단계로 올리는 동작(11/17 팀장 추가)은 서버 단계 판정 자동 시험(KPI 3)에서 확인했다. 이 문서의 시연 폰 시험에는 넣지 않았다.</li>
 <li>감는 도중 0.3초 이하로 잠깐 '뜸'으로 읽히면 깜빡 오판으로 보고 감김을 이어서 세는 동작(11/12 팀장 추가)은 이 문서의 시연 폰 시험에는 넣지 않았다.</li>
 </ul>
 <h3>💠 반쯤 감은 눈</h3>
-<div class="n-tw"><table class="n-table">
-<thead>
-<tr>
-<th><strong>ID</strong></th>
-<th><strong>기능</strong></th>
-<th><strong>테스트 방법</strong></th>
-<th><strong>기대 결과</strong></th>
-<th><strong>결과</strong></th>
-<th><strong>판정</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>T11</strong></td>
-<td>반쯤 감은 눈 확인</td>
-<td>실눈 40초 × 3번</td>
-<td>3번 중 2번 이상 경고</td>
-<td>3/3 경고 (반쯤 확정 2번, 눈 감김 1번) (11/11)</td>
-<td>✅ 통과</td>
-</tr>
-<tr>
-<td><strong>T12</strong></td>
-<td>평소 운전 오경보</td>
-<td>2명 × 10분 (계기판, 사이드미러, 내비, 대화, 웃음)</td>
-<td>반쯤 확정 0번</td>
-<td>반쯤 확정 0번, 숙임 재전송 막음 7번. 단 계기판을 내려다볼 때 경고 2번</td>
-<td>⚠️ 한계 (기준은 넘었지만 계기판 경고 2번)</td>
-</tr>
-</tbody>
-</table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>ID</b></th><th><b>기능</b></th><th><b>테스트 방법</b></th><th><b>기대 결과</b></th><th><b>결과</b></th><th><b>판정</b></th></tr></thead><tbody><tr><td><b>T11</b></td><td>반쯤 감은 눈 확인</td><td>실눈 40초 × 3번</td><td>3번 중 2번 이상 경고</td><td>3/3 경고 (반쯤 확정 2번, 눈 감김 1번) (11/11)</td><td>✅ 통과</td></tr><tr><td><b>T12</b></td><td>평소 운전 오경보</td><td>2명 × 10분 (계기판, 사이드미러, 내비, 대화, 웃음)</td><td>반쯤 확정 0번</td><td>반쯤 확정 0번, 숙임 재전송 막음 7번. 단 계기판을 내려다볼 때 경고 2번</td><td>⚠️ 한계 (기준은 넘었지만 계기판 경고 2번)</td></tr></tbody></table></div>
 <h3>💠 기준값 확인과 후보 규칙</h3>
-<div class="n-tw"><table class="n-table">
-<thead>
-<tr>
-<th><strong>ID</strong></th>
-<th><strong>기능</strong></th>
-<th><strong>테스트 방법</strong></th>
-<th><strong>기대 결과</strong></th>
-<th><strong>결과</strong></th>
-<th><strong>판정</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>T16</strong></td>
-<td>미세수면 1.5초, PERCLOS 15% 기준 확인</td>
-<td>거치 시험 약 9분 (1명) 기록을 후보 기준으로 다시 계산</td>
-<td>더 나은 후보가 있으면 바꿈</td>
-<td>1.0초로 하면 눈을 더 감는 구간 경고가 3번에서 7번, 25%로 하면 3번에서 0번. 1.5초, 15%를 바꿀 이유를 못 찾음 (11/04)</td>
-<td>✅ 통과 (유지)</td>
-</tr>
-<tr>
-<td><strong>T17</strong></td>
-<td>눈 가늘게 유지 규칙 (후보)</td>
-<td>2명이 눈을 가늘게 뜬 채 유지. 지금 규칙, 0.7 구간 규칙, 0.7 + 1초 규칙 비교</td>
-<td>지금보다 경고가 늘고 평소 경고는 0번</td>
-<td>세 규칙 모두 경고 수 같음 (c 7번, t 0번), 평소 0번. 시험 전에 정한 기준에 못 미침 (11/05)</td>
-<td>❌ 채택 안 함</td>
-</tr>
-<tr>
-<td><strong>T18</strong></td>
-<td>뜸, 반쯤, 감음 3단계 폰 판별 (후보)</td>
-<td>폰 EAR 비율, ML Kit 0.9 기준으로 반쯤 감은 눈 구분</td>
-<td>평소 경고 없이 반쯤 감은 눈 구분</td>
-<td>폰 EAR은 앱 크기 프레임에서 반쯤 3/20. ML Kit 0.9는 사진 82/109지만 실제로 쓰면 평소 경고가 늘어남 (11/04)</td>
-<td>❌ 채택 안 함</td>
-</tr>
-</tbody>
-</table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>ID</b></th><th><b>기능</b></th><th><b>테스트 방법</b></th><th><b>기대 결과</b></th><th><b>결과</b></th><th><b>판정</b></th></tr></thead><tbody><tr><td><b>T16</b></td><td>미세수면 1.5초, PERCLOS 15% 기준 확인</td><td>거치 시험 약 9분 (1명) 기록을 후보 기준으로 다시 계산</td><td>더 나은 후보가 있으면 바꿈</td><td>1.0초로 하면 눈을 더 감는 구간 경고가 3번에서 7번, 25%로 하면 3번에서 0번. 1.5초, 15%를 바꿀 이유를 못 찾음 (11/04)</td><td>✅ 통과 (유지)</td></tr><tr><td><b>T17</b></td><td>눈 가늘게 유지 규칙 (후보)</td><td>2명이 눈을 가늘게 뜬 채 유지. 지금 규칙, 0.7 구간 규칙, 0.7 + 1초 규칙 비교</td><td>지금보다 경고가 늘고 평소 경고는 0번</td><td>세 규칙 모두 경고 수 같음 (c 7번, t 0번), 평소 0번. 시험 전에 정한 기준에 못 미침 (11/05)</td><td>❌ 채택 안 함</td></tr><tr><td><b>T18</b></td><td>뜸, 반쯤, 감음 3단계 폰 판별 (후보)</td><td>폰 EAR 비율, ML Kit 0.9 기준으로 반쯤 감은 눈 구분</td><td>평소 경고 없이 반쯤 감은 눈 구분</td><td>폰 EAR은 앱 크기 프레임에서 반쯤 3/20. ML Kit 0.9는 사진 82/109지만 실제로 쓰면 평소 경고가 늘어남 (11/04)</td><td>❌ 채택 안 함</td></tr></tbody></table></div>
 <h3>💠 조건과 처리 속도</h3>
-<div class="n-tw"><table class="n-table">
-<thead>
-<tr>
-<th><strong>ID</strong></th>
-<th><strong>기능</strong></th>
-<th><strong>테스트 방법</strong></th>
-<th><strong>기대 결과</strong></th>
-<th><strong>결과</strong></th>
-<th><strong>판정</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>T14</strong></td>
-<td>선글라스, 마스크</td>
-<td>조건 사진 (마스크 40장, 선글라스 20장)</td>
-<td>오경보 없음, 판정 불가는 '모름' 처리</td>
-<td>선글라스 감은 눈 2/10만 의심, 마스크 판정 불가 8/40 (그중 6장이 한 사람). 조건별 원인과 대응은 <a href="#sleep_detector/n/08a8f1a411a483f3a7498169058da6b8">AI 성능 평가 보고서 1( MLKit MediaPipe CNN )</a> 2-6</td>
-<td>⚠️ 한계</td>
-</tr>
-<tr>
-<td><strong>T23</strong></td>
-<td>처리 속도와 발열</td>
-<td>시연 폰 거치, 연속 실행</td>
-<td>1.5초 안에 판정할 만큼 프레임이 나옴</td>
-<td>6.3~9.7fps, 1.5초 동안 9~14프레임. 미세수면 사진 3장 JPG 변환 114~440ms (1장일 때 44~251ms)만큼 경고가 늦어짐 (11/09)</td>
-<td>✅ 통과</td>
-</tr>
-</tbody>
-</table></div>
-<hr>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>ID</b></th><th><b>기능</b></th><th><b>테스트 방법</b></th><th><b>기대 결과</b></th><th><b>결과</b></th><th><b>판정</b></th></tr></thead><tbody><tr><td><b>T14</b></td><td>선글라스, 마스크</td><td>조건 사진 (마스크 40장, 선글라스 20장)</td><td>오경보 없음, 판정 불가는 '모름' 처리</td><td>선글라스 감은 눈 2/10만 의심, 마스크 판정 불가 8/40 (그중 6장이 한 사람). 조건별 원인과 대응은 <a href="03_AI_%EC%84%B1%EB%8A%A5_%ED%8F%89%EA%B0%80_%EB%B3%B4%EA%B3%A0%EC%84%9C_1.md">AI 성능 평가 보고서 1( MLKit MediaPipe CNN )</a> 2-6</td><td>⚠️ 한계</td></tr><tr><td><b>T23</b></td><td>처리 속도와 발열</td><td>시연 폰 거치, 연속 실행</td><td>1.5초 안에 판정할 만큼 프레임이 나옴</td><td>6.3~9.7fps, 1.5초 동안 9~14프레임. 미세수면 사진 3장 JPG 변환 114~440ms (1장일 때 44~251ms)만큼 경고가 늦어짐 (11/09)</td><td>✅ 통과</td></tr></tbody></table></div>
+<hr/>
 <h2>6️⃣ 실패 → 수정 내역</h2>
-<div class="n-tw"><table class="n-table">
-<thead>
-<tr>
-<th><strong>ID</strong></th>
-<th><strong>실패 내용</strong></th>
-<th><strong>원인</strong></th>
-<th><strong>수정</strong></th>
-<th><strong>날짜</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>CNN 연결</strong></td>
-<td>CNN을 서버에 붙였는데 감은 눈 사진에서만 값이 안 나옴</td>
-<td>눈 높이가 8픽셀보다 작으면 건너뛰는 검사가 있었음. 눈을 감으면 높이가 작아져서 정작 잡아야 할 사진만 빠짐</td>
-<td>높이 검사를 빼고 눈 폭으로만 크기를 확인</td>
-<td>CNN 연결 때</td>
-</tr>
-<tr>
-<td><strong>T04</strong></td>
-<td>계기판을 1.0~2.3초 볼 때 경고</td>
-<td>숙임 기준 1.5초가 짧음</td>
-<td>3초로 늘림 (졸아서 숙이기는 3.8~7.4초라 시간으로 구분됨)</td>
-<td>10/29</td>
-</tr>
-<tr>
-<td><strong>T03</strong></td>
-<td>17초에 경고 3번 (0단계에서 3단계)</td>
-<td>30초 창에 같은 감김이 남아 다시 셈</td>
-<td>직전 의심 뒤 30초는 PERCLOS를 다시 내지 않음</td>
-<td>11/03</td>
-</tr>
-<tr>
-<td><strong>T02</strong></td>
-<td>손으로 가리거나 폰을 돌리면 경고</td>
-<td>얼굴 없는 사진을 서버가 확정</td>
-<td>사진은 있는데 얼굴을 못 찾으면 취소. 고개 떨군 진짜 졸음은 6초 재전송으로 잡음</td>
-<td>11/04</td>
-</tr>
-<tr>
-<td><strong>T05</strong></td>
-<td>웃으면 감김으로 오판</td>
-<td>볼이 올라가 눈이 가늘어짐. 서버 CNN 548도 웃는 얼굴 96장 중 44장을 감은 눈으로 봐서 서버에서 막을 수 없었음</td>
-<td>웃음 확률 0.8 이상 프레임은 감김에서 뺌. 0.7, 0.8, 0.9 결과가 같아서 0.8로 둠</td>
-<td>11/05</td>
-</tr>
-<tr>
-<td><strong>T06</strong></td>
-<td>정면에서 웃는 얼굴이 숙임으로 잡혀 확정된 사례 1건</td>
-<td>웃음 규칙이 숙임 판정에는 적용되지 않았음</td>
-<td>웃음 0.8 이상 프레임은 숙임과 평소 각도 계산에서도 뺌</td>
-<td>11/09</td>
-</tr>
-<tr>
-<td><strong>T11</strong></td>
-<td>반쯤 감은 눈이 안 잡힘. 서버로 보내는 사진을 3장으로 늘려도 그대로</td>
-<td>앱 ML Kit이 반쯤 감은 눈을 0.73~0.99(뜸)로 봐서 사진이 서버까지 가지 않았음</td>
-<td>눈을 뜨고 있어도 10초마다 사진 1장을 보내 평소 EAR × 0.85와 비교, 최근 4번 중 3번이면 확정</td>
-<td>11/10</td>
-</tr>
-<tr>
-<td><strong>T10</strong></td>
-<td>경고 뒤 눈만 비벼도 단계가 몇 초 만에 오름</td>
-<td>경고 화면을 닫으면 바로 다음 의심이 나감</td>
-<td>눈을 뜬 첫 프레임부터 10초는 의심 안 냄 (계속 감으면 봐주지 않음)</td>
-<td>11/10</td>
-</tr>
-<tr>
-<td><strong>T08</strong></td>
-<td>경고 화면을 내려다보면 6초 재전송으로 단계가 오름</td>
-<td>눈 뜬 채 숙임도 재전송</td>
-<td>얼굴이 보이면 10초 + 안내 음성</td>
-<td>11/11</td>
-</tr>
-<tr>
-<td><strong>T15</strong></td>
-<td>1단계 알림 뒤 계속 자도 2단계가 안 됨</td>
-<td>1단계는 경고 화면이 없어서 판정 기록이 초기화되지 않음</td>
-<td><code>afterLightWarning()</code>: 계속 감으면 6초 재전송, 눈 뜨면 10초 봐주기</td>
-<td>11/16</td>
-</tr>
-</tbody>
-</table></div>
-<hr>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>ID</b></th><th><b>실패 내용</b></th><th><b>원인</b></th><th><b>수정</b></th><th><b>날짜</b></th></tr></thead><tbody><tr><td><b>CNN 연결</b></td><td>CNN을 서버에 붙였는데 감은 눈 사진에서만 값이 안 나옴</td><td>눈 높이가 8픽셀보다 작으면 건너뛰는 검사가 있었음. 눈을 감으면 높이가 작아져서 정작 잡아야 할 사진만 빠짐</td><td>높이 검사를 빼고 눈 폭으로만 크기를 확인</td><td>CNN 연결 때</td></tr><tr><td><b>T04</b></td><td>계기판을 1.0~2.3초 볼 때 경고</td><td>숙임 기준 1.5초가 짧음</td><td>3초로 늘림 (졸아서 숙이기는 3.8~7.4초라 시간으로 구분됨)</td><td>10/29</td></tr><tr><td><b>T03</b></td><td>17초에 경고 3번 (0단계에서 3단계)</td><td>30초 창에 같은 감김이 남아 다시 셈</td><td>직전 의심 뒤 30초는 PERCLOS를 다시 내지 않음</td><td>11/03</td></tr><tr><td><b>T02</b></td><td>손으로 가리거나 폰을 돌리면 경고</td><td>얼굴 없는 사진을 서버가 확정</td><td>사진은 있는데 얼굴을 못 찾으면 취소. 고개 떨군 진짜 졸음은 6초 재전송으로 잡음</td><td>11/04</td></tr><tr><td><b>T05</b></td><td>웃으면 감김으로 오판</td><td>볼이 올라가 눈이 가늘어짐. 서버 CNN 548도 웃는 얼굴 96장 중 44장을 감은 눈으로 봐서 서버에서 막을 수 없었음</td><td>웃음 확률 0.8 이상 프레임은 감김에서 뺌. 0.7, 0.8, 0.9 결과가 같아서 0.8로 둠</td><td>11/05</td></tr><tr><td><b>T06</b></td><td>정면에서 웃는 얼굴이 숙임으로 잡혀 확정된 사례 1건</td><td>웃음 규칙이 숙임 판정에는 적용되지 않았음</td><td>웃음 0.8 이상 프레임은 숙임과 평소 각도 계산에서도 뺌</td><td>11/09</td></tr><tr><td><b>T11</b></td><td>반쯤 감은 눈이 안 잡힘. 서버로 보내는 사진을 3장으로 늘려도 그대로</td><td>앱 ML Kit이 반쯤 감은 눈을 0.73~0.99(뜸)로 봐서 사진이 서버까지 가지 않았음</td><td>눈을 뜨고 있어도 10초마다 사진 1장을 보내 평소 EAR × 0.85와 비교, 최근 4번 중 3번이면 확정</td><td>11/10</td></tr><tr><td><b>T10</b></td><td>경고 뒤 눈만 비벼도 단계가 몇 초 만에 오름</td><td>경고 화면을 닫으면 바로 다음 의심이 나감</td><td>눈을 뜬 첫 프레임부터 10초는 의심 안 냄 (계속 감으면 봐주지 않음)</td><td>11/10</td></tr><tr><td><b>T08</b></td><td>경고 화면을 내려다보면 6초 재전송으로 단계가 오름</td><td>눈 뜬 채 숙임도 재전송</td><td>얼굴이 보이면 10초 + 안내 음성</td><td>11/11</td></tr><tr><td><b>T15</b></td><td>1단계 알림 뒤 계속 자도 2단계가 안 됨</td><td>1단계는 경고 화면이 없어서 판정 기록이 초기화되지 않음</td><td><code>afterLightWarning()</code>: 계속 감으면 6초 재전송, 눈 뜨면 10초 봐주기</td><td>11/16</td></tr></tbody></table></div>
+<hr/>
 <h2>7️⃣ 시험하면서 바뀐 판단</h2>
 <h3>💠 반쯤 감은 눈</h3>
 <p>가장 오래 걸린 건 반쯤 감은 눈이었다. 처음에는 서버 모델이 반쯤 감은 눈을 놓친다고 생각해서 서버 쪽만 고쳤다. 사진을 3장으로 늘려도 결과가 그대로여서 다시 로그를 보니, 폰이 반쯤 감은 눈을 뜬 눈으로 보고 사진을 아예 보내지 않고 있었다. 서버를 아무리 고쳐도 해결될 수 없는 문제였다. 이 일 이후로는 결과가 이상하면 모델보다 먼저 데이터가 어디서 끊기는지를 확인했다.</p>
@@ -692,10 +73,10 @@
 <p>고개 숙임도 처음 생각과 달랐다. 숙이면 눈을 뜨고 있어도 ML Kit이 10장 모두 감은 눈으로 봤다. 서버 EAR과 CNN도 각각 9장, 8장을 감은 눈으로 봐서, 눈 판정을 더 정확하게 만드는 방법으로는 풀 수 없었다. 그래서 눈과 따로 고개 각도로 판단하는 규칙을 만들었다. 사람마다 평소 고개 각도가 달라서 고정 각도 대신 "평소보다 6도"로 정했다. 고개를 돌릴 때는 최대 4.1도, 숙일 때는 최소 8.0도라서 그 사이 값이다.</p>
 <h3>💠 넣지 않은 규칙</h3>
 <p>해 봤지만 넣지 않은 규칙도 있다. 눈을 가늘게 뜬 상태를 따로 잡는 규칙(T17)과 폰에서 반쯤 감은 눈을 구분하는 방법(T18)은 시험 전에 정한 기준을 넘지 못해서 코드에 넣지 않았다.</p>
-<hr>
+<hr/>
 <h2>8️⃣ 한계</h2>
 <ul>
-<li>성공률은 기준을 정한 같은 사진으로 다시 잰 것이다. 처음 보는 사람, 차 안, 밤은 <strong>미측정</strong>이다.</li>
+<li>성공률은 기준을 정한 같은 사진으로 다시 잰 것이다. 처음 보는 사람, 차 안, 밤은 <b>미측정</b>이다.</li>
 <li>일부러 꽉 감은 눈이라 실제로 조는 눈보다 쉬운 문제일 수 있다.</li>
 <li>계기판을 내려다보면 눈꺼풀이 실제로 내려와 서버 사진도 감은 눈으로 보인다 (EAR 0.203, CNN 0.998). 사진으로도 구분할 수 없다. 거치대를 눈높이에 두는 것으로 줄일 수 있다.</li>
 <li>선글라스를 쓰면 졸음을 거의 잡지 못한다 (감은 눈 2/10). 앱이 선글라스 위로도 눈 확률 숫자를 내서 '판정 불가'로 자동 전환도 못 한다.</li>
