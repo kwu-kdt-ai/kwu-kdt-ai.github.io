@@ -1,0 +1,212 @@
+
+<h2>개발 방향</h2>
+<ul>
+<li>HTML · CSS · 바닐라 JS 기반, FastAPI 서버가 <code>static/</code> 화면을 함께 제공</li>
+<li>라이브러리는 Bootstrap 5.3.3 · Chart.js · Kakao Maps API · html5-qrcode · Pretendard 웹폰트</li>
+<li>일반 회원 · 관리자 · 기사 3가지 역할별로 화면과 작업 흐름 분리</li>
+<li>모바일에서는 지도를 덜 가리는 하단 바텀 시트와 카메라 QR 스캐너로 앱에 가까운 사용감 제공</li>
+<li>배포 주소는 <a href="https://seoul-bike.168-110-15-196.sslip.io/">seoul-bike.168-110-15-196.sslip.io</a>, API 문서는 <a href="https://seoul-bike.168-110-15-196.sslip.io/docs">/docs</a> (Swagger UI)</li>
+<li>역할별 화면 캡처는 각 역할 표 아래 토글에 데스크톱 · 모바일 탭으로 정리</li>
+</ul>
+<h2>역할별 화면</h2>
+<h3>👤 일반 회원 (대여 · 반납 및 고장 신고)</h3>
+<div class="n-tw"><table class="n-table"><thead><tr><th>화면</th><th>주요 기능</th></tr></thead><tbody><tr><th>대여소 지도<br/><code>user-dashboard.html</code></th><td>  • 맵핀 · 목록으로 대여소 위치와 일반 · 새싹 자전거 재고 확인<br/>  • 거리순 · 여유순 정렬, 혼잡도(여유 · 보통 · 혼잡) 필터<br/>  • 대여소 이름 검색 및 즐겨찾기<br/>  • 대여 · 반납 (QR 스캔 또는 따릉이 ID 입력)<br/>  • 고장 신고 (QR 스캔 또는 따릉이 ID 입력)</td></tr><tr><th>대여 · 반납 이력<br/><code>user-rental.html</code></th><td>  • 연 · 월별 대여 · 반납 이력 조회<br/>  • 이용 횟수 · 이용 시간 · 이동 거리 · 탄소 저감량 확인</td></tr></tbody></table></div>
+<details class="n-toggle"><summary><h4>일반 회원 화면 캡처</h4></summary><div class="n-tb"><div class="n-tabs"><div class="n-tabbar"><button class="on">데스크톱</button><button class="">모바일</button></div><div class="n-tab on"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">대여소 지도 · 실시간 대여소 현황 목록 (거리순 · 여유순 정렬)</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">대여소 상세 · 일반 · 새싹 자전거 재고와 대여하기 · 고장 신고 버튼</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">따릉이 대여 팝업 · 따릉이 ID 입력과 자전거 종류 선택</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">대여 중 상태의 대여소 상세 · 반납하기 버튼으로 전환</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">따릉이 반납 팝업</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">대여 · 반납 이력 · 이용 횟수 · 이용 시간 · 이동 거리 · 탄소 저감량</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">반납 완료 알림</figcaption></figure></div><div class="n-tab"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">하단 바텀 시트 · 실시간 대여소 현황 목록</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">즐겨찾기 바텀 시트</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">대여소 상세 바텀 시트</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">카메라 QR 스캔 대여</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">대여 · 반납 이력</figcaption></figure></div></div></div></details>
+<h3>🧑‍💻 관리자 (현황 관제 및 지시 · 분석)</h3>
+<div class="n-tw"><table class="n-table"><thead><tr><th>화면</th><th>주요 기능</th></tr></thead><tbody><tr><th>관제 지도<br/><code>admin-dashboard.html</code></th><td>  • 자치구 · 행정동 필터<br/>  • 맵핀 · 목록으로 전체 대여소 재고 현황 확인<br/>  • 맵핀 클릭 시 해당 대여소 지시서 작성으로 이동</td></tr><tr><th>지시서 관리<br/><code>admin-dispatch.html</code></th><td>  • 대기 · 수행 중 · 완료 상태별 재배치 지시서 조회<br/>  • AI 자동 추천 지시서 선택 후 일괄 발송<br/>  • 수동 지시서 작성 (수거 · 배치 대여소, 일반 · 새싹 수량, 담당 기사, 긴급 여부)</td></tr><tr><th>고장 신고 관리<br/><code>admin-reports.html</code></th><td>  • 미배정 · 대기 · 수행 중 · 완료 상태별 고장 신고 조회<br/>  • 같은 대여소의 미배정 신고를 하나의 수거 지시서로 묶어 기사에게 발송</td></tr><tr><th>데이터 분석<br/><code>admin-analytics.html</code></th><td>  • 자치구 필터, 금일 대여량 · 긴급 출동 · 과포화 · 누적 탄소 절감량 요약<br/>  • 대여소 간 이동 흐름(Sankey), 요일 · 시간대별 대여량, 재고 상태 분포<br/>  • 예측 모델 변수 중요도, 실제 대여량과 AI 예측량 비교<br/>  • 대여소 공간 히트맵, 만성 불균형 대여소, 자치구별 대여량 랭킹, 배차 처리 효율</td></tr></tbody></table></div>
+<details class="n-toggle"><summary><h4>관리자 화면 캡처</h4></summary><div class="n-tb"><div class="n-tabs"><div class="n-tabbar"><button class="on">관제 지도</button><button class="">지시서 · 고장 신고</button><button class="">데이터 분석</button><button class="">모바일</button></div><div class="n-tab on"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">관제 지도 · 전체 대여소 재고 현황</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">자치구 · 행정동 필터 적용</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">재고 상태별 필터 적용</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">대여소 상세 · 지시서 쓰기로 이동</figcaption></figure></div><div class="n-tab"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">지시서 관리 · 자치구별 재배치 지시서 목록</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">지시서 작성 · 수거 · 배치 대여소, 일반 · 새싹 수량, 담당 기사, 긴급 여부</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">AI 자동 추천 지시서 · 선택 후 일괄 발송</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">고장 신고 관리 · 자치구별 미배정 신고</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">고장 신고 지시서 작성 · 대여소 단위로 묶어 기사 배정</figcaption></figure></div><div class="n-tab"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">요약 지표와 주요 거점 간 자전거 이동 흐름</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">요일별 대여량 · 재고 상태 분포 · 시간대별 대여량 · 기후 복합 요인</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">예측 모델 변수 중요도 · 실제 이용량과 AI 예측량 비교 · 대여소 공간 히트맵 · 만성 불균형 대여소</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">자치구별 대여량 랭킹 · 배차 처리 효율</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">자치구 필터 적용 시 대여소 간 이동 흐름 (Sankey)</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">헤더 날씨 팝업 · 기온 · 강수량 · 미세먼지</figcaption></figure></div><div class="n-tab"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">관제 지도 · 대여소 현황 바텀 시트</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">대여소 상세 · 지시서 쓰기</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">지시서 작성</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">지시서 관리</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">고장 신고 관리</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">데이터 분석 · 요약 지표와 이동 흐름</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">데이터 분석 · 자치구 필터 적용 시 Sankey</figcaption></figure></div></div></div></details>
+<h3>🚚 기사 (현장 작업 및 길 안내)</h3>
+<div class="n-tw"><table class="n-table"><thead><tr><th>화면</th><th>주요 기능</th></tr></thead><tbody><tr><th>지시서 목록<br/><code>driver-dashboard.html</code></th><td>  • 본인에게 배정된 지시서 상태별 조회 (긴급 · 고장 수거 · 일반 구분)<br/>  • 수행 시작 · 완료 처리 (QR 스캔 또는 따릉이 ID 입력)<br/>  • 같은 대여소의 고장 수거 지시서 일괄 처리</td></tr><tr><th>경로 지도<br/><code>driver-map.html</code></th><td>  • 오늘 방문할 수거 · 배치 · 고장 수거 대여소 지도 표시<br/>  • 대여소 선택 후 카카오내비 길 안내 연결</td></tr></tbody></table></div>
+<details class="n-toggle"><summary><h4>기사 화면 캡처</h4></summary><div class="n-tb"><div class="n-tabs"><div class="n-tabbar"><button class="on">데스크톱</button><button class="">모바일</button></div><div class="n-tab on"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">지시서 목록 · 긴급 · 고장 수거 · 일반 구분</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">수행 중인 지시서</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">따릉이 ID 입력으로 수거 · 배치 완료 처리</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">경로 지도 · 오늘 방문할 대여소</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">대여소 선택 후 카카오내비 길 안내</figcaption></figure></div><div class="n-tab"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">지시서 목록</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">카메라 QR 스캔으로 완료 처리</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">경로 지도</figcaption></figure></div></div></div></details>
+<h3>🚩 공통</h3>
+<div class="n-tw"><table class="n-table"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><th>날씨</th><td>오늘 평균과 어제 평균 기온 · 강수량 · 미세먼지 비교 팝업</td></tr><tr><th>알림</th><td>  • 일반 회원: 최근 반납 완료 내역 (최근 5건)<br/>  • 관리자: 고갈 · 과포화 대여소, 미배정 고장 신고<br/>  • 기사: 아직 완료되지 않은 내 지시서</td></tr><tr><th>프로필 · 설정<br/><code>settings.html</code></th><td>  • 기본 정보 · 활동 현황 · 이용 통계 확인<br/>  • 아이디 · 비밀번호 변경<br/>  • 회원 탈퇴, 로그아웃</td></tr><tr><th>로그인 · 회원가입<br/><code>index.html</code></th><td>  • 역할별 로그인<br/>  • 회원가입은 일반 회원만 가능 (관리자 · 기사는 DB에서 역할 지정)</td></tr></tbody></table></div>
+<details class="n-toggle"><summary><h4>공통 화면 캡처</h4></summary><div class="n-tb"><div class="n-tabs"><div class="n-tabbar"><button class="on">로그인 · 회원가입</button><button class="">프로필 · 설정</button><button class="">모바일</button></div><div class="n-tab on"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">로그인 · 접속 권한(일반 회원 · 관리자 · 기사) 선택</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">회원가입 · 일반 회원만 가입 가능</figcaption></figure></div><div class="n-tab"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">프로필 · 기본 정보와 이용 통계</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">계정 관리 · 아이디 · 비밀번호 변경, 회원 탈퇴, 로그아웃</figcaption></figure></div><div class="n-tab"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">로그인</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">회원가입</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">관리자 프로필</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">햄버거 메뉴 · 날씨 요약과 화면 이동</figcaption></figure></div></div></div></details>
+<h3>🌐 배포 서버 화면</h3>
+<ul>
+<li>배포 서버에 실제로 로그인해서 찍은 화면 (2026-12-22 기준)</li>
+<li>배포 DB에는 아직 지시서 · 고장 신고 · 대여 이력이 없어 해당 목록은 빈 상태</li>
+</ul>
+<details class="n-toggle"><summary><h4>배포 서버 화면 캡처</h4></summary><div class="n-tb"><div class="n-tabs"><div class="n-tabbar"><button class="on">일반 회원</button><button class="">관리자</button><button class="">기사</button><button class="">로그인 · 회원가입</button><button class="">모바일</button></div><div class="n-tab on"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">첫 접속 시 이용안내 팝업 · 이용 대상 · 요금 · 대여 방법 · 안전 수칙</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">대여소 지도 · 실시간 대여소 현황 703곳</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">대여소 상세 · 일반 · 새싹 자전거 재고와 대여하기 · 고장 신고 버튼</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">대여 · 반납 이력 (빈 상태)</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">일반 회원 프로필 · 기본 정보와 이용 통계</figcaption></figure></div><div class="n-tab"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">관제 지도 · 전체 대여소 재고 현황</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">대여소 상세 · 지시서 쓰기로 이동</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">지시서 관리 (빈 상태)</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">AI 자동 추천 지시서</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">지시서 작성</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">고장 신고 관리 (빈 상태)</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">데이터 분석 · 요약 지표와 이동 흐름</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">요일별 대여량 · 재고 상태 분포 · 시간대별 대여량 · 기후 복합 요인</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">변수 중요도 · 실제 vs AI 예측 · 대여소 히트맵 · 만성 불균형 대여소</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">자치구별 대여량 랭킹 · 배차 처리 효율</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">관리자 프로필</figcaption></figure></div><div class="n-tab"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">지시서 목록 (빈 상태)</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">경로 지도</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">기사 프로필</figcaption></figure></div><div class="n-tab"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">로그인 · 서비스 소개와 대여소 · 대여 건수 통계</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">회원가입</figcaption></figure></div><div class="n-tab"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">로그인</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">일반 회원 · 대여소 현황 바텀 시트</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">일반 회원 · 햄버거 메뉴</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">기사 · 지시서 목록</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">기사 · 경로 지도</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4800b9637de3ceca0c8e3_43e8f1a4.png"/><figcaption class="n-cap">기사 · 햄버거 메뉴</figcaption></figure></div></div></div></details>
+<h2>화면 이동 흐름</h2>
+<pre class="mermaid">flowchart TD
+    L["로그인 · 회원가입&lt;br/&gt;index.html"] --&gt; R{"역할"}
+
+    subgraph USER["일반 회원"]
+        U1["대여소 지도&lt;br/&gt;user-dashboard.html"]
+        U2["대여 · 반납 이력&lt;br/&gt;user-rental.html"]
+        U1 &lt;--&gt; U2
+    end
+
+    subgraph ADMIN["관리자"]
+        A1["관제 지도&lt;br/&gt;admin-dashboard.html"]
+        A2["지시서 관리&lt;br/&gt;admin-dispatch.html"]
+        A3["고장 신고 관리&lt;br/&gt;admin-reports.html"]
+        A4["데이터 분석&lt;br/&gt;admin-analytics.html"]
+        A1 -- "맵핀 클릭 시 지시서 작성" --&gt; A2
+    end
+
+    subgraph DRIVER["기사"]
+        D1["지시서 목록&lt;br/&gt;driver-dashboard.html"]
+        D2["경로 지도&lt;br/&gt;driver-map.html"]
+        D1 &lt;--&gt; D2
+    end
+
+    R -- "일반 회원" --&gt; U1
+    R -- "관리자" --&gt; A1
+    R -- "기사" --&gt; D1
+
+    A2 -. "재배치 지시서" .-&gt; D1
+    A3 -. "고장 수거 지시서" .-&gt; D1
+    U1 -. "고장 신고" .-&gt; A3
+
+    S["프로필 · 설정&lt;br/&gt;settings.html"]
+    USER --- S
+    ADMIN --- S
+    DRIVER --- S</pre>
+<ul>
+<li>관리자 화면 4개는 상단 메뉴로 서로 이동</li>
+<li>점선은 역할 사이에 신고 · 지시서가 넘어가는 흐름</li>
+</ul>
+<h2>재고 상태 판정 기준</h2>
+<pre class="mermaid">flowchart TD
+    A["대여소 재고&lt;br/&gt;일반 + 새싹 자전거 수 ÷ 거치대 수"] --&gt; B{"90% 이상?"}
+    B -- "예" --&gt; C{"곧 자연스럽게 빠질 대여소?&lt;br/&gt;이력 기반 시간대별 순감소량"}
+    C -- "아니오" --&gt; OVER["과포화"]
+    C -- "예" --&gt; D
+    B -- "아니오" --&gt; D{"0대 또는 10% 이하?"}
+    D -- "예" --&gt; EMPTY["고갈"]
+    D -- "아니오" --&gt; E{"30% 이하?"}
+    E -- "예" --&gt; LOW["부족"]
+    E -- "아니오" --&gt; OK["적정"]</pre>
+<ul>
+<li>관제 지도 색상, 알림, 데이터 분석의 재고 상태 분포, AI 자동 추천이 모두 이 기준을 사용 (<code>serving/station_stock.py</code>)</li>
+<li>AI 자동 추천은 고갈 · 부족 대여소를 과포화 대여소(같은 자치구 우선)와 짝지어 수량 · 담당 기사까지 채운 지시서를 제안 (진행 중인 지시서가 있는 대여소는 제외)</li>
+</ul>
+<h2>상황별 시나리오</h2>
+<h3>A. 따릉이 대여 · 반납</h3>
+<ol>
+<li>[일반 회원] 대여소 지도에서 대여소 선택 ⇒ 대여하기 ⇒ QR 스캔 또는 따릉이 ID 입력</li>
+<li>[일반 회원] 반납할 대여소 선택 ⇒ 반납하기 ⇒ QR 스캔 또는 따릉이 ID 입력</li>
+<li>[일반 회원] 반납 완료 알림 확인 ⇒ 대여 · 반납 이력에서 상세 내역 조회</li>
+</ol>
+<pre class="mermaid">sequenceDiagram
+    actor U as 일반 회원
+    participant W as 웹 화면
+    participant S as 서버
+    participant DB as DB
+
+    U-&gt;&gt;W: 대여소 선택 후 대여하기
+    W-&gt;&gt;W: QR 스캔 또는 따릉이 ID 입력
+    W-&gt;&gt;S: POST /station/rentals
+    S-&gt;&gt;DB: rental 생성 (대여중) · 대여소 재고 1대 감소
+    S--&gt;&gt;W: 대여 완료
+    U-&gt;&gt;W: 반납 대여소 선택 후 반납하기
+    W-&gt;&gt;S: PATCH /station/rentals/{rental_id}/return
+    S-&gt;&gt;DB: rental 완료 · 반납 대여소 재고 1대 증가
+    S-&gt;&gt;DB: 이동 거리 · 이용 시간 · 탄소 절감량 기록
+    S--&gt;&gt;W: 반납 완료 알림
+    U-&gt;&gt;W: 대여 · 반납 이력 조회
+    W-&gt;&gt;S: GET /station/rentals/me
+    S--&gt;&gt;W: 연 · 월별 이력</pre>
+<h3>B. 고장 따릉이 발생</h3>
+<ol>
+<li>[일반 회원] 대여소 지도에서 대여소 선택 ⇒ 고장 신고 (QR 스캔 또는 따릉이 ID 입력)</li>
+<li>[관리자] 고장 알림 확인 ⇒ 고장 신고 관리에서 신고 내역 조회 ⇒ 수거 지시서 발송</li>
+<li>[기사] 지시서 목록에서 수행 시작 ⇒ 경로 지도에서 카카오내비로 이동 ⇒ 수거 완료 처리</li>
+</ol>
+<pre class="mermaid">sequenceDiagram
+    actor U as 일반 회원
+    participant S as 서버
+    actor A as 관리자
+    actor D as 기사
+
+    U-&gt;&gt;S: 고장 신고 POST /station/reports (QR 또는 따릉이 ID)
+    S--&gt;&gt;A: 미배정 고장 신고 알림
+    A-&gt;&gt;S: 신고 내역 조회 GET /admin/reports
+    A-&gt;&gt;S: 대여소 단위로 묶어 수거 지시서 발송 POST /admin/reports/dispatch
+    S--&gt;&gt;D: 고장 수거 지시서 알림
+    D-&gt;&gt;S: 수행 시작 PATCH /driver/orders/batch
+    D-&gt;&gt;D: 경로 지도 ⇒ 카카오내비로 이동
+    D-&gt;&gt;S: 수거 완료 PATCH /driver/orders/batch
+    S-&gt;&gt;S: 고장 자전거 수(broken_bike_cnt) 감소</pre>
+<h3>C. 대여소 고갈 발생</h3>
+<ol>
+<li>[관리자] 관제 지도 · 데이터 분석에서 고갈 대여소 확인 ⇒ 지시서 관리에서 AI 자동 추천 지시서 일괄 발송 (수동 작성도 가능)</li>
+<li>[기사] 긴급 지시서 확인 ⇒ 수행 시작 ⇒ 자전거를 옮겨 배치한 뒤 QR 스캔 또는 따릉이 ID 입력으로 완료</li>
+<li>[관리자] 데이터 분석의 재고 상태 분포에서 해당 대여소가 적정 상태로 돌아온 것 확인</li>
+</ol>
+<pre class="mermaid">sequenceDiagram
+    actor A as 관리자
+    participant S as 서버
+    actor D as 기사
+
+    A-&gt;&gt;S: 관제 지도 · 데이터 분석에서 고갈 대여소 확인
+    A-&gt;&gt;A: AI 자동 추천 (과포화 대여소 ⇒ 고갈 · 부족 대여소 짝짓기)
+    A-&gt;&gt;S: 추천 지시서 선택 후 일괄 발송 POST /admin/dispatch
+    S--&gt;&gt;D: 긴급 지시서 알림
+    D-&gt;&gt;S: 수행 시작 PATCH /driver/orders/{order_id}
+    D-&gt;&gt;D: 자전거 수거 후 배치 대여소로 이동
+    D-&gt;&gt;S: QR 스캔 또는 따릉이 ID 입력 후 완료
+    S-&gt;&gt;S: 수거 대여소 재고 감소 · 배치 대여소 재고 증가
+    A-&gt;&gt;S: 재고 상태 분포에서 적정 회복 확인</pre>
