@@ -74,6 +74,14 @@ df['pop_spike_ratio'] = pop_spike_ratio.replace([np.inf, -np.inf], np.nan).filln
 <details class="n-toggle"><summary><h4>구현 코드</h4></summary><div class="n-tb"><pre><code class="language-python"># 대여소별 생활인구의 직전 시간 대비 차이
 df['population_dynamic_flux'] = df.groupby('station_id')['lvgpop_tot'].diff().fillna(0)</code></pre></div></details>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><p>최종 레포(<code>serving/constant.py</code>)에는 <code>population_dynamic_flux</code>가 직전 시간 대비 차이로 계산되어 피처로 남아 있음</p></div></div>
+<h2>최종 모델에서 다시 확인</h2>
+<p>MLflow 실험이 Supabase에 남긴 피처 중요도 그래프 기준</p>
+<div class="n-tw"><table class="n-table"><thead><tr><th>v4 피처</th><th>MLflow 그래프에서의 위치</th></tr></thead><tbody><tr><th><code>subway_last_mile_synergy</code></th><td>  • 베이스라인 LightGBM 일반 대여 하위 10개 (분기 횟수 0)<br/>  • 튜닝된 RandomForest 새싹 반납 하위 10개</td></tr><tr><th><code>pop_spike_ratio</code></th><td>베이스라인 LightGBM 일반 대여 하위 10개 (분기 횟수 0)</td></tr></tbody></table></div>
+<ul>
+<li>전체 중요도로는 하위권이지만, 심야 예측(0.76건 ⇒ 1.25건) · 인구 급증 구간 RMSLE(0.482 ⇒ 0.364)처럼 특정 구간 오차를 줄이는 보정 역할</li>
+<li>전체 중요도만 보고 제거하면 이런 구간별 효과를 놓칠 수 있다는 근거</li>
+</ul>
+<figure class="n-img"><img alt="" loading="lazy" src="https://(프로젝트).(Supabase)/storage/v1/object/public/mlflow-artifacts/239387232777494054/20d4d8da937d4a949b563bcfade00ece/artifacts/feature_importances/LightGBM_general_rent_cnt.png"/><figcaption class="n-cap">베이스라인 LightGBM 일반 대여 Top 10 · Bottom 10 (MLflow 아티팩트)</figcaption></figure>
 <h2>배운 점</h2>
 <ul>
 <li>단순한 인프라 개수나 총인구에 머물지 않고, 시간 · 공간 맥락을 결합한 변수가 모델의 빈 곳을 채움</li>
