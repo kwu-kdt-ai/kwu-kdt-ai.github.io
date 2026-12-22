@@ -71,7 +71,8 @@ class Notion:
                 err = type(e).__name__
             else:
                 if r.status_code == 200:
-                    time.sleep(0.34)  # 초당 3번 제한
+                    if self.calls % 200 == 0:
+                        print(f'  … 노션 API {self.calls}번', flush=True)
                     return r.json()
                 if r.status_code in (404, 400) and ok404:
                     return None
@@ -549,6 +550,11 @@ class Sync:
         self.hide = [str(x) for x in (cfg.get('가릴_글자') or [])]
         self.status_props = set(cfg.get('진행_상태_속성') or [])
         self.order = 0
+        self.prev = state.get('페이지', {})   # 지난번에 읽은 글: 마지막 수정 시각 · 하위 페이지 목록
+        self.cur = {}
+        self.kid_stack = []
+        self.reused = 0
+        self._old_bodies = None
         self.tmp = tempfile.mkdtemp(prefix='notion-img-')
         self.ds_names = {}
         self.review_imgs = set(nid(x) for x in state.get('확인할_그림', []))
@@ -636,9 +642,47 @@ class Sync:
             'order': order, 'date': date, 'end': end, 'people': list(people), 'status': status, 'body': body,
         }
 
-    def render_page(self, ctx, pid):
-        blocks = self.api.children(pid)
-        return Renderer(self, ctx, pid).blocks(blocks)
+    def old_body(self, pid):
+        """지난번에 이 스크립트가 쓴 글 본문 (id → 본문)"""
+        if self._old_bodies is None:
+            self._old_bodies = {}
+            for proj in (self.cfg.get('프로젝트') or {}):
+                for dirpath, _, fns in os.walk(os.path.join(CONTENT, proj)):
+                    for fn in fns:
+                        if not fn.endswith('.md'):
+                            continue
+                        with open(os.path.join(dirpath, fn), encoding='utf-8') as f:
+                            raw = f.read()
+                        end = raw.find('\n---', 4)
+                        if not raw.startswith('---\n') or end < 0:
+                            continue
+                        meta = yaml.safe_load(raw[4:end]) or {}
+                        if meta.get('형식') == 'html' and meta.get('id'):
+                            self._old_bodies[str(meta['id'])] = raw[end + 4:].strip()
+        return self._old_bodies.get(pid)
+
+    def render_page(self, ctx, pid, edited=''):
+        """본문 HTML. 노션에서 안 바뀐 글은 지난번 본문을 그대로 쓰고 하위 페이지 · DB 만 다시 확인"""
+        prev = self.prev.get(pid) or {}
+        old = self.old_body(pid) if edited and prev.get('수정') == edited else None
+        self.kid_stack.append([])
+        if old is not None:
+            self.reused += 1
+            for k in prev.get('하위', []):
+                if k[0] == 'p':
+                    self.child_page(ctx, k[1], pid)
+                else:
+                    self.child_database(ctx, {'id': k[1], 'child_database': {'title': k[2]}}, pid)
+            body = old
+        else:
+            body = Renderer(self, ctx, pid).blocks(self.api.children(pid))
+        kids = self.kid_stack.pop()
+        if edited:
+            self.cur[pid] = {'수정': edited, '하위': kids}
+        n = len(self.cur)
+        if n % 50 == 0:
+            print(f'  … 글 {n}개 확인 (API {self.api.calls}번)', flush=True)
+        return body
 
     def child_page(self, ctx, pid, parent):
         if pid in self.skip_pages or pid in self.pages:
@@ -646,16 +690,20 @@ class Sync:
         p = self.api.page(pid)
         if p.get('in_trash') or p.get('archived'):
             return
+        if self.kid_stack:
+            self.kid_stack[-1].append(['p', pid])
         title = title_of_props(p.get('properties', {}))
         order = self.next_order()
         self.pages[pid] = None  # 자리 맡기 (돌고 도는 링크 막기)
-        body = self.render_page(ctx, pid)
+        body = self.render_page(ctx, pid, p.get('last_edited_time', ''))
         del self.pages[pid]
         self.add_page(ctx, pid, title, parent, body, icon=icon_of(p), order=order)
 
     def child_database(self, ctx, b, parent):
         dbid = nid(b['id'])
         title = b['child_database'].get('title') or ''
+        if self.kid_stack:
+            self.kid_stack[-1].append(['d', dbid, title])
         db = self.api.database(dbid)
         if not db:  # 연결된 보기(원본이 다른 곳) → 원본 DB 묶음 설정으로 보여 줌
             return f'<div class="n-db" data-ds="{dbid}"><div class="n-db-t">{esc(title)}</div></div>'
@@ -689,7 +737,7 @@ class Sync:
                     if m.group(3):
                         end = f'{year}-{int(m.group(3)):02d}-{int(m.group(4)):02d}'
             self.titles[pid] = title
-            body = self.render_page(ctx, pid)
+            body = self.render_page(ctx, pid, p.get('last_edited_time', ''))
             empty = not re.sub(r'<p></p>|\s', '', body)
             if empty and (title in ('', '새 페이지', 'Untitled', '제목 없음') or len(title) <= 2):
                 self.skipped_rows.append(pid)  # 빈 행
@@ -701,7 +749,7 @@ class Sync:
         ctx = Ctx(self, proj)
         p = self.api.page(root)
         title = title_of_props(p.get('properties', {}))
-        body = self.render_page(ctx, root)
+        body = self.render_page(ctx, root, p.get('last_edited_time', ''))
         self.add_page(ctx, root, title, '', body, icon=icon_of(p), order=0)
 
     # ── 파일로 쓰기 ──
@@ -834,12 +882,13 @@ def main():
             img_removed += 1
     state['그림'] = {k: v for k, v in sorted(sync.img_map.items()) if v in referenced}
     state['확인할_그림'] = sorted(sync.review_imgs)
+    state['페이지'] = dict(sorted(sync.cur.items()))
     with open(STATE_PATH, 'w', encoding='utf-8', newline='\n') as f:
         json.dump(state, f, ensure_ascii=False, indent=1, sort_keys=True)
         f.write('\n')
 
     summary = [
-        f'노션 API 호출 {api.calls}번',
+        f'노션 API 호출 {api.calls}번 (안 바뀐 글 {sync.reused}개는 다시 안 읽음)',
         f'글 {wrote}개 (바뀜 {changed} · 지움 {removed})',
         f'새 그림 {len(sync.new_imgs)}개 · 지운 그림 {img_removed}개',
         f'건너뛴 빈 행 {len(sync.skipped_rows)}개 · 제외한 그림 {len(sync.skipped_imgs)}개 · 확인 기다리는 그림 {len(sync.review_imgs)}개'

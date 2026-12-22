@@ -20,7 +20,7 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 300  # 처음 한 번은 전부 읽어서 오래 걸림, 그 뒤로는 바뀐 글만
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
