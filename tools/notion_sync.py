@@ -555,11 +555,12 @@ class Sync:
         self.seed = '그림' not in state
         self.seed_by_pos = []
         self.old_hash, self.old_by_page = {}, {}
-        if self.seed and os.path.isdir(IMG_DIR):
-            for fn in sorted(os.listdir(IMG_DIR)):
+        if self.seed:
+            for fn in image_files():
                 with open(os.path.join(IMG_DIR, fn), 'rb') as f:
                     self.old_hash.setdefault(hashlib.sha256(f.read()).hexdigest(), fn)
-                self.old_by_page.setdefault(fn.split('_')[0], []).append(fn)
+                if '/' not in fn:
+                    self.old_by_page.setdefault(fn.split('_')[0], []).append(fn)
 
     def person(self, name):
         return self.names.get(name, name)
@@ -741,6 +742,15 @@ class Sync:
         return out
 
 
+def image_files():
+    """notion/img/ 아래 그림 파일 (하위 폴더 포함, 상대 경로)"""
+    out = []
+    for dirpath, _, fns in os.walk(IMG_DIR):
+        for fn in fns:
+            out.append(os.path.relpath(os.path.join(dirpath, fn), IMG_DIR).replace(os.sep, '/'))
+    return sorted(out)
+
+
 def existing_files(projects):
     out = {}
     for proj in projects:
@@ -814,7 +824,7 @@ def main():
             for fn in fns:
                 with open(os.path.join(dirpath, fn), encoding='utf-8') as f:
                     referenced.update(re.findall(r'/notion/img/([^"\')\s]+)', f.read()))
-    for fn in os.listdir(IMG_DIR):
+    for fn in image_files():
         if fn not in referenced:
             os.remove(os.path.join(IMG_DIR, fn))
             img_removed += 1
