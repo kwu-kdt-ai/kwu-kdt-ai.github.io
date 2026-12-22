@@ -1,4 +1,6 @@
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb"><h3><b>튜닝 전용 파일 생성 및 MLflow 실험명 변경</b></h3>
+
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
+<h3><b>튜닝 전용 파일 생성 및 MLflow 실험명 변경</b></h3>
 <ul>
 <li><code>baseline.ipynb</code> 파일 복사 ⇒ <code>tuning.ipynb</code> 생성</li>
 <li>코드 내 MLflow 실험 이름을  <code>bike_demand_prediction_tuning</code>으로 변경</li>
@@ -19,6 +21,5 @@
 <p>튜닝이 끝난 후 Optuna가 찾은 <code>best_params</code>를 단순히 MLflow UI 표에만 띄우고 끝내는 것이 아니라, 앙상블 단계에서 쉽게 꺼내 쓸 수 있도록 Supabase 스토리지에 파일 형태로 안전하게 저장하기</p>
 <ul>
 <li>MLflow 내장 함수인 <code>mlflow.log_dict()</code> 사용</li>
-<li><b><span style="background:rgba(120,120,120,.12);">적용 예시</span></b><b> </b><code>mlflow.log_dict(best_params, f"</code><br/><br/><code>{model_name}_{target_name}_best_params.json")</code></li>
-</ul>
-</div></div>
+<li><span style="background:rgba(120,120,120,.12);"><b>적용 예시</b></span><b> </b><code>mlflow.log_dict(best_params, f"</code><br/><br/><code>{model_name}_{target_name}_best_params.json")</code></li>
+</ul></div></div>

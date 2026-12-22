@@ -1,78 +1,38 @@
+
 <h2>🚨 서버 연결 및 상태 표시 개선</h2>
-<hr>
+<hr/>
 <ul>
-<li><strong>전체 단선 대응:</strong> 경고 목록 수신 실패 시 상단 적색 배너 표출 및 <em>"화면은 ○초 전 데이터예요"</em> 안내 문구 노출, 탭 타이틀에 <em>"연결 끊김"</em> 실시간 반영</li>
-<li><strong>부분 실패 대응:</strong> 기사 목록 또는 통계 조회 등 일부 모듈 실패 시 주황색 배너로 해당 항목 명시</li>
-<li><strong>재시도 및 주기 제어:</strong> 배너 내 <code>[다시 시도]</code> 버튼 탑재, 갱신 실패 시 <em>"갱신 실패 · 마지막 성공 ○시"</em> 상태 명시, 15초 타임아웃(<code>서버 응답이 없어요</code>) 및 중복 갱신 방지 락(Lock) 메커니즘 적용</li>
+<li><b>전체 단선 대응:</b> 경고 목록 수신 실패 시 상단 적색 배너 표출 및 <i>"화면은 ○초 전 데이터예요"</i> 안내 문구 노출, 탭 타이틀에 <i>"연결 끊김"</i> 실시간 반영</li>
+<li><b>부분 실패 대응:</b> 기사 목록 또는 통계 조회 등 일부 모듈 실패 시 주황색 배너로 해당 항목 명시</li>
+<li><b>재시도 및 주기 제어:</b> 배너 내 <code>[다시 시도]</code> 버튼 탑재, 갱신 실패 시 <i>"갱신 실패 · 마지막 성공 ○시"</i> 상태 명시, 15초 타임아웃(<code>서버 응답이 없어요</code>) 및 중복 갱신 방지 락(Lock) 메커니즘 적용</li>
 </ul>
 <h2>📝 관리자 웹 상세 기능 및 예외 처리 고도화</h2>
-<hr>
+<hr/>
 <ul>
-<li><strong>위치 정보 예외 대응:</strong> 주소 정보 파싱 실패 시에도 위경도 좌표 보존 표출, 정보 부재 시 <em>"위치 정보 없음"</em> 처리</li>
-<li><strong>외부 지도 연동:</strong> 경고 상세 정보 내 카카오맵 <code>[지도에서 보기]</code> 바로가기 링크 추가</li>
-<li><strong>모달 표준화 (</strong><strong><code>&lt;dialog&gt;</code></strong><strong>):</strong> 브라우저 기본 <code>confirm()</code>을 대체하는 <code>&lt;dialog&gt;</code> 태그 기반 커스텀 모달 적용. 모달 활성화 중에도 10초 주기 갱신 및 긴급 알림 스레드 유지, 키보드 접근성 고려 초기 포커스를 <code>[취소]</code> 버튼에 고정</li>
-<li><strong>조치 완료 예외 알림:</strong> 조치 실패 알림 토스트를 수동 닫기 전까지 유지(<code>Esc</code> 키 지원), <em>"기사 앱의 단계가 풀리지 않았을 수 있어요"</em> 구체적 가이드 제공</li>
+<li><b>위치 정보 예외 대응:</b> 주소 정보 파싱 실패 시에도 위경도 좌표 보존 표출, 정보 부재 시 <i>"위치 정보 없음"</i> 처리</li>
+<li><b>외부 지도 연동:</b> 경고 상세 정보 내 카카오맵 <code>[지도에서 보기]</code> 바로가기 링크 추가</li>
+<li><b>모달 표준화 (</b><b><code>&lt;dialog&gt;</code></b><b>):</b> 브라우저 기본 <code>confirm()</code>을 대체하는 <code>&lt;dialog&gt;</code> 태그 기반 커스텀 모달 적용. 모달 활성화 중에도 10초 주기 갱신 및 긴급 알림 스레드 유지, 키보드 접근성 고려 초기 포커스를 <code>[취소]</code> 버튼에 고정</li>
+<li><b>조치 완료 예외 알림:</b> 조치 실패 알림 토스트를 수동 닫기 전까지 유지(<code>Esc</code> 키 지원), <i>"기사 앱의 단계가 풀리지 않았을 수 있어요"</i> 구체적 가이드 제공</li>
 </ul>
 <h2>🖥️ 웹 접근성 및 UI/UX 마감</h2>
-<hr>
+<hr/>
 <ul>
-<li><strong>대상</strong>: <code>admin.html</code>, <code>admin_login.html</code>, <code>api.js</code></li>
-<li><strong>내비게이션 보정:</strong> '본문으로 건너뛰기' 링크 클릭 시 대시보드 리다이렉트 오동작 버그 수정 및 <code>#main</code> 영역 포커스 이동 처리</li>
-<li><strong>시인성 및 명암비:</strong> 입력 폼 및 버튼 테두리를 <code>#64748B</code>로 일괄 교체하여 WCAG 대비 기준(3:1 이상) 확보</li>
-<li><strong>타이포그래피 표준화:</strong> 소형 텍스트를 최소 14px로 상향, 로그인 입력 인풋은 16px 적용</li>
-<li><strong>키보드 접근성 및 가독성:</strong> 가로 스크롤 표 영역 키보드 내비게이션(<code>tabindex="0"</code>) 및 스크린 리더용 라벨 부여, 축소형 메뉴 툴팁(<code>title</code>) 추가, 한글 어절 강제 줄바꿈 방지 적용</li>
-<li><strong>반응형 뷰포트:</strong> 모바일 브라우저 주소창 가림 현상 대응을 위해 높이 단위를 <code>100dvh</code>로 전환</li>
-<li><strong>데이터 포맷 정비:</strong> 숫자 폭 정렬(<code>tabular-nums</code>), 타 연도 날짜 표기 시 연도 명시, 로그인 진행 시 버튼 내 <em>"로그인 중…"</em> 상태 텍스트 시각화</li>
+<li><b>대상</b>: <code>admin.html</code>, <code>admin_login.html</code>, <code>api.js</code></li>
+<li><b>내비게이션 보정:</b> '본문으로 건너뛰기' 링크 클릭 시 대시보드 리다이렉트 오동작 버그 수정 및 <code>#main</code> 영역 포커스 이동 처리</li>
+<li><b>시인성 및 명암비:</b> 입력 폼 및 버튼 테두리를 <code>#64748B</code>로 일괄 교체하여 WCAG 대비 기준(3:1 이상) 확보</li>
+<li><b>타이포그래피 표준화:</b> 소형 텍스트를 최소 14px로 상향, 로그인 입력 인풋은 16px 적용</li>
+<li><b>키보드 접근성 및 가독성:</b> 가로 스크롤 표 영역 키보드 내비게이션(<code>tabindex="0"</code>) 및 스크린 리더용 라벨 부여, 축소형 메뉴 툴팁(<code>title</code>) 추가, 한글 어절 강제 줄바꿈 방지 적용</li>
+<li><b>반응형 뷰포트:</b> 모바일 브라우저 주소창 가림 현상 대응을 위해 높이 단위를 <code>100dvh</code>로 전환</li>
+<li><b>데이터 포맷 정비:</b> 숫자 폭 정렬(<code>tabular-nums</code>), 타 연도 날짜 표기 시 연도 명시, 로그인 진행 시 버튼 내 <i>"로그인 중…"</i> 상태 텍스트 시각화</li>
 </ul>
 <h2>🔒 보안 패치 및 서버 연동 수정</h2>
-<hr>
+<hr/>
 <ul>
 <li><b>경고 사진 접근 통제:</b> 무인증 상태로 노출되던 경고 사진 열람 경로를 차단하여 인증 실패 시 <code>401</code> 반환 (관리자는 전역 조회, 기사는 본인 건만 조회 허용)</li>
 <li><b>안전한 이미지 렌더링:</b> 인증 토큰을 동반한 이미지 로드 파이프라인 구축. 로딩 중 <i>"사진 불러오는 중…"</i>, 실패 시 안내 텍스트 노출</li>
 <li><b>캐시 무효화:</b> 프론트엔드 스크립트 버전을 <code>20261105c</code>로 갱신하여 구형 브라우저 캐시 잔존 방지</li>
-<li><b>동시성 충돌 해결 (Commit </b><b><code>b540a0b</code></b><b>):</b> 조치 완료 처리와 AI 자동 판정이 경합할 때 관리자 조치 완료 직후 AI 판정으로 인해 단계가 재상승하던 결함 수정 및 KPI (3) 시나리오 검증 추가</li>
+<li><b>동시성 충돌 해결 (Commit </b><b><code>b540a0b</code></b><b>):</b> 조치 완료 처리와 AI 자동 판정이 경합할 때 관리자 조치 완료 직후 AI 판정으로 인해 단계가 재상승하던 결함 수정 및 KPI ③ 시나리오 검증 추가</li>
 </ul>
-
 <h2>🧪 검증 범위 및 테스트 현황</h2>
-<hr>
-<div class="n-tw"><table class="n-table">
-<thead>
-<tr>
-<th><strong>검증 항목</strong></th>
-<th><strong>테스트 결과</strong></th>
-<th><strong>비고</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>관리자 웹 브라우저 (Mock API + Chrome 실기)</strong></td>
-<td>✅ <strong>53 / 53 통과</strong></td>
-<td>전 기능 정상 동작 확인</td>
-</tr>
-<tr>
-<td><strong>사진 전용 브라우저 접근 제어 테스트</strong></td>
-<td>✅ <strong>10 / 10 통과</strong></td>
-<td>인증 통제 및 401 응답 검증 완료</td>
-</tr>
-<tr>
-<td><strong>KPI (3) 통합 시나리오 테스트</strong></td>
-<td>✅ <strong>12 / 12 통과</strong></td>
-<td>사진 권한 보너스 시나리오 포함</td>
-</tr>
-<tr>
-<td><strong>실서버 인증 우회 차단 검증</strong></td>
-<td>✅ <strong>정상 차단</strong></td>
-<td>관리자 및 사진 API 모두 401 확인</td>
-</tr>
-<tr>
-<td><strong>실제 관리자 계정 로그인 실증</strong></td>
-<td>❌ <strong>대기 중</strong></td>
-<td>미진행 항목</td>
-</tr>
-<tr>
-<td><strong>Railway 클라우드 배포본 검증</strong></td>
-<td>❌ <strong>대기 중</strong></td>
-<td>미진행 항목</td>
-</tr>
-</tbody>
-</table></div>
+<hr/>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>검증 항목</b></th><th><b>테스트 결과</b></th><th><b>비고</b></th></tr></thead><tbody><tr><td><b>관리자 웹 브라우저 (Mock API + Chrome 실기)</b></td><td>✅ <b>53 / 53 통과</b></td><td>전 기능 정상 동작 확인</td></tr><tr><td><b>사진 전용 브라우저 접근 제어 테스트</b></td><td>✅ <b>10 / 10 통과</b></td><td>인증 통제 및 401 응답 검증 완료</td></tr><tr><td><b>KPI ③ 통합 시나리오 테스트</b></td><td>✅ <b>12 / 12 통과</b></td><td>사진 권한 보너스 시나리오 포함</td></tr><tr><td><b>실서버 인증 우회 차단 검증</b></td><td>✅ <b>정상 차단</b></td><td>관리자 및 사진 API 모두 401 확인</td></tr><tr><td><b>실제 관리자 계정 로그인 실증</b></td><td>❌ <b>대기 중</b></td><td>미진행 항목</td></tr><tr><td><b>Railway 클라우드 배포본 검증</b></td><td>❌ <b>대기 중</b></td><td>미진행 항목</td></tr></tbody></table></div>

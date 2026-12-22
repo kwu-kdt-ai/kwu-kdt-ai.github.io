@@ -1,19 +1,16 @@
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3a08f1a411a480d39396e33b6ec15a67_1.png"></figure>
-<p></p>
 
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3a08f1a411a480d39396e33b6ec15a67_1.png"/></figure>
 <p></p>
-
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3a08f1a411a480d39396e33b6ec15a67_2.png"></figure>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3a08f1a411a480d39396e33b6ec15a67_3.png"></figure>
 <p></p>
-
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3a08f1a411a480d39396e33b6ec15a67_2.png"/></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3a08f1a411a480d39396e33b6ec15a67_3.png"/></figure>
 <p></p>
-
+<p></p>
 <h3>1. "과거의 혼돈이 현재를 지배한다" (수요 변동성 파생변수 고도화)</h3>
-<ul><li><p>해당피처</p>
-</li></ul>
-
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3a08f1a411a480d39396e33b6ec15a67_4.png"></figure>
+<ul>
+<li>해당피처 </li>
+</ul>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3a08f1a411a480d39396e33b6ec15a67_4.png"/></figure>
 <ul>
 <li><b>가설 설정:</b> 학습 초기, 우리는 외부 기상 요인이나 인프라 환경이 자전거 수요를 결정하는 절대적인 지표일 것이라 가정했습니다.</li>
 <li><b>가설의 재정립:</b> 초기 모델링 결과를 분석한 결과, 환경 변수들의 중요도가 생각보다 낮게 나타났습니다. 우리는 여기서 "거시적 환경보다, 직전 시간대의 수요 흐름이 현재와 미래의 수요를 결정하는 더 핵심적인 동인이다"라는 새로운 가설을 수립했습니다.</li>
@@ -24,26 +21,23 @@
 </li>
 <li><b>결과 2 (최종 인사이트):</b> 제가 직접 기획한 이 파생변수를 투입한 결과는 압도적이었습니다. <code>rolling_std_3h</code>가 4개 타겟(일반/새싹, 대여/반납) 모두에서 <b>독보적인 중요도 1위 피처</b>로 등극했습니다. 단순히 과거의 값을 따라가는 것이 아니라, '수요의 변동성'이라는 잠재된 패턴을 명확히 정의함으로써 결과적으로 XGBoost와 LightGBM 모델의 예측 성능(RMSLE)을 유의미하게 끌어올리는 성과를 거두었습니다.</li>
 </ul>
-
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3a08f1a411a480d39396e33b6ec15a67_5.png"></figure>
-<p>[그림1] 수요 예측의 결정적 동인: 4개 타겟 모두에서 검증된 변동성 지표의 중요도</p>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3a08f1a411a480d39396e33b6ec15a67_6.png"></figure>
-<p>[그림2] 파생변수 도입에 따른 모델별 예측 오차(RMSLE) 개선 추이</p>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3a08f1a411a480d39396e33b6ec15a67_5.png"/></figure>
+<p>                         [그림1] 수요 예측의 결정적 동인: 4개 타겟 모두에서 검증된 변동성 지표의 중요도</p>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3a08f1a411a480d39396e33b6ec15a67_6.png"/></figure>
+<p>                             [그림2] 파생변수 도입에 따른 모델별 예측 오차(RMSLE) 개선 추이</p>
 <h3>2.체감온도의 딜레마와 트리 모델의 영리함" (극한 기온 파생변수 도입기)</h3>
-<ul><li><p>해당 피처</p>
-</li></ul>
-
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3a08f1a411a480d39396e33b6ec15a67_7.png"></figure>
+<ul>
+<li>해당 피처 </li>
+</ul>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3a08f1a411a480d39396e33b6ec15a67_7.png"/></figure>
 <ul>
 <li><b>가설 설정:</b> <br/>실제 자전거 대여 수요는 미세한 기온 변화보다는, 야외 활동이 제한되는 '너무 덥거나(30도 이상) 너무 추운(0도 이하) 극단적인 날씨'에 급격히 이탈하는 패턴을 보일 것이다. 따라서 외부 체감온도 데이터를 무리하게 수집하는 대신, 기존 데이터 안에서 이 극단값을 필터링한 파생변수(<code>is_extreme_temp</code>)를 도입하면, 모델이 수요 급감 임계점을 명확히 인지하여 예측 성능이 향상될 것이다.</li>
 <li><b>실제 결과:</b> <br/>새로 만든 <code>is_extreme_temp</code> (극한 기온 여부) 변수를 모델에 투입하여 학습시킨 결과, 예상과 달리 해당 변수의 변수 중요도(Feature Importance)는 전체 피처 중 최하위권에 머물렀습니다.</li>
 <li><b>원인 분석:</b> 가설의 논리(극한 날씨에 수요가 끊김)가 틀린 것이 아니라, 우리가 메인으로 사용한 <b>앙상블 트리 모델(XGBoost, LightGBM)의 강력한 특성</b> 때문이었습니다. 훌륭한 트리 모델은 이미 기존의 연속형 기온(<code>temperature</code>) 데이터만으로도 "어느 온도 선을 넘으면 수요가 급락한다"는 비선형적인 임계점(Threshold)을 스스로 찾아내어 완벽하게 분기하고 있었기 때문에, 사람이 명시적으로 0과 1로 구분해 준 보조 변수의 필요성이 낮았던 것입니다.</li>
 <li><b>결론:</b>무리하게 외부 데이터를 끌어오기보다는, <b>기존 기온 데이터만으로도 충분히 극단적인 날씨 패턴을 잡아낼 수 있다고 판단하여</b> 대안적 변수(<code>is_extreme_temp</code>)를 기획하고 검증하는 과정을 거쳤습니다. 비록 이 변수가성능을 극적으로 끌어올리진 못했지만, 이 시도와 실패 과정을 통해 우리가 구축한 베이스라인 트리 모델이 기후 변화에 대한 비선형적 패턴을 이미 훌륭하게 방어하고 있다는 모델 자체에 대한 강력한 기술적 확신을 얻을 수 있었습니다.<br/></li>
 </ul>
-
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3a08f1a411a480d39396e33b6ec15a67_8.png"></figure>
-<p><span discussion-urls="discussion://3a08f1a4-11a4-80d3-9396-e33b6ec15a67/39e8f1a4-11a4-80bc-95c6-c06d316788b7/39f8f1a4-11a4-8053-b762-001c08bb9978">          [그림3] 극한 기온 변수의 유효성 검증: 베이스라인 모델의 비선형 데이터 학습 성능 분석</span></p>
-
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3a08f1a411a480d39396e33b6ec15a67_8.png"/></figure>
+<p>          [그림3] 극한 기온 변수의 유효성 검증: 베이스라인 모델의 비선형 데이터 학습 성능 분석</p>
 <h4>3. "달력의 맹점과 모델의 재발견" (계절 전환 파생변수 도입기)</h4>
 <ul>
 <li><b>가설 설정:</b> 따릉이 수요는 계절의 영향을 매우 강하게 받습니다. 팀장님이 이미 원본 월(Month)의 한계를 보정하기 위해 원형 주기성 변환(<code>month_sin/cos</code>)을 구축해두신 상태였는데, 저는 여기서 아이디어를 더 발전시켜 — 날씨가 오락가락하는 환절기(3~4월, 9~10월)에는 수요 변동성이 특히 커질 것이라 보고, 이 시기를 콕 집어주는 이진 변수 <code>is_season_change</code>를 새롭게 개발해 추가했습니다. 팀장님의 순환 인코딩과 제 환절기 플래그가 함께 작동하면 모델이 계절 패턴을 훨씬 세밀하게 학습할 것이라 가설을 세웠습니다.</li>
@@ -51,23 +45,25 @@
 <li><b>원인 분석:</b> 이 결과를 이해하려면 <code>month_sin</code>과 <code>month_cos</code>가 각각 어떤 정보를 담고 있는지부터 짚어야 합니다. 팀장님의 원형 주기성 변환은 12개월을 원 위의 점으로 배치하고, 그 점의 위치를 두 축으로 표현한 것인데, 두 축이 담는 의미가 서로 다릅니다. <code>month_cos</code>는 12월/1월(겨울)에서 최댓값, 6월(여름)에서 최솟값을 가지는 **"여름-겨울 축"**이고, <code>month_sin</code>은 3월(봄)에서 최댓값, 9월(가을)에서 최솟값을 가지는 <b>"봄-가을 축"</b> 입니다.<br/>따릉이 수요 입장에서 "여름이냐 겨울이냐"는 대여량과 직결되는 정보(더우면 타기 좋고, 추우면 급감)인 반면, "봄이냐 가을이냐"는 둘 다 대체로 타기 좋은 날씨라 대여량 차이가 크지 않은, 상대적으로 정보량이 적은 축입니다. 그래서 팀장님의 <code>month_cos</code>는 모델에 실질적인 신호를 제공했고, 같은 팀장님의 <code>month_sin</code>은 상대적으로 힘을 쓰지 못한 것으로 해석됩니다. 제가 새로 추가한 <code>is_season_change</code> 역시, 트리 모델이 <code>month</code>와 <code>temperature</code>의 조합만으로 이미 이 패턴을 잘 학습하고 있어서 추가 기여가 낮았던 것으로 보입니다 — 즉 제 가설(환절기를 콕 집어주면 도움이 될 것)과 달리, 팀장님이 만드신 기존 변수만으로도 이미 충분히 커버되고 있었던 셈입니다.<br/>다만 <code>month_cos</code>가 유독 <b>새싹(신규) 타깃</b>에서 힘을 발휘한 이유는 이용자 특성 차이로 설명됩니다. 일반 대여자는 출퇴근 등 생활 목적의 이용 비중이 있어 날씨가 다소 궂어도 어느 정도 꾸준히 이용하는 반면, 새싹(신규·체험) 이용자는 대부분 "날씨 좋을 때 여가로 타보자"는 수요라 계절, 특히 여름-겨울 축에 훨씬 크게 좌우됩니다. 즉 팀장님의 <code>month_cos</code>가 담고 있는 신호가 새싹 타깃 예측에는 실질적으로 필요했던 것입니다.</li>
 <li><b>결론 (선별적 변수 제거):</b> 파생변수들의 중요도를 꼼꼼히 체크한 결과, 제가 새로 시도한 <code>is_season_change</code>는 예측력에 기여하지 못해 제거(Drop)하기로 했습니다. 팀장님이 만드신 <code>month_sin</code>(봄-가을 축) 역시 하위권으로 확인되어 함께 제거하되, 새싹 타깃 예측에 실질적으로 기여한 <code>month_cos</code>(여름-겨울 축)는 남겨두는 <b>선별적 변수 정리</b>를 진행했습니다. 제 가설이 완전히 맞아떨어지진 않았지만, 팀장님의 기존 변수 안에 이미 계절 신호가 얼마나 잘 담겨 있었는지 검증할 수 있었던 유의미한 과정이었습니다.</li>
 </ul>
-
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3a08f1a411a480d39396e33b6ec15a67_9.png"></figure>
-<p>[그림4] 변수 선별을 통한 모델 최적화: 계절성 변수(month_sin/cos)의 기여도 분석 및 선별적 제거</p>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3a08f1a411a480d39396e33b6ec15a67_9.png"/></figure>
+<p>     [그림4] 변수 선별을 통한 모델 최적화: 계절성 변수(month_sin/cos)의 기여도 분석 및 선별적 제거</p>
 <h3>2. v2 (작성자: 지혜 전 님)</h3>
 <ul>
-<li><strong>주요 파생변수:</strong><ul>
-<li><strong>날짜 및 환경 유형:</strong> <code>day_type</code> (평일/주말/공휴일 조합), <code>is_long_weekend</code> (연휴 여부), <code>is_season_change</code> (환절기 여부), <code>is_extreme_temp</code> (극한 기온 여부)</li>
-<li><strong>시계열 변동성:</strong> <code>{target}_rolling_std_3h</code> (직전 3시간 수요의 표준편차)</li>
+<li><b>주요 파생변수:</b>
+<ul>
+<li><b>날짜 및 환경 유형:</b> <code>day_type</code> (평일/주말/공휴일 조합), <code>is_long_weekend</code> (연휴 여부), <code>is_season_change</code> (환절기 여부), <code>is_extreme_temp</code> (극한 기온 여부)</li>
+<li><b>시계열 변동성:</b> <code>{target}_rolling_std_3h</code> (직전 3시간 수요의 표준편차)</li>
 </ul>
 </li>
-<li><strong>중요도 및 영향:</strong><ul>
+<li><b>중요도 및 영향:</b>
+<ul>
 <li>날짜의 특수성이나 환절기/극한 기온 같은 플래그(<code>is_long_weekend</code>, <code>is_season_change</code>)들은 데이터 내 비중이 적거나 타 변수에 묻혀 중요도가 낮았습니다.</li>
-<li>하지만 <strong>직전 3시간 변동성(</strong><strong><code>rolling_std_3h</code></strong><strong>)은 수요가 급변하는 대여소의 특성을 잡아내는 데 유의미한 기여</strong>를 했습니다.</li>
+<li>하지만 <b>직전 3시간 변동성(</b><b><code>rolling_std_3h</code></b><b>)은 수요가 급변하는 대여소의 특성을 잡아내는 데 유의미한 기여</b>를 했습니다.</li>
 </ul>
 </li>
-<li><strong>의의:</strong><ul>
-<li>단순한 달력 정보(주말/평일)를 넘어, 대여소별로 수요가 출렁이는 '변동성(Standard Deviation)'을 수치화함으로써 <strong>급격한 수요 변화를 포착하는 보조적 단서</strong>를 제공했습니다.</li>
+<li><b>의의:</b>
+<ul>
+<li>단순한 달력 정보(주말/평일)를 넘어, 대여소별로 수요가 출렁이는 '변동성(Standard Deviation)'을 수치화함으로써 <b>급격한 수요 변화를 포착하는 보조적 단서</b>를 제공했습니다.</li>
 </ul>
 </li>
 </ul>

@@ -1,4 +1,5 @@
-<h3><strong>문제 인식</strong></h3>
+
+<h3><b>문제 인식</b></h3>
 <ul>
 <li>시간과 월은 순환되는 데이터인데 단절되어 있음</li>
 <li>출퇴근 시간대에 따릉이 이용자가 몰릴 것으로 예상함</li>
@@ -14,30 +15,29 @@
 <li>삼각함수를 이용한 2차원 좌표 변환( <code>hour_sin</code>, <code>hour_cos</code>, <code>month_sin</code>, <code>month_cos</code>)</li>
 </ul>
 <p></p>
-
 <ul>
 <li>외부 요인 변수의 값을 수치가 아닌 범위로 지정하여 변경해봄(<code>is_bad_weather</code>, <code>pm10_grade</code>, <code>flow_to_living_ratio</code>, <code>infra_density_score,is_rush_hour)</code></li>
 <li><code>{target}_lag1h</code>, <code>{target}_lag24h</code>, <code>{target}_roll3h_mean</code></li>
 </ul>
 <h3>기대 효과</h3>
 <p>모델 학습 후 피처 중요도를 계산해본 결과</p>
-<ul><li><p>공통적으로 <code>sprout_rent_cnt_roll3h_mean</code>, <code>{target}_lag1h</code>, <code>{target}_lag24h</code>, <code>{target}<em>roll3h_mean</em></code>이 영향을 많이 미쳤고, 선형 모델에서는 <code>flwpop{age}</code>, <code>month</code>, <code>month_sin</code>, <code>month_cos</code>이 영향을 많이 미친 것으로 확인됨</p>
-</li><li><p>트리 모델에서는 시계열의 연속성이 중요하고, 선형 모델에서는 데이터의 정적인 상태와 인구학적 특징이 중요한 것을 알아냄</p>
-</li><li><p><code>biz_cnt_300m</code>, <code>park_cnt_500m</code>, <code>snowfall</code>, <code>is_holiday</code>, <code>is_weekend</code>, <code>pm10_grade</code> 등의 변수는 중요도가 낮은 것을 알아냄</p>
-</li><li><p>삼각함수를 이용한 2차원 좌표 변환( <code>hour_sin</code>, <code>hour_cos</code>, <code>month_sin</code>, <code>month_cos</code>)</p>
-</li></ul>
-
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3a08f1a411a4807087edc5b6f27cd478_1.png"></figure>
-<ul><li><p><b>문제 인식 (EDA):</b> EDA 과정에서 시계열 수요 데이터를 분석하던 중, 시간(23시→0시)과 월(12월→1월)이 전환되는 시점에서 예측 오차가 급증하는 현상을 발견했습니다. 이는 시간의 흐름이라는 연속적 맥락이 모델에게 단절된 정보로 전달되고 있음을 시사했습니다.</p>
-</li><li><p><b>기술적 한계:</b> 모델은 시간을 단순히 정수형 숫자로만 학습하기 때문에,23시 다음은 0시'라는 시간의 주기적 특성을 인지하지 못합니다. 모델은 23과 0의 숫자 차이만큼을 거리감으로 인식하여, 실제로는 인접한 시간대임에도 불구하고 예측 패턴을 완전히 다르게 산출하는 오류를 범하고 있었습니다.</p>
-</li><li><p><b>해결 과정:</b> 이러한 문제를 극복하기 위해 시간과 월 데이터를 사인(sin)과 코사인(cos) 함수를 이용한 2차원 좌표값으로 변환했습니다. 이를 통해 23시와 0시가 기하학적으로 매우 인접한 위치에 있다는 점을 모델이 수학적으로 학습하게 했습니다.</p>
-</li><li><p><b>최종 결과:</b> 시간의 단절이 사라지면서 야간에서 새벽으로 이어지는 수요의 흐름이 연속적인 정보로 전달되었습니다. 결과적으로 모델이 시계열 데이터의 주기성을 훨씬 더 매끄럽고 정교하게 파악하게 되었고, 예측 모델의 기본 성능(기초 체력)을 비약적으로 높일 수 있었습니다.</p>
-</li></ul>
-
+<ul>
+<li>공통적으로 <code>sprout_rent_cnt_roll3h_mean</code>, <code>{target}_lag1h</code>, <code>{target}_lag24h</code>, <code>{target}_roll3h_mean</code>이 영향을 많이 미쳤고, 선형 모델에서는 <code>flwpop_{age}</code>, <code>month</code>, <code>month_sin</code>, <code>month_cos</code>이 영향을 많이 미친 것으로 확인됨</li>
+<li>트리 모델에서는 시계열의 연속성이 중요하고, 선형 모델에서는 데이터의 정적인 상태와 인구학적 특징이 중요한 것을 알아냄</li>
+<li><code>biz_cnt_300m</code>, <code>park_cnt_500m</code>, <code>snowfall</code>, <code>is_holiday</code>, <code>is_weekend</code>, <code>pm10_grade</code> 등의 변수는 중요도가 낮은 것을 알아냄</li>
+<li>삼각함수를 이용한 2차원 좌표 변환( <code>hour_sin</code>, <code>hour_cos</code>, <code>month_sin</code>, <code>month_cos</code>)</li>
+<li></li>
+</ul>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3a08f1a411a4807087edc5b6f27cd478_1.png"/></figure>
+<ul>
+<li><b>문제 인식 (EDA):</b> EDA 과정에서 시계열 수요 데이터를 분석하던 중, 시간(23시→0시)과 월(12월→1월)이 전환되는 시점에서 예측 오차가 급증하는 현상을 발견했습니다. 이는 시간의 흐름이라는 연속적 맥락이 모델에게 단절된 정보로 전달되고 있음을 시사했습니다. </li>
+<li><b>기술적 한계:</b> 모델은 시간을 단순히 정수형 숫자로만 학습하기 때문에,23시 다음은 0시'라는 시간의 주기적 특성을 인지하지 못합니다. 모델은 23과 0의 숫자 차이만큼을 거리감으로 인식하여, 실제로는 인접한 시간대임에도 불구하고 예측 패턴을 완전히 다르게 산출하는 오류를 범하고 있었습니다.</li>
+<li><b>해결 과정:</b> 이러한 문제를 극복하기 위해 시간과 월 데이터를 사인(sin)과 코사인(cos) 함수를 이용한 2차원 좌표값으로 변환했습니다. 이를 통해 23시와 0시가 기하학적으로 매우 인접한 위치에 있다는 점을 모델이 수학적으로 학습하게 했습니다.</li>
+<li><b>최종 결과:</b> 시간의 단절이 사라지면서 야간에서 새벽으로 이어지는 수요의 흐름이 연속적인 정보로 전달되었습니다. 결과적으로 모델이 시계열 데이터의 주기성을 훨씬 더 매끄럽고 정교하게 파악하게 되었고, 예측 모델의 기본 성능(기초 체력)을 비약적으로 높일 수 있었습니다.</li>
+</ul>
 <p></p>
-
 <p>→ 데이터를 노이즈가 아닌 정보로 바꾸기 위해 영향도가 낮았던 원인을 파악해 파생변수로 만든 시도_-_</p>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3a08f1a411a4807087edc5b6f27cd478_2.png"></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3a08f1a411a4807087edc5b6f27cd478_2.png"/></figure>
 <ul>
 <li>해당변수: 외부 요인 변수의 값을 수치가 아닌 범위로 지정하여 변경해봄(<code>is_bad_weather</code>, <code>pm10_grade</code>, <code>flow_to_living_ratio</code>, <code>infra_density_score,,is_rush_hour)</code></li>
 <li><b>문제 인식 (EDA):</b> EDA 단계에서 강수량, 미세먼지 등 다양한 환경 변수와 자전거 수요 간의 상관관계를 분석했습니다. 그러나 기대와 달리 Raw Data 상태의 환경 변수들은 모델 학습에서 그 영향력이 미미하게 나타났고, 예측 성능을 끌어올리는 데 한계를 보였습니다.</li>
@@ -45,13 +45,12 @@
 <li><b>해결하고자 하는 시도:</b> 미세먼지나 환경 변수들이 생각보다 영향도가 낮게 나오는 문제를 해결하기 위해, 단순 수치를 나열하는 방식에서 벗어나 파생 변수를 만들었습니다. 사람이 자전거를 타기 좋은지 판단하는 도메인 기준인 악천후 여부(<code>is_bad_weather</code>), 미세먼지 등급(<code>pm10_grade</code>), 출퇴근 시간 플래그(<code>is_rush_hour</code>), 유동인구 대비 생활인구 비율(<code>flow_to_living_ratio</code>), 그리고 주변 인프라 밀집도를 압축한 <code>infra_density_score</code>를 설계하여 모델에 직접 입력했습니다.<br/><br/><b>의의 (실제 영향 및 의미):</b> 이 지표들은 Raw Data가 가진 수치적 노이즈를 정제하여 모델이 기상 악화나 출퇴근 이동 같은 핵심 패턴을 왜곡 없이 받아들이도록 도왔습니다. 구체적으로는 자전거 수요가 급감하는 악천후 상황이나 출퇴근 시간대와 같은 특정 조건에서의 수요 변화를 모델이 명확하게 포착할 수 있게 만들었으며, 이를 통해 단순 수치 데이터만으로는 설명하기 힘들었던 실제 이용자들의 이동 맥락과 도메인 특성을 모델의 학습 과정에 자연스럽게 녹여내는 의미를 가졌습니다.<br/></li>
 <li><b>최종 결과:</b>  기상 수치를 단순 나열하는 대신 도메인 플래그로 가공하여, <b>중요도 수치에 얽매이지 않고 모델이 악천후 등의 핵심 신호를 명확하게 포착해 안정적인 예측을 수행</b>하도록 개선했습니다.</li>
 </ul>
-
 <p></p>
-
-<ul><li><p><b>가설 설정:</b> 학습 초기, 우리는 현재 시점의 기상/환경 변수들만으로 충분히 다음 시간의 수요를 예측할 수 있을 것이라 가정했습니다.</p>
-</li></ul>
-
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3a08f1a411a4807087edc5b6f27cd478_3.png"></figure>
+<ul>
+<li><b>가설 설정:</b> 학습 초기, 우리는 현재 시점의 기상/환경 변수들만으로 충분히 다음 시간의 수요를 예측할 수 있을 것이라 가정했습니다.</li>
+<li></li>
+</ul>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3a08f1a411a4807087edc5b6f27cd478_3.png"/></figure>
 <ul>
 <li>해당피처  ： <code>{target}_lag1h</code>, <code>{target}_lag24h</code>, <code>{target}_roll3h_mean</code></li>
 <li><b>문제 인식 (EDA): </b>그러나 탐색적 데이터 분석(EDA) 과정에서 외부 환경 변수보다 '과거의 대여 및 반납 건수'가 현재 수요에 미치는 영향력이 더 크다는 점을 발견했습니다. 환경 조건이 같아도 직전 수요 흐름에 따라 결과가 완전히 달라지는 패턴을 확인하였습니다.</li>
@@ -59,13 +58,10 @@
 <li><b>해결 과정:</b> 자전거 수요가 과거의 패턴이 미래로 이어지는 시계열적 성격이 강하다는 점에 주목했습니다. 이를 위해 1시간 전 수요(<code>lag_1h</code>), 24시간 전 동일 시점 수요(<code>lag_24h</code>), 그리고 최근 3시간의 평균(<code>rolling_mean_3h</code>)을 직접 설계했습니다. 이는 모델에게 "현재의 수요는 과거의 흐름이 누적되어 도달한 결과"라는 추세적 맥락을 제공한 것입니다.</li>
 <li><b>최종 결과:</b> 과거의 정보를 학습하게 된 모델은 노이즈에 휩쓸리지 않고 수요의 관성을 참조함으로써, 변동성이 큰 환경 속에서도 매우 안정적이고 정교한 예측을 수행하게 되었습니다. 결과적으로 예측 오차(RMSLE)를 비약적으로 개선하는 성과를 거두었습니다.</li>
 </ul>
-
 <p></p>
-
 <ul>
-<li><strong>시계열 피처 활용:</strong> 중요도가 높은 변수들은 대부분 특정 시간대의 대여/반납량을 기반으로 한 이동평균(Rolling Mean)과 지연 변수(Lag)들입니다. 앞으로 피처를 추가하거나 변경할 때, 현재 데이터의 추세를 반영하는 파생 변수를 만드는 데 집중하는 것이 성능 향상에 가장 효과적일 것으로 보입니다.</li>
-<li><strong>모델 단순화:</strong> 제거 리스트에 있는 <code>is_holiday</code>, <code>is_weekend</code>, <code>is_bad_weather</code> 같은 범주형 변수들은 직관적으로는 중요해 보이지만, 실제 데이터 패턴에서는 중요도가 낮게 나왔습니다. 이들을 제거하면 모델이 훨씬 가벼워지고, 학습 속도와 일반화 성능이 좋아질 것입니다.</li>
+<li><b>시계열 피처 활용:</b> 중요도가 높은 변수들은 대부분 특정 시간대의 대여/반납량을 기반으로 한 이동평균(Rolling Mean)과 지연 변수(Lag)들입니다. 앞으로 피처를 추가하거나 변경할 때, 현재 데이터의 추세를 반영하는 파생 변수를 만드는 데 집중하는 것이 성능 향상에 가장 효과적일 것으로 보입니다.</li>
+<li><b>모델 단순화:</b> 제거 리스트에 있는 <code>is_holiday</code>, <code>is_weekend</code>, <code>is_bad_weather</code> 같은 범주형 변수들은 직관적으로는 중요해 보이지만, 실제 데이터 패턴에서는 중요도가 낮게 나왔습니다. 이들을 제거하면 모델이 훨씬 가벼워지고, 학습 속도와 일반화 성능이 좋아질 것입니다.</li>
 </ul>
 <h3><b><br/></b></h3>
-
 <p><b><br/></b></p>

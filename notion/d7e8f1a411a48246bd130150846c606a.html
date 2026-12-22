@@ -1,3 +1,4 @@
+
 <div class="n-tabs"><div class="n-tabbar"><button class="on">[ML Kit] ML KIT 조사</button><button class="">[EAR] 졸음 감지 로직 구현 및 임계값 테스트 결과</button></div><div class="n-tab on"><h3>구글 ML Kit 이란?</h3>
 <p>구글 ML Kit(Google Machine Learning Kit)은 모바일 기기 자체(On-Device)에서 돌아가는 가벼운 인공지능 SDK입니다.</p>
 <ul>
@@ -11,53 +12,20 @@
 <li><b>[앱] 1초 단위 자체 검사:</b> 앱 내부의 ML Kit이 전면 카메라 영상을 1초마다 분석합니다.</li>
 <li><b>[앱] 정상 상태 (눈 뜸):</b> ML Kit이 판단하기에 눈을 잘 뜨고 있다면, 서버로 사진을 보내지 않습니다. 대신 서버에 "나 잘 깨어있음"이라는 가벼운 텍스트(JSON) 신호만 보냅니다.</li>
 <li><b>[앱] 의심 상태 (눈 감김):</b> ML Kit 확률값이 특정 기준(예: 0.2 이하)으로 떨어지면, "졸음 의심"으로 판단하고 <b>그 순간의 사진 1장</b>을 서버로 전송합니다.</li>
-<li><b>[서버] 최종 판정 (A 파트):</b> 서버는 앱이 보낸 '의심 사진'을 받아 기획안에 명시된 MediaPipe(EAR 계산) 또는 CNN 모델을 돌립니다. 이를 통해 <b>진짜 졸음인지 최종 확정</b>하고, 2초 연속 감김이나 PERCLOS를 계산하여 다음 AI(LLM, Agent) 단계로 넘깁니다.</li>
+<li><b>[서버] 최종 판정 (A 파트):</b> 서버는 앱이 보낸 '의심 사진'을 받아 기획안에 명시된 MediaPipe(EAR 계산) 또는 CNN 모델을 돌립니다. 이를 통해 <b>진짜 졸음인지 최종 확정</b>하고, 2초 연속 감김이나 PERCLOS를 계산하여 다음 AI(LLM, Agent) 단계로 넘깁니다.
+<p>MD+ 1</p>
+</li>
 </ol>
-<p>MD+ 1</p><h3>기존 기획안 대비 변경점 </h3><p>ML Kit 필터링 도입으로 인해 파트별로 다음과 같은 설계 변경이 발생합니다.</p>
-<table>
-<thead>
-<tr>
-<th>변경 영역</th>
-<th>기존 기획안 (1초 1장 전송)</th>
-<th>ML Kit 도입 후 (의심 시 전송)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><b>C 파트 (앱)</b></td>
-<td>1초마다 무조건 사진(이미지 파일)을 POST <code>/detect</code>로 전송.   MD</td>
-<td><code>google_ml_kit</code> 패키지 추가. 1초마다 ML Kit으로 눈 상태 확인 후, <b>눈을 감았을 때만</b> 사진을 전송.</td>
-</tr>
-<tr>
-<td><b>서버 통신 비용</b></td>
-<td>2시간 기준 약 7,200장의 이미지 서버 업로드 (데이터 요금/서버 부하 폭발).</td>
-<td>2시간 기준 수십~수백 장 내외의 이미지만 업로드 (획기적 절감).</td>
-</tr>
-<tr>
-<td><b>A 파트 (눈 검사)</b></td>
-<td>들어오는 7,200장의 사진마다 MediaPipe 점 478개를 찍고 EAR을 계산.   MD</td>
-<td>앱이 1차로 걸러준 사진만 받아서 검사. MediaPipe 연산 부하가 크게 줄어듦.</td>
-</tr>
-<tr>
-<td><b>A 파트 (PERCLOS)</b></td>
-<td>30장의 사진 결과를 서버 리스트에 쌓아 눈 감은 비율(PERCLOS)을 계산.   MD</td>
-<td><b>(로직 변경 필요)</b> 서버가 사진을 매초 받지 않으므로, 앱이 정상일 때 보내는 텍스트 신호(Ping)를 받아 30초 상태 리스트를 유지해야 함.</td>
-</tr>
-<tr>
-<td><b>API (</b><b><code>/detect</code></b><b>)</b></td>
-<td>항상 <code>multipart/form-data</code> (사진 파일) 형태의 요청을 받음.   MD</td>
-<td>사진이 없는 가벼운 JSON 요청(정상)과 사진이 포함된 요청(졸음 의심)을 모두 처리할 수 있도록 분기 처리 필요.</td>
-</tr>
-</tbody>
-</table>
+<h3>기존 기획안 대비 변경점 </h3>
+<p>ML Kit 필터링 도입으로 인해 파트별로 다음과 같은 설계 변경이 발생합니다.</p>
+<div class="n-tw"><table class="n-table"><thead><tr><th>변경 영역</th><th>기존 기획안 (1초 1장 전송)</th><th>ML Kit 도입 후 (의심 시 전송)</th></tr></thead><tbody><tr><td><b>C 파트 (앱)</b></td><td>1초마다 무조건 사진(이미지 파일)을 POST <code>/detect</code>로 전송.   MD</td><td><code>google_ml_kit</code> 패키지 추가. 1초마다 ML Kit으로 눈 상태 확인 후, <b>눈을 감았을 때만</b> 사진을 전송.</td></tr><tr><td><b>서버 통신 비용</b></td><td>2시간 기준 약 7,200장의 이미지 서버 업로드 (데이터 요금/서버 부하 폭발).</td><td>2시간 기준 수십~수백 장 내외의 이미지만 업로드 (획기적 절감).</td></tr><tr><td><b>A 파트 (눈 검사)</b></td><td>들어오는 7,200장의 사진마다 MediaPipe 점 478개를 찍고 EAR을 계산.   MD</td><td>앱이 1차로 걸러준 사진만 받아서 검사. MediaPipe 연산 부하가 크게 줄어듦.</td></tr><tr><td><b>A 파트 (PERCLOS)</b></td><td>30장의 사진 결과를 서버 리스트에 쌓아 눈 감은 비율(PERCLOS)을 계산.   MD</td><td><b>(로직 변경 필요)</b> 서버가 사진을 매초 받지 않으므로, 앱이 정상일 때 보내는 텍스트 신호(Ping)를 받아 30초 상태 리스트를 유지해야 함.</td></tr><tr><td><b>API (</b><b><code>/detect</code></b><b>)</b></td><td>항상 <code>multipart/form-data</code> (사진 파일) 형태의 요청을 받음.   MD</td><td>사진이 없는 가벼운 JSON 요청(정상)과 사진이 포함된 요청(졸음 의심)을 모두 처리할 수 있도록 분기 처리 필요.</td></tr></tbody></table></div>
 <h3>A 파트 대응 전략</h3>
 <p>전체 구조는 훨씬 좋아졌지만, A 파트 담당자로서 해결해야 할 새로운 숙제가 생겼습니다. 기획안 5장의 PERCLOS(최근 30초 중 감은 비율 30% 이상)를 계산하는 방식입니다.</p>
 <ul>
 <li><b>기존:</b> 서버가 1초마다 사진을 받아 분석하므로 서버 메모리에 자연스럽게 <code>[뜸, 뜸, 감음, 뜸...]</code> 형태의 30초 기록이 남습니다.</li>
 <li><b>변경 후:</b> 앱이 눈을 감을 때만 사진을 보내면, 서버 입장에서는 기사가 눈을 언제 뜨고 있었는지 알 수 없어 30초 비율을 계산할 수 없습니다.</li>
 </ul>
-<p><b>해결책 (팀장 및 C 파트와 협의 필요):</b><br/>앱(C 파트)이 1초마다 ML Kit 결과를 바탕으로 사진 대신 가벼운 상태값(<code>{"is_awake": true}</code> 또는 <code>{"is_awake": false, "image": ...}</code>)을 1초마다 지속적으로 <code>/detect</code> API로 쏴주도록 협의해야 합니다. 이렇게 하면 A 파트가 담당하는 <code>sleep_state.py</code>에서 기존처럼 30초 동안의 상태 리스트를 업데이트하고 PERCLOS를 계산할 수 있습니다.</p>
-</div><div class="n-tab"><h2>1. 오늘 진행한 작업 및 목적</h2>
+<p><b>해결책 (팀장 및 C 파트와 협의 필요):</b><br/>앱(C 파트)이 1초마다 ML Kit 결과를 바탕으로 사진 대신 가벼운 상태값(<code>{"is_awake": true}</code> 또는 <code>{"is_awake": false, "image": ...}</code>)을 1초마다 지속적으로 <code>/detect</code> API로 쏴주도록 협의해야 합니다. 이렇게 하면 A 파트가 담당하는 <code>sleep_state.py</code>에서 기존처럼 30초 동안의 상태 리스트를 업데이트하고 PERCLOS를 계산할 수 있습니다.</p></div><div class="n-tab"><h2>1. 오늘 진행한 작업 및 목적</h2>
 <ul>
 <li><b>작업 내용:</b>
 <ul>
@@ -75,108 +43,10 @@
 </ul>
 <h2>2. EAR 수치 측정 결과 (테스트셋 검증)</h2>
 <div class="n-file">face_testset.zip</div>
-<table>
-<thead>
-<tr>
-<th>인종</th>
-<th>상태 구분</th>
-<th>이미지 파일명</th>
-<th>좌안 EAR</th>
-<th>우안 EAR</th>
-<th>평균 EAR</th>
-<th>분석 결과</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><b>흑인 (남)</b></td>
-<td>눈 뜸 (정상)</td>
-<td><code>black_1.png</code></td>
-<td>0.195</td>
-<td>0.204</td>
-<td>0.199</td>
-<td>정상</td>
-</tr>
-<tr>
-<td><b>흑인 (남)</b></td>
-<td>반쯤 감음</td>
-<td><code>black_2.png</code></td>
-<td>0.130</td>
-<td>0.125</td>
-<td>0.127</td>
-<td>졸음 의심</td>
-</tr>
-<tr>
-<td><b>흑인 (남)</b></td>
-<td>눈 감음</td>
-<td><code>black_3.png</code></td>
-<td>0.010</td>
-<td>0.033</td>
-<td>0.022</td>
-<td>졸음</td>
-</tr>
-<tr>
-<td><b>한국인 (남)</b></td>
-<td>눈 뜸 (정상)</td>
-<td><code>korean_1.png</code></td>
-<td>0.214</td>
-<td>0.248</td>
-<td>0.231</td>
-<td>정상</td>
-</tr>
-<tr>
-<td><b>한국인 (남)</b></td>
-<td>반쯤 감음</td>
-<td><code>korean_2.png</code></td>
-<td>0.158</td>
-<td>0.175</td>
-<td>0.166</td>
-<td>정상/경계</td>
-</tr>
-<tr>
-<td><b>한국인 (남)</b></td>
-<td>눈 감음</td>
-<td><code>korean_3.png</code></td>
-<td>0.050</td>
-<td>0.034</td>
-<td>0.042</td>
-<td>졸음</td>
-</tr>
-<tr>
-<td><b>서양인 (여)</b></td>
-<td>눈 뜸 (정상)</td>
-<td><code>white_1.png</code></td>
-<td>0.229</td>
-<td>0.217</td>
-<td>0.223</td>
-<td>정상</td>
-</tr>
-<tr>
-<td><b>서양인 (여)</b></td>
-<td>반쯤 감음</td>
-<td><code>white_2.png</code></td>
-<td>0.130</td>
-<td>0.131</td>
-<td>0.131</td>
-<td>졸음 의심</td>
-</tr>
-<tr>
-<td><b>서양인 (여)</b></td>
-<td>눈 감음</td>
-<td><code>white_3.png</code></td>
-<td>0.032</td>
-<td>0.045</td>
-<td>0.038</td>
-<td>졸음</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p><b>💡 결론 및 인사이트</b><br/>측정 결과, 평상시 눈을 뜬 상태에서는 평균 EAR 수치가 <b>0.2 부근</b>으로 안정적으로 나타났습니다. 반면 졸음이 의심되는 반쯤 감긴 상태에서는 <b>0.13 ~ 0.16</b>, 완전히 감긴 상태에서는 <b>0.05 이하</b>로 수치가 급격히 하락했습니다.<br/>👉 <b>결론:</b> 시스템의 1차 졸음 필터링 기준이 되는 <b>EAR 임계값(Threshold)을 </b><b><code>0.15</code></b><b>로 설정</b>하는 것이 가장 합리적이라 판단됩니다.</p>
-</blockquote>
+<div class="n-tw"><table class="n-table"><thead><tr><th>인종</th><th>상태 구분</th><th>이미지 파일명</th><th>좌안 EAR</th><th>우안 EAR</th><th>평균 EAR</th><th>분석 결과</th></tr></thead><tbody><tr><td><b>흑인 (남)</b></td><td>눈 뜸 (정상)</td><td><code>black_1.png</code></td><td>0.195</td><td>0.204</td><td>0.199</td><td>정상</td></tr><tr><td><b>흑인 (남)</b></td><td>반쯤 감음</td><td><code>black_2.png</code></td><td>0.130</td><td>0.125</td><td>0.127</td><td>졸음 의심</td></tr><tr><td><b>흑인 (남)</b></td><td>눈 감음</td><td><code>black_3.png</code></td><td>0.010</td><td>0.033</td><td>0.022</td><td>졸음</td></tr><tr><td><b>한국인 (남)</b></td><td>눈 뜸 (정상)</td><td><code>korean_1.png</code></td><td>0.214</td><td>0.248</td><td>0.231</td><td>정상</td></tr><tr><td><b>한국인 (남)</b></td><td>반쯤 감음</td><td><code>korean_2.png</code></td><td>0.158</td><td>0.175</td><td>0.166</td><td>정상/경계</td></tr><tr><td><b>한국인 (남)</b></td><td>눈 감음</td><td><code>korean_3.png</code></td><td>0.050</td><td>0.034</td><td>0.042</td><td>졸음</td></tr><tr><td><b>서양인 (여)</b></td><td>눈 뜸 (정상)</td><td><code>white_1.png</code></td><td>0.229</td><td>0.217</td><td>0.223</td><td>정상</td></tr><tr><td><b>서양인 (여)</b></td><td>반쯤 감음</td><td><code>white_2.png</code></td><td>0.130</td><td>0.131</td><td>0.131</td><td>졸음 의심</td></tr><tr><td><b>서양인 (여)</b></td><td>눈 감음</td><td><code>white_3.png</code></td><td>0.032</td><td>0.045</td><td>0.038</td><td>졸음</td></tr></tbody></table></div>
+<blockquote class="n-quote"><p><b>💡 결론 및 인사이트</b><br/>측정 결과, 평상시 눈을 뜬 상태에서는 평균 EAR 수치가 <b>0.2 부근</b>으로 안정적으로 나타났습니다. 반면 졸음이 의심되는 반쯤 감긴 상태에서는 <b>0.13 ~ 0.16</b>, 완전히 감긴 상태에서는 <b>0.05 이하</b>로 수치가 급격히 하락했습니다.<br/>👉 <b>결론:</b> 시스템의 1차 졸음 필터링 기준이 되는 <b>EAR 임계값(Threshold)을 </b><b><code>0.15</code></b><b>로 설정</b>하는 것이 가장 합리적이라 판단됩니다.</p></blockquote>
 <h2>3. 진행 계획</h2>
 <ul>
 <li><b>실시간 영상 프레임 테스트:</b> 정지된 사진을 넘어, 실시간 웹캠 및 모바일 카메라 환경에서도 설정한 임계값(0.15)이 정상적으로 졸음을 판별해 내는지 테스트 진행.</li>
 <li><b>딥러닝 모델(CNN) 연동 준비:</b> 최종 프로젝트 기획안 일정에 맞추어, 현재 구축된 EAR 기반 규칙 로직과 학습된 '눈 상태 분류 CNN 모델'을 결합하고 교차 검증(Hybrid)할 수 있도록 파이프라인 설계 및 세팅.</li>
-</ul>
-</div></div>
+</ul></div></div>
