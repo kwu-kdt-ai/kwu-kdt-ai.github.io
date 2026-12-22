@@ -507,8 +507,16 @@ def prop_values(props, sync):
 def title_of_props(props):
     for p in props.values():
         if p.get('type') == 'title':
-            return plain(p.get('title'))
+            return clean_title(plain(p.get('title')))
     return ''
+
+
+def clean_title(t):
+    """사이트 제목 규칙: 앞의 [A]~[D] · [팀장] 은 빼고(담당자 칸에 있음), 다른 [말머리] 는 괄호만 벗김, ①~⑳ → (1)~(20)"""
+    t = re.sub(r'^\s*\[(?:[A-D]|팀장)\]\s*', '', t or '')
+    t = re.sub(r'^\s*\[([^\]]+)\]\s*', r'\1 ', t)
+    t = re.sub('[\u2460-\u2473]', lambda m: f'({ord(m.group(0)) - 0x245f})', t)
+    return re.sub(r'\s+', ' ', t).strip()
 
 
 def safe_name(t):
@@ -557,6 +565,8 @@ class Sync:
         self._old_bodies = None
         self.tmp = tempfile.mkdtemp(prefix='notion-img-')
         self.ds_names = {}
+        self.embeds = set()
+        self.roots = set()
         self.review_imgs = set(nid(x) for x in state.get('확인할_그림', []))
         self.seed = '그림' not in state
         self.seed_by_pos = []
@@ -613,6 +623,11 @@ class Sync:
         if self.seed:  # 처음 한 번: 이미 사이트에 있는 그림과 짝 맞추기
             with open(path, 'rb') as f:
                 h = hashlib.sha256(f.read()).hexdigest()
+            own = [x for x in self.old_by_page.get(page_id, []) if re.match(rf'{page_id}_{n}\.', x)]
+            if own:
+                with open(os.path.join(IMG_DIR, own[0]), 'rb') as f:
+                    if hashlib.sha256(f.read()).hexdigest() == h:
+                        self.old_hash[h] = own[0]
             same = self.old_hash.get(h)
             if same is None:
                 pos = [x for x in self.old_by_page.get(page_id, []) if re.match(rf'{page_id}_{n}\.', x)]
@@ -706,10 +721,12 @@ class Sync:
             self.kid_stack[-1].append(['d', dbid, title])
         db = self.api.database(dbid)
         if not db:  # 연결된 보기(원본이 다른 곳) → 원본 DB 묶음 설정으로 보여 줌
+            self.embeds.add(dbid)
             return f'<div class="n-db" data-ds="{dbid}"><div class="n-db-t">{esc(title)}</div></div>'
         sources = db.get('data_sources') or []
         title = plain(db.get('title')) or title
         ds_show = nid(sources[0]['id']) if len(sources) == 1 else dbid
+        self.embeds.add(ds_show)
         embed = f'<div class="n-db" data-ds="{ds_show}"><div class="n-db-t">{esc(title)}</div></div>'
         for src in sources:
             self.ds_names[nid(src['id'])] = src.get('name') or title
@@ -717,8 +734,9 @@ class Sync:
         if db.get('is_inline', True):
             return embed
         # 전체 페이지 DB → 글 하나로 만들고 링크
-        self.add_page(ctx, dbid, title, parent, embed, icon=icon_of(db), order=self.next_order())
-        return f'<p><a class="n-page" href="#{ctx.proj}/n/{dbid}">{esc(title)}</a></p>'
+        pid = ds_show  # 지난번처럼 데이터 소스 id 를 글 id 로 (링크 유지)
+        self.add_page(ctx, pid, clean_title(title), parent, embed, icon=icon_of(db), order=self.next_order())
+        return f'<p><a class="n-page" href="#{ctx.proj}/n/{pid}">{esc(clean_title(title))}</a></p>'
 
     def rows(self, ctx, dsid, parent):
         for p in self.api.query(dsid):
@@ -747,6 +765,7 @@ class Sync:
 
     def run_project(self, proj, root):
         ctx = Ctx(self, proj)
+        self.roots.add(root)
         p = self.api.page(root)
         title = title_of_props(p.get('properties', {}))
         body = self.render_page(ctx, root, p.get('last_edited_time', ''))
@@ -760,14 +779,19 @@ class Sync:
 
         def path_of(pid, seen=()):
             e = by_id[pid]
+            if pid in self.roots:  # 첫 페이지 아래 글은 프로젝트 폴더 바로 아래 (지난번 배치 유지)
+                return f'{e["proj"]}/{safe_name(e["title"])}.md'
             name = safe_name(e['title'])
             if e['ds'] and e['date']:
                 name = f'{e["date"]} {name}'
             parent = e['parent']
             if e['ds']:
                 folder = safe_name(self.ds_names.get(e['ds'], e['ds']))
-                base = path_of(parent, seen + (pid,))[:-3] if parent in by_id and parent not in seen else e['proj']
+                base = (e['proj'] if parent in self.roots else path_of(parent, seen + (pid,))[:-3]) \
+                    if parent in by_id and parent not in seen else e['proj']
                 return f'{base}/{folder}/{name}.md'
+            if parent in self.roots:
+                return f'{e["proj"]}/{name}.md'
             if parent in by_id and parent not in seen:
                 return f'{path_of(parent, seen + (pid,))[:-3]}/{name}.md'
             return f'{e["proj"]}/{name}.md'
@@ -841,6 +865,16 @@ def main():
         sys.exit(f'멈춤 (아무것도 바꾸지 않음): 읽은 글 {len(files)}개가 지금 있는 글 {len(old)}개의 '
                  f'{int(MIN_KEEP_RATIO * 100)}%보다 적어요. 노션 연결이나 권한을 확인해 주세요.')
 
+    def refs():
+        out = set()
+        for proj in projects:
+            for dirpath, _, fns in os.walk(os.path.join(CONTENT, proj)):
+                for fn in fns:
+                    with open(os.path.join(dirpath, fn), encoding='utf-8') as f:
+                        out.update(re.findall(r'/notion/img/([^"\')\s]+)', f.read()))
+        return out
+    referenced_before = refs() | set(state.get('그림', {}).values())
+
     # 쓰기
     wrote = changed = 0
     for rel, text in files.items():
@@ -870,14 +904,9 @@ def main():
         shutil.move(path, os.path.join(IMG_DIR, fn))
     shutil.rmtree(sync.tmp, ignore_errors=True)
     img_removed = 0
-    referenced = set()
-    for proj in projects:
-        for dirpath, _, fns in os.walk(os.path.join(CONTENT, proj)):
-            for fn in fns:
-                with open(os.path.join(dirpath, fn), encoding='utf-8') as f:
-                    referenced.update(re.findall(r'/notion/img/([^"\')\s]+)', f.read()))
-    for fn in image_files():
-        if fn not in referenced:
+    referenced = refs()
+    for fn in image_files():  # 노션 백업이 쓰던 그림만 지움 (다른 그림은 그대로)
+        if fn not in referenced and fn in referenced_before:
             os.remove(os.path.join(IMG_DIR, fn))
             img_removed += 1
     state['그림'] = {k: v for k, v in sorted(sync.img_map.items()) if v in referenced}
@@ -895,6 +924,16 @@ def main():
         + (f' · 위치로 짝 맞춘 그림 {len(sync.seed_by_pos)}개' if sync.seed else ''),
         f'가린 곳: {sync.redacted or "없음"}',
     ]
+    known = set()
+    for proj in projects:
+        pf = os.path.join(ROOT, 'content', 'projects', f'{proj}.md')
+        if os.path.exists(pf):
+            with open(pf, encoding='utf-8') as f:
+                known.update(re.findall(r'[0-9a-f]{32}', f.read()))
+    rows_ds = {e['ds'] for e in sync.pages.values() if e['ds']}
+    missing = sorted(x for x in sync.embeds if x not in known and x not in rows_ds)
+    if missing:
+        summary.append('사이트에 연결 안 된 DB (content/projects 의 DB_묶음에 추가 필요): ' + ', '.join(missing))
     if sync.unknown:
         summary.append(f'모르는 블록 종류: {sync.unknown}')
     print('\n'.join(summary))
