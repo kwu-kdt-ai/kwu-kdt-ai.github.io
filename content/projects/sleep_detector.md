@@ -18,6 +18,8 @@
   주소: https://sleep-detector.168-110-15-196.sslip.io/docs
 - 글자: 앱 웹 시연 ↗
   주소: https://kwu-kdt-ai.github.io/sleep_detector/app/
+- 글자: 발표 자료 ↗
+  주소: https://github.com/kwu-kdt-ai/sleep_detector/releases/tag/v1.1
 노션_첫_페이지_id: 5758f1a411a483edb971017795de5808
 일정_DB_id:
 - 68d8f1a411a48350962587a2298e3db8
