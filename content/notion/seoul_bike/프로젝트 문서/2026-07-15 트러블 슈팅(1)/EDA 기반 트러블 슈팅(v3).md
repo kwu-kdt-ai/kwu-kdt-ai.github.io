@@ -70,6 +70,14 @@ for h in shifts:
 </ul>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3a08f1a411a4804b89dbed8eb1916219_4.png"/></figure>
 <p>[그림2] 1주일 전 같은 시간대 데이터(<code>lag168h</code>)의 설명력</p>
+<h2>최종 모델에서 다시 확인</h2>
+<p>MLflow 실험이 Supabase에 남긴 피처 중요도 그래프 기준</p>
+<div class="n-tw"><table class="n-table"><thead><tr><th>v3 피처</th><th>최종 튜닝 모델에서의 위치</th></tr></thead><tbody><tr><th><code>lag168h</code></th><td>XGBoost 일반 대여 · 일반 반납 모두 4위 (중요도 약 0.09)</td></tr><tr><th><code>is_riverside_park</code></th><td>튜닝된 RandomForest 새싹 반납 하위 10개</td></tr></tbody></table></div>
+<ul>
+<li>1주일 전 수요는 최종 모델에서도 일반 타깃의 핵심 신호로 유지</li>
+<li>수변공원 여부는 대여량 차이(4.15건 ⇒ 7.82건)는 뚜렷했지만, 최종 트리 모델 순위는 낮음 (대여소별 타깃 인코딩이 공간 특성을 함께 담는 것으로 추정)</li>
+</ul>
+<figure class="n-img"><img alt="" loading="lazy" src="https://(프로젝트).(Supabase)/storage/v1/object/public/mlflow-artifacts/556999428113252672/a2d3cb02714e479f94ce83196de780a0/artifacts/feature_importances/XGBoost_general_rtn_cnt_3_feature_importance.png"/><figcaption class="n-cap">튜닝된 XGBoost 일반 반납 Top 10 (MLflow 아티팩트)</figcaption></figure>
 <h2>배운 점</h2>
 <ul>
 <li>공간: 여러 조건의 관계를 정의해 의미 있는 맥락을 만들어 주는 것이 모델의 이해도를 높임</li>

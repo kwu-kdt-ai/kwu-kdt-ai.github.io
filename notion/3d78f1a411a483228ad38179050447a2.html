@@ -1,18 +1,23 @@
 
-<h2>KPI ② 경고 지연 시간 — 목표 1.5초 이내 (1.0 ~ 1.5초)</h2>
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">⏱️</div><div class="n-cb">
+<h3>KPI ② 경고 지연 시간 · 목표 1.5초 이내 (1.0 ~ 1.5초)</h3>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>구분</b></th><th><b>내용</b></th></tr></thead><tbody><tr><th><b>한계 확인</b></th><td>카메라 ⇒ 사진(JPG) 변환에만 기기에서 최대 0.44초 고정 소요</td></tr><tr><th><b>과정 분석</b></th><td>0.44초 + 서버 전송 ⇒ 서버 AI 2차 판정 ⇒ 화면 전환 신호 왕복 추가</td></tr><tr><th><b>목표 도출</b></th><td>최소 지연 약 1초 ⇒ [늦어도 1.0 ~ 1.5초 이내 경고]</td></tr><tr><th><b>앱 설계</b></th><td>  • 의심 사진 1장만 전송<br/>  • 사진 축소 (640px)<br/>  • 이전 요청 처리 중이면 생략<br/>  • 1 · 2단계는 화면 전환 없이 카드만 변경 (더 빠름)</td></tr><tr><th><b>측정 방법</b></th><td>눈 감은 순간 ⇒ 경고까지 20회 ⇒ 평균 · 최대 (팀장 컴퓨터 · 메인 서버)</td></tr><tr><th><b>결과</b></th><td>평균 [ ]초 · 최대 [ ]초 / 목표 1.5초 이내 ⇒ 달성 [ ] (20회 측정 후 기입)</td></tr></tbody></table></div>
+<pre class="mermaid">flowchart LR
+    A["눈 감음"] --&gt; B["카메라 ⇒ JPG 변환&lt;br/&gt;최대 0.44초"]
+    B --&gt; C["서버 전송"]
+    C --&gt; D["서버 AI&lt;br/&gt;2차 판정"]
+    D --&gt; E["화면 전환 신호"]
+    E --&gt; F["경고 표시&lt;br/&gt;목표 1.5초 이내"]
+
+    classDef app fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+    classDef server fill:#fef9c3,stroke:#ca8a04,color:#713f12
+    classDef out fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class A,B app
+    class C,D,E server
+    class F out</pre></div></div>
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📉</div><div class="n-cb">
+<h3>KPI ⑦ 서버 전송량 · 90% 절감 (확정)</h3>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>구분</b></th><th><b>내용</b></th></tr></thead><tbody><tr><th><b>비교 기준</b></th><td>초당 1장 전송 ⇒ 30분 1,800장</td></tr><tr><th><b>해결</b></th><td>휴대폰 내부 AI (ML Kit) 1차 판정 ⇒ 의심 순간 사진만 전송 · ping은 사진 미포함</td></tr><tr><th><b>검증</b></th><td>1시간 테스트 약 360장 ⇒ 30분 환산 180장</td></tr><tr><th><b>결과</b></th><td>1,800장 ⇒ 180장 · <b>90% 감소</b></td></tr></tbody></table></div>
 <ul>
-<li>한계 발견: 카메라 → 사진(JPG) 변환에만 기기에서 최대 0.44초 고정 소모</li>
-<li>과정 분석: 0.44초 + 서버 전송 → 서버 AI 2차 판정 → 화면 바꾸는 신호 왕복 추가</li>
-<li>목표 도출: 최소 지연 약 1초 → '아무리 늦어도 1.0 ~ 1.5초 안에 경고'</li>
-<li>앱 설계: 의심 사진 1장만 · 사진 축소 (640px) · 앞 요청 처리 중이면 건너뛰기 · 1 · 2단계는 화면 전환 없이 카드만 (더 빠름)</li>
-<li>측정: 눈 감은 순간 → 경고까지 20번 → 평균 · 최대 (팀장님 컴퓨터 · 메인 서버)</li>
-<li>결과: 평균 [ ]초 · 최대 [ ]초 / 목표 1.5초 이내 → 달성 [ ] ← 20번 측정 뒤 입력</li>
-</ul>
-<h2>KPI ⑦ 서버 전송량 — 90% 절감 (확정)</h2>
-<ul>
-<li>비교: 1초에 1장 → 30분 1,800장</li>
-<li>해결: 폰 안 AI (ML Kit) 1차 판정 → 의심 순간 사진만 전송 · ping 은 사진 없음</li>
-<li>검증: 1시간 테스트 약 360장 → 30분 환산 180장</li>
-<li>결과: 1,800장 → 180장 · 90% 감소</li>
-<li>슬랙엔 ⑥ · PPT 표엔 ⑦ → PPT 기준 ⑦로 통일 (수연님 확인)</li>
-</ul>
+<li><b>번호 통일</b> · Slack에는 ⑥, PPT 표에는 ⑦ ⇒ PPT 기준 ⑦로 통일 (장수연 확인)</li>
+</ul></div></div>
