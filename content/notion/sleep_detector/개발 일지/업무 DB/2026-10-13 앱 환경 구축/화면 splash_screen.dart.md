@@ -2,11 +2,11 @@
 id: 5ad8f1a411a483899cbe01c5934e8812
 제목: 화면 splash_screen.dart
 상위_페이지_id: dfb8f1a411a482d090f38112db5313cd
-순서: 329
+순서: 710
+형식: html
 ---
 
-```dart
-#splash_screen.dart
+<pre><code class="language-dart">#splash_screen.dart
 
 import 'package:flutter/material.dart';
 import '../theme.dart';
@@ -18,10 +18,10 @@ class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
   @override
-  State<SplashScreen> createState() => _SplashScreenState();
+  State&lt;SplashScreen&gt; createState() =&gt; _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> {
+class _SplashScreenState extends State&lt;SplashScreen&gt; {
   @override
   void initState() {
     super.initState();
@@ -29,7 +29,7 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   // 자동 로그인 - 토큰 확인 후 분기
-  Future<void> _goNext() async {
+  Future&lt;void&gt; _goNext() async {
     await Future.delayed(const Duration(seconds: 2));
     final loggedIn = await AuthService.isLoggedIn();
     if (!mounted) return;
@@ -37,7 +37,7 @@ class _SplashScreenState extends State<SplashScreen> {
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
-        builder: (_) => loggedIn ? const MainScreen() : const LoginScreen(),
+        builder: (_) =&gt; loggedIn ? const MainScreen() : const LoginScreen(),
       ),
     );
   }
@@ -117,5 +117,4 @@ class _SplashScreenState extends State<SplashScreen> {
       ),
     );
   }
-}
-```
+}</code></pre>

@@ -1,124 +1,98 @@
-<h2>🎯 촬영 목적 및 데이터 역할</h2>
-<hr>
-<ul>
-<li><strong>목적:</strong> 앱(ML Kit, EAR) 및 서버(MediaPipe EAR, CNN)의 눈 판정 기준값 확정</li>
-<li><strong>주의사항:</strong> CNN 학습 과정에 본 촬영 데이터를 절대 혼입하지 않음 (학습 데이터 포함 시 측정 점수 왜곡 발생)</li>
-</ul>
-<div class="n-tw"><table class="n-table"><tr><th><b>구분</b></th><th><b>🎬 영상 프레임 (주요 데이터)</b></th><th><b>📷 사진 촬영 (보조 데이터)</b></th></tr><tr><td><b>물량</b></td><td>밝은 조명 / 어두운 조명 각 2개 (총 4개 영상)</td><td>기본 125장 + 추가 촬영(마스크, 선글라스, 고개 각도)</td></tr><tr><td><b>촬영 환경</b></td><td>실제 운행 상황과 유사 (서버 수신 JPG 프레임 모사)</td><td>‘사진 1장 테스트’ 화면(<code>upload_screen</code>) 및 비교 검증용</td></tr><tr><td><b>특징 및 장점</b></td><td>실사용 환경과 유사, 채취 용이, 라벨링 자동화</td><td>화질 선명, 눈 상태 확실, 해상도 비교 검증용</td></tr><tr><td><b>검증 방향</b></td><td>영상과 사진의 기준값 결과가 유사할 경우 ⇒ <b>해상도 무관하게 동일 기준 적용 가능 발표 근거<br/></b>차이가 발생할 경우 ⇒ <b>앱 판정 기준은 영상 기준 데이터를 우선 적용</b></td></tr></table></div>
 
+<h2>🎯 촬영 목적 및 데이터 역할</h2>
+<hr/>
+<ul>
+<li><b>목적:</b> 앱(ML Kit, EAR) 및 서버(MediaPipe EAR, CNN)의 눈 판정 기준값 확정</li>
+<li><b>주의사항:</b> CNN 학습 과정에 본 촬영 데이터를 절대 혼입하지 않음 (학습 데이터 포함 시 측정 점수 왜곡 발생)</li>
+</ul>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>구분</b></th><th><b>🎬 영상 프레임 (주요 데이터)</b></th><th><b>📷 사진 촬영 (보조 데이터)</b></th></tr></thead><tbody><tr><td><b>물량</b></td><td>밝은 조명 / 어두운 조명 각 2개 (총 4개 영상)</td><td>기본 125장 + 추가 촬영(마스크, 선글라스, 고개 각도)</td></tr><tr><td><b>촬영 환경</b></td><td>실제 운행 상황과 유사 (서버 수신 JPG 프레임 모사)</td><td>‘사진 1장 테스트’ 화면(<code>upload_screen</code>) 및 비교 검증용</td></tr><tr><td><b>특징 및 장점</b></td><td>실사용 환경과 유사, 채취 용이, 라벨링 자동화</td><td>화질 선명, 눈 상태 확실, 해상도 비교 검증용</td></tr><tr><td><b>검증 방향</b></td><td>영상과 사진의 기준값 결과가 유사할 경우 ⇒ <b>해상도 무관하게 동일 기준 적용 가능 발표 근거<br/></b>차이가 발생할 경우 ⇒ <b>앱 판정 기준은 영상 기준 데이터를 우선 적용</b></td><td></td></tr></tbody></table></div>
 <h2>⚙️ 공통 원칙 및 환경 세팅</h2>
-<hr>
+<hr/>
 <h3>(1) 기기 및 카메라 설정</h3>
 <ul>
-<li>시연용 기기(<strong>갤럭시 S10 5G</strong>) 1대로만 촬영 ⇒ 기기별 해상도, 렌즈, 소프트웨어 보정값 차이로 인한 기준 왜곡 방지</li>
-<li><strong>카메라 방향:</strong> 전면(셀피) 카메라 사용</li>
-<li><strong>보정 기능 전면 차단:</strong> 피부/얼굴 보정, 줌, 인물 포커스, 컬러 필터, 플래시 <strong>전부 끔</strong> (사진 모드와 동영상 모드 양쪽에 모두 존재하므로 각각 확인 필요. 눈 크기 변형 시 EAR 측정값 오류 유발)</li>
-<li><strong>이미지 원본 유지:</strong> 밝기 보정, 크롭 등 사진/영상 임의 편집 금지</li>
-<li><strong>화면 구도:</strong> 얼굴 전체와 두 눈이 화면 안에 온전히 포함되도록 유지</li>
+<li>시연용 기기(<b>갤럭시 S10 5G</b>) 1대로만 촬영 ⇒ 기기별 해상도, 렌즈, 소프트웨어 보정값 차이로 인한 기준 왜곡 방지</li>
+<li><b>카메라 방향:</b> 전면(셀피) 카메라 사용</li>
+<li><b>보정 기능 전면 차단:</b> 피부/얼굴 보정, 줌, 인물 포커스, 컬러 필터, 플래시 <b>전부 끔</b> (사진 모드와 동영상 모드 양쪽에 모두 존재하므로 각각 확인 필요. 눈 크기 변형 시 EAR 측정값 오류 유발)</li>
+<li><b>이미지 원본 유지:</b> 밝기 보정, 크롭 등 사진/영상 임의 편집 금지</li>
+<li><b>화면 구도:</b> 얼굴 전체와 두 눈이 화면 안에 온전히 포함되도록 유지</li>
 </ul>
 <h3>(2) 거리 및 각도</h3>
 <ul>
-<li><strong>거치대 고정:</strong> 얼굴에서 <strong>50~70cm</strong> 거리 유지, 약간 아래쪽에서 정면 응시</li>
-<li><strong>포즈:</strong> 기본은 정면, 일부 컷에서만 고개를 살짝 돌리거나 숙인 상태 혼용</li>
-<li><strong>크기 유지:</strong> 얼굴이 지나치게 크게 클로즈업되지 않도록 주의 (실제 주행보다 눈이 과장되어 보이면 기준값 왜곡)</li>
-<li><strong>시야 방해 요소 제거:</strong> 앞머리, 손, 모자 등으로 눈썹 및 눈 영역이 가려지지 않도록 정돈</li>
+<li><b>거치대 고정:</b> 얼굴에서 <b>50~70cm</b> 거리 유지, 약간 아래쪽에서 정면 응시</li>
+<li><b>포즈:</b> 기본은 정면, 일부 컷에서만 고개를 살짝 돌리거나 숙인 상태 혼용</li>
+<li><b>크기 유지:</b> 얼굴이 지나치게 크게 클로즈업되지 않도록 주의 (실제 주행보다 눈이 과장되어 보이면 기준값 왜곡)</li>
+<li><b>시야 방해 요소 제거:</b> 앞머리, 손, 모자 등으로 눈썹 및 눈 영역이 가려지지 않도록 정돈</li>
 </ul>
 <h3>(3) 조명 환경</h3>
 <ul>
-<li><strong>조명 세트:</strong> 밝은 곳(창가 또는 실내등) / 어두운 곳(조명을 낮춘 방, 야간 주행 연출) 총 2개 환경 분리 촬영</li>
-<li><strong>광원 위치:</strong> 역광 엄금. 형광등 아래에서 화면 주사선 플리커(깜빡이는 줄무늬) 발생 시 위치 이동</li>
-<li><strong>안경 착용자:</strong> 안경 착용 상태로 1회, 미착용 상태로 1회 각각 촬영. 실제 환경과 유사하도록 빛 반사(글레어)가 일부 포함된 컷도 허용</li>
+<li><b>조명 세트:</b> 밝은 곳(창가 또는 실내등) / 어두운 곳(조명을 낮춘 방, 야간 주행 연출) 총 2개 환경 분리 촬영</li>
+<li><b>광원 위치:</b> 역광 엄금. 형광등 아래에서 화면 주사선 플리커(깜빡이는 줄무늬) 발생 시 위치 이동</li>
+<li><b>안경 착용자:</b> 안경 착용 상태로 1회, 미착용 상태로 1회 각각 촬영. 실제 환경과 유사하도록 빛 반사(글레어)가 일부 포함된 컷도 허용</li>
 </ul>
 <h3>(4) 눈 상태 라벨링 규칙</h3>
 <ul>
-<li><strong>피실험자 주의사항:</strong> 촬영 중 대화 금지 (입과 얼굴 근육 움직임에 따른 눈 모양 변형 방지)</li>
+<li><b>피실험자 주의사항:</b> 촬영 중 대화 금지 (입과 얼굴 근육 움직임에 따른 눈 모양 변형 방지)</li>
 </ul>
-<div class="n-tw"><table class="n-table">
-<thead>
-<tr>
-<th><strong>상태 라벨</strong></th>
-<th><strong>명칭</strong></th>
-<th><strong>세부 가이드</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>open</strong></td>
-<td>뜬 눈</td>
-<td>평소처럼 정면 주시. 의도적으로 눈을 크게 부릅뜨지 않음. 자연스러운 깜빡이는 순간은 추후 스크립트로 필터링됨</td>
-</tr>
-<tr>
-<td><strong>half</strong></td>
-<td>반쯤 감음</td>
-<td>졸린 듯한 눈꺼풀이 눈동자를 절반 정도 덮은 상태. <em>(※ 5초간 유지하는 것이 생각보다 난이도가 높음에 유의)</em></td>
-</tr>
-<tr>
-<td><strong>closed</strong></td>
-<td>감은 눈</td>
-<td>힘을 주지 않고 자연스럽게 감은 상태 (꽉 감으면 실제 졸릴 때의 눈 모양과 달라지므로 지양). 고개 흔들기 금지</td>
-</tr>
-</tbody>
-</table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>상태 라벨</b></th><th><b>명칭</b></th><th><b>세부 가이드</b></th></tr></thead><tbody><tr><td><b>open</b></td><td>뜬 눈</td><td>평소처럼 정면 주시. 의도적으로 눈을 크게 부릅뜨지 않음. 자연스러운 깜빡이는 순간은 추후 스크립트로 필터링됨</td></tr><tr><td><b>half</b></td><td>반쯤 감음</td><td>졸린 듯한 눈꺼풀이 눈동자를 절반 정도 덮은 상태. <i>(※ 5초간 유지하는 것이 생각보다 난이도가 높음에 유의)</i></td></tr><tr><td><b>closed</b></td><td>감은 눈</td><td>힘을 주지 않고 자연스럽게 감은 상태 (꽉 감으면 실제 졸릴 때의 눈 모양과 달라지므로 지양). 고개 흔들기 금지</td></tr></tbody></table></div>
 <h3>(5) 개인정보 보호</h3>
 <ul>
 <li><span style="background:rgba(68,131,97,.14);">✅ 촬영 전 팀원 동의 완료</span></li>
 <li>영상·사진·결과 CSV 등 원본 데이터는 <b>구글 드라이브에만 보관</b></li>
 <li>GitHub 및 단체 대화방 공유 금지 (<code>server/images/</code>, <code>server/result_images/</code>는 <code>.gitignore</code>로 배제됨)</li>
 </ul>
-
-<h2>🎬 영상 촬영 가이드</h2>
-<hr>
+<h2>🎬 영상 촬영 가이드 </h2>
+<hr/>
 <p><span style="background:rgba(212,76,71,.13);">📢 각자 밝은/어두운 버전 각 2개 촬영</span></p>
-
 <h3>(1) 카메라 설정</h3>
 <ul>
-<li><strong>해상도 / 프레임:</strong> <strong>FHD (1080p) 30fps</strong> (⚠️ UHD 및 60fps는 용량만 커지고 실제 운행 조건과 이격됨)</li>
-<li><strong>뷰티 효과 / 얼굴 보정:</strong> 끔 (동영상 모드 별도 확인)</li>
-<li><strong>슈퍼 스테디 / 손떨림 보정:</strong> 끔 (화면 크롭 및 확대에 따른 화각 변동 방지)</li>
-<li><strong>HDR10+ / 자동 FPS:</strong> 끔 (암소 환경에서 프레임 레이트 및 밝기 임의 변동 방지)</li>
-<li><strong>줌 / 라이브 포커스 / 필터:</strong> 미사용</li>
+<li><b>해상도 / 프레임:</b> <b>FHD (1080p) 30fps</b> (⚠️ UHD 및 60fps는 용량만 커지고 실제 운행 조건과 이격됨)</li>
+<li><b>뷰티 효과 / 얼굴 보정:</b> 끔 (동영상 모드 별도 확인)</li>
+<li><b>슈퍼 스테디 / 손떨림 보정:</b> 끔 (화면 크롭 및 확대에 따른 화각 변동 방지)</li>
+<li><b>HDR10+ / 자동 FPS:</b> 끔 (암소 환경에서 프레임 레이트 및 밝기 임의 변동 방지)</li>
+<li><b>줌 / 라이브 포커스 / 필터:</b> 미사용</li>
 </ul>
 <h3>(2) 촬영 진행 순서</h3>
 <ol>
 <li>거치대에 스마트폰 고정 ⇒ 녹화 시작 ⇒ 2초 대기 ⇒ 본 세션 진입</li>
-<li>각 상태 구간별로 <strong>5초씩</strong> 정자세 유지</li>
-<li><strong>타임라인 구성:</strong> <code>(2초 대기)</code> ⇒ <code>open 5초</code> ⇒ <code>half 5초</code> ⇒ <code>closed 5초</code> ⇒ <code>open 5초</code> ⇒ <code>half 5초</code> ⇒ <code>closed 5초</code> (총 30초 소요)</li>
+<li>각 상태 구간별로 <b>5초씩</b> 정자세 유지</li>
+<li><b>타임라인 구성:</b> <code>(2초 대기)</code> ⇒ <code>open 5초</code> ⇒ <code>half 5초</code> ⇒ <code>closed 5초</code> ⇒ <code>open 5초</code> ⇒ <code>half 5초</code> ⇒ <code>closed 5초</code> (총 30초 소요)</li>
 <li>밝은 환경 1개 + 어두운 환경 1개 총 2개 세트 녹화 (안경 착용자는 양측 환경 중 분산 착용)</li>
 </ol>
 <h3>(3) 프레임 추출 규칙</h3>
 <ul>
-<li><strong>원칙:</strong> 폰 자체 화면 캡처 금지 (UI 요소 및 해상도 손실 방지) ⇒ 원본 영상을 PC로 옮겨 스크립트로 처리</li>
-<li><strong>추출 구간:</strong> 각 5초 구간의 중앙부(1~4초 사이)에서 1초 간격으로 샘플링<ul>
+<li><b>원칙:</b> 폰 자체 화면 캡처 금지 (UI 요소 및 해상도 손실 방지) ⇒ 원본 영상을 PC로 옮겨 스크립트로 처리</li>
+<li><b>추출 구간:</b> 각 5초 구간의 중앙부(1~4초 사이)에서 1초 간격으로 샘플링
+<ul>
 <li>이유: 연속 프레임은 시각적 차이가 없어 동일 데이터가 30번 중복 채점되는 왜곡 방지. 뜨는 중/감는 중인 과도기 프레임을 배제하여 라벨 정확도 확보</li>
 </ul>
 </li>
-<li><strong>수량 산정:</strong> 영상 1개당 <code>open 6장 + half 6장 + closed 6장 = 18장</code> ⇒ 인당 2개 영상 총 36장 ⇒ 5인 기준 총 180장 확보</li>
+<li><b>수량 산정:</b> 영상 1개당 <code>open 6장 + half 6장 + closed 6장 = 18장</code> ⇒ 인당 2개 영상 총 36장 ⇒ 5인 기준 총 180장 확보</li>
 </ul>
 <h2>📷 사진 촬영 가이드</h2>
-<hr>
+<hr/>
 <ul>
-<li><strong>수량:</strong> 인당 총 25장</li>
-<li><strong>진행 방식:</strong> 한 사람이 특정 조명 환경에서 25장을 완주한 뒤 다음 사람으로 교체 (밝은 환경 25장 전량 촬영 ⇒ 어두운 환경 25장 전량 촬영)</li>
-<li><strong>카메라 설정:</strong> 기본 사진 모드, <strong>3:4 비율</strong> 고정</li>
+<li><b>수량:</b> 인당 총 25장</li>
+<li><b>진행 방식:</b> 한 사람이 특정 조명 환경에서 25장을 완주한 뒤 다음 사람으로 교체 (밝은 환경 25장 전량 촬영 ⇒ 어두운 환경 25장 전량 촬영)</li>
+<li><b>카메라 설정:</b> 기본 사진 모드, <b>3:4 비율</b> 고정</li>
 </ul>
 <h3>촬영 순서 및 수량 배분</h3>
-<div class="n-tw"><table class="n-table"><tr><th><b>순서</b></th><th><b>눈 상태 라벨</b></th><th><b>인당 촬영 수량</b></th><th><b>비고</b></th></tr><tr><th><b>1</b></th><td><b>open</b> (뜸)</td><td>10장</td></tr><tr><th><b>2</b></th><td><b>half</b> (반쯤 감음)</td><td>5장</td></tr><tr><th><b>3</b></th><td><b>closed</b> (감음)</td><td>10장</td><td><b>※ 순서 엄수(</b><b><code>open 10</code></b><b> ⇒ </b><b><code>half 5</code></b><b> ⇒ </b><b><code>closed 10</code></b><b>), 파일명 자동 파싱 연동</b></td></tr></table></div>
-
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>순서</b></th><th><b>눈 상태 라벨</b></th><th><b>인당 촬영 수량</b></th><th><b>비고</b></th></tr></thead><tbody><tr><th><b>1</b></th><td><b>open</b> (뜸)</td><td>10장</td><td></td></tr><tr><th><b>2</b></th><td><b>half</b> (반쯤 감음)</td><td>5장</td><td></td></tr><tr><th><b>3</b></th><td><b>closed</b> (감음)</td><td>10장</td><td><b>※ 순서 엄수(</b><b><code>open 10</code></b><b> ⇒ </b><b><code>half 5</code></b><b> ⇒ </b><b><code>closed 10</code></b><b>), 파일명 자동 파싱 연동</b></td></tr></tbody></table></div>
 <ul>
-<li><strong>촬영 팁:</strong> 눈을 감은 상태에서는 화면 확인이 불가하므로 <strong>3초 타이머</strong> 기능 활용</li>
-<li><strong>즉시 검수:</strong> 촬영 직후 미세한 깜빡임이나 애매한 표정은 즉시 폐기하고 재촬영 진행</li>
+<li><b>촬영 팁:</b> 눈을 감은 상태에서는 화면 확인이 불가하므로 <b>3초 타이머</b> 기능 활용</li>
+<li><b>즉시 검수:</b> 촬영 직후 미세한 깜빡임이나 애매한 표정은 즉시 폐기하고 재촬영 진행</li>
 </ul>
 <h2>📂 파일 관리, 네이밍 규칙 및 활용처</h2>
-<hr>
+<hr/>
 <ul>
-<li><strong>PC 전송 원칙:</strong> 카카오톡 등 메신저 전송 시 압축으로 인한 화질 저하가 발생하므로 반드시 <strong>USB 케이블을 통한 원본 파일 전송</strong> 수행</li>
+<li><b>PC 전송 원칙:</b> 카카오톡 등 메신저 전송 시 압축으로 인한 화질 저하가 발생하므로 반드시 <b>USB 케이블을 통한 원본 파일 전송</b> 수행</li>
 </ul>
 <h3>(1) 파일 네이밍 규칙</h3>
 <ul>
 <li>자동 스크립트 적용</li>
 <li>팀원 기호: 팀원 <code>a</code>, <code>b</code>, <code>c</code>, <code>d</code>, 팀장 <code>t</code></li>
 <li>출처 구분: 영상 프레임 <code>v</code>, 스틸 사진 <code>s</code></li>
-<li><strong>형식 예시</strong><ul>
+<li><b>형식 예시</b>
+<ul>
 <li>영상 프레임: <code>a_bright_closed_v01.jpg</code> (인물 a, 밝은 조명, 감은 눈, 영상 출처)</li>
 <li>정지 사진: <code>a_bright_open_s01.jpg</code> (인물 a, 밝은 조명, 뜬 눈, 사진 출처)</li>
 <li>명칭 내 정보 포함 사항: 인물, 조명(bright/dark), 상태(open/half/closed), 출처(v/s)</li>
@@ -127,33 +101,31 @@
 </ul>
 <h3>(2) 자동화 스크립트 주요 기능</h3>
 <ul>
-<li><strong>영상 회전 보정:</strong> 스마트폰 세로 촬영 시 가로로 누워 저장되는 메타데이터(<code>Rotation</code>) 자동 처리 (미보정 시 얼굴 인식 불가 문제 해결)</li>
-<li><strong>시각 검수 시트 생성:</strong> 추출된 프레임을 한 장의 이미지 그리드에 모아 보여주어 라벨링 오류 육안 검수 지원</li>
-<li><strong>저장 위치 및 연동</strong><ul>
-<li><strong>서버 측:</strong> <code>sleep_detector_api/images/</code> 디렉토리에 적재 후 <code>face_service.py</code> 구동 ⇒ <code>result_images/result.csv</code> 산출</li>
-<li><strong>앱 측:</strong> 시연용 기기 앨범 폴더에 적재 후 측정 도구 화면(<code>lib/tools/eye_measure_main.dart</code>)에서 로드하여 검증</li>
+<li><b>영상 회전 보정:</b> 스마트폰 세로 촬영 시 가로로 누워 저장되는 메타데이터(<code>Rotation</code>) 자동 처리 (미보정 시 얼굴 인식 불가 문제 해결)</li>
+<li><b>시각 검수 시트 생성:</b> 추출된 프레임을 한 장의 이미지 그리드에 모아 보여주어 라벨링 오류 육안 검수 지원</li>
+<li><b>저장 위치 및 연동</b>
+<ul>
+<li><b>서버 측:</b> <code>sleep_detector_api/images/</code> 디렉토리에 적재 후 <code>face_service.py</code> 구동 ⇒ <code>result_images/result.csv</code> 산출</li>
+<li><b>앱 측:</b> 시연용 기기 앨범 폴더에 적재 후 측정 도구 화면(<code>lib/tools/eye_measure_main.dart</code>)에서 로드하여 검증</li>
 </ul>
 </li>
 </ul>
 <h2>⚠️ 특수 조건 추가 촬영</h2>
-<hr>
-<p><span style="background:rgba(212,76,71,.13);">📢 기본 125장 데이터 세트와는 </span><b><span style="background:rgba(212,76,71,.13);">별도로 분리하여 집계</span></b><span style="background:rgba(212,76,71,.13);">, 기준값 산정에는 반영하지 않고 예외 안전장치 검증용으로만 활용</span></p>
-
-<div class="n-tw"><table class="n-table"><tr><th><b>추가 촬영 항목</b></th><th><b>대상 인원</b></th><th><b>수량</b></th><th><b>촬영 파일명 규칙 예시</b></th><th><b>검증 목적</b></th></tr><tr><th><b>마스크 착용</b></th><td>전원</td><td>4장</td><td><code>a_bright_mask_open_s01.jpg</code><br/><code>a_bright_mask_closed_s01.jpg</code></td><td>MediaPipe 얼굴 인식 실패율(47.6%) 대응 및 폰 실기기 영향도 확인</td></tr><tr><th><b>선글라스 착용</b></th><td>착용자 한정</td><td>2장</td><td><code>a_bright_sun_open_s01.jpg</code><br/><code>a_bright_sun_closed_s01.jpg</code></td><td>ML Kit 오경보 발생 여부 확인 및 '판정 불가' 가이드 UI 근거 확보</td></tr><tr><th><b>고개 돌림/숙임</b></th><td>전원</td><td>2~4장</td><td><code>a_bright_turn_open_s01.jpg</code><br/><code>a_bright_bow_closed_s01.jpg</code></td><td>미러 주시 시 오경보 방지 및 꾸벅 졸음 감지용 고개 각도 규칙 임계값 튜닝</td></tr></table></div>
-
+<hr/>
+<p><span style="background:rgba(212,76,71,.13);">📢 기본 125장 데이터 세트와는 </span><span style="background:rgba(212,76,71,.13);"><b>별도로 분리하여 집계</b></span><span style="background:rgba(212,76,71,.13);">, 기준값 산정에는 반영하지 않고 예외 안전장치 검증용으로만 활용</span></p>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>추가 촬영 항목</b></th><th><b>대상 인원</b></th><th><b>수량</b></th><th><b>촬영 파일명 규칙 예시</b></th><th><b>검증 목적</b></th></tr></thead><tbody><tr><th><b>마스크 착용</b></th><td>전원</td><td>4장</td><td><code>a_bright_mask_open_s01.jpg</code><br/><code>a_bright_mask_closed_s01.jpg</code></td><td>MediaPipe 얼굴 인식 실패율(47.6%) 대응 및 폰 실기기 영향도 확인</td></tr><tr><th><b>선글라스 착용</b></th><td>착용자 한정</td><td>2장</td><td><code>a_bright_sun_open_s01.jpg</code><br/><code>a_bright_sun_closed_s01.jpg</code></td><td>ML Kit 오경보 발생 여부 확인 및 '판정 불가' 가이드 UI 근거 확보</td></tr><tr><th><b>고개 돌림/숙임</b></th><td>전원</td><td>2~4장</td><td><code>a_bright_turn_open_s01.jpg</code><br/><code>a_bright_bow_closed_s01.jpg</code></td><td>미러 주시 시 오경보 방지 및 꾸벅 졸음 감지용 고개 각도 규칙 임계값 튜닝</td></tr></tbody></table></div>
 <h2>🔍 기술적 쟁점 및 해결 방안</h2>
-<hr>
-<h3><b>(1) </b><b><span style="background:rgba(203,145,47,.15);">해상도 비율 불일치 문제</span></b></h3>
-
+<hr/>
+<h3><b>(1) </b><span style="background:rgba(203,145,47,.15);"><b>해상도 비율 불일치 문제</b></span></h3>
 <ul>
-<li><strong>원인</strong>: 영상은 FHD <code>1920×1080</code> (16:9), 앱 실시간 카메라는 <code>640×480</code> (4:3, <code>ResolutionPreset.medium</code>) 스펙 사용. 화면 비율 차이로 인해 얼굴이 차지하는 픽셀 면적과 눈 해상도에 약 3배 격차 발생 ⇒ "영상이 실제 운행과 같다"는 대전제가 흔들릴 위험 존재</li>
-<li><strong>해결 방안</strong>: 프레임 추출 스크립트 단계에서 중앙부를 4:3 비율로 크롭한 뒤 <code>640×480</code>으로 리사이징하여 저장 (앱 구동 환경과 동일 조건 동기화). 단, 원본 해상도 프레임도 별도 보관하여 해상도 격차에 따른 임계값 변화 추이 비교 검증 수행</li>
+<li><b>원인</b>: 영상은 FHD <code>1920×1080</code> (16:9), 앱 실시간 카메라는 <code>640×480</code> (4:3, <code>ResolutionPreset.medium</code>) 스펙 사용. 화면 비율 차이로 인해 얼굴이 차지하는 픽셀 면적과 눈 해상도에 약 3배 격차 발생 ⇒ "영상이 실제 운행과 같다"는 대전제가 흔들릴 위험 존재</li>
+<li><b>해결 방안</b>: 프레임 추출 스크립트 단계에서 중앙부를 4:3 비율로 크롭한 뒤 <code>640×480</code>으로 리사이징하여 저장 (앱 구동 환경과 동일 조건 동기화). 단, 원본 해상도 프레임도 별도 보관하여 해상도 격차에 따른 임계값 변화 추이 비교 검증 수행</li>
 </ul>
-<h3><strong>(2) 사진(3:4)과 영상(16:9) 간 화면 비율 차이</strong></h3>
+<h3><b>(2) 사진(3:4)과 영상(16:9) 간 화면 비율 차이</b></h3>
 <ul>
 <li>상기 1번의 해상도 맞춤 작업을 통해 영상 프레임을 4:3으로 통일함으로써 사진과의 비교 공정성 확보</li>
 </ul>
-<h3><strong>(3) 전면 카메라 좌우 반전 현상</strong></h3>
+<h3><b>(3) 전면 카메라 좌우 반전 현상</b></h3>
 <ul>
-<li>갤럭시 S10 전면 카메라 특성상 좌우가 반전되어 저장될 수 있으나, <strong>양쪽 눈의 평균 확률값</strong>을 기반으로 판정하므로 전체 알고리즘 결과에는 무관함 (좌/우 개별 분석 시에만 유의)</li>
+<li>갤럭시 S10 전면 카메라 특성상 좌우가 반전되어 저장될 수 있으나, <b>양쪽 눈의 평균 확률값</b>을 기반으로 판정하므로 전체 알고리즘 결과에는 무관함 (좌/우 개별 분석 시에만 유의)</li>
 </ul>

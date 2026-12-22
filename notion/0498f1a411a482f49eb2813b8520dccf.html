@@ -1,25 +1,25 @@
-<ol><li><p>변경된 파일구조와 구상에 맞게 <code>pubspec.yaml</code>, <code>AndroidManifest.xml</code>수정하고</p>
-</li><li><p><code>android/app/build.gradle.kts</code> 작성</p>
-<p><a class="n-page" href="#sleep_detector/n/6408f1a411a482f8b00a815faf570757">화면 android/app/build.gradle.kts</a></p>
-</li><li><p>작성한 코드가 정확한지 확인하기 위해 플러터 앱 설치 실험 진행</p>
-</li><li><p><code>firebase</code> 임시 구축 (테스트 용도)</p>
-</li><li><p>안드로이드스튜디오에서 앱 설치 <code>sleep_detector</code> 되는지 확인 → <b><span style="background:rgba(68,131,97,.14);">성공</span></b></p>
-</li></ol>
 
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/0498f1a411a482f49eb2813b8520dccf_1.png"></figure>
-<h2><strong>시행착오</strong></h2>
 <ol>
-<li><code>sleep_detector</code> 앱이 이전 <code>google.json</code>코드를 가지고 있음</li>
+<li>변경된 파일구조와 구상에 맞게 <code>pubspec.yaml</code>, <code>AndroidManifest.xml</code>수정하고 </li>
+<li><code>android/app/build.gradle.kts</code> 작성
+<p><a class="n-page" href="#sleep_detector/n/6408f1a411a482f8b00a815faf570757">[화면] android/app/build.gradle.kts</a></p>
+</li>
+<li>작성한 코드가 정확한지 확인하기 위해 플러터 앱 설치 실험 진행</li>
+<li><code>firebase</code> 임시 구축 (테스트 용도)</li>
+<li>안드로이드스튜디오에서 앱 설치 <code>sleep_detector</code> 되는지 확인 → <span style="background:rgba(68,131,97,.14);"><b>성공</b></span></li>
 </ol>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/0498f1a411a482f49eb2813b8520dccf_1.png"/></figure>
+<h2><b>시행착오</b></h2>
+<ol>
+<li><code>sleep_detector</code> 앱이 이전 <code>google.json</code>코드를 가지고 있음
 <p>→ 팀원 전체 다시 <code>firebase</code> <code>sleep_detector</code>로 구축 후 새로 <code>google.json</code>으로 갈아 끼워야 함</p>
-<ol start="2">
-<li><code>android/app/src/main/kotlin/MainActivity.kt</code></li>
-</ol>
-
-<p>파일을 아래의 코드로 고쳐야 함</p>
+</li>
+<li><code>android/app/src/main/kotlin/MainActivity.kt</code>
+<p>     파일을 아래의 코드로 고쳐야 함</p>
 <pre><code class="language-kotlin">package com.example.sleep_detector_app
 
 import io.flutter.embedding.android.FlutterActivity
 
-class MainActivity : FlutterActivity()
-</code></pre>
+class MainActivity : FlutterActivity()</code></pre>
+</li>
+</ol>

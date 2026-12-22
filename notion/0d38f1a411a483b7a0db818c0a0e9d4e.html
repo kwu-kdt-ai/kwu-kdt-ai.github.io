@@ -1,16 +1,17 @@
+
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📊</div><div class="n-cb">
+<h3>운행 기록 · AI 보고서 · MY 분석 구성</h3>
 <ul>
-<li>lib/screens/history_screen.dart (운행 기록) · lib/screens/event_detail_screen.dart (AI 보고서) · lib/widgets/month_report.dart (MY 이번 달 운행 분석)</li>
-<li>운행 기록: 노랑 카드 '졸음 경고 n건 · 지난달보다' · 단계별 캐릭터 + 건수 · % · 달력 (경고 난 날 점) · 단계 필터 · 날짜별 타임라인</li>
-<li>AI 보고서: 그 단계 색 카드 · 몇 번째 운행 · 사진 · 실제 주소 (geocoding) · AI 분석 (무슨 일 · 왜 이 단계 · 법규 → 법령 원문 보기) · 기사님 대처</li>
-<li>MY: 달 고르기 · 운행 · 주의 · 휴식 권고 · 위험 숫자 · 졸음 잦은 시간대 막대 · 이번 달 정리</li>
+<li><b>파일</b> · <code>lib/screens/history_screen.dart</code> (운행 기록) · <code>lib/screens/event_detail_screen.dart</code> (AI 보고서) · <code>lib/widgets/month_report.dart</code> (MY 이번 달 운행 분석)</li>
 </ul>
-<h2>문제 → 해결</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>화면</b></th><th><b>구성</b></th></tr></thead><tbody><tr><th><b>운행 기록</b></th><td>  • 노랑 카드 [졸음 경고 n건 · 지난달 대비]<br/>  • 단계별 캐릭터 + 건수 · 비율<br/>  • 달력 (경고 발생일 표시)<br/>  • 단계 필터<br/>  • 날짜별 타임라인</td></tr><tr><th><b>AI 보고서</b></th><td>  • 해당 단계 색 카드 · 운행 회차<br/>  • 사진 · 실제 주소 (geocoding)<br/>  • AI 분석 (상황 · 단계 판정 이유 · 관련 법규 ⇒ 법령 원문 보기)<br/>  • 기사 대처</td></tr><tr><th><b>MY</b></th><td>  • 월 선택<br/>  • 운행 · 주의 · 휴식 권고 · 긴급 건수<br/>  • 졸음이 잦은 시간대 막대그래프<br/>  • 이번 달 정리</td></tr></tbody></table></div></div></div>
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🔧</div><div class="n-cb">
+<h3>문제 ⇒ 해결</h3>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>문제</b></th><th><b>해결</b></th></tr></thead><tbody><tr><th><b>AI 리포트 표시 지연</b></th><td>템플릿을 먼저 표시하고 AI 문장은 이후 교체 (11/18)</td></tr><tr><th><b>[위치]만 표시</b></th><td>실제 주소로 표시 (11/19)</td></tr><tr><th><b>기사에게 불필요한 괄호 설명</b> ([단계는 올리지 않고 …] · [(모의)])</th><td>제거 (11/19)</td></tr></tbody></table></div>
 <ul>
-<li>AI 리포트가 늦게 뜸 → 템플릿 먼저, AI 문장은 뒤에서 교체 (11/18)</li>
-<li>'위치'만 보임 → 실제 주소 (11/19)</li>
-<li>기사에게 필요 없는 괄호 설명 ('단계는 올리지 않고 …' · '(모의)') → 뺌 (11/19)</li>
-<li>정직하게: MY '이번 달 정리'는 앱 규칙 문장 (AI 아님)</li>
-</ul>
-<h2>캡처 _</h2>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/0d38f1a411a483b7a0db818c0a0e9d4e_1.png"></figure>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/0d38f1a411a483b7a0db818c0a0e9d4e_2.png"></figure>
+<li><b>투명성</b> · MY [이번 달 정리]는 앱 규칙 기반 문장 (AI 생성 아님)</li>
+</ul></div></div>
+<hr/>
+<h3>캡처</h3>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/0d38f1a411a483b7a0db818c0a0e9d4e_1.png"/></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/0d38f1a411a483b7a0db818c0a0e9d4e_2.png"/></figure>

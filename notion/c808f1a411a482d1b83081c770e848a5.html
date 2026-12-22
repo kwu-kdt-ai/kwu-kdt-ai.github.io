@@ -1,64 +1,34 @@
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">✅</div><div class="n-cb"><h3>작업 내용 요약</h3>
+
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">✅</div><div class="n-cb">
+<h3>작업 내용 요약</h3>
 <ul>
-<li>반쯤 감은 눈 학습 모델 시드 1 로 다시 학습 ⇒ <code>eye_cnn13_half1</code> (반쯤 감은 눈을 감음으로 학습) 결과 재현, <b><span style="background:rgba(68,131,97,.14);">반쯤 취소 24.3% → 23.8%</span></b></li>
-<li>최종 후보 <code>eye_cnn13_half1_s0</code> (기준 0.48) 최종 시험 ⇒ 반쯤 취소는 줄었지만 <b><span style="background:rgba(212,76,71,.13);">뜬 눈 오경보 +2.9%p · +8.4%p 로 탈락</span></b> ⇒ <b><span style="background:rgba(203,145,47,.15);">서버 </span></b><b><span style="background:rgba(203,145,47,.15);"><code>eye_cnn_548</code></span></b><b><span style="background:rgba(203,145,47,.15);"> + 0.4 유지</span></b></li>
+<li>반쯤 감은 눈 학습 모델 시드 1 로 다시 학습 ⇒ <code>eye_cnn13_half1</code> (반쯤 감은 눈을 감음으로 학습) 결과 재현, <span style="background:rgba(68,131,97,.14);"><b>반쯤 취소 24.3% → 23.8%</b></span></li>
+<li>최종 후보 <code>eye_cnn13_half1_s0</code> (기준 0.48) 최종 시험 ⇒ 반쯤 취소는 줄었지만 <span style="background:rgba(212,76,71,.13);"><b>뜬 눈 오경보 +2.9%p · +8.4%p 로 탈락</b></span> ⇒ <span style="background:rgba(203,145,47,.15);"><b>서버 </b></span><span style="background:rgba(203,145,47,.15);"><b><code>eye_cnn_548</code></b></span><span style="background:rgba(203,145,47,.15);"><b> + 0.4 유지</b></span></li>
 <li>서버 재확인 사진 1장 → 3장 (팀 영상) ⇒ 차이 묶음 1개 수준, 도입 미정</li>
 <li>AI-Hub 71421 고개 숙임 때 EAR 빼기 계산 ⇒ 효과 없음, <b>원인은 고개가 아니라 시선</b></li>
-</ul>
-</div></div>
-
-<div class="n-tabs"><div class="n-tabbar"><button class="on">[CNN] 시드 1 · 최종 시험</button><button class="">[CNN] 사진 1장 vs 3장</button><button class="">[CNN] 71421 시선 오경보</button><button class="">[CNN] 새 규칙</button><button class="">[CNN] 효과 있었던 것 / 없었던 것</button></div><div class="n-tab on"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><h3>결과</h3>
+</ul></div></div>
+<div class="n-tabs"><div class="n-tabbar"><button class="on">[CNN] 시드 1 · 최종 시험</button><button class="">[CNN] 사진 1장 vs 3장</button><button class="">[CNN] 71421 시선 오경보</button><button class="">[CNN] 새 규칙</button><button class="">[CNN] 효과 있었던 것 / 없었던 것</button></div><div class="n-tab on"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb">
+<h3>결과</h3>
 <ul>
 <li>시드 1 에서도 <code>eye_cnn13_half1</code> 재현 ⇒ 최종 후보 <code>eye_cnn13_half1_s0</code> + 0.48</li>
-<li>최종 시험 2개 모두 <b><span style="background:rgba(212,76,71,.13);">오경보 기준 못 넘음</span></b> ⇒ 탈락</li>
+<li>최종 시험 2개 모두 <span style="background:rgba(212,76,71,.13);"><b>오경보 기준 못 넘음</b></span> ⇒ 탈락</li>
 <li>팀장 결정 ⇒ <b>서버 </b><b><code>eye_cnn_548</code></b><b> + 0.4 유지, 추가 학습 없음</b>, 시험지 다시 안 씀</li>
-</ul>
-</div></div><h3>목적</h3>
+</ul></div></div>
+<h3>목적</h3>
 <ul>
 <li>시드 0 에서 좋았던 두 모델이 [운] 인지 [실력] 인지 확인 ⇒ 최종 후보 1개 ⇒ 처음 보는 사람으로 한 번 시험</li>
 </ul>
 <h3>환경 · 설정</h3>
-<div class="n-tw"><table class="n-table"><tr><th>항목</th><th>내용</th></tr><tr><td>학습</td><td>Colab T4 · 내장 브라우저로 실행 셀 하나 (드라이브 · W&amp;B 키 허용은 사용자)</td></tr><tr><td>고르기</td><td>AI-Hub 548 Training 중 고르기용 115명 (한국인 · 웹캠 컬러 · 학습에 안 씀)</td></tr><tr><td>최종 시험</td><td>N3 AI-Hub 548 TS_G1_2 255명 (처음 쓰는 사람) · N2 AI-Hub 71421 Training 47명 (화면 보는 영상) · N1 AI-Hub 173 통제환경 216명 (적외선, 참고)</td></tr><tr><td>비교</td><td>eye_cnn_548 (지금 서버 · 0.4) vs eye_cnn13_half1_s0 (후보 · 0.48), 같은 사진 · 기준 미리 저장</td></tr></table></div><h3>결과 (1) 시드 1 (고르기용 115명)</h3>
-<div class="n-tw"><table class="n-table"><tr><th>모델 (특징)</th><th>반쯤 감은 사진 취소 (시드 0 → 1)</th><th>감은 눈 취소</th><th>결과</th></tr><tr><td style="background:rgba(203,145,47,.15);"><b>eye_cnn13_half1</b> (반쯤 감은 눈을 감음으로 학습)</td><td style="background:rgba(203,145,47,.15);">154/635 (24.3%) → 151/635 (23.8%)</td><td style="background:rgba(203,145,47,.15);">0 · 0 / 604</td><td style="background:rgba(203,145,47,.15);"><b>최종 후보</b></td></tr><tr><td>eye_cnn13_focal (헷갈리는 눈에 학습 비중)</td><td>157/635 (24.7%) → 160/635 (25.2%)</td><td>0 · 0 / 604</td><td>후보</td></tr><tr><td>eye_cnn12_k100_100 (세로 누르기 없는 기준 모델)</td><td>225/635 (35.4%) → 256/635 (40.3%)</td><td>0 · <span style="background:rgba(212,76,71,.13);">1</span> / 604</td><td>탈락</td></tr></table></div><h3>결과 (2) 최종 시험 (서버 → 후보)</h3>
-<table>
-<thead>
-<tr>
-<th>시험지</th>
-<th>뜬 눈 오경보</th>
-<th>감은 눈 취소</th>
-<th>반쯤 감은 사진 취소</th>
-<th>판정</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>N3 AI-Hub 548 TS_G1_2 255명</td>
-<td>417 → 774 / 12,388 (<span style="background:rgba(212,76,71,.13);">+2.9%p</span>)</td>
-<td>5 → 1 / 1,530</td>
-<td>920 → 642 / 1,934 (<span style="background:rgba(68,131,97,.14);">−14.4%p</span>, 95% −24.1 ~ −7.6)</td>
-<td>❌</td>
-</tr>
-<tr>
-<td>N2 AI-Hub 71421 Training 47명</td>
-<td>605 → 780 / 2,078 (<span style="background:rgba(212,76,71,.13);">+8.4%p</span>)</td>
-<td>0 → 0 / 1,109</td>
-<td>라벨 없음</td>
-<td>❌</td>
-</tr>
-<tr>
-<td>N1 AI-Hub 173 통제환경 216명 (참고)</td>
-<td>60.3 → 65.9% (+5.6%p)</td>
-<td>34 → 6 / 14,401</td>
-<td>라벨 없음</td>
-<td>참고</td>
-</tr>
-</tbody>
-</table>
+<div class="n-tw"><table class="n-table"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>학습</td><td>Colab T4 · 내장 브라우저로 실행 셀 하나 (드라이브 · W&amp;B 키 허용은 사용자)</td></tr><tr><td>고르기</td><td>AI-Hub 548 Training 중 고르기용 115명 (한국인 · 웹캠 컬러 · 학습에 안 씀)</td></tr><tr><td>최종 시험</td><td>N3 AI-Hub 548 TS_G1_2 255명 (처음 쓰는 사람) · N2 AI-Hub 71421 Training 47명 (화면 보는 영상) · N1 AI-Hub 173 통제환경 216명 (적외선, 참고)</td></tr><tr><td>비교</td><td>eye_cnn_548 (지금 서버 · 0.4) vs eye_cnn13_half1_s0 (후보 · 0.48), 같은 사진 · 기준 미리 저장</td></tr></tbody></table></div>
+<h3>결과 ① 시드 1 (고르기용 115명)</h3>
+<div class="n-tw"><table class="n-table"><thead><tr><th>모델 (특징)</th><th>반쯤 감은 사진 취소 (시드 0 → 1)</th><th>감은 눈 취소</th><th>결과</th></tr></thead><tbody><tr><td><b>eye_cnn13_half1</b> (반쯤 감은 눈을 감음으로 학습)</td><td>154/635 (24.3%) → 151/635 (23.8%)</td><td>0 · 0 / 604</td><td><b>최종 후보</b></td></tr><tr><td>eye_cnn13_focal (헷갈리는 눈에 학습 비중)</td><td>157/635 (24.7%) → 160/635 (25.2%)</td><td>0 · 0 / 604</td><td>후보</td></tr><tr><td>eye_cnn12_k100_100 (세로 누르기 없는 기준 모델)</td><td>225/635 (35.4%) → 256/635 (40.3%)</td><td>0 · <span style="background:rgba(212,76,71,.13);">1</span> / 604</td><td>탈락</td></tr></tbody></table></div>
+<h3>결과 ② 최종 시험 (서버 → 후보)</h3>
+<div class="n-tw"><table class="n-table"><thead><tr><th>시험지</th><th>뜬 눈 오경보</th><th>감은 눈 취소</th><th>반쯤 감은 사진 취소</th><th>판정</th></tr></thead><tbody><tr><td>N3 AI-Hub 548 TS_G1_2 255명</td><td>417 → 774 / 12,388 (<span style="background:rgba(212,76,71,.13);">+2.9%p</span>)</td><td>5 → 1 / 1,530</td><td>920 → 642 / 1,934 (<span style="background:rgba(68,131,97,.14);">−14.4%p</span>, 95% −24.1 ~ −7.6)</td><td>❌</td></tr><tr><td>N2 AI-Hub 71421 Training 47명</td><td>605 → 780 / 2,078 (<span style="background:rgba(212,76,71,.13);">+8.4%p</span>)</td><td>0 → 0 / 1,109</td><td>라벨 없음</td><td>❌</td></tr><tr><td>N1 AI-Hub 173 통제환경 216명 (참고)</td><td>60.3 → 65.9% (+5.6%p)</td><td>34 → 6 / 14,401</td><td>라벨 없음</td><td>참고</td></tr></tbody></table></div>
 <ul>
 <li>오경보 = 뜬 눈인데 취소 못 해 경고 울림 · 분모 = 얼굴 찾은 사진</li>
 <li>오경보를 같게 맞추면 (N3 곡선) half1 은 <b>1.7 ~ 3.6%p</b> 만 나음 ⇒ 대부분 [의심 많게] 본 효과</li>
 </ul>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/c808f1a411a482d1b83081c770e848a5_1.png"/></figure><figcaption class="n-cap">뜬 눈 오경보 (가로) 와 반쯤 감은 눈 취소 (세로), 아래쪽 선일수록 좋음. 두 선이 거의 겹침 ⇒ 후보는 선 위에서 오경보 많은 쪽으로 이동한 것에 가까움</figcaption>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/c808f1a411a482d1b83081c770e848a5_1.png"/><figcaption class="n-cap">뜬 눈 오경보 (가로) 와 반쯤 감은 눈 취소 (세로), 아래쪽 선일수록 좋음. 두 선이 거의 겹침 ⇒ 후보는 선 위에서 오경보 많은 쪽으로 이동한 것에 가까움</figcaption></figure>
 <ul>
 <li>팀 사진: 감은 눈 취소 0 그대로 · 어두운 곳 오경보 1 → 3/80 · 반쯤 취소 25 → 13/109</li>
 </ul>
@@ -74,117 +44,59 @@
 <li>시드 바꿔도 재현 ⇒ 반쯤 학습 효과는 실제로 있음</li>
 <li>감은 눈 취소 줄어듦 (5 → 1)</li>
 <li>규칙을 미리 정해 둬서 결과 보고 흔들리지 않음</li>
-</ul>
-</div><div class="n-col"><h3><span style="background:rgba(212,76,71,.13);">문제점</span></h3>
+</ul></div><div class="n-col"><h3><span style="background:rgba(212,76,71,.13);">문제점</span></h3>
 <ul>
 <li>뜬 눈도 감음 쪽으로 봐서 오경보 늘어남</li>
 <li>같은 오경보 비교 차이가 115명 때 (5 ~ 7%p) 보다 작음</li>
 <li>적외선 카메라 사진에서 더 약함 (MRL 69.6%)</li>
-</ul>
-</div></div></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><h3>결과</h3>
+</ul></div></div></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb">
+<h3>결과</h3>
 <ul>
 <li><code>eye_cnn_548</code> ⇒ 규칙상 합격 (반쯤 취소 조금 줄고 오경보 안 늘음)</li>
 <li><code>eye_cnn13_half1_s0</code> ⇒ 규칙상 탈락 (오경보 +1.7%p = 묶음 1개)</li>
 <li><b>차이는 묶음 1개 수준 · 얼굴 없음 효과 미확인 · 5명 연기 영상이라 방향 확인용</b> ⇒ 도입 미정</li>
-</ul>
-</div></div><h3>목적</h3>
+</ul></div></div>
+<h3>목적</h3>
 <ul>
 <li>재학습 없이 서버 재확인 규칙만 바꾸면 나아지는지 (팀장 요청)</li>
 </ul>
 <h3>환경 · 설정</h3>
-<div class="n-tw"><table class="n-table"><tr><th>항목</th><th>내용</th></tr><tr><td>데이터</td><td>팀 영상 프레임 (5명 · 밝은 곳 · 어두운 곳), 1초 간격 3장 묶음 58개 = 뜸 20 · 반쯤 19 · 감음 19</td></tr><tr><td>1장 규칙</td><td>지금 서버 그대로 (프레임마다, 얼굴 못 찾으면 취소)</td></tr><tr><td>3장 규칙</td><td>3장 중 2장 이상 확실히 뜸일 때만 취소, 얼굴 못 찾은 사진은 뜸으로 안 셈</td></tr><tr><td>합격</td><td>감은 눈 취소 안 늘고 · 오경보 +1%p 이하 · 반쯤 취소 줄어야 (결과 보기 전 커밋 7e25f6b)</td></tr></table></div><h3>결과</h3>
-<table>
-<thead>
-<tr>
-<th>모델 · t</th>
-<th>감은 눈 취소 1장 → 3장</th>
-<th>뜬 눈 오경보 1장 → 3장</th>
-<th>반쯤 취소 1장 → 3장</th>
-<th>얼굴 없음 취소</th>
-<th>판정</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>eye_cnn_548 · 0.4</td>
-<td>0/57 → 0/19</td>
-<td>1/60 (1.7%) → 0/20 (0%)</td>
-<td>19/57 (33.3%) → 6/19 (31.6%)</td>
-<td>0</td>
-<td>⭕</td>
-</tr>
-<tr>
-<td>eye_cnn13_half1_s0 · 0.48</td>
-<td>0/57 → 0/19</td>
-<td>2/60 (3.3%) → 1/20 (<span style="background:rgba(212,76,71,.13);">5.0%</span>)</td>
-<td>7/57 (12.3%) → 2/19 (10.5%)</td>
-<td>0</td>
-<td>❌</td>
-</tr>
-</tbody>
-</table>
+<div class="n-tw"><table class="n-table"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>데이터</td><td>팀 영상 프레임 (5명 · 밝은 곳 · 어두운 곳), 1초 간격 3장 묶음 58개 = 뜸 20 · 반쯤 19 · 감음 19</td></tr><tr><td>1장 규칙</td><td>지금 서버 그대로 (프레임마다, 얼굴 못 찾으면 취소)</td></tr><tr><td>3장 규칙</td><td>3장 중 2장 이상 확실히 뜸일 때만 취소, 얼굴 못 찾은 사진은 뜸으로 안 셈</td></tr><tr><td>합격</td><td>감은 눈 취소 안 늘고 · 오경보 +1%p 이하 · 반쯤 취소 줄어야 (결과 보기 전 커밋 7e25f6b)</td></tr></tbody></table></div>
+<h3>결과</h3>
+<div class="n-tw"><table class="n-table"><thead><tr><th>모델 · t</th><th>감은 눈 취소 1장 → 3장</th><th>뜬 눈 오경보 1장 → 3장</th><th>반쯤 취소 1장 → 3장</th><th>얼굴 없음 취소</th><th>판정</th></tr></thead><tbody><tr><td>eye_cnn_548 · 0.4</td><td>0/57 → 0/19</td><td>1/60 (1.7%) → 0/20 (0%)</td><td>19/57 (33.3%) → 6/19 (31.6%)</td><td>0</td><td>⭕</td></tr><tr><td>eye_cnn13_half1_s0 · 0.48</td><td>0/57 → 0/19</td><td>2/60 (3.3%) → 1/20 (<span style="background:rgba(212,76,71,.13);">5.0%</span>)</td><td>7/57 (12.3%) → 2/19 (10.5%)</td><td>0</td><td>❌</td></tr></tbody></table></div>
 <ul>
 <li>1장 분모 = 프레임 수, 3장 분모 = 묶음 수</li>
 <li>기준값 t 는 3장에서도 같은 값 근처가 맞음 ⇒ 바꿀 근거 없음</li>
 </ul>
-<details class="n-toggle"><summary>한계</summary><div class="n-tb"><ul>
+<details class="n-toggle"><summary><h3>한계</h3></summary><div class="n-tb"><ul>
 <li>같은 구간 3장이 거의 똑같음 (연기한 눈) ⇒ 효과가 작게 나옴</li>
 <li>팀 영상엔 얼굴 못 찾은 사진 없음 ⇒ [얼굴 없음 취소 막기] 효과 확인 불가</li>
 <li>지연 시간은 나중에 실제 폰 시험</li>
-</ul>
-</div></details></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><h3>결과</h3>
+</ul></div></details></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb">
+<h3>결과</h3>
 <ul>
 <li>고개 15° 이상 숙인 사진만 EAR 빼기 ⇒ 오경보 <b>41.9% 그대로</b> (해당 11장뿐)</li>
-<li>CNN 만 쓰면 ⇒ <b><span style="background:rgba(68,131,97,.14);">7.0%</span></b>, 감은 눈 취소 0 — 단 반쯤 감은 눈 영향 모름</li>
+<li>CNN 만 쓰면 ⇒ <span style="background:rgba(68,131,97,.14);"><b>7.0%</b></span>, 감은 눈 취소 0 — 단 반쯤 감은 눈 영향 모름</li>
 <li><b>원인은 고개 각도가 아니라 시선</b> ⇒ 팀장: 안 넣음, 서버 규칙 유지, 발표 한계</li>
-</ul>
-</div></div><h3>목적</h3>
+</ul></div></div>
+<h3>목적</h3>
 <ul>
 <li>화면 보는 영상의 오경보 대부분이 EAR 탓 ⇒ 고개 숙였을 때만 EAR 조건을 빼면? (확인만)</li>
 </ul>
 <h3>환경 · 설정</h3>
-<div class="n-tw"><table class="n-table"><tr><th>항목</th><th>내용</th></tr><tr><td>데이터</td><td>AI-Hub 71421 Validation 13명 중 사진 뽑은 6명 (뜸 795 · 감음 261), N2 안 씀</td></tr><tr><td>모델</td><td>eye_cnn_548 · 0.4 (지금 서버)</td></tr><tr><td>고개 각도</td><td>서버와 같은 MediaPipe 모델로 따로 계산 (서버엔 없는 값), 아래 방향은 팀 고개 숙임 사진으로 확인 (+10.9°)</td></tr></table></div><h3>결과</h3>
-<table>
-<thead>
-<tr>
-<th>규칙</th>
-<th>뜬 눈 오경보</th>
-<th>감은 눈 취소</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>지금 서버</td>
-<td>333/795 (41.9%)</td>
-<td>0/261</td>
-</tr>
-<tr>
-<td>고개 15° 이상만 EAR 뺌</td>
-<td>333/795 (41.9%)</td>
-<td>0/261</td>
-</tr>
-<tr>
-<td>고개 10° 이상 (참고)</td>
-<td>318/795 (40.0%)</td>
-<td>0/261</td>
-</tr>
-<tr>
-<td>모든 사진 EAR 뺌 (CNN 단독, 참고)</td>
-<td><span style="background:rgba(68,131,97,.14);">56/795 (7.0%)</span></td>
-<td>0/261</td>
-</tr>
-</tbody>
-</table>
+<div class="n-tw"><table class="n-table"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>데이터</td><td>AI-Hub 71421 Validation 13명 중 사진 뽑은 6명 (뜸 795 · 감음 261), N2 안 씀</td></tr><tr><td>모델</td><td>eye_cnn_548 · 0.4 (지금 서버)</td></tr><tr><td>고개 각도</td><td>서버와 같은 MediaPipe 모델로 따로 계산 (서버엔 없는 값), 아래 방향은 팀 고개 숙임 사진으로 확인 (+10.9°)</td></tr></tbody></table></div>
+<h3>결과</h3>
+<div class="n-tw"><table class="n-table"><thead><tr><th>규칙</th><th>뜬 눈 오경보</th><th>감은 눈 취소</th></tr></thead><tbody><tr><td>지금 서버</td><td>333/795 (41.9%)</td><td>0/261</td></tr><tr><td>고개 15° 이상만 EAR 뺌</td><td>333/795 (41.9%)</td><td>0/261</td></tr><tr><td>고개 10° 이상 (참고)</td><td>318/795 (40.0%)</td><td>0/261</td></tr><tr><td>모든 사진 EAR 뺌 (CNN 단독, 참고)</td><td><span style="background:rgba(68,131,97,.14);">56/795 (7.0%)</span></td><td>0/261</td></tr></tbody></table></div>
 <ul>
 <li>고개 각도 −2.5° 인 사람 (152) 도 오경보 135/194 ⇒ 눈만 내려 보면 눈꺼풀이 내려와 EAR 작아짐</li>
-</ul>
-</div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><h3>결과</h3>
+</ul></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb">
+<h3>결과</h3>
 <ul>
 <li>서버 <code>eye_cnn_548</code> + 0.4 유지 · 추가 학습 없음 · N3 · N2 다시 안 씀</li>
 <li>고개 각도로 EAR 빼기 · CNN 만 쓰기 둘 다 안 함 ⇒ 발표 한계</li>
 <li>고개 숙임 (눈 뜬 채 3초 이상) = 틀린 경고</li>
-</ul>
-</div></div><h3>결과 보기 전에 커밋한 규칙 (7e25f6b)</h3>
+</ul></div></div>
+<h3>결과 보기 전에 커밋한 규칙 (7e25f6b)</h3>
 <ul>
 <li>[사진 1장 → 3장] 사진별 판정은 지금과 같음 · 3장 중 2장 이상 확실히 뜸일 때만 취소 · 얼굴 없음은 뜸 아님 · 팀 영상만, N2 · N3 안 씀</li>
 <li>합격 ⇒ 감은 눈 취소 안 늘고 · 오경보 +1%p 이하 · 반쯤 취소 줄어야 · 지연 시간은 나중에</li>
@@ -197,29 +109,26 @@
 <li>안 할 것 ⇒ 3단계 판정 · 눈 뜬 정도 모델 (반쯤 라벨 548 뿐, 11/12 기능 동결) · 적외선 섞어 학습 · 작은 눈 증강 (팀 사진 눈 폭 83px)</li>
 <li>보고 표현 ⇒ 건수/분모 · %p · N3 반쯤은 95% 범위 · [적외선 카메라 사진에 약함] (밤 성능은 어두운 팀 사진으로 따로)</li>
 <li>강사님 보고 ⇒ 시기는 팀장이 정함 (월요일 확정 X)</li>
-</ul>
-</div><div class="n-tab"><div class="n-cols"><div class="n-col"><h3><span style="background:rgba(68,131,97,.14);">효과 있었던 것</span></h3>
+</ul></div><div class="n-tab"><div class="n-cols"><div class="n-col"><h3><span style="background:rgba(68,131,97,.14);">효과 있었던 것</span></h3>
 <ul>
 <li><b>한국인 적외선 추가 학습</b> ⇒ 82.5 ⇒ 93.8%</li>
 <li><b>한국인 컬러 추가 학습</b> ⇒ 83.1 ⇒ 99.4%, 감은 눈 취소 0/900</li>
 <li>반쯤 감은 눈 학습 ⇒ 고르기에선 효과, 최종 시험에서 오경보 때문에 탈락</li>
-</ul>
-</div><div class="n-col"><h3><span style="background:rgba(212,76,71,.13);">효과 없었던 것</span></h3>
+</ul></div><div class="n-col"><h3><span style="background:rgba(212,76,71,.13);">효과 없었던 것</span></h3>
 <ul>
 <li>상황별 증강 (색 · 밤 · 흔들림) · 다른 모델 구조 · 여러 모델 섞기</li>
 <li>세로 누르기 증강 · 밝기 맞추기 (정규화) · 해상도 키우기</li>
 <li>사람마다 기준 다르게 (개인 기준)</li>
 <li>기준값만 낮추기 ⇒ 반쯤은 줄지만 오경보가 그만큼 늘어남</li>
-</ul>
-</div></div><h3>고려사항</h3>
+</ul></div></div>
+<h3>고려사항</h3>
 <ul>
 <li>폰이 놓친 반쯤 감은 눈 (팀 사진 60 / 109) 은 서버로 안 옴 ⇒ CNN 을 아무리 고쳐도 안 바뀜, 폰 쪽이 먼저</li>
 <li>추가 학습은 안 함, 시험에 쓴 데이터는 다시 안 씀</li>
 </ul>
-<details class="n-toggle"><summary><span style="background:rgba(212,76,71,.13);">한계</span></summary><div class="n-tb"><ul>
+<details class="n-toggle"><summary><h3><span style="background:rgba(212,76,71,.13);">한계</span></h3></summary><div class="n-tb"><ul>
 <li><b>적외선 카메라 사진에 약함</b> (밤 성능과 다름 — 폰으로 찍은 어두운 곳 팀 사진은 오경보 1/80 · 감은 눈 취소 0/80)</li>
 <li>반쯤 감은 눈 취소는 여전히 많음 (255명 47.6%)</li>
 <li>화면 내려 보기 · 고개 숙임 · 선글라스는 서버로 못 풂</li>
 <li>숫자는 사진 1장 기준 (서버 3장은 미정)</li>
-</ul>
-</div></details></div></div>
+</ul></div></details></div></div>

@@ -1,219 +1,42 @@
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><p><strong>목표</strong>(졸음 의심 → 경고 화면, 20회 평균 0.5초 이내) / <strong>방법</strong>(실제 서버 · 폰 밀리초 기록) / <strong>결과</strong>(평균 0.21초 · 20/20 달성)</p>
-</div></div>
 
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><p><b>목표</b>(졸음 의심 → 경고 화면, 20회 평균 0.5초 이내) / <b>방법</b>(실제 서버 · 폰 밀리초 기록) / <b>결과</b>(평균 0.21초 · 20/20 달성)</p></div></div>
 <h2>1️⃣ 테스트 목표와 정의</h2>
 <ul>
-<li><strong>한 줄로</strong>: 앱의 1차 판정(눈 감김 1.5초)이 끝나 졸음이 의심된 순간부터, 서버 2차 판정(CNN · EAR)을 거쳐 기사님 폰에 경고 화면이 뜨기까지 걸리는 시간</li>
-<li><strong>목표</strong>: 20회 평균 0.5초 이내 (요구사항 NFR-02 · KPI ②)</li>
-<li><strong>왜 중요한가</strong>: 졸음운전은 몇 초 사이에 사고로 이어지므로, 경고는 정확한 것만큼 빨리 뜨는 것이 중요하다</li>
-<li><strong>1차 판정 (폰 안)</strong>: 구글 경량 AI(ML Kit)가 ‘눈 뜬 확률’을 계산하고, 눈 뜬 확률 0.4 미만이 1.5초 이어지면 졸음을 의심한다</li>
-<li><strong>2차 판정 (서버)</strong>: 직접 만든 딥러닝 CNN과 직접 계산하는 EAR로 눈을 다시 확인한다</li>
-<li><strong>정리</strong>: 1차 판정(졸음이 의심되기 시작한 순간)을 제외, 그 후 서버 2차 판정을 거쳐 경고 화면이 뜨기까지를 0.5초 이내 목표로 잡았다</li>
-<li><strong>관련 요구사항</strong>: NFR-02 (KPI ② 경고 지연), FR-03 · FR-04 · FR-05 (1차 판정 · 2차 판정 · 단계 경고)</li>
+<li><b>한 줄로</b>: 앱의 1차 판정(눈 감김 1.5초)이 끝나 졸음이 의심된 순간부터, 서버 2차 판정(CNN · EAR)을 거쳐 기사님 폰에 경고 화면이 뜨기까지 걸리는 시간</li>
+<li><b>목표</b>: 20회 평균 0.5초 이내 (요구사항 NFR-02 · KPI ②)</li>
+<li><b>왜 중요한가</b>: 졸음운전은 몇 초 사이에 사고로 이어지므로, 경고는 정확한 것만큼 빨리 뜨는 것이 중요하다</li>
+<li><b>1차 판정 (폰 안)</b>: 구글 경량 AI(ML Kit)가 ‘눈 뜬 확률’을 계산하고, 눈 뜬 확률 0.4 미만이 1.5초 이어지면 졸음을 의심한다</li>
+<li><b>2차 판정 (서버)</b>: 직접 만든 딥러닝 CNN과 직접 계산하는 EAR로 눈을 다시 확인한다</li>
+<li><b>정리</b>: 1차 판정(졸음이 의심되기 시작한 순간)을 제외, 그 후 서버 2차 판정을 거쳐 경고 화면이 뜨기까지를 0.5초 이내 목표로 잡았다</li>
+<li><b>관련 요구사항</b>: NFR-02 (KPI ② 경고 지연), FR-03 · FR-04 · FR-05 (1차 판정 · 2차 판정 · 단계 경고)</li>
 </ul>
-<div class="n-tw"><table class="n-table">
-<thead>
-<tr>
-<th><strong>구간</strong></th>
-<th><strong>무엇</strong></th>
-<th><strong>KPI ② 포함 여부</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>① 앱 1차 판정 (눈 감음 시작 → 1.5초)</strong></td>
-<td>눈 깜빡임을 졸음으로 잘못 보지 않으려는 졸음 감지 규칙</td>
-<td><strong>제외</strong></td>
-</tr>
-<tr>
-<td><strong>② 1차 판정 후 → 경고 화면 표시</strong></td>
-<td>사진 변환(폰) → 서버 전송 → CNN · EAR 2차 판정 → 저장 → 응답 → 화면 띄우기</td>
-<td><strong>포함 (이것이 KPI ②)</strong></td>
-</tr>
-</tbody>
-</table></div>
-<hr>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>구간</b></th><th><b>무엇</b></th><th><b>KPI ② 포함 여부</b></th></tr></thead><tbody><tr><td><b>① 앱 1차 판정 (눈 감음 시작 → 1.5초)</b></td><td>눈 깜빡임을 졸음으로 잘못 보지 않으려는 졸음 감지 규칙</td><td><b>제외</b></td></tr><tr><td><b>② 1차 판정 후 → 경고 화면 표시</b></td><td>사진 변환(폰) → 서버 전송 → CNN · EAR 2차 판정 → 저장 → 응답 → 화면 띄우기</td><td><b>포함 (이것이 KPI ②)</b></td></tr></tbody></table></div>
+<hr/>
 <h2>2️⃣ 테스트 방법</h2>
-<div class="n-tw"><table class="n-table">
-<thead>
-<tr>
-<th><strong>항목</strong></th>
-<th><strong>내용</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>날짜</strong></td>
-<td>11/26 05:43 ~ 05:52</td>
-</tr>
-<tr>
-<td><strong>기기 · 사람</strong></td>
-<td>시연 폰 갤럭시 S10 5G 1대 · 팀장 1명 · 실내</td>
-</tr>
-<tr>
-<td><strong>앱</strong></td>
-<td>기능 동결 후, 본 앱과 같은 판정 · 경고 코드에 시각 기록만 추가한 시험용 앱을 빌드해 실험(최종 코드 기준)</td>
-</tr>
-<tr>
-<td><strong>서버</strong></td>
-<td>mock 서버가 아닌 진짜 서버 코드 (CNN <code>eye_cnn_548.pt</code> · EAR · MySQL), PC에서 실행, 폰과 USB 연결</td>
-</tr>
-<tr>
-<td><strong>측정 시작 시각</strong></td>
-<td>눈 감김이 1.5초가 된 프레임 (앱이 졸음을 의심한 순간)</td>
-</tr>
-<tr>
-<td><strong>측정 끝 시각</strong></td>
-<td>경고(1단계 화면)가 실제로 화면에 그려진 시각</td>
-</tr>
-<tr>
-<td><strong>기록 방법</strong></td>
-<td>폰이 밀리초(1/1000초) 단위로 자동 기록</td>
-</tr>
-<tr>
-<td><strong>횟수</strong></td>
-<td>본 시험 20회 (연습 2회는 미리 정해 두고 제외)</td>
-</tr>
-<tr>
-<td><strong>1회 순서</strong></td>
-<td>단계를 0으로 되돌림 → 눈 뜨고 15초 기다림 → 눈을 감아 졸음 의심 → 경고 확인</td>
-</tr>
-</tbody>
-</table></div>
-<hr>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>내용</b></th></tr></thead><tbody><tr><td><b>날짜</b></td><td>11/26 05:43 ~ 05:52</td></tr><tr><td><b>기기 · 사람</b></td><td>시연 폰 갤럭시 S10 5G 1대 · 팀장 1명 · 실내</td></tr><tr><td><b>앱</b></td><td>기능 동결 후, 본 앱과 같은 판정 · 경고 코드에 시각 기록만 추가한 시험용 앱을 빌드해 실험(최종 코드 기준)</td></tr><tr><td><b>서버</b></td><td>mock 서버가 아닌 진짜 서버 코드 (CNN <code>eye_cnn_548.pt</code> · EAR · MySQL), PC에서 실행, 폰과 USB 연결</td></tr><tr><td><b>측정 시작 시각</b></td><td>눈 감김이 1.5초가 된 프레임 (앱이 졸음을 의심한 순간)</td></tr><tr><td><b>측정 끝 시각</b></td><td>경고(1단계 화면)가 실제로 화면에 그려진 시각</td></tr><tr><td><b>기록 방법</b></td><td>폰이 밀리초(1/1000초) 단위로 자동 기록</td></tr><tr><td><b>횟수</b></td><td>본 시험 20회 (연습 2회는 미리 정해 두고 제외)</td></tr><tr><td><b>1회 순서</b></td><td>단계를 0으로 되돌림 → 눈 뜨고 15초 기다림 → 눈을 감아 졸음 의심 → 경고 확인</td></tr></tbody></table></div>
+<hr/>
 <h2>3️⃣ 테스트 결과</h2>
-<div class="n-tw"><table class="n-table">
-<thead>
-<tr>
-<th><strong>구간</strong></th>
-<th><strong>평균</strong></th>
-<th><strong>최소</strong></th>
-<th><strong>최대</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>졸음 의심 → 경고 화면 (KPI ②)</strong></td>
-<td><strong>0.21초</strong></td>
-<td><strong>0.13초</strong></td>
-<td><strong>0.26초</strong></td>
-</tr>
-<tr>
-<td><strong>└ 사진 1장 JPG 변환 (폰)</strong></td>
-<td>0.10초</td>
-<td>0.04초</td>
-<td>0.14초</td>
-</tr>
-<tr>
-<td><strong>└ 서버 왕복 (전송 + CNN · EAR 2차 판정 + 저장 + 응답)</strong></td>
-<td>0.07초</td>
-<td>0.05초</td>
-<td>0.10초</td>
-</tr>
-<tr>
-<td><strong>└ 화면 띄우기 (그리기)</strong></td>
-<td>0.05초</td>
-<td>0.03초</td>
-<td>0.07초</td>
-</tr>
-<tr>
-<td><strong>졸음 의심 → 경고음</strong></td>
-<td>0.65초</td>
-<td>0.59초</td>
-<td>0.71초</td>
-</tr>
-<tr>
-<td><strong>눈 감은 순간 → 경고 화면 (전체)</strong></td>
-<td>1.81초</td>
-<td>1.63초</td>
-<td>2.06초</td>
-</tr>
-</tbody>
-</table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>구간</b></th><th><b>평균</b></th><th><b>최소</b></th><th><b>최대</b></th></tr></thead><tbody><tr><td><b>졸음 의심 → 경고 화면 (KPI ②)</b></td><td><b>0.21초</b></td><td><b>0.13초</b></td><td><b>0.26초</b></td></tr><tr><td><b>└ 사진 1장 JPG 변환 (폰)</b></td><td>0.10초</td><td>0.04초</td><td>0.14초</td></tr><tr><td><b>└ 서버 왕복 (전송 + CNN · EAR 2차 판정 + 저장 + 응답)</b></td><td>0.07초</td><td>0.05초</td><td>0.10초</td></tr><tr><td><b>└ 화면 띄우기 (그리기)</b></td><td>0.05초</td><td>0.03초</td><td>0.07초</td></tr><tr><td><b>졸음 의심 → 경고음</b></td><td>0.65초</td><td>0.59초</td><td>0.71초</td></tr><tr><td><b>눈 감은 순간 → 경고 화면 (전체)</b></td><td>1.81초</td><td>1.63초</td><td>2.06초</td></tr></tbody></table></div>
 <ul>
-<li>20회 모두 0.5초 이내 (<strong>20/20</strong>), 가장 늦은 것도 0.26초</li>
+<li>20회 모두 0.5초 이내 (<b>20/20</b>), 가장 늦은 것도 0.26초</li>
 <li>경고가 안 나온 횟수: 0번 (연습 2회 + 본 시험 20회)</li>
-<li>경고음이 화면보다 늦은 이유: 진동을 먼저 울린 뒤 소리가 나오도록 설계했기 때문 (KPI ②의 측정 대상은 <strong>경고 화면</strong>이고, 경고음 시간은 참고 값이다)</li>
+<li>경고음이 화면보다 늦은 이유: 진동을 먼저 울린 뒤 소리가 나오도록 설계했기 때문 (KPI ②의 측정 대상은 <b>경고 화면</b>이고, 경고음 시간은 참고 값이다)</li>
 <li>전체 1.81초 중 1.5초는 졸음 감지를 하는(졸음과 깜빡임을 구분하는) 1차 판정이 더해진 결과, 실제 처리 시간은 약 0.3초</li>
 </ul>
 <h3>💠 실험 화면과 결과 그래프</h3>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_777cb0ad0652.png"></figure>
-<figcaption class="n-cap">KPI 2 실험 화면과 회차별 결과 그래프 (20회)</figcaption>
-
-<p>KPI 2 실험 화면과 회차별 결과 그래프 (20회)</p>
-</div></div>
-
-<p><strong>회차별 값 (밀리초, ms)</strong></p>
-<div class="n-tw"><table class="n-table">
-<thead>
-<tr>
-<th>회</th>
-<th>1</th>
-<th>2</th>
-<th>3</th>
-<th>4</th>
-<th>5</th>
-<th>6</th>
-<th>7</th>
-<th>8</th>
-<th>9</th>
-<th>10</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>KPI ②</strong></td>
-<td>229</td>
-<td>127</td>
-<td>222</td>
-<td>251</td>
-<td>207</td>
-<td>223</td>
-<td>216</td>
-<td>186</td>
-<td>239</td>
-<td>182</td>
-</tr>
-</tbody>
-</table></div>
-<div class="n-tw"><table class="n-table">
-<thead>
-<tr>
-<th>회</th>
-<th>11</th>
-<th>12</th>
-<th>13</th>
-<th>14</th>
-<th>15</th>
-<th>16</th>
-<th>17</th>
-<th>18</th>
-<th>19</th>
-<th>20</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>KPI ②</strong></td>
-<td>222</td>
-<td>227</td>
-<td>235</td>
-<td>186</td>
-<td>163</td>
-<td>259</td>
-<td>218</td>
-<td>207</td>
-<td>248</td>
-<td>199</td>
-</tr>
-</tbody>
-</table></div>
-<hr>
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_777cb0ad0652.png"/><figcaption class="n-cap">KPI 2 실험 화면과 회차별 결과 그래프 (20회)</figcaption></figure>
+<p>KPI 2 실험 화면과 회차별 결과 그래프 (20회)</p></div></div>
+<p><b>회차별 값 (밀리초, ms)</b></p>
+<div class="n-tw"><table class="n-table"><thead><tr><th>회</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead><tbody><tr><td><b>KPI ②</b></td><td>229</td><td>127</td><td>222</td><td>251</td><td>207</td><td>223</td><td>216</td><td>186</td><td>239</td><td>182</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th>회</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th><th>20</th></tr></thead><tbody><tr><td><b>KPI ②</b></td><td>222</td><td>227</td><td>235</td><td>186</td><td>163</td><td>259</td><td>218</td><td>207</td><td>248</td><td>199</td></tr></tbody></table></div>
+<hr/>
 <h2>4️⃣ 결론</h2>
 <ul>
-<li><strong>목표 0.5초 → 실제 평균 0.21초</strong>, 목표의 절반 이하로 20/20 달성</li>
+<li><b>목표 0.5초 → 실제 평균 0.21초</b>, 목표의 절반 이하로 20/20 달성</li>
 <li>가장 오래 걸린 것은 서버가 아니라 폰에서 사진을 JPG로 바꾸는 시간(0.10초)이고, 서버 왕복(CNN · EAR 2차 판정 포함)은 0.07초</li>
-<li><strong>목표 달성 기여요인</strong><ol>
+<li><b>목표 달성 기여요인</b>
+<ol>
 <li>경고를 띄우기 위한 사진은 졸음이 의심된 순간의 1장만 보낸다. (KPI ⑥ 서버 전송량과 같은 설계)</li>
 <li>경고는 규칙으로 먼저 보내고, 무거운 AI 보고서(LLM · RAG · Agent)는 경고를 보낸 뒤 뒤에서 채운다. AI를 기다리지 않는다 (이 구조로 바꾸기 전에는 경고가 3~7초 늦었음)</li>
 </ol>
@@ -221,19 +44,15 @@
 </ul>
 <p>⇒ 경고는 AI를 기다리지 않고 규칙으로 바로 나가서, 졸음 의심부터 경고 화면까지 평균 0.21초가 걸렸다</p>
 <h3>💠 시험 앱 화면</h3>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_ee3cc189444d.png"></figure>
-<figcaption class="n-cap">KPI 2 시험 앱 · 시작 화면 (연습 0/2)</figcaption>
-
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_ee3cc189444d.png"/><figcaption class="n-cap">KPI 2 시험 앱 · 시작 화면 (연습 0/2)</figcaption></figure>
 <p>KPI 2 시험 앱 · 시작 화면 (연습 0/2)</p>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_a085fe534a7b.png"></figure>
-<figcaption class="n-cap">KPI 2 시험 앱 · 끝 화면 (20/20 달성)</figcaption>
-
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_a085fe534a7b.png"/><figcaption class="n-cap">KPI 2 시험 앱 · 끝 화면 (20/20 달성)</figcaption></figure>
 <p>KPI 2 시험 앱 · 끝 화면 (20/20 달성)</p>
-<hr>
+<hr/>
 <h2>5️⃣ 시험 환경</h2>
 <ul>
-<li><strong>서버 환경</strong>: USB로 연결한 PC 서버에서 쟀다.</li>
-<li><strong>측정 범위</strong>: 정상 상태가 1단계 경고로 바뀌는 시간을 측정</li>
-<li><strong>측정 조건</strong>: 시연 폰 1대 · 팀장 1명 · 폰 밀리초로 20회 잰 결과다</li>
+<li><b>서버 환경</b>: USB로 연결한 PC 서버에서 쟀다.</li>
+<li><b>측정 범위</b>: 정상 상태가 1단계 경고로 바뀌는 시간을 측정</li>
+<li><b>측정 조건</b>: 시연 폰 1대 · 팀장 1명 · 폰 밀리초로 20회 잰 결과다</li>
 </ul>
-<hr>
+<hr/>

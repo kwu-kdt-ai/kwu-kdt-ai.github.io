@@ -3,62 +3,83 @@ id: 3a08f1a411a4804b89dbed8eb1916219
 제목: EDA 기반 트러블 슈팅(v3)
 아이콘: 📁
 상위_페이지_id: 3a08f1a411a48066903cedc55c432d48
-순서: 246
+순서: 240
+형식: html
 ---
 
-![](/notion/img/3a08f1a411a4804b89dbed8eb1916219_1.png)
-
-<p></p>
-
-ㄴ
-
-<p><b>[Trouble Shooting 1] "공간의 정체성을 정의하라" (공간적 맥락 파생변수)<br/>파생변수: </b><code>is_riverside_park</code> <br/>• <b>가설 설정:</b> 학습 초기, 우리는 대여소 근처에 공원이 많거나 강이 가까우면 따릉이 수요가 높을 것이라 가정하고 각각의 데이터를 독립적으로 투입했습니다.  <br/>• <b>학습 및 결과 1:</b> 모델은 '공원의 수'와 '강과의 거리'를 개별적인 숫자로만 인식했습니다. 그 결과, 공원이 많아도 강과 멀면 레저 수요가 적은데도 모델이 이를 구분하지 못해 예측 오차가 발생했습니다.  <br/>• <b>원인 분석:</b> 기존 변수들은 데이터의 '개수'와 '거리'라는 단순 수치만 보여줄 뿐, "여기가 자전거 타기 좋은 수변 공원인가?"라는 공간의 핵심 맥락을 모델에게 전달하지 못했습니다.  <br/>• <b>해결 과정:</b> 이를 해결하기 위해 두 변수를 결합한 교집합 변수 <code>is_riverside_park</code>를 기획했습니다. 반경 500m 이내 공원 존재 여부와 강과의 거리 1km 미만이라는 두 조건을 만족할 때만 1을 부여했습니다. 이는 모델에게 "이 대여소는 레저형 자전거 수요가 발생하는 특별한 공간이다"라는 명확한 의미값을 추가한 것입니다.  <br/>• <b>결과 및 배운 점:</b> <br/> 2024년 전체 실제 대여 이력을 바탕으로 공간 특성에 따른 평균 대여량을 집계한 결과, 단순 공원 인근이나 강변인 <b>일반 지역은 평균 4.15건</b>에 그친 반면, 두 조건을 모두 충족하는 <b>'수변공원 교집합' 지역은 평균 7.82건</b>으로 레저 수요가 거의 두 배 가까이 폭발적으로 높음을 객관적으로 입증했습니다.<br/>. 단순히 많은 변수를 나열하는 것보다 <b>데이터 간의 관계를 정의(교집합)하여 의미 있는 맥락을 만들어주는 것</b>이 모델의 이해도를 높이는 핵심임을 깨달았습니다.  </p>
-
-![](/notion/img/3a08f1a411a4804b89dbed8eb1916219_2.png)
-
-<p><b>                   [그림1] 단일 공간 조건의 한계 극복: '수변공원 교집합' 변수에 따른 레저 수요 설명력 입증</b></p>
-
-<p></p>
-
-![](/notion/img/3a08f1a411a4804b89dbed8eb1916219_3.png)
-
----
-
-**\[Trouble Shooting 2\] "현재의 수요는 과거의 습관에서 온다" (시계열 패턴 파생변수)**
-
+<blockquote class="n-quote"><p>변수를 나열하는 것보다 변수 사이의 관계(교집합)와 과거의 실제 행동을 직접 알려 주는 것이 효과적</p></blockquote>
+<h2>한눈에 보기</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>피처</th><th>계산 방식</th><th>결과</th></tr></thead><tbody><tr><th><code>is_riverside_park</code></th><td>500m 안에 공원이 있고 1km 안에 하천이 있으면 1</td><td>평균 대여 4.15건 ⇒ 7.82건 (약 2배)</td></tr><tr><th><code>{target}_lag168h</code></th><td>168시간(1주일) 전 같은 대여소 수요</td><td>Gain 기준 중요도 Top 4</td></tr></tbody></table></div>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3a08f1a411a4804b89dbed8eb1916219_1.png"/></figure>
+<hr/>
+<h2>1. 공간 교집합</h2>
+<h3>문제 상황</h3>
 <ul>
-<li><b>가설 설정 (The Hypothesis):</b>
+<li>처음에는 대여소 근처에 공원이 많거나 강이 가까우면 수요가 높을 것이라 보고, 공원 수 · 강 거리를 각각 투입</li>
+<li>모델은 두 값을 따로 떨어진 숫자로만 인식 ⇒ 공원이 많아도 강과 멀면 레저 수요가 적은데 이를 구분하지 못해 예측 오차 발생</li>
+<li>개수 · 거리 같은 단순 수치로는 "자전거 타기 좋은 수변 공원인지"라는 공간 맥락 전달 불가</li>
+</ul>
+<h3>해결</h3>
 <ul>
-<li>"학습 초기, 우리는 날짜와 요일 정보를 범주형으로 변환하면 모델이 요일별 대여 패턴을 자연스럽고 유연하게 학습할 것이라 예상했습니다."</li>
+<li>두 조건을 동시에 만족할 때만 1이 되는 교집합 변수 설계 ⇒ "레저형 수요가 생기는 특별한 공간"이라는 의미를 직접 표시</li>
 </ul>
-</li>
-<li><b>마주한 한계와 문제 제기 (The Problem):</b>
+<pre class="mermaid">flowchart LR
+  A["park_cnt_500m &gt; 0&lt;br&gt;500m 안 공원"] --&gt; C{"두 조건&lt;br&gt;모두 충족"}
+  B["river_cnt_1km &gt; 0&lt;br&gt;1km 안 하천"] --&gt; C
+  C --&gt;|예| Y["is_riverside_park = 1&lt;br&gt;평균 대여 7.82건"]
+  C --&gt;|아니오| N["is_riverside_park = 0&lt;br&gt;평균 대여 4.15건"]</pre>
+<details class="n-toggle"><summary><h4>구현 코드</h4></summary><div class="n-tb"><pre><code class="language-python">df['is_riverside_park'] = (
+    (df['park_cnt_500m'] &gt; 0) &amp; (df['river_cnt_1km'] &gt; 0)
+).astype(int)</code></pre></div></details>
+<h3>결과</h3>
 <ul>
-<li><b>[학습 및 결과]:</b> 그러나 모델은 전체적인 수요의 대략적인 경향성만 파악했을 뿐, 특정 요일 특정 시간대에 반복되는 대여소별 수요의 뾰족한 급증 패턴을 정교하게 잡아내지 못하고 전체 평균값에 수렴하는 한계를 보였습니다.</li>
-<li><b>[원인 분석]:</b> 모델이 단순히 <code>dayofweek</code>(요일)나 <code>month</code>(월) 같은 <b>원시 범주형 시간 변수</b>라는 이름표만 보고는, 지난주 같은 시간에 이용자들이 보였던 '반복적이고 구체적인 행동 패턴'까지 깊이 있게 기억하지 못하고 있었습니다. (실제로 기존 범주형 학습 방식에서 이 변수들은 모델 내부 중요도 순위 15위권 외곽에 머물렀습니다.)</li>
+<li>2024년 전체 실제 대여 이력 기준, 공원 인근이나 강변 중 하나만 해당하는 일반 지역은 평균 4.15건, 수변공원 교집합 지역은 평균 7.82건</li>
+<li>레저 수요가 약 2배 높은 공간을 하나의 변수로 구분</li>
 </ul>
-</li>
-<li><b>해결 과정 (The Solution):</b>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3a08f1a411a4804b89dbed8eb1916219_2.png"/></figure>
+<p>[그림1] 수변공원 교집합 변수에 따른 레저 수요 설명력</p>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3a08f1a411a4804b89dbed8eb1916219_3.png"/></figure>
+<hr/>
+<h2>2. 1주일 전 수요</h2>
+<h3>문제 상황</h3>
 <ul>
-<li>이를 해결하기 위해 현재 시점 기준 정확히 1주일 전 실제 대여량을 뜻하는 <b><code>lag168h</code></b><b> (</b><b><code>general_rent_cnt_lag168</code></b><b>)</b> 변수를 새롭게 도입했습니다. 168시간 전의 대여/반납 건수를 직접 모델에게 입력함으로써, *"지난주 이때 사람들이 많이 탔으니, 이번 주 이때도 많이 탈 것이다"*라는 이용자의 고정된 습관을 강제로 학습하도록 유도했습니다.</li>
+<li>처음에는 날짜 · 요일을 범주형으로 넣으면 요일별 대여 패턴을 자연스럽게 학습할 것이라 예상</li>
+<li>모델은 전체 경향만 잡고, 특정 요일 · 시간대에 반복되는 대여소별 급증 패턴은 놓친 채 평균값에 수렴</li>
+<li><code>dayofweek</code> · <code>month</code> 같은 이름표만으로는 "지난주 같은 시간에 사람들이 어떻게 탔는지"를 기억하지 못함 (기존 방식에서 중요도 15위 밖)</li>
 </ul>
-</li>
-<li><b>결과 및 배운 점 (The Impact &amp; Insights):</b>
+<h3>해결</h3>
 <ul>
-<li><b>[모델 예측력 극대화]:</b> 과거의 실제 행동 수치를 직접 제공한 결과, 기존 범주형 학습 방식에서는 외면받던 시간이동 변수가 트리 모델의 정보 획득량(Gain) 기준 피처 중요도 <b>단숨에 Top 4위</b>로 치솟으며 핵심 예측 단서로 자리 잡았습니다.</li>
-<li>단순한 범주 분류보다, <b>데이터의 과거 실제 행동 수치를 직접 시계열로 주입하여 모델에게 명확한 '해석의 가이드'를 제공하는 것</b>이 시계열 예측 모델의 정확도를 높이는 가장 강력한 무기임을 깨달았습니다.</li>
+<li>정확히 1주일 전 같은 시간의 실제 대여량 <code>lag168h</code> (<code>general_rent_cnt_lag168h</code> 등) 추가</li>
+<li>"지난주 이때 많이 탔으면 이번 주 이때도 많이 탄다"는 이용 습관을 직접 학습</li>
 </ul>
-</li>
-<li><b>주요 파생변수:</b>
+<pre class="mermaid">flowchart LR
+  W1["지난주 화요일 18시&lt;br&gt;실제 대여량"] --&gt;|"168시간 뒤로 이동"| W2["이번 주 화요일 18시&lt;br&gt;lag168h 값"]
+  W2 --&gt; M["모델 입력"]
+  D["day_of_week · month&lt;br&gt;범주형 이름표"] -.-&gt;|"중요도 15위 밖"| M</pre>
+<details class="n-toggle"><summary><h4>구현 코드</h4></summary><div class="n-tb"><pre><code class="language-python">shifts = [1, 2, 3, 24, 168]   # 168 = 24시간 × 7일
+for h in shifts:
+    temp_df = lag_base_df.copy()
+    temp_df.index = temp_df.index.set_levels(
+        temp_df.index.levels[1] + pd.Timedelta(hours=h), level=1
+    )
+    temp_df.columns = [f'{col}_lag{h}h' for col in rent_target_cols]</code></pre></div></details>
+<h3>결과</h3>
 <ul>
-<li><b>공간 교집합 인프라:</b> <code>is_riverside_park</code> (공원 500m 이내 <b>AND</b> 하천 거리 1km 미만)</li>
-<li><b>장기 시계열 습관:</b> <code>{target}_lag168h</code> (1주일 전, 즉 168시간 전 동일 대여소의 대여량)</li>
+<li>범주형 방식에서는 밀려나 있던 시간 이동 변수가 트리 모델 Gain 기준 중요도 Top 4로 진입</li>
+<li>4개 타깃 모두에 같은 방식으로 적용 (<code>{target}_lag168h</code>)</li>
 </ul>
-</li>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3a08f1a411a4804b89dbed8eb1916219_4.png"/></figure>
+<p>[그림2] 1주일 전 같은 시간대 데이터(<code>lag168h</code>)의 설명력</p>
+<h2>최종 모델에서 다시 확인</h2>
+<p>MLflow 실험이 Supabase에 남긴 피처 중요도 그래프 기준</p>
+<div class="n-tw"><table class="n-table"><thead><tr><th>v3 피처</th><th>최종 튜닝 모델에서의 위치</th></tr></thead><tbody><tr><th><code>lag168h</code></th><td>XGBoost 일반 대여 · 일반 반납 모두 4위 (중요도 약 0.09)</td></tr><tr><th><code>is_riverside_park</code></th><td>튜닝된 RandomForest 새싹 반납 하위 10개</td></tr></tbody></table></div>
+<ul>
+<li>1주일 전 수요는 최종 모델에서도 일반 타깃의 핵심 신호로 유지</li>
+<li>수변공원 여부는 대여량 차이(4.15건 ⇒ 7.82건)는 뚜렷했지만, 최종 트리 모델 순위는 낮음 (대여소별 타깃 인코딩이 공간 특성을 함께 담는 것으로 추정)</li>
 </ul>
-
-![](/notion/img/3a08f1a411a4804b89dbed8eb1916219_4.png)
-
-<p><b>      [그림2] 1주일 전 동시간대 데이터(</b><b><code>lag168h</code></b><b>)의 강력한 설명력 입증</b><br/><br/><br/></p>
-
-<p></p>
+<figure class="n-img"><img alt="" loading="lazy" src="https://(프로젝트).(Supabase)/storage/v1/object/public/mlflow-artifacts/556999428113252672/a2d3cb02714e479f94ce83196de780a0/artifacts/feature_importances/XGBoost_general_rtn_cnt_3_feature_importance.png"/><figcaption class="n-cap">튜닝된 XGBoost 일반 반납 Top 10 (MLflow 아티팩트)</figcaption></figure>
+<h2>배운 점</h2>
+<ul>
+<li>공간: 여러 조건의 관계를 정의해 의미 있는 맥락을 만들어 주는 것이 모델의 이해도를 높임</li>
+<li>시간: 범주 분류보다 과거의 실제 행동 수치를 시계열로 직접 넣어 주는 것이 정확도 향상에 효과적</li>
+</ul>

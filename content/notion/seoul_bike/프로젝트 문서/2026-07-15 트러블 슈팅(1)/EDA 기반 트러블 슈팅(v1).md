@@ -3,81 +3,145 @@ id: 3a08f1a411a4807087edc5b6f27cd478
 제목: EDA 기반 트러블 슈팅(v1)
 아이콘: 📁
 상위_페이지_id: 3a08f1a411a48066903cedc55c432d48
-순서: 50
+순서: 220
+형식: html
 ---
 
-### **문제 인식**
-
-- 시간과 월은 순환되는 데이터인데 단절되어 있음
-- 출퇴근 시간대에 따릉이 이용자가 몰릴 것으로 예상함
-- 외부 요인 변수 ⇒ 예상보다 예측에 영향도 낮음
-- 외부 요인 변수보다 대여 이력 데이터의 이전 값을 참조하는 것이 모델 성능 향상에 도움이 될 것으로 예상함
-
-### 기술적 한계
-
-- 모델의 시간 학습 ⇒ 정수형 숫자로만 학습 ⇒ 시간의 주기(23시 다음에 0시) 인식 X
-
-### 해결 과정
-
-- 삼각함수를 이용한 2차원 좌표 변환( `hour_sin`, `hour_cos`, `month_sin`, `month_cos`)
-
-<p></p>
-
-- 외부 요인 변수의 값을 수치가 아닌 범위로 지정하여 변경해봄(`is_bad_weather`, `pm10_grade`, `flow_to_living_ratio`, `infra_density_score,is_rush_hour)`
-- `{target}_lag1h`, `{target}_lag24h`, `{target}_roll3h_mean`
-
-### 기대 효과
-
-모델 학습 후 피처 중요도를 계산해본 결과
-
-<ul><li><p>공통적으로 <code>sprout_rent_cnt_roll3h_mean</code>, <code>{target}_lag1h</code>, <code>{target}_lag24h</code>, <code>{target}<em>roll3h_mean</em></code>이 영향을 많이 미쳤고, 선형 모델에서는 <code>flwpop{age}</code>, <code>month</code>, <code>month_sin</code>, <code>month_cos</code>이 영향을 많이 미친 것으로 확인됨</p>
-</li><li><p>트리 모델에서는 시계열의 연속성이 중요하고, 선형 모델에서는 데이터의 정적인 상태와 인구학적 특징이 중요한 것을 알아냄</p>
-</li><li><p><code>biz_cnt_300m</code>, <code>park_cnt_500m</code>, <code>snowfall</code>, <code>is_holiday</code>, <code>is_weekend</code>, <code>pm10_grade</code> 등의 변수는 중요도가 낮은 것을 알아냄</p>
-</li><li><p>삼각함수를 이용한 2차원 좌표 변환( <code>hour_sin</code>, <code>hour_cos</code>, <code>month_sin</code>, <code>month_cos</code>)</p>
-</li></ul>
-
-![](/notion/img/3a08f1a411a4807087edc5b6f27cd478_1.png)
-
-<ul><li><p><b>문제 인식 (EDA):</b> EDA 과정에서 시계열 수요 데이터를 분석하던 중, 시간(23시→0시)과 월(12월→1월)이 전환되는 시점에서 예측 오차가 급증하는 현상을 발견했습니다. 이는 시간의 흐름이라는 연속적 맥락이 모델에게 단절된 정보로 전달되고 있음을 시사했습니다.</p>
-</li><li><p><b>기술적 한계:</b> 모델은 시간을 단순히 정수형 숫자로만 학습하기 때문에,23시 다음은 0시'라는 시간의 주기적 특성을 인지하지 못합니다. 모델은 23과 0의 숫자 차이만큼을 거리감으로 인식하여, 실제로는 인접한 시간대임에도 불구하고 예측 패턴을 완전히 다르게 산출하는 오류를 범하고 있었습니다.</p>
-</li><li><p><b>해결 과정:</b> 이러한 문제를 극복하기 위해 시간과 월 데이터를 사인(sin)과 코사인(cos) 함수를 이용한 2차원 좌표값으로 변환했습니다. 이를 통해 23시와 0시가 기하학적으로 매우 인접한 위치에 있다는 점을 모델이 수학적으로 학습하게 했습니다.</p>
-</li><li><p><b>최종 결과:</b> 시간의 단절이 사라지면서 야간에서 새벽으로 이어지는 수요의 흐름이 연속적인 정보로 전달되었습니다. 결과적으로 모델이 시계열 데이터의 주기성을 훨씬 더 매끄럽고 정교하게 파악하게 되었고, 예측 모델의 기본 성능(기초 체력)을 비약적으로 높일 수 있었습니다.</p>
-</li></ul>
-
-<p></p>
-
-→ 데이터를 노이즈가 아닌 정보로 바꾸기 위해 영향도가 낮았던 원인을 파악해 파생변수로 만든 시도\_-\_
-
-![](/notion/img/3a08f1a411a4807087edc5b6f27cd478_2.png)
-
+<blockquote class="n-quote"><p>외부 요인 수치보다 직전 수요 흐름과 시간 주기가 예측에 더 중요</p></blockquote>
+<h2>한눈에 보기</h2>
+<pre class="mermaid">flowchart LR
+  subgraph P["문제"]
+    P1["23시와 0시를&lt;br&gt;먼 값으로 학습"]
+    P2["원본 환경 수치의&lt;br&gt;낮은 영향도"]
+    P3["직전 수요 흐름&lt;br&gt;미반영"]
+  end
+  subgraph S["해결"]
+    S1["sin · cos&lt;br&gt;주기 변환"]
+    S2["도메인 플래그&lt;br&gt;5종"]
+    S3["lag · rolling&lt;br&gt;피처"]
+  end
+  subgraph R["결과"]
+    R1["끊김 없는&lt;br&gt;주기 학습"]
+    R2["악천후 · 출퇴근&lt;br&gt;신호 포착"]
+    R3["트리 모델&lt;br&gt;최상위 중요도"]
+  end
+  P1 --&gt; S1 --&gt; R1
+  P2 --&gt; S2 --&gt; R2
+  P3 --&gt; S3 --&gt; R3</pre>
+<div class="n-tw"><table class="n-table"><thead><tr><th>피처</th><th>계산 방식</th><th>의도</th></tr></thead><tbody><tr><th><code>hour_sin</code> · <code>hour_cos</code></th><td>sin · cos(2π × hour ÷ 24)</td><td>23시와 0시를 가까운 값으로 표현</td></tr><tr><th><code>month_sin</code> · <code>month_cos</code></th><td>sin · cos(2π × month ÷ 12)</td><td>12월과 1월을 가까운 값으로 표현</td></tr><tr><th><code>is_rush_hour</code></th><td>7 · 8 · 9 · 18 · 19 · 20시면 1</td><td>출퇴근 시간 표시</td></tr><tr><th><code>pm10_grade</code></th><td>미세먼지 30 · 80 · 150 기준 1 ~ 4등급</td><td>수치 대신 체감 등급</td></tr><tr><th><code>is_bad_weather</code></th><td>비 · 눈이 오거나 미세먼지 3등급 이상이면 1</td><td>타기 어려운 날 표시</td></tr><tr><th><code>flow_to_living_ratio</code></th><td>유동인구 ÷ 생활인구</td><td>머무는 사람 대비 지나가는 사람</td></tr><tr><th><code>infra_density_score</code></th><td>지하철 · 상업 · 교육 · 공원 · 하천 개수 합</td><td>주변 인프라 밀집도</td></tr><tr><th><code>{target}_lag1h</code> · <code>lag24h</code></th><td>1시간 전 · 24시간 전 같은 대여소 수요</td><td>직전 흐름 · 어제 같은 시각</td></tr><tr><th><code>{target}_roll3h_mean</code></th><td>lag1h · lag2h · lag3h 평균</td><td>최근 3시간 추세</td></tr></tbody></table></div>
+<hr/>
+<h2>1. 시간 주기성</h2>
+<h3>문제 상황</h3>
 <ul>
-<li>해당변수: 외부 요인 변수의 값을 수치가 아닌 범위로 지정하여 변경해봄(<code>is_bad_weather</code>, <code>pm10_grade</code>, <code>flow_to_living_ratio</code>, <code>infra_density_score,,is_rush_hour)</code></li>
-<li><b>문제 인식 (EDA):</b> EDA 단계에서 강수량, 미세먼지 등 다양한 환경 변수와 자전거 수요 간의 상관관계를 분석했습니다. 그러나 기대와 달리 Raw Data 상태의 환경 변수들은 모델 학습에서 그 영향력이 미미하게 나타났고, 예측 성능을 끌어올리는 데 한계를 보였습니다.</li>
-<li><b>기술적 한계:</b> 모델은 원시 데이터(Raw Data)를 단순한 수치적 증감이나 단편적인 입력값으로만 처리할 뿐, 실제 이용자의 행동 양식이나 환경적 제약에 얽힌 복합적인 도메인 맥락을 스스로 인지하지 못했습니다. 결국 데이터에 내재된 수치적 노이즈와 파편화된 정보가 모델의 학습을 방해하고, 결과적으로 수요 변화를 설명할 유의미한 변별력을 확보하지 못하는 기술적 한계에 부딪혔습니다.</li>
-<li><b>해결하고자 하는 시도:</b> 미세먼지나 환경 변수들이 생각보다 영향도가 낮게 나오는 문제를 해결하기 위해, 단순 수치를 나열하는 방식에서 벗어나 파생 변수를 만들었습니다. 사람이 자전거를 타기 좋은지 판단하는 도메인 기준인 악천후 여부(<code>is_bad_weather</code>), 미세먼지 등급(<code>pm10_grade</code>), 출퇴근 시간 플래그(<code>is_rush_hour</code>), 유동인구 대비 생활인구 비율(<code>flow_to_living_ratio</code>), 그리고 주변 인프라 밀집도를 압축한 <code>infra_density_score</code>를 설계하여 모델에 직접 입력했습니다.<br/><br/><b>의의 (실제 영향 및 의미):</b> 이 지표들은 Raw Data가 가진 수치적 노이즈를 정제하여 모델이 기상 악화나 출퇴근 이동 같은 핵심 패턴을 왜곡 없이 받아들이도록 도왔습니다. 구체적으로는 자전거 수요가 급감하는 악천후 상황이나 출퇴근 시간대와 같은 특정 조건에서의 수요 변화를 모델이 명확하게 포착할 수 있게 만들었으며, 이를 통해 단순 수치 데이터만으로는 설명하기 힘들었던 실제 이용자들의 이동 맥락과 도메인 특성을 모델의 학습 과정에 자연스럽게 녹여내는 의미를 가졌습니다.<br/></li>
-<li><b>최종 결과:</b>  기상 수치를 단순 나열하는 대신 도메인 플래그로 가공하여, <b>중요도 수치에 얽매이지 않고 모델이 악천후 등의 핵심 신호를 명확하게 포착해 안정적인 예측을 수행</b>하도록 개선했습니다.</li>
+<li>23시 ⇒ 0시, 12월 ⇒ 1월로 넘어가는 시점에서 예측 오차 급증</li>
+<li>시간을 정수로만 학습해 23과 0을 가장 먼 값으로 인식 ⇒ 실제로는 붙어 있는 시간대를 완전히 다른 패턴으로 예측</li>
 </ul>
-
-<p></p>
-
-<ul><li><p><b>가설 설정:</b> 학습 초기, 우리는 현재 시점의 기상/환경 변수들만으로 충분히 다음 시간의 수요를 예측할 수 있을 것이라 가정했습니다.</p>
-</li></ul>
-
-![](/notion/img/3a08f1a411a4807087edc5b6f27cd478_3.png)
-
+<h3>해결</h3>
 <ul>
-<li>해당피처  ： <code>{target}_lag1h</code>, <code>{target}_lag24h</code>, <code>{target}_roll3h_mean</code></li>
-<li><b>문제 인식 (EDA): </b>그러나 탐색적 데이터 분석(EDA) 과정에서 외부 환경 변수보다 '과거의 대여 및 반납 건수'가 현재 수요에 미치는 영향력이 더 크다는 점을 발견했습니다. 환경 조건이 같아도 직전 수요 흐름에 따라 결과가 완전히 달라지는 패턴을 확인하였습니다.</li>
-<li><b>기술적 한계:</b> 초기 모델은 환경 변수에만 의존하여, 자전거 수요가 가진 '시계열적 관성(Temporal Inertia)'을 학습하지 못했습니다. 즉, 모델은 특정 시점의 데이터만 단편적으로 해석할 뿐, <b>수요의 흐름이 가지는 시계열적 연속성이나 추세적 맥락을 반영하지 못하는 한계</b>가 있었습니다.</li>
-<li><b>해결 과정:</b> 자전거 수요가 과거의 패턴이 미래로 이어지는 시계열적 성격이 강하다는 점에 주목했습니다. 이를 위해 1시간 전 수요(<code>lag_1h</code>), 24시간 전 동일 시점 수요(<code>lag_24h</code>), 그리고 최근 3시간의 평균(<code>rolling_mean_3h</code>)을 직접 설계했습니다. 이는 모델에게 "현재의 수요는 과거의 흐름이 누적되어 도달한 결과"라는 추세적 맥락을 제공한 것입니다.</li>
-<li><b>최종 결과:</b> 과거의 정보를 학습하게 된 모델은 노이즈에 휩쓸리지 않고 수요의 관성을 참조함으로써, 변동성이 큰 환경 속에서도 매우 안정적이고 정교한 예측을 수행하게 되었습니다. 결과적으로 예측 오차(RMSLE)를 비약적으로 개선하는 성과를 거두었습니다.</li>
+<li>시간 · 월을 원 위의 점으로 보고 sin · cos 두 좌표로 변환</li>
+<li>23시와 0시가 원 위에서 바로 옆 점이 되어 거리가 가까워짐</li>
 </ul>
+<details class="n-toggle"><summary><h4>구현 코드</h4></summary><div class="n-tb"><pre><code class="language-python">df['hour_sin'] = np.sin(2 * np.pi * df['hour'] / 24)
+df['hour_cos'] = np.cos(2 * np.pi * df['hour'] / 24)
+df['month_sin'] = np.sin(2 * np.pi * df['month'] / 12)
+df['month_cos'] = np.cos(2 * np.pi * df['month'] / 12)</code></pre></div></details>
+<h3>결과</h3>
+<ul>
+<li>야간 ⇒ 새벽 수요가 끊기지 않고 이어진 흐름으로 학습</li>
+<li>이후 v2에서 <code>month_cos</code>가 새싹 타깃 상위권 피처로 확인</li>
+</ul>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3a08f1a411a4807087edc5b6f27cd478_1.png"/></figure>
+<hr/>
+<h2>2. 외부 요인 도메인 플래그</h2>
+<h3>문제 상황</h3>
+<ul>
+<li>강수량 · 미세먼지 같은 원본 환경 변수의 예측 영향도가 예상보다 낮음</li>
+<li>원본 수치는 단순한 증감일 뿐, "자전거 타기 좋은 날인지" 같은 이용자 맥락을 모델이 알 수 없음</li>
+</ul>
+<h3>해결</h3>
+<ul>
+<li>사람이 자전거를 탈지 판단하는 기준으로 수치를 범위 · 조건으로 묶은 플래그 설계</li>
+<li><code>is_bad_weather</code>는 비 · 눈 · 미세먼지 중 하나라도 나쁘면 1</li>
+</ul>
+<pre class="mermaid">flowchart LR
+  A["precipitation &gt; 0"] --&gt; D{"하나라도&lt;br&gt;해당"}
+  B["snowfall &gt; 0"] --&gt; D
+  C["pm10_grade ≥ 3"] --&gt; D
+  D --&gt;|예| Y["is_bad_weather = 1"]
+  D --&gt;|아니오| N["is_bad_weather = 0"]</pre>
+<details class="n-toggle"><summary><h4>구현 코드</h4></summary><div class="n-tb"><pre><code class="language-python">df['is_rush_hour'] = df['hour'].isin([7, 8, 9, 18, 19, 20]).astype(int)
 
-<p></p>
+df['pm10_grade'] = pd.cut(
+    df['pm10'], bins=[-np.inf, 30, 80, 150, np.inf], labels=[1, 2, 3, 4]
+).astype(float)
 
-- **시계열 피처 활용:** 중요도가 높은 변수들은 대부분 특정 시간대의 대여/반납량을 기반으로 한 이동평균(Rolling Mean)과 지연 변수(Lag)들입니다. 앞으로 피처를 추가하거나 변경할 때, 현재 데이터의 추세를 반영하는 파생 변수를 만드는 데 집중하는 것이 성능 향상에 가장 효과적일 것으로 보입니다.
-- **모델 단순화:** 제거 리스트에 있는 `is_holiday`, `is_weekend`, `is_bad_weather` 같은 범주형 변수들은 직관적으로는 중요해 보이지만, 실제 데이터 패턴에서는 중요도가 낮게 나왔습니다. 이들을 제거하면 모델이 훨씬 가벼워지고, 학습 속도와 일반화 성능이 좋아질 것입니다.
+df['is_bad_weather'] = (
+    (df['precipitation'] &gt; 0) | (df['snowfall'] &gt; 0) | (df['pm10_grade'] &gt;= 3)
+).astype(int)
 
-<h3><b><br/></b></h3>
+df['flow_to_living_ratio'] = (df['flwpop_tot'] / df['lvgpop_tot']).replace([np.inf, -np.inf], np.nan).fillna(0)
 
-<p><b><br/></b></p>
+df['infra_density_score'] = (
+    df['subway_cnt_300m'] + df['biz_cnt_300m'] + df['edu_cnt_500m']
+    + df['park_cnt_500m'] + df['river_cnt_1km']
+)</code></pre></div></details>
+<h3>결과</h3>
+<ul>
+<li>악천후 · 출퇴근처럼 수요가 크게 바뀌는 조건을 모델이 명확하게 포착</li>
+<li>중요도 수치는 낮아도 수요가 급감하는 상황을 알려 주는 신호 역할</li>
+</ul>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3a08f1a411a4807087edc5b6f27cd478_2.png"/></figure>
+<hr/>
+<h2>3. 과거 수요 참조</h2>
+<h3>문제 상황</h3>
+<ul>
+<li>처음에는 현재 시점의 기상 · 환경 변수만으로 다음 시간 수요를 예측할 수 있다고 가정</li>
+<li>그러나 환경 조건이 같아도 직전 수요 흐름에 따라 결과가 크게 달라짐</li>
+<li>환경 변수만 쓰는 모델은 수요가 이어지는 흐름(시계열 관성)을 학습하지 못함</li>
+</ul>
+<h3>해결</h3>
+<ul>
+<li>"현재 수요는 과거 흐름이 쌓인 결과"라는 관점으로 과거 수요 피처 직접 설계</li>
+</ul>
+<pre class="mermaid">flowchart LR
+  L1["lag1h&lt;br&gt;1시간 전"] --&gt; M["roll3h_mean&lt;br&gt;3시간 평균"]
+  L2["lag2h&lt;br&gt;2시간 전"] --&gt; M
+  L3["lag3h&lt;br&gt;3시간 전"] --&gt; M
+  L24["lag24h&lt;br&gt;어제 같은 시각"] --&gt; F["모델 입력"]
+  M --&gt; F
+  L1 --&gt; F</pre>
+<details class="n-toggle"><summary><h4>구현 코드</h4></summary><div class="n-tb"><pre><code class="language-python">shifts = [1, 2, 3, 24, 168]
+for h in shifts:
+    temp_df = lag_base_df.copy()
+    # 시간 인덱스를 h시간 뒤로 밀어 과거 값을 현재 행에 맞춤
+    temp_df.index = temp_df.index.set_levels(
+        temp_df.index.levels[1] + pd.Timedelta(hours=h), level=1
+    )
+    temp_df.columns = [f'{col}_lag{h}h' for col in rent_target_cols]
+
+for col in rent_target_cols:
+    l1, l2, l3 = f'{col}_lag1h', f'{col}_lag2h', f'{col}_lag3h'
+    df[f'{col}_roll3h_mean'] = df[[l1, l2, l3]].mean(axis=1)</code></pre></div></details>
+<h3>결과</h3>
+<ul>
+<li>변동이 큰 상황에서도 수요 관성을 참고해 안정적으로 예측</li>
+<li>lag · rolling 피처가 트리 모델 최상위 중요도를 차지하며 예측의 기본 뼈대 역할</li>
+</ul>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/3a08f1a411a4807087edc5b6f27cd478_3.png"/></figure>
+<hr/>
+<h2>4. 피처 중요도 확인</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>구분</th><th>상위 피처</th><th>해석</th></tr></thead><tbody><tr><th>공통</th><td>  • <code>sprout_rent_cnt_roll3h_mean</code><br/>  • <code>{target}_lag1h</code><br/>  • <code>{target}_lag24h</code><br/>  • <code>{target}_roll3h_mean</code></td><td>직전 수요 흐름이 가장 강한 신호</td></tr><tr><th>트리 모델</th><td>  • lag · rolling 계열</td><td>시계열 연속성이 중요</td></tr><tr><th>선형 모델</th><td>  • <code>flwpop_{age}</code><br/>  • <code>month</code> · <code>month_sin</code> · <code>month_cos</code></td><td>정적인 상태 · 인구 특성이 중요</td></tr><tr><th>중요도 낮음</th><td>  • <code>biz_cnt_300m</code> · <code>park_cnt_500m</code><br/>  • <code>snowfall</code><br/>  • <code>is_holiday</code> · <code>is_weekend</code><br/>  • <code>pm10_grade</code></td><td>직관적으로는 중요해 보이지만 실제 패턴에서는 영향 작음</td></tr></tbody></table></div>
+<h2>5. 이후 반영</h2>
+<ul>
+<li>추세를 담는 lag · rolling 피처 위주로 확장 ⇒ v2 변동성, v3 1주일 전 수요로 이어짐</li>
+<li>중요도가 낮은 원본 컬럼 6개는 파생변수 생성 후 학습 데이터에서 제거 (<code>biz_cnt_300m</code>, <code>park_cnt_500m</code>, <code>snowfall</code>, <code>is_holiday</code>, <code>is_weekend</code>, <code>pm10_grade</code>)</li>
+<li>제거한 원본 값도 파생변수 계산에는 그대로 사용 (예: <code>snowfall</code> ⇒ <code>is_bad_weather</code>, <code>is_weekend</code> ⇒ <code>day_type</code> · 시너지 변수)</li>
+</ul>
+<h2>6. 최종 모델에서 다시 확인</h2>
+<p>MLflow 튜닝 실험(<code>bike_demand_prediction_tuning</code>)이 Supabase에 남긴 피처 중요도 그래프 기준</p>
+<div class="n-tw"><table class="n-table"><thead><tr><th>v1 피처</th><th>최종 튜닝 모델에서의 위치</th></tr></thead><tbody><tr><th><code>lag1h</code> · <code>lag24h</code></th><td>XGBoost 일반 대여 · 반납 모두 2 · 3위 (1위는 타깃 인코딩)</td></tr><tr><th><code>roll3h_mean</code></th><td>  • 일반 반납 5위 · 일반 대여 6위<br/>  • 새싹 대여는 반대편(새싹 반납) <code>roll3h_mean</code>이 2위</td></tr><tr><th><code>month_sin</code> · <code>month_cos</code></th><td>  • <code>month_cos</code> 일반 반납 Top 10 (10위)<br/>  • <code>month_sin</code> 새싹 반납 Top 10 (10위)</td></tr><tr><th><code>hour_sin</code></th><td>베이스라인 LightGBM 일반 대여 분기 횟수 Top 10 (8위)</td></tr><tr><th><code>is_bad_weather</code></th><td>튜닝된 RandomForest 새싹 반납 하위 10개</td></tr></tbody></table></div>
+<ul>
+<li>과거 수요 참조(lag · rolling)는 최종 모델까지 핵심 신호로 유지</li>
+<li>원본 기상 수치(<code>precipitation</code> · <code>temperature</code>)는 Top 10에 남고, 이진 플래그인 <code>is_bad_weather</code>는 하위권</li>
+</ul>
+<figure class="n-img"><img alt="" loading="lazy" src="https://(프로젝트).(Supabase)/storage/v1/object/public/mlflow-artifacts/556999428113252672/f06c5523be574b71aa5cd83e7e3ea777/artifacts/feature_importances/XGBoost_general_rent_cnt_3_feature_importance.png"/><figcaption class="n-cap">튜닝된 XGBoost 일반 대여 Top 10 (MLflow 아티팩트)</figcaption></figure>

@@ -1,3 +1,4 @@
+
 <div class="n-tabs"><div class="n-tabbar"><button class="on">[쉼터] 안내 범위</button><button class="">[아이콘] 부엉이 확정</button><button class="">[부엉이] 말풍선 UI</button><button class="">[색] PPT 가이드 · 투명도</button><button class="">[경고] 버튼 · 정차 창</button><button class="">[협업] main 합치기</button><button class="">[남은 일] 다음</button></div><div class="n-tab on"><p><b>무엇을</b></p>
 <ul>
 <li>팀장 답(11/10 오후 8:22)대로 졸음쉼터 안내 범위 줄여서 반영</li>
@@ -14,28 +15,7 @@
 <li>"돌아오면 정차하셨나요?" 자동 창은 안 만듦, 휴식은 [정차했어요]로만</li>
 </ul>
 <p><b>카카오맵 다녀오기 시험 (팀장 "꼭 확인")</b></p>
-<table>
-<thead>
-<tr>
-<th>상황</th>
-<th>눈 검사 횟수</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>운행 화면 15초</td>
-<td>7번</td>
-</tr>
-<tr>
-<td>다른 앱(지도 링크)이 앞 12초</td>
-<td>0번 (멈춤)</td>
-</tr>
-<tr>
-<td>돌아온 뒤 15초</td>
-<td>211번 (다시 켜짐)</td>
-</tr>
-</tbody>
-</table>
+<div class="n-tw"><table class="n-table"><thead><tr><th>상황</th><th>눈 검사 횟수</th></tr></thead><tbody><tr><td>운행 화면 15초</td><td>7번</td></tr><tr><td>다른 앱(지도 링크)이 앞 12초</td><td>0번 (멈춤)</td></tr><tr><td>돌아온 뒤 15초</td><td>211번 (다시 켜짐)</td></tr></tbody></table></div>
 <ul>
 <li>이유: 운행 화면의 카메라 지킴이(2초마다, 3초 넘게 사진 없으면 다시 켬)가 돌아왔을 때 카메라를 살려 줌</li>
 <li>에뮬레이터 기준 (카카오맵 앱 없어 인터넷 창으로 대신)</li>
@@ -43,8 +23,7 @@
 <p><b>남은 일</b></p>
 <ul>
 <li>시연 폰에서 카카오맵 실제 길찾기 → 돌아오기 확인 (안 되면 [길찾기] 빼고 읽기만)</li>
-</ul>
-</div><div class="n-tab"><p><b>무엇을</b></p>
+</ul></div><div class="n-tab"><p><b>무엇을</b></p>
 <ul>
 <li>확정된 부엉이 + 종 그림으로 앱 아이콘</li>
 </ul>
@@ -64,8 +43,7 @@
 <p><b>남은 일</b></p>
 <ul>
 <li>삼성 시연 폰에서 아이콘 확인, release APK (<code>flutter build apk --release</code>)</li>
-</ul>
-</div><div class="n-tab"><p><b>무엇을</b></p>
+</ul></div><div class="n-tab"><p><b>무엇을</b></p>
 <ul>
 <li>부엉이를 앱 시그니처로 → "부엉이가 안내해 주는 앱"</li>
 </ul>
@@ -79,43 +57,12 @@
 <li>≡ 메뉴 "앱 사용 가이드"(<code>guide_screen.dart</code>): 쓰는 순서 3단계 + 부엉이 색의 뜻</li>
 </ul>
 <p><b>크기 (운전 중 화면)</b></p>
-<table>
-<thead>
-<tr>
-<th>화면</th>
-<th>부엉이</th>
-<th>글씨</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>홈 카드</td>
-<td>112</td>
-<td>19 (단계 제목 34)</td>
-</tr>
-<tr>
-<td>운행</td>
-<td>92</td>
-<td>25</td>
-</tr>
-<tr>
-<td>경고</td>
-<td>112</td>
-<td>25</td>
-</tr>
-<tr>
-<td>퀴즈</td>
-<td>210</td>
-<td>48</td>
-</tr>
-</tbody>
-</table>
+<div class="n-tw"><table class="n-table"><thead><tr><th>화면</th><th>부엉이</th><th>글씨</th></tr></thead><tbody><tr><td>홈 카드</td><td>112</td><td>19 (단계 제목 34)</td></tr><tr><td>운행</td><td>92</td><td>25</td></tr><tr><td>경고</td><td>112</td><td>25</td></tr><tr><td>퀴즈</td><td>210</td><td>48</td></tr></tbody></table></div>
 <p><b>남은 일</b></p>
 <ul>
 <li>자는 부엉이는 임시 그림 → B 장수연님 그림 받으면 교체</li>
 <li>홈 · 메뉴 · 퀴즈 · 휴식은 D 파일 → D님께 알리기</li>
-</ul>
-</div><div class="n-tab"><p><b>무엇을</b></p>
+</ul></div><div class="n-tab"><p><b>무엇을</b></p>
 <ul>
 <li>단계 바탕색을 발표 PPT(<code>졸음가드_발표_틀.pptx</code>) 테마 색 그대로 + 투명도</li>
 </ul>
@@ -125,49 +72,13 @@
 <li>첫 시도(남색과 섞기)는 가이드에 없는 갈색 · 자주색이 나와서 취소</li>
 </ul>
 <p><b>어떻게</b> (<code>stageTint()</code>, <code>warning_screen.dart</code> — 경고 · 운행 · 퀴즈 · 홈 카드 · 가이드 공용)</p>
-<table>
-<thead>
-<tr>
-<th>단계</th>
-<th>PPT 색</th>
-<th>투명도</th>
-<th>결과</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>정상</td>
-<td>#2E9E5B</td>
-<td>30%</td>
-<td>#B8DBCA</td>
-</tr>
-<tr>
-<td>주의</td>
-<td>#F2B01E</td>
-<td>40%</td>
-<td>#F3D9A2</td>
-</tr>
-<tr>
-<td>휴식 권고</td>
-<td>#F28C28</td>
-<td>55%</td>
-<td>#F2BB86</td>
-</tr>
-<tr>
-<td>긴급</td>
-<td>#D93025</td>
-<td>40%</td>
-<td>#E9A6A5</td>
-</tr>
-</tbody>
-</table>
+<div class="n-tw"><table class="n-table"><thead><tr><th>단계</th><th>PPT 색</th><th>투명도</th><th>결과</th></tr></thead><tbody><tr><td>정상</td><td>#2E9E5B</td><td>30%</td><td>#B8DBCA</td></tr><tr><td>주의</td><td>#F2B01E</td><td>40%</td><td>#F3D9A2</td></tr><tr><td>휴식 권고</td><td>#F28C28</td><td>55%</td><td>#F2BB86</td></tr><tr><td>긴급</td><td>#D93025</td><td>40%</td><td>#E9A6A5</td></tr></tbody></table></div>
 <ul>
 <li>처음엔 모두 30% → 노랑 · 주황이 거의 같아 보여 단계별로 다르게</li>
 <li>바탕이 연해져서 글자는 진한 색 #1F2430</li>
 <li>경고 버튼은 투명도 없이 PPT 원래 색: 흰 바탕 · 남색 글자 · 남색 테두리, 높이 60 · 글자 20, 스피커 하늘색 #2FA8E0, 커피잔 아메리카노 #3E2415</li>
 <li>홈 [가까운 졸음쉼터]: 반투명 갈색 바탕 + 커피가 담긴 컵 (갈색은 메모 요청 색, PPT 가이드 밖)</li>
-</ul>
-</div><div class="n-tab"><p><b>무엇을 · 왜</b></p>
+</ul></div><div class="n-tab"><p><b>무엇을 · 왜</b></p>
 <ul>
 <li>운전 중 누르기 쉽게 경고 화면 버튼 크게, 잘못 누르기 방지</li>
 </ul>
@@ -179,8 +90,7 @@
 <p><b>남은 일</b></p>
 <ul>
 <li>시연 폰에서 실제 누르기 확인</li>
-</ul>
-</div><div class="n-tab"><p><b>main 에서 받은 것 (팀장 11/11)</b></p>
+</ul></div><div class="n-tab"><p><b>main 에서 받은 것 (팀장 11/11)</b></p>
 <ul>
 <li><code>1754b79</code> UX 정리: 단계 문구 한 곳에(<code>stage_texts.dart</code>) · 개발 용어 정리 · 출발 전 측정 필수 · 고개 숙임 안내 음성</li>
 <li><code>60906c8</code> 반쯤 감은 눈 확인 기본 켬 / <code>6dba108</code> 고개 숙임 재전송 / <code>65eab08</code> 재시험 기록</li>
@@ -195,41 +105,10 @@
 <ul>
 <li>팀장 답: 쉼터 안내 범위 줄이기 · GPS 꼼수는 발표 한계 · 카카오맵 다녀오기 폰 확인</li>
 <li>기획안 7장: 1단계에도 운전 중 음성 퀴즈 있음 (에뮬레이터에서도 확인)</li>
-<li>발표 PPT 담당: C = 운행 · 경고 화면 · KPI (2)(7), D = 홈 · 휴식 · 운행 기록 캡처 → 오늘 D 화면 부엉이도 C 가 함</li>
+<li>발표 PPT 담당: C = 운행 · 경고 화면 · KPI ②⑦, D = 홈 · 휴식 · 운행 기록 캡처 → 오늘 D 화면 부엉이도 C 가 함</li>
 </ul>
 <p><b>에뮬레이터 메모</b></p>
 <ul>
 <li>메모리 부족으로 멈춤 · 검은 화면 · 저장 공간 고장 여러 번 → 재부팅, <code>--no-enable-impeller</code> 로 실행하면 화면 캡처 정상</li>
 <li>에뮬레이터 시간대를 한국으로 맞춰야 홈 카드가 단계를 읽음</li>
-</ul>
-</div><div class="n-tab"><table>
-<thead>
-<tr>
-<th>일</th>
-<th>기다리는 것</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>시연 폰: 아이콘 · 카카오맵 다녀오기 · 큰 버튼 · 음성</td>
-<td>폰</td>
-</tr>
-<tr>
-<td>자는 부엉이 정식 그림</td>
-<td>B 장수연님</td>
-</tr>
-<tr>
-<td>D님께 홈 · 메뉴 · 퀴즈 · 휴식 변경 알리기</td>
-<td>-</td>
-</tr>
-<tr>
-<td>부엉이 화면 최신 캡처 (새 버튼 · 정차 창 · 자는 부엉이 · 가이드)</td>
-<td>에뮬레이터</td>
-</tr>
-<tr>
-<td>발표용 마지막: KPI (2)(7) · 비상 시연 영상</td>
-<td>맨 끝 순서</td>
-</tr>
-</tbody>
-</table>
-</div></div>
+</ul></div><div class="n-tab"><div class="n-tw"><table class="n-table"><thead><tr><th>일</th><th>기다리는 것</th></tr></thead><tbody><tr><td>시연 폰: 아이콘 · 카카오맵 다녀오기 · 큰 버튼 · 음성</td><td>폰</td></tr><tr><td>자는 부엉이 정식 그림</td><td>B 장수연님</td></tr><tr><td>D님께 홈 · 메뉴 · 퀴즈 · 휴식 변경 알리기</td><td>-</td></tr><tr><td>부엉이 화면 최신 캡처 (새 버튼 · 정차 창 · 자는 부엉이 · 가이드)</td><td>에뮬레이터</td></tr><tr><td>발표용 마지막: KPI ②⑦ · 비상 시연 영상</td><td>맨 끝 순서</td></tr></tbody></table></div></div></div>

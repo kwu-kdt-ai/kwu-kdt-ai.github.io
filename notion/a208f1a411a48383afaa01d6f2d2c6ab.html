@@ -1,21 +1,23 @@
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">✅</div><div class="n-cb"><h3>작업 내용 요약</h3>
-<ul>
-<li>팀장 점검 (기사가 직접 쓴 질문) ⇒ 원인 2개 확인: <b><span style="background:rgba(212,76,71,.13);">검색이 뉴스로만 감</span></b> · <b><span style="background:rgba(212,76,71,.13);">AI 거절 기준이 너무 셈</span></b></li>
-<li>검색어 다듬기 · 법령 먼저 · 거절 기준 완화 ⇒ 일상어 10문항 정답 <b><span style="background:rgba(68,131,97,.14);">67% → 97%</span></b></li>
-<li>자료에 없는 질문 답 나눔 ⇒ 택시 = "택시 규정은 제가 가진 자료에 없어요", 저녁 메뉴 = 기존 안내, 근거 카드 숨김</li>
-<li>팀장 2차 점검 (택시 처벌 · 회사 가는 길) ⇒ 12문항 정답 <b><span style="background:rgba(68,131,97,.14);">89% → 97%</span></b>, 택시 처벌 질문 <b><span style="background:rgba(68,131,97,.14);">0 / 3 → 3 / 3</span></b></li>
-<li><code>b-llm</code> 커밋 3개 푸시 (<code>d646b7c</code> · <code>1caf869</code> · <code>43ed4e2</code>) ⇒ 팀장 main 반영 예정</li>
-</ul>
-</div></div>
 
-<div class="n-tabs"><div class="n-tabbar"><button class="on">[규정 도우미] 원인 확인</button><button class="">[규정 도우미] 고친 것</button><button class="">[시험] 일상어 질문 전 · 후</button><button class="">[규정 도우미] 택시 처벌 · 회사 질문</button></div><div class="n-tab on"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><h3><b>결과</b></h3>
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">✅</div><div class="n-cb">
+<h3>작업 내용 요약</h3>
+<ul>
+<li>팀장 점검 (기사가 직접 쓴 질문) ⇒ 원인 2개 확인: <span style="background:rgba(212,76,71,.13);"><b>검색이 뉴스로만 감</b></span> · <span style="background:rgba(212,76,71,.13);"><b>AI 거절 기준이 너무 셈</b></span></li>
+<li>검색어 다듬기 · 법령 먼저 · 거절 기준 완화 ⇒ 일상어 10문항 정답 <span style="background:rgba(68,131,97,.14);"><b>67% → 97%</b></span></li>
+<li>자료에 없는 질문 답 나눔 ⇒ 택시 = "택시 규정은 제가 가진 자료에 없어요", 저녁 메뉴 = 기존 안내, 근거 카드 숨김</li>
+<li>팀장 2차 점검 (택시 처벌 · 회사 가는 길) ⇒ 12문항 정답 <span style="background:rgba(68,131,97,.14);"><b>89% → 97%</b></span>, 택시 처벌 질문 <span style="background:rgba(68,131,97,.14);"><b>0 / 3 → 3 / 3</b></span></li>
+<li><code>b-llm</code> 커밋 3개 푸시 (<code>d646b7c</code> · <code>1caf869</code> · <code>43ed4e2</code>) ⇒ 팀장 main 반영 예정</li>
+</ul></div></div>
+<div class="n-tabs"><div class="n-tabbar"><button class="on">[규정 도우미] 원인 확인</button><button class="">[규정 도우미] 고친 것</button><button class="">[시험] 일상어 질문 전 · 후</button><button class="">[규정 도우미] 택시 처벌 · 회사 질문</button></div><div class="n-tab on"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb">
+<h3><b>결과</b></h3>
 <ul>
 <li>팀장님 시험: 추천 문장 말고 <b>직접 쓴 질문</b>에 답을 잘 못 함</li>
 <li>원인 1 ⇒ 검색이 일상어를 못 알아들음 (법령 낱말과 안 겹침)</li>
 <li>원인 2 ⇒ AI가 [다른 대상] 규칙 때문에 근거가 있는데도 거절</li>
-</ul>
-</div></div><h3>팀장 점검 질문 (고치기 전)</h3>
-<div class="n-tw"><table class="n-table"><tr><th><b>직접 쓴 질문</b></th><th><b>결과</b></th></tr><tr><td>밤새 운전해서 너무 졸린데 몇 분 쉬어야 돼?</td><td>근거는 찾았는데 AI가 거절</td></tr><tr><td>버스 기사인데 2시간 넘게 운전하면 어떻게 해야 해?</td><td>법령 대신 뉴스 기사 3개 → "확인되지 않습니다"</td></tr><tr><td>졸음운전하다 사고 나면 처벌 받아?</td><td>도로교통법 제154조 · 교통사고처리 특례법으로 정확</td></tr><tr><td>택시도 2시간마다 쉬어야 해?</td><td>"규정 도우미예요, 규정을 물어봐 주세요" (어색함)</td></tr><tr><td>오늘 저녁 메뉴 추천해줘</td><td>엉뚱한 답 없음 (팀장님이 카드 숨김 처리)</td></tr></table></div><h3>원인 1 — 검색이 뉴스로만 감</h3>
+</ul></div></div>
+<h3>팀장 점검 질문 (고치기 전)</h3>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>직접 쓴 질문</b></th><th><b>결과</b></th></tr></thead><tbody><tr><td>밤새 운전해서 너무 졸린데 몇 분 쉬어야 돼?</td><td>근거는 찾았는데 AI가 거절</td></tr><tr><td>버스 기사인데 2시간 넘게 운전하면 어떻게 해야 해?</td><td>법령 대신 뉴스 기사 3개 → "확인되지 않습니다"</td></tr><tr><td>졸음운전하다 사고 나면 처벌 받아?</td><td>도로교통법 제154조 · 교통사고처리 특례법으로 정확</td></tr><tr><td>택시도 2시간마다 쉬어야 해?</td><td>"규정 도우미예요, 규정을 물어봐 주세요" (어색함)</td></tr><tr><td>오늘 저녁 메뉴 추천해줘</td><td>엉뚱한 답 없음 (팀장님이 카드 숨김 처리)</td></tr></tbody></table></div>
+<h3>원인 1 — 검색이 뉴스로만 감</h3>
 <ul>
 <li>법령 낱말 = [운수종사자] · [휴게시간] · [연속운전]</li>
 <li>기사 낱말 = [버스 기사] · [쉬어야] · [2시간 넘게]</li>
@@ -25,30 +27,31 @@
 <ul>
 <li><code>SYSTEM_PROMPT</code> 의 "근거가 질문의 대상과 다른 대상이면 적용하지 마라"</li>
 <li>⇒ [밤새 운전] 과 [2시간 연속 운전] 을 다른 이야기로 보고 거절</li>
-</ul>
-</div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><h3><b>결과</b></h3>
+</ul></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb">
+<h3><b>결과</b></h3>
 <ul>
 <li>검색어 다듬기 · 법령 먼저 · 거절 기준 완화 · 자료에 없는 질문 답 나눔</li>
 <li>AI 추가 호출 없음 (코드 사전 + 검색 1번 더)</li>
 <li>숫자 검사 · 출처 표시 · 이어지는 질문 규칙 그대로</li>
-</ul>
-</div></div><h3>파일</h3>
+</ul></div></div>
+<h3>파일</h3>
 <ul>
 <li><code>sleep_detector_api/services/chat_service.py</code> (규정 도우미 답 만들기)</li>
 <li><code>sleep_detector_api/services/rag_service.py</code> (규정 검색 — <code>search_by_text</code> 에 <code>doc_type</code> 추가)</li>
 </ul>
-<h3>(1) 검색어 다듬기 (<code>QUERY_WORDS</code>)</h3>
-<div class="n-tw"><table class="n-table"><tr><th><b>기사 말</b></th><th><b>덧붙이는 법령 말</b></th></tr><tr><td>버스 기사 · 고속버스 · 관광버스</td><td>여객자동차 운수종사자 시외버스 전세버스</td></tr><tr><td>화물차 · 트럭 · 용달</td><td>화물자동차 운수종사자</td></tr><tr><td>쉬어 · 쉬는 · 쉬지</td><td>휴게시간 휴식시간</td></tr><tr><td>넘게 · 계속 · 밤새 · 달렸</td><td>연속 운전</td></tr><tr><td>피곤 · 지쳐 · 밤새</td><td>과로</td></tr><tr><td>사장 · 회사 (+ [쉬] · [시간] 같이 있을 때만)</td><td>운송사업자 보장</td></tr></table></div><ul>
+<h3>① 검색어 다듬기 (<code>QUERY_WORDS</code>)</h3>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>기사 말</b></th><th><b>덧붙이는 법령 말</b></th></tr></thead><tbody><tr><td>버스 기사 · 고속버스 · 관광버스</td><td>여객자동차 운수종사자 시외버스 전세버스</td></tr><tr><td>화물차 · 트럭 · 용달</td><td>화물자동차 운수종사자</td></tr><tr><td>쉬어 · 쉬는 · 쉬지</td><td>휴게시간 휴식시간</td></tr><tr><td>넘게 · 계속 · 밤새 · 달렸</td><td>연속 운전</td></tr><tr><td>피곤 · 지쳐 · 밤새</td><td>과로</td></tr><tr><td>사장 · 회사 (+ [쉬] · [시간] 같이 있을 때만)</td><td>운송사업자 보장</td></tr></tbody></table></div>
+<ul>
 <li>덧붙인 말 = <b>검색에만</b> 사용, AI 에는 원래 질문 그대로</li>
 <li>숫자는 안 넣음 ⇒ 숫자 검사(<code>_check</code>) 영향 없음</li>
 </ul>
-<h3>(2) 법령 먼저</h3>
+<h3>② 법령 먼저</h3>
 <ul>
 <li>검색 결과에 법령이 하나도 없으면 ⇒ 법령만 한 번 더 찾아 맨 앞에</li>
 <li>근거 개수는 그대로 4개 (마지막 일반 자료와 바꿈)</li>
 <li>기본 검색 동작은 그대로 ⇒ Agent · 운전 타이머 영향 없음</li>
 </ul>
-<h3>(3) 거절 기준 완화 (<code>SYSTEM_PROMPT</code>)</h3>
+<h3>③ 거절 기준 완화 (<code>SYSTEM_PROMPT</code>)</h3>
 <ul>
 <li>가까운 규정이 근거에 있으면 ⇒ 적용 대상(화물 · 시외버스 등)을 밝히고 안내</li>
 <li>운수사업법 휴게시간 규정 ⇒ 근거에 나온 대상에만 적용 (고속버스 = 시외버스, 관광버스 = 전세버스)</li>
@@ -56,41 +59,38 @@
 <li>처벌 · 금지 질문 ⇒ 도로교통법으로 답함 (모든 운전자 대상이라 대상이 안 적혀 있어도 거절 X)</li>
 <li>"적용은 사안에 따라 다름" 은 그대로 (11/04 규칙)</li>
 </ul>
-<h3>(4) 자료에 없는 질문 답 나눔</h3>
-<div class="n-tw"><table class="n-table"><tr><th><b>질문 종류</b></th><th><b>답 (근거 카드는 셋 다 숨김)</b></th></tr><tr><td>자료에 없는 대상 (택시 · 오토바이 · 자가용 등)</td><td>"택시 규정은 제가 가진 자료에 없어요. 화물차 · 시외버스 · 전세버스 규정은 물어봐 주세요."</td></tr><tr><td>주제는 맞는데 대상 없음 (예: 야간수당)</td><td>"물어보신 내용은 제가 가진 자료에 없어요. …"</td></tr><tr><td>주제와 상관없음 (저녁 메뉴)</td><td>"저는 규정 도우미예요. 졸음운전 · 휴게시간 규정을 물어봐 주세요." (기존)</td></tr></table></div></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><h3><b>결과</b></h3>
+<h3>④ 자료에 없는 질문 답 나눔</h3>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>질문 종류</b></th><th><b>답 (근거 카드는 셋 다 숨김)</b></th></tr></thead><tbody><tr><td>자료에 없는 대상 (택시 · 오토바이 · 자가용 등)</td><td>"택시 규정은 제가 가진 자료에 없어요. 화물차 · 시외버스 · 전세버스 규정은 물어봐 주세요."</td></tr><tr><td>주제는 맞는데 대상 없음 (예: 야간수당)</td><td>"물어보신 내용은 제가 가진 자료에 없어요. …"</td></tr><tr><td>주제와 상관없음 (저녁 메뉴)</td><td>"저는 규정 도우미예요. 졸음운전 · 휴게시간 규정을 물어봐 주세요." (기존)</td></tr></tbody></table></div></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb">
+<h3><b>결과</b></h3>
 <ul>
 <li>1차 (10문항 × 3번): 정답 <b>67% → 97%</b></li>
 <li>2차 (12문항 × 3번, 택시 처벌 · 회사 질문 추가): 정답 <b>89% → 97%</b></li>
 <li>자동 채점 ⇒ 발표에는 [자동 채점] 이라고 적기</li>
-</ul>
-</div></div><h3>시험 방법</h3>
+</ul></div></div>
+<h3>시험 방법</h3>
 <ul>
 <li>파일: <code>sleep_detector_api/tools/kpi4_rag.py</code> (<code>daily</code> · <code>daily-compare</code> 단계 추가), 질문 <code>tools/kpi4_questions.csv</code> 의 <code>d1</code> ~ <code>d12</code></li>
 <li>실제 Gemini 로 질문마다 3번 · 결과 파일 <code>D:\kpi4\daily_*.csv</code> (저장소 밖)</li>
-<li>KPI (4) (LLM만 vs LLM + RAG) 집계와는 따로</li>
+<li>KPI ④ (LLM만 vs LLM + RAG) 집계와는 따로</li>
 </ul>
 <h3>1차 결과 (10문항 × 3번)</h3>
-<div class="n-tw"><table class="n-table"><tr><th><b>지표</b></th><th><b>고치기 전</b></th><th><b>고친 후</b></th></tr><tr><td style="background:rgba(203,145,47,.15);">전체 정답</td><td style="background:rgba(203,145,47,.15);">67%</td><td style="background:rgba(203,145,47,.15);"><b>97%</b></td></tr><tr><td>자료에 답이 있는데 거절</td><td>42%</td><td><b>4%</b></td></tr><tr><td>검색이 맞는 법령 찾음</td><td>88%</td><td><b>100%</b></td></tr><tr><td>자료에 없는 질문 바르게 거절</td><td>100%</td><td>100%</td></tr></table></div><ul>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>지표</b></th><th><b>고치기 전</b></th><th><b>고친 후</b></th></tr></thead><tbody><tr><td>전체 정답</td><td>67%</td><td><b>97%</b></td></tr><tr><td>자료에 답이 있는데 거절</td><td>42%</td><td><b>4%</b></td></tr><tr><td>검색이 맞는 법령 찾음</td><td>88%</td><td><b>100%</b></td></tr><tr><td>자료에 없는 질문 바르게 거절</td><td>100%</td><td>100%</td></tr></tbody></table></div>
+<ul>
 <li>정답 = AI 답 + 거절 아님 + 맞는 법령을 근거로 찾음 + 핵심 낱말("15분" 등)이 답에 있음 / 자료에 없는 질문은 거절하면 정답</li>
 <li>검색이 맞는 법령 찾음 = 검색한 근거 제목에 정답 조항이 하나라도 있음</li>
 </ul>
 <h3>질문별 정답 (3번 중)</h3>
-<div class="n-tw"><table class="n-table"><tr><th><b>질문</b></th><th><b>고치기 전</b></th><th><b>1차 후</b></th><th><b>2차 후</b></th></tr><tr><td style="background:rgba(203,145,47,.15);">밤새 운전해서 너무 졸린데 몇 분 쉬어야 돼?</td><td style="background:rgba(203,145,47,.15);">0</td><td style="background:rgba(203,145,47,.15);">3</td><td style="background:rgba(203,145,47,.15);">3</td></tr><tr><td style="background:rgba(203,145,47,.15);">버스 기사인데 2시간 넘게 운전하면 어떻게 해야 해?</td><td style="background:rgba(203,145,47,.15);">0</td><td style="background:rgba(203,145,47,.15);">3</td><td style="background:rgba(203,145,47,.15);">3</td></tr><tr><td>졸음운전하다 사고 나면 처벌 받아?</td><td>2</td><td>3</td><td>2</td></tr><tr><td>택시도 2시간마다 쉬어야 해? (자료에 없음)</td><td>3</td><td>3</td><td>3</td></tr><tr><td>오늘 저녁 메뉴 추천해줘 (상관없음)</td><td>3</td><td>3</td><td>3</td></tr><tr><td>트럭 몰고 계속 달렸는데 언제 쉬어야 돼?</td><td>3</td><td>3</td><td>3</td></tr><tr><td style="background:rgba(203,145,47,.15);">고속버스 기사는 한 번에 얼마나 쉬어야 해?</td><td style="background:rgba(203,145,47,.15);">0</td><td style="background:rgba(203,145,47,.15);">2</td><td style="background:rgba(203,145,47,.15);">3</td></tr><tr><td>너무 피곤한데 그냥 운전하면 안 돼?</td><td>3</td><td>3</td><td>3</td></tr><tr><td>사장이 쉬지 말고 가래. 회사도 쉬는 시간 줘야 하는 거 아냐?</td><td>3</td><td>3</td><td>3</td></tr><tr><td>시내버스는 한 바퀴 돌고 몇 분 쉬어?</td><td>3</td><td>3</td><td>3</td></tr><tr><td style="background:rgba(203,145,47,.15);">택시 기사인데 졸음운전하면 처벌 받아? (2차 추가)</td><td style="background:rgba(203,145,47,.15);"><ul>
-<li></li>
-</ul>
-</td><td style="background:rgba(203,145,47,.15);">0</td><td style="background:rgba(203,145,47,.15);">3</td></tr><tr><td>회사 가는 길에 너무 졸려 (2차 추가)</td><td><ul>
-<li></li>
-</ul>
-</td><td>2</td><td>3</td></tr></table></div><ul>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>질문</b></th><th><b>고치기 전</b></th><th><b>1차 후</b></th><th><b>2차 후</b></th></tr></thead><tbody><tr><td>밤새 운전해서 너무 졸린데 몇 분 쉬어야 돼?</td><td>0</td><td>3</td><td>3</td></tr><tr><td>버스 기사인데 2시간 넘게 운전하면 어떻게 해야 해?</td><td>0</td><td>3</td><td>3</td></tr><tr><td>졸음운전하다 사고 나면 처벌 받아?</td><td>2</td><td>3</td><td>2</td></tr><tr><td>택시도 2시간마다 쉬어야 해? (자료에 없음)</td><td>3</td><td>3</td><td>3</td></tr><tr><td>오늘 저녁 메뉴 추천해줘 (상관없음)</td><td>3</td><td>3</td><td>3</td></tr><tr><td>트럭 몰고 계속 달렸는데 언제 쉬어야 돼?</td><td>3</td><td>3</td><td>3</td></tr><tr><td>고속버스 기사는 한 번에 얼마나 쉬어야 해?</td><td>0</td><td>2</td><td>3</td></tr><tr><td>너무 피곤한데 그냥 운전하면 안 돼?</td><td>3</td><td>3</td><td>3</td></tr><tr><td>사장이 쉬지 말고 가래. 회사도 쉬는 시간 줘야 하는 거 아냐?</td><td>3</td><td>3</td><td>3</td></tr><tr><td>시내버스는 한 바퀴 돌고 몇 분 쉬어?</td><td>3</td><td>3</td><td>3</td></tr><tr><td>택시 기사인데 졸음운전하면 처벌 받아? (2차 추가)</td><td>-</td><td>0</td><td>3</td></tr><tr><td>회사 가는 길에 너무 졸려 (2차 추가)</td><td>-</td><td>2</td><td>3</td></tr></tbody></table></div>
+<ul>
 <li>[졸음운전 사고 처벌] 2차 후 2 / 3 ⇒ 답 내용은 맞는데 [구류] 를 안 적어 자동 채점에서 오답</li>
-</ul>
-</div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><h3><b>결과</b></h3>
+</ul></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb">
+<h3><b>결과</b></h3>
 <ul>
 <li>택시 기사 졸음운전 처벌 ⇒ <b>0 / 3 → 3 / 3</b> (도로교통법 제45조 · 제154조로 답함)</li>
 <li>회사 가는 길에 너무 졸려 ⇒ <b>2 / 3 → 3 / 3</b> (출근 전 8시간 휴식 규정 안 나옴)</li>
 <li>팀장님 문장 그대로는 부작용 2개 ⇒ 문장 조금 바꿈</li>
-</ul>
-</div></div><h3>팀장 요청</h3>
+</ul></div></div>
+<h3>팀장 요청</h3>
 <ul>
 <li>"근거에 나오지 않는 대상(예: 택시)" 규칙이 도로교통법에도 걸림 ⇒ 휴게시간 규정(운수사업법)에만</li>
 <li>[회사] 낱말 때문에 버스 [출근 전 8시간 휴식] 규정이 붙음 ⇒ [쉬] · [시간] 과 같이 나올 때만</li>
@@ -101,5 +101,4 @@
 <li>"회사 가는 길" 에도 "택시 등 모든 운전자에게 적용" 을 붙임 → [안내하라] 대신 [거절하지 마라] 로만</li>
 <li>고속버스를 자료에 없는 대상으로 보고 2 / 3 거절 → "고속버스 = 시외버스, 관광버스 = 전세버스" 추가</li>
 <li>택시 처벌 답 앞에 "택시 휴게시간 규정은 확인되지 않습니다" 를 붙임 → 처벌 · 금지 질문은 휴게시간 이야기 없이</li>
-</ol>
-</div></div>
+</ol></div></div>
