@@ -777,6 +777,10 @@ def main():
 
     api = Notion(token)
     sync = Sync(api, cfg, state)
+    blocked = [proj for proj, root in projects.items() if not api.page(root, ok404=True)]
+    if blocked:  # 먼저 모든 첫 페이지를 읽을 수 있는지 확인
+        sys.exit('멈춤 (아무것도 바꾸지 않음): 노션 연결(통합)이 이 프로젝트 첫 페이지를 못 읽어요: '
+                 + ', '.join(blocked) + '. 노션 페이지 오른쪽 위 ··· → 연결에서 통합을 추가해 주세요.')
     try:
         for proj, root in projects.items():
             sync.run_project(proj, root)
