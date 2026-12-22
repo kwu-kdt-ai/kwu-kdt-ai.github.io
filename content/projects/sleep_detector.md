@@ -14,12 +14,10 @@
 - 글자: 배포 사이트 ↗
   주소: https://sleep-detector.168-110-15-196.sslip.io/admin
   강조: true
-- 글자: 앱 웹 시연 ↗
-  주소: https://kwu-kdt-ai.github.io/sleep_detector/app/
 - 글자: API 문서 ↗
   주소: https://sleep-detector.168-110-15-196.sslip.io/docs
-- 글자: 노션 ↗
-  주소: https://pitch-stocking-a41.notion.site/AI-App-5758f1a411a483edb971017795de5808
+- 글자: 앱 웹 시연 ↗
+  주소: https://kwu-kdt-ai.github.io/sleep_detector/app/
 노션_첫_페이지_id: 5758f1a411a483edb971017795de5808
 일정_DB_id:
 - 68d8f1a411a48350962587a2298e3db8
