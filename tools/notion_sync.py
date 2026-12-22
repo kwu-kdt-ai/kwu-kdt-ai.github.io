@@ -139,6 +139,12 @@ _PHONE_RE = re.compile(r'\b01[016789][-. ]?\d{3,4}[-. ]?\d{4}\b')
 # 주소로 쓰인 IP 만 (버전 번호 5.0.0.93 같은 건 제외): http://IP, @IP, host=IP, IP:포트
 _IP_RE = re.compile(r'(?<![\w.=-])(\d{1,3}(?:\.\d{1,3}){3})(?![\w.-])')
 _SUPA_RE = re.compile(r'\b[a-z0-9]{12,}(?:\.[a-z0-9-]+)*\.supabase\.(?:co|com|in)\b')
+_LABEL_RE = re.compile(
+    r'(?i)((?:access[ _-]?key(?:[ _-]?id)?|secret(?:[ _-]?access)?[ _-]?key|service[ _-]?role(?:[ _-]?key)?|api[ _-]?key|'
+    r'client[ _-]?secret|private[ _-]?key|auth[ _-]?token|access[ _-]?token|비밀\s*키|액세스\s*키)'
+    r'(?:[ \t]|</?(?:td|th|b|code|strong|span)[^>]*>|[:|=：→⇒-])*(?:&quot;|["\'`])?)'
+    r'([A-Za-z0-9_\-+/=.]{16,})')
+_LONGHEX_RE = re.compile(r'(?<![0-9A-Za-z])[0-9a-fA-F]{40,}(?![0-9A-Za-z])')
 _SUPA_DASH_RE = re.compile(r'https?://(?:app\.)?supabase\.com/dashboard/project/[a-z0-9]+[^\s"\'<]*')
 _EMAIL_OK_DOMAINS = ('example.com', 'example.org', 'test.com', 'localhost', 'users.noreply.github.com')
 _EMAIL_OK_USERS = ('noreply', 'no-reply')
@@ -183,6 +189,22 @@ def redact(text, stats, keep=(), hide=()):
         count('키 · 비밀번호')
         return m.group(1) + '(가림)'
     text = _ASSIGN_RE.sub(assign, text)
+
+    # 글로 적은 이름표 뒤의 값: "Secret Key: …", 표 칸 "Access Key ID</td><td>…" 등
+    def labeled(m):
+        v = m.group(2)
+        if v in keep or not _secretish(v):
+            return m.group(0)
+        count('키 · 비밀번호')
+        return m.group(1) + '(가림)'
+    text = _LABEL_RE.sub(labeled, text)
+
+    def longhex(m):  # 40자 넘는 16진수 덩어리 (비밀 키 모양)
+        if m.group(0) in keep:
+            return m.group(0)
+        count('키')
+        return '(가림)'
+    text = _LONGHEX_RE.sub(longhex, text)
 
     def email(m):
         e = m.group(0)
