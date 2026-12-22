@@ -1,34 +1,167 @@
+<blockquote>
+<p><b>현재 코드(main </b><b><code>4ff4552</code></b><b>, 11/18) 기준으로 다시 쓴 정리본입니다.</b> 지금 동작하는 내용만 적고, 바뀐 과정은 맨 끝 「변경 이력」에 모았습니다.<br/>파일 · 함수 이름은 「파일 구조 11.18」, 담당 · 일정은 「역할 분담 일정」 문서.</p>
+</blockquote>
 
-<blockquote class="n-quote"><p><b>현재 코드(main </b><b><code>4ff4552</code></b><b>, 11/18) 기준으로 다시 쓴 정리본입니다.</b> 지금 동작하는 내용만 적고, 바뀐 과정은 맨 끝 「변경 이력」에 모았습니다.<br/>파일 · 함수 이름은 「파일 구조 11.18」, 담당 · 일정은 「역할 분담 일정」 문서.</p></blockquote>
-<hr/>
+<hr>
 <h1>AI 졸음 감지 · 능동형 안전 알림 앱 — 졸음 가드 (sleep_detector)</h1>
-<p>스마트폰 전면 카메라로 <b>폰 안에서(ML Kit)</b> 눈 감김을 판정하고, 졸음이 의심되는 순간에만 사진을 서버로 보내 한 번 더 확인합니다. 경고 단계와 음성은 <b>규칙이 바로</b> 정하고, LLM · RAG · Agent는 <b>응답 뒤에서 관리자 보고서</b>를 씁니다.</p>
+<p>스마트폰 전면 카메라로 <strong>폰 안에서(ML Kit)</strong> 눈 감김을 판정하고, 졸음이 의심되는 순간에만 사진을 서버로 보내 한 번 더 확인합니다. 경고 단계와 음성은 <strong>규칙이 바로</strong> 정하고, LLM · RAG · Agent는 <strong>응답 뒤에서 관리자 보고서</strong>를 씁니다.</p>
 <p>📌 <b>한 줄 요약</b><br/>앱 ML Kit 눈 뜸 확률 → 오래 감김(미세수면) · 자주 감김(PERCLOS) · 고개 숙임 → <b>그 순간 사진만</b> 서버로 → 서버 CNN · EAR 확인 → 규칙 단계로 <b>바로 경고</b> (약 0.1초) → 1단계 “정신 차려 주세요” / 2단계 “쉼터에서 쉬어 가세요” + <b>음성 퀴즈 필수</b> → 통과 뒤 [정차했어요] → 휴식 15분 → 1단계로 재출발 / 3단계 [깨어 있어요] 10초 + 30초마다 “지금 바로 정차하세요” → 관리자 [조치완료] · 2단계부터 뒤에서 AI가 관리자 보고서 작성 · [운행 종료] 때 운행 리포트</p>
-<p><b>성공 기준:</b> “감지 → 경고 → 관리자 전송” 흐름 하나가 끝까지 도는 것</p>
-<p><b>차별점:</b> 기존 DMS(Driver Monitoring System)는 졸음 순간의 경고에 집중합니다. 우리는 <b>졸기 전(예방) · 졸 때(감지) · 졸고 난 뒤(깨워 두기 · 쉬게 하기 · 관리자 대응)</b> 를 모두 다룹니다.</p>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>졸기 전 · 예방</b></th><th><b>졸 때 · 감지</b></th><th><b>졸고 난 뒤 · 대응</b></th></tr></thead><tbody><tr><td>출발 전 개인 눈 기준 측정</td><td>폰 ML Kit 실시간 1차 판정</td><td>2단계 음성 퀴즈로 깨우기</td></tr><tr><td>연속 2시간 운전 → 15분 휴게 알림</td><td>의심 순간 사진만 서버로</td><td>빨리 도착하는 졸음쉼터 안내</td></tr><tr><td>휴게 미준수 → 관리자 전송</td><td>서버 CNN + EAR 재확인</td><td>휴식 15분 → 1단계로 재출발</td></tr><tr><td></td><td>규칙 단계로 바로 경고</td><td>관리자 보고서 · [조치완료]</td></tr></tbody></table></div>
-<hr/>
+
+<p><strong>성공 기준:</strong> “감지 → 경고 → 관리자 전송” 흐름 하나가 끝까지 도는 것</p>
+<p><strong>차별점:</strong> 기존 DMS(Driver Monitoring System)는 졸음 순간의 경고에 집중합니다. 우리는 <strong>졸기 전(예방) · 졸 때(감지) · 졸고 난 뒤(깨워 두기 · 쉬게 하기 · 관리자 대응)</strong> 를 모두 다룹니다.</p>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>졸기 전 · 예방</strong></th>
+<th><strong>졸 때 · 감지</strong></th>
+<th><strong>졸고 난 뒤 · 대응</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>출발 전 개인 눈 기준 측정</td>
+<td>폰 ML Kit 실시간 1차 판정</td>
+<td>2단계 음성 퀴즈로 깨우기</td>
+</tr>
+<tr>
+<td>연속 2시간 운전 → 15분 휴게 알림</td>
+<td>의심 순간 사진만 서버로</td>
+<td>빨리 도착하는 졸음쉼터 안내</td>
+</tr>
+<tr>
+<td>휴게 미준수 → 관리자 전송</td>
+<td>서버 CNN + EAR 재확인</td>
+<td>휴식 15분 → 1단계로 재출발</td>
+</tr>
+<tr>
+<td></td>
+<td>규칙 단계로 바로 경고</td>
+<td>관리자 보고서 · [조치완료]</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
 <h2>1. 기술과 데이터</h2>
 <h3>1-1. 대표 기술</h3>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>기술</b></th><th><b>설명</b></th><th><b>우리 프로젝트에서 맡은 일</b></th></tr></thead><tbody><tr><td><b>Google ML Kit (Face Detection)</b></td><td>구글이 학습한 얼굴 검출 모델, 폰 안에서 돎 (인터넷 · 비용 없음)</td><td>실시간 1차 판정 — 왼눈 · 오른눈 뜸 확률, 고개 위아래 각도</td></tr><tr><td><b>MediaPipe Face Landmarker 1.1.0</b></td><td>얼굴 점 478개</td><td>서버에서 의심 사진의 눈 점 12개 → EAR · CNN 입력 자르기</td></tr><tr><td><b>EAR</b></td><td>눈 세로 ÷ 가로 공식</td><td>서버 확인 판정(CNN과 함께), 사진 1장 테스트, 비교 기준선</td></tr><tr><td><b>CNN (ResNet18)</b></td><td>직접 학습한 눈 사진 분류</td><td>서버 확인 판정 — <code>eye_cnn_548.pt</code>, 감음 확률 기준 0.4</td></tr><tr><td><b>PERCLOS</b></td><td>최근 30초 중 눈 감은 비율</td><td>피로 누적 판단 (앱)</td></tr><tr><td><b>LLM (Gemini 3.5 Flash-Lite)</b></td><td>거대 언어 모델</td><td>상황 요약 (2단계부터, 응답 뒤에서)</td></tr><tr><td><b>RAG</b></td><td>문서 근거 검색 (임베딩 <code>gemini-embedding-2</code> + Chroma)</td><td>졸음운전 · 휴게시간 법령 근거 → 관리자 보고서 · 휴게 알림 · 규정 도우미</td></tr><tr><td><b>Agent</b></td><td>도구를 스스로 골라 쓰는 LLM (Function Calling)</td><td><b>관리자 보고서</b> · 운행 리포트 문장 (단계 · 기사 음성은 규칙)</td></tr><tr><td><b>TTS / STT</b></td><td><code>flutter_tts</code> · <code>speech_to_text</code> (폰 기본 엔진)</td><td>경고 음성 · 음성 퀴즈 질문 / 퀴즈 답 듣기</td></tr><tr><td><b>JWT · MySQL · Firebase Auth</b></td><td>로그인 토큰 · DB · 구글 로그인</td><td>기사 구분 · 경고 기록 · 관리자 토큰 검증</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>기술</strong></th>
+<th><strong>설명</strong></th>
+<th><strong>우리 프로젝트에서 맡은 일</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google ML Kit (Face Detection)</strong></td>
+<td>구글이 학습한 얼굴 검출 모델, 폰 안에서 돎 (인터넷 · 비용 없음)</td>
+<td>실시간 1차 판정 — 왼눈 · 오른눈 뜸 확률, 고개 위아래 각도</td>
+</tr>
+<tr>
+<td><strong>MediaPipe Face Landmarker 1.1.0</strong></td>
+<td>얼굴 점 478개</td>
+<td>서버에서 의심 사진의 눈 점 12개 → EAR · CNN 입력 자르기</td>
+</tr>
+<tr>
+<td><strong>EAR</strong></td>
+<td>눈 세로 ÷ 가로 공식</td>
+<td>서버 확인 판정(CNN과 함께), 사진 1장 테스트, 비교 기준선</td>
+</tr>
+<tr>
+<td><strong>CNN (ResNet18)</strong></td>
+<td>직접 학습한 눈 사진 분류</td>
+<td>서버 확인 판정 — <code>eye_cnn_548.pt</code>, 감음 확률 기준 0.4</td>
+</tr>
+<tr>
+<td><strong>PERCLOS</strong></td>
+<td>최근 30초 중 눈 감은 비율</td>
+<td>피로 누적 판단 (앱)</td>
+</tr>
+<tr>
+<td><strong>LLM (Gemini 3.5 Flash-Lite)</strong></td>
+<td>거대 언어 모델</td>
+<td>상황 요약 (2단계부터, 응답 뒤에서)</td>
+</tr>
+<tr>
+<td><strong>RAG</strong></td>
+<td>문서 근거 검색 (임베딩 <code>gemini-embedding-2</code> + Chroma)</td>
+<td>졸음운전 · 휴게시간 법령 근거 → 관리자 보고서 · 휴게 알림 · 규정 도우미</td>
+</tr>
+<tr>
+<td><strong>Agent</strong></td>
+<td>도구를 스스로 골라 쓰는 LLM (Function Calling)</td>
+<td><strong>관리자 보고서</strong> · 운행 리포트 문장 (단계 · 기사 음성은 규칙)</td>
+</tr>
+<tr>
+<td><strong>TTS / STT</strong></td>
+<td><code>flutter_tts</code> · <code>speech_to_text</code> (폰 기본 엔진)</td>
+<td>경고 음성 · 음성 퀴즈 질문 / 퀴즈 답 듣기</td>
+</tr>
+<tr>
+<td><strong>JWT · MySQL · Firebase Auth</strong></td>
+<td>로그인 토큰 · DB · 구글 로그인</td>
+<td>기사 구분 · 경고 기록 · 관리자 토큰 검증</td>
+</tr>
+</tbody>
+</table></div>
 <h3>1-2. 데이터</h3>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>데이터</b></th><th><b>쓰는 곳</b></th><th><b>비고</b></th></tr></thead><tbody><tr><td>Kaggle MRL Eye Dataset</td><td>CNN 첫 학습</td><td>적외선 흑백 눈 사진</td></tr><tr><td>AI-Hub 173 「졸음운전 예방을 위한 운전자 상태 정보 영상」</td><td>CNN 미세조정 · 시험</td><td>한국인 실제 도로 운전자. <b>재배포 금지</b> — 숫자 · 모델만 공유</td></tr><tr><td>AI-Hub 548 「안구 움직임 영상」</td><td>CNN 컬러 추가 학습 (<code>eye_cnn_548.pt</code>) · 최종 시험 (TS_G1_2 255명)</td><td>한국인 · 웹캠 컬러 · 재배포 금지</td></tr><tr><td>팀원 눈 사진 · 영상 428장 + 조건 사진</td><td>KPI ① 판정 방식 비교 · 기준값</td><td><b>학습에 안 씀</b>, 구글 드라이브에만, 본인 동의</td></tr><tr><td>법령 원문 (국가법령정보센터) + 공식 자료</td><td>RAG (<code>knowledge/</code>)</td><td>도로교통법 제45조 · 제49조 · 제154조 · 시행령 제29조 / 화물 시행규칙 제21조 · 제22조 / 여객 시행규칙 제44조의6 / 교통사고처리 특례법 제3조 / 도로교통공단 · 소방청 · 국토교통부 자료</td></tr><tr><td>공공데이터 전국졸음쉼터표준데이터 (253곳)</td><td>졸음쉼터 안내 · 지도</td><td>앱 내장 JSON + 카카오모빌리티 도로 거리</td></tr></tbody></table></div>
-<hr/>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>데이터</strong></th>
+<th><strong>쓰는 곳</strong></th>
+<th><strong>비고</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kaggle MRL Eye Dataset</td>
+<td>CNN 첫 학습</td>
+<td>적외선 흑백 눈 사진</td>
+</tr>
+<tr>
+<td>AI-Hub 173 「졸음운전 예방을 위한 운전자 상태 정보 영상」</td>
+<td>CNN 미세조정 · 시험</td>
+<td>한국인 실제 도로 운전자. <strong>재배포 금지</strong> — 숫자 · 모델만 공유</td>
+</tr>
+<tr>
+<td>AI-Hub 548 「안구 움직임 영상」</td>
+<td>CNN 컬러 추가 학습 (<code>eye_cnn_548.pt</code>) · 최종 시험 (TS_G1_2 255명)</td>
+<td>한국인 · 웹캠 컬러 · 재배포 금지</td>
+</tr>
+<tr>
+<td>팀원 눈 사진 · 영상 428장 + 조건 사진</td>
+<td>KPI (1) 판정 방식 비교 · 기준값</td>
+<td><strong>학습에 안 씀</strong>, 구글 드라이브에만, 본인 동의</td>
+</tr>
+<tr>
+<td>법령 원문 (국가법령정보센터) + 공식 자료</td>
+<td>RAG (<code>knowledge/</code>)</td>
+<td>도로교통법 제45조 · 제49조 · 제154조 · 시행령 제29조 / 화물 시행규칙 제21조 · 제22조 / 여객 시행규칙 제44조의6 / 교통사고처리 특례법 제3조 / 도로교통공단 · 소방청 · 국토교통부 자료</td>
+</tr>
+<tr>
+<td>공공데이터 전국졸음쉼터표준데이터 (253곳)</td>
+<td>졸음쉼터 안내 · 지도</td>
+<td>앱 내장 JSON + 카카오모빌리티 도로 거리</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
 <h2>2. 전체 흐름</h2>
-<pre><code>       ┌──────────── 졸기 전 ────────────┐
+<pre><code class="language-txt">       ┌──────────── 졸기 전 ────────────┐
 출발 ──▶ 개인 눈 기준 측정 (5초)            연속 2시간 운전 → 휴게 알림 (RAG 규정 이름)
        └─────────────────────────────────┘
                      │  앱이 계속 눈을 봄 (사진은 폰 밖으로 안 나감) + 30초마다 ping
                      ▼
        ┌──────────── 졸 때 ──────────────┐
-       │ [앱]  ML Kit 눈 뜸 확률 → 연속 감김 1.5초 / PERCLOS 15% / 고개 숙임 3초 → "졸음 의심"
+       │ [앱]  ML Kit 눈 뜸 확률 → 연속 감김 1.5초 / PERCLOS 15% / 고개 숙임 3초 → &quot;졸음 의심&quot;
        │       → 그 순간 사진 + 숫자 → POST /detect
        │ [서버] CNN + EAR 확인 → 확실히 뜸이면 취소
        │        졸음 확정 → 규칙 단계 → 저장 → (2단계) 음성 퀴즈 → ★ 바로 응답 (0.1초 미만)
        │        2단계부터 응답 뒤에서: LLM 요약 → RAG 규정 → Agent 관리자 보고서 → 같은 기록에 채움
-       │ [앱]  1단계: 알람 + "○○님, 졸음이 감지됐어요. 정신 차려 주세요." (화면 없음)
-       │       2단계: 경고 화면 + "○○님, 쉼터에서 쉬어 가세요." → 음성 퀴즈 (필수)
-       │       3단계: 빨강 화면 + [깨어 있어요] 10초 + 30초마다 "○○님, 지금 바로 정차하세요."
+       │ [앱]  1단계: 알람 + &quot;○○님, 졸음이 감지됐어요. 정신 차려 주세요.&quot; (화면 없음)
+       │       2단계: 경고 화면 + &quot;○○님, 쉼터에서 쉬어 가세요.&quot; → 음성 퀴즈 (필수)
+       │       3단계: 빨강 화면 + [깨어 있어요] 10초 + 30초마다 &quot;○○님, 지금 바로 정차하세요.&quot;
        └─────────────────────────────────┘
                      ▼
        ┌──────────── 졸고 나서 ──────────┐
@@ -36,56 +169,281 @@
        │ 3단계: 관리자 [조치완료]로만 해제 → 0단계
        └─────────────────────────────────┘
                      ▼
-       [운행 종료] → 운행 리포트 (숫자 템플릿 바로 → AI 요약 · 조언은 뒤에서)</code></pre>
-<p>판단은 <b>ML Kit(폰) → CNN · EAR(서버)</b> 두 겹으로 하고, 실시간 경고는 AI를 기다리지 않습니다 (6장).</p>
-<hr/>
+       [운행 종료] → 운행 리포트 (숫자 템플릿 바로 → AI 요약 · 조언은 뒤에서)
+</code></pre>
+<p>판단은 <strong>ML Kit(폰) → CNN · EAR(서버)</strong> 두 겹으로 하고, 실시간 경고는 AI를 기다리지 않습니다 (6장).</p>
+<hr>
 <h1>🟢 졸기 전 (예방)</h1>
 <h2>3. 졸음 예방</h2>
 <h3>3-1. 개인 눈 기준</h3>
-<p>운행 시작 때 <b>5초 동안 정면</b>을 보고 그 사람의 평소 눈 상태를 잽니다 (출발 전 측정 필수).</p>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>어디서</b></th><th><b>재는 것</b></th><th><b>개인 기준</b></th><th><b>기본값</b></th></tr></thead><tbody><tr><td>앱 (ML Kit)</td><td>평소 눈 뜸 확률 (중간값)</td><td>× 0.5, 0.2 ~ 0.4 — ML Kit 확률은 0.99 / 0.01 양 끝으로 나와 대부분 상한 0.4 = 기본값과 같음 (개인 기준 효과 없음)</td><td><b>0.4</b> (11/02 확정)</td></tr><tr><td>서버 (EAR)</td><td>사진 5장 → 평소 EAR 중간값</td><td>× 0.7, 0.15 ~ 0.25</td><td><b>0.23</b></td></tr><tr><td>서버 (반쯤 감은 눈)</td><td>출발 전 뜬 눈 EAR</td><td>× 0.85 미만이 4번 중 3번 → 피로 확정</td><td>—</td></tr></tbody></table></div>
+<p>운행 시작 때 <strong>5초 동안 정면</strong>을 보고 그 사람의 평소 눈 상태를 잽니다 (출발 전 측정 필수).</p>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>어디서</strong></th>
+<th><strong>재는 것</strong></th>
+<th><strong>개인 기준</strong></th>
+<th><strong>기본값</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>앱 (ML Kit)</td>
+<td>평소 눈 뜸 확률 (중간값)</td>
+<td>× 0.5, 0.2 ~ 0.4 — ML Kit 확률은 0.99 / 0.01 양 끝으로 나와 대부분 상한 0.4 = 기본값과 같음 (개인 기준 효과 없음)</td>
+<td><strong>0.4</strong> (11/02 확정)</td>
+</tr>
+<tr>
+<td>서버 (EAR)</td>
+<td>사진 5장 → 평소 EAR 중간값</td>
+<td>× 0.7, 0.15 ~ 0.25</td>
+<td><strong>0.23</strong></td>
+</tr>
+<tr>
+<td>서버 (반쯤 감은 눈)</td>
+<td>출발 전 뜬 눈 EAR</td>
+<td>× 0.85 미만이 4번 중 3번 → 피로 확정</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
 <h3>3-2. 연속 운전 휴게 알림</h3>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>내용</b></th></tr></thead><tbody><tr><td>연속 운전 시간</td><td><code>/drive/start</code> 이후 30초 ping이 이어진 시간 (GPS 속도 · 정차 판단 안 씀)</td></tr><tr><td>2시간</td><td>🔊 “연속 2시간 운전했습니다. 화물자동차 운수사업법 시행규칙 제22조에 따라 15분 이상 쉬어 가세요. 가까운 졸음쉼터를 확인하세요.” (RAG 규정 이름, 실패 시 고정 문구) · 배너 · 한 번만</td></tr><tr><td>휴식 인정</td><td>[정차했어요] 뒤 15분 · 또는 ping이 15분 이상 끊김 → 운전 시간 0부터</td></tr><tr><td>안 쉬면</td><td>알림 뒤 15분 → <code>reason = rest_overdue</code> 기록 → 관리자 웹 ‘휴게 미준수’ (단계는 그대로)</td></tr><tr><td>근거</td><td>화물 시행규칙 <b>제22조 제6호</b> (기사: 2시간 연속 → 15분 이상 휴게) · <b>제21조 제23호</b> (회사: 휴게시간 보장) · 여객 제44조의6 (시외 · 전세버스)</td></tr></tbody></table></div>
-<hr/>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>항목</strong></th>
+<th><strong>내용</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>연속 운전 시간</td>
+<td><code>/drive/start</code> 이후 30초 ping이 이어진 시간 (GPS 속도 · 정차 판단 안 씀)</td>
+</tr>
+<tr>
+<td>2시간</td>
+<td>🔊 “연속 2시간 운전했습니다. 화물자동차 운수사업법 시행규칙 제22조에 따라 15분 이상 쉬어 가세요. 가까운 졸음쉼터를 확인하세요.” (RAG 규정 이름, 실패 시 고정 문구) · 배너 · 한 번만</td>
+</tr>
+<tr>
+<td>휴식 인정</td>
+<td>[정차했어요] 뒤 15분 · 또는 ping이 15분 이상 끊김 → 운전 시간 0부터</td>
+</tr>
+<tr>
+<td>안 쉬면</td>
+<td>알림 뒤 15분 → <code>reason = rest_overdue</code> 기록 → 관리자 웹 ‘휴게 미준수’ (단계는 그대로)</td>
+</tr>
+<tr>
+<td>근거</td>
+<td>화물 시행규칙 <strong>제22조 제6호</strong> (기사: 2시간 연속 → 15분 이상 휴게) · <strong>제21조 제23호</strong> (회사: 휴게시간 보장) · 여객 제44조의6 (시외 · 전세버스)</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
 <h1>🟡 졸 때 (감지)</h1>
 <h2>4. 눈 감김 판정 — 앱 ML Kit(1차) + 서버 CNN · EAR(확인)</h2>
-<p><b>왜 폰에서 판정하나:</b> 1초마다 사진을 보내면 2시간에 <b>7,200장</b>. 그래서 판정은 폰에서, 확인과 AI는 서버에서.</p>
+<p><strong>왜 폰에서 판정하나:</strong> 1초마다 사진을 보내면 2시간에 <strong>7,200장</strong>. 그래서 판정은 폰에서, 확인과 AI는 서버에서.</p>
 <h3>4-1. 앱 1차 판정 (<code>eye_monitor.dart</code> · <code>config.dart</code>)</h3>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>규칙</b></th><th><b>기준</b></th><th><b>보내는 것</b></th></tr></thead><tbody><tr><td>감김</td><td>두 눈 평균 눈 뜸 확률 &lt; <b>0.4</b> · 확률 없음 = “모름”(감김으로 안 셈)</td><td>—</td></tr><tr><td>미세수면</td><td>감김 <b>1.5초</b> 연속 (0.3초 미만으로 잠깐 뜬 것은 무시)</td><td>사진 3장 (판정은 마지막 1장)</td></tr><tr><td>PERCLOS</td><td>최근 <b>30초</b> 중 감김 <b>15%</b> 이상</td><td>사진 1장</td></tr><tr><td>고개 숙임</td><td>평소 각도(최근 60초 중간값)보다 <b>6° 이상</b> · <b>3초</b></td><td>사진 1장 (얼굴이 밖이면 사진 없이)</td></tr><tr><td>반쯤 감은 눈</td><td>눈 뜬 동안 10초마다 사진 → 서버 EAR 확인 (4번 중 3번)</td><td>사진 1장</td></tr><tr><td>얼굴 없음 · 모름</td><td>3초 이상</td><td>🔊 “카메라를 확인하세요”</td></tr><tr><td>웃음</td><td>웃음 확률 0.8 이상 프레임 제외</td><td>—</td></tr><tr><td>경고 뒤</td><td>눈을 한 번 뜨면 10초 봐주기 · <b>1단계 알림 뒤 약 6초 계속 감음 → 다시 보냄</b> · <b>2단계 뒤 10초 계속 감음 → 다시 보냄 (3단계)</b></td><td>사진 없이</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>규칙</strong></th>
+<th><strong>기준</strong></th>
+<th><strong>보내는 것</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>감김</td>
+<td>두 눈 평균 눈 뜸 확률 &lt; <strong>0.4</strong> · 확률 없음 = “모름”(감김으로 안 셈)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>미세수면</td>
+<td>감김 <strong>1.5초</strong> 연속 (0.3초 미만으로 잠깐 뜬 것은 무시)</td>
+<td>사진 3장 (판정은 마지막 1장)</td>
+</tr>
+<tr>
+<td>PERCLOS</td>
+<td>최근 <strong>30초</strong> 중 감김 <strong>15%</strong> 이상</td>
+<td>사진 1장</td>
+</tr>
+<tr>
+<td>고개 숙임</td>
+<td>평소 각도(최근 60초 중간값)보다 <strong>6° 이상</strong> · <strong>3초</strong></td>
+<td>사진 1장 (얼굴이 밖이면 사진 없이)</td>
+</tr>
+<tr>
+<td>반쯤 감은 눈</td>
+<td>눈 뜬 동안 10초마다 사진 → 서버 EAR 확인 (4번 중 3번)</td>
+<td>사진 1장</td>
+</tr>
+<tr>
+<td>얼굴 없음 · 모름</td>
+<td>3초 이상</td>
+<td>🔊 “카메라를 확인하세요”</td>
+</tr>
+<tr>
+<td>웃음</td>
+<td>웃음 확률 0.8 이상 프레임 제외</td>
+<td>—</td>
+</tr>
+<tr>
+<td>경고 뒤</td>
+<td>눈을 한 번 뜨면 10초 봐주기 · <strong>1단계 알림 뒤 약 6초 계속 감음 → 다시 보냄</strong> · <strong>2단계 뒤 10초 계속 감음 → 다시 보냄 (3단계)</strong></td>
+<td>사진 없이</td>
+</tr>
+</tbody>
+</table></div>
 <h3>4-2. 서버 확인 (<code>face_service.py</code>)</h3>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>앱이 보낸 이유</b></th><th><b>서버</b></th><th><b>결과</b></th></tr></thead><tbody><tr><td>미세수면 · 고개 숙임</td><td>CNN 감음 확률 + EAR</td><td><b>CNN 0.3 미만 + EAR 0.26 이상, 둘 다 “확실히 뜸”일 때만 취소</b> · 얼굴 못 찾음 → 앱 판단대로 확정</td></tr><tr><td>PERCLOS</td><td>앱 숫자를 그대로 (사진은 기록용)</td><td>확정</td></tr><tr><td>사진 없음</td><td>얼굴 없음과 같이</td><td>앱 판단대로 확정 (<code>method = mlkit</code>)</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>앱이 보낸 이유</strong></th>
+<th><strong>서버</strong></th>
+<th><strong>결과</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>미세수면 · 고개 숙임</td>
+<td>CNN 감음 확률 + EAR</td>
+<td><strong>CNN 0.3 미만 + EAR 0.26 이상, 둘 다 “확실히 뜸”일 때만 취소</strong> · 얼굴 못 찾음 → 앱 판단대로 확정</td>
+</tr>
+<tr>
+<td>PERCLOS</td>
+<td>앱 숫자를 그대로 (사진은 기록용)</td>
+<td>확정</td>
+</tr>
+<tr>
+<td>사진 없음</td>
+<td>얼굴 없음과 같이</td>
+<td>앱 판단대로 확정 (<code>method = mlkit</code>)</td>
+</tr>
+</tbody>
+</table></div>
 <ul>
-<li>🔴 <b>애매하면 경고 쪽으로</b> — 놓치는 쪽이 더 위험</li>
+<li>🔴 <strong>애매하면 경고 쪽으로</strong> — 놓치는 쪽이 더 위험</li>
 <li>서버 모델: <code>eye_cnn_548.pt</code> (ResNet18, AI-Hub 548 컬러 추가 학습, 기준 0.4). 적외선 카메라용 <code>eye_cnn_aihub.pt</code> 보관</li>
 </ul>
-<hr/>
+<hr>
 <h2>5. 경고 단계와 해제</h2>
-<p><b>원칙:</b> 단계는 <b>규칙만</b> 정하고 (AI가 바꾸지 않음), <b>올라가기만</b> 합니다. 내려가는 길은 3가지뿐입니다.</p>
-<pre><code>           졸음 1번               10분 안 2번 · 1단계에서 또 졸음      10분 안 3번 이상 · 퀴즈 2번 실패 · 2단계 뒤 10초 계속 감음
+<p><strong>원칙:</strong> 단계는 <strong>규칙만</strong> 정하고 (AI가 바꾸지 않음), <strong>올라가기만</strong> 합니다. 내려가는 길은 3가지뿐입니다.</p>
+<pre><code class="language-txt">           졸음 1번               10분 안 2번 · 1단계에서 또 졸음      10분 안 3번 이상 · 퀴즈 2번 실패 · 2단계 뒤 10초 계속 감음
  [0 정상] ─────────▶ [1 주의] ─────────────────▶ [2 휴식 권고] ─────────────────────────────▶ [3 긴급]
     ▲                 │   ▲                           │                                          │
     │ 10분 졸음 없음   │   │ 퀴즈 통과 → 휴식 15분 → 재개 │                                          │
     ├◀────────────────┘   └───────────────────────────┘                                          │
-    └──────────────────────────────── 관리자 [조치완료] ◀────────────────────────────────────────┘</code></pre>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>단계</b></th><th><b>언제</b></th><th><b>기사 앱</b></th><th><b>관리자 웹</b></th></tr></thead><tbody><tr><td>0 정상</td><td>졸음 없음</td><td>초록 테두리 + 부엉이 “안전 운전 중이에요” (기사 화면에 숫자 없음)</td><td>—</td></tr><tr><td>1 주의</td><td>10분 안 첫 졸음</td><td><b>경고 화면 없음</b> — 🔔 + 🔊 “○○님, 졸음이 감지됐어요. 정신 차려 주세요.” + 테두리 노랑 깜빡임 · 퀴즈 없음 · AI 없음</td><td>기록만</td></tr><tr><td>2 휴식 권고</td><td>10분 안 2번 · 1단계에서 또 졸음</td><td>경고 화면 — 🔔 + 🔊 “○○님, 쉼터에서 쉬어 가세요.” → <b>음성 퀴즈 필수</b> → 끝나야 📍 쉼터 한 줄 · [가까운 졸음쉼터 안내] · [정차했어요]</td><td>사진 · 위치 · AI 요약 · 관리자 보고서</td></tr><tr><td>3 긴급</td><td>10분 안 3번 이상 · 2단계 퀴즈 2번 실패 · 2단계 뒤 10초 계속 감음</td><td>빨강 화면 — [깨어 있어요] <b>10초</b> (누를 때까지 알람) · 30초마다 🔊 “○○님, 지금 바로 정차하세요.” · “관리자에게 알렸어요” 큰 글씨 · 기사가 닫을 수 없음 · 퀴즈 없음</td><td>배지 “3단계 | 위험” + 처리 안 된 긴급은 <b>빨간 선</b> · ‘긴급’ 탭 · [깨어 있어요] 응답 배지 · [전화 걸기] · <b>[조치완료]</b></td></tr></tbody></table></div>
-<p><b>해제</b></p>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>단계</b></th><th><b>누가 / 어떻게</b></th><th><b>해제되면</b></th></tr></thead><tbody><tr><td>1</td><td>자동 — 10분 졸음 없음 (서버 판단, 앱은 ping으로 받음)</td><td>0단계</td></tr><tr><td>2</td><td>기사 — 퀴즈 통과 → [정차했어요] → 휴식 15분(서버 시각 검사) → [운행 재개]</td><td><b>1단계</b> (방금 졸았던 사람 = 한동안 주의) · 상태 “휴식완료”</td></tr><tr><td>3</td><td>관리자만 — [조치완료] (같은 기사 미처리 긴급 한꺼번에)</td><td>0단계 · 상태 “조치완료”</td></tr></tbody></table></div>
+    └──────────────────────────────── 관리자 [조치완료] ◀────────────────────────────────────────┘
+</code></pre>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>단계</strong></th>
+<th><strong>언제</strong></th>
+<th><strong>기사 앱</strong></th>
+<th><strong>관리자 웹</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 정상</td>
+<td>졸음 없음</td>
+<td>초록 테두리 + 부엉이 “안전 운전 중이에요” (기사 화면에 숫자 없음)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>1 주의</td>
+<td>10분 안 첫 졸음</td>
+<td><strong>경고 화면 없음</strong> — 🔔 + 🔊 “○○님, 졸음이 감지됐어요. 정신 차려 주세요.” + 테두리 노랑 깜빡임 · 퀴즈 없음 · AI 없음</td>
+<td>기록만</td>
+</tr>
+<tr>
+<td>2 휴식 권고</td>
+<td>10분 안 2번 · 1단계에서 또 졸음</td>
+<td>경고 화면 — 🔔 + 🔊 “○○님, 쉼터에서 쉬어 가세요.” → <strong>음성 퀴즈 필수</strong> → 끝나야 📍 쉼터 한 줄 · [가까운 졸음쉼터 안내] · [정차했어요]</td>
+<td>사진 · 위치 · AI 요약 · 관리자 보고서</td>
+</tr>
+<tr>
+<td>3 긴급</td>
+<td>10분 안 3번 이상 · 2단계 퀴즈 2번 실패 · 2단계 뒤 10초 계속 감음</td>
+<td>빨강 화면 — [깨어 있어요] <strong>10초</strong> (누를 때까지 알람) · 30초마다 🔊 “○○님, 지금 바로 정차하세요.” · “관리자에게 알렸어요” 큰 글씨 · 기사가 닫을 수 없음 · 퀴즈 없음</td>
+<td>배지 “3단계 | 위험” + 처리 안 된 긴급은 <strong>빨간 선</strong> · ‘긴급’ 탭 · [깨어 있어요] 응답 배지 · [전화 걸기] · <strong>[조치완료]</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>해제</strong></p>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>단계</strong></th>
+<th><strong>누가 / 어떻게</strong></th>
+<th><strong>해제되면</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>자동 — 10분 졸음 없음 (서버 판단, 앱은 ping으로 받음)</td>
+<td>0단계</td>
+</tr>
+<tr>
+<td>2</td>
+<td>기사 — 퀴즈 통과 → [정차했어요] → 휴식 15분(서버 시각 검사) → [운행 재개]</td>
+<td><strong>1단계</strong> (방금 졸았던 사람 = 한동안 주의) · 상태 “휴식완료”</td>
+</tr>
+<tr>
+<td>3</td>
+<td>관리자만 — [조치완료] (같은 기사 미처리 긴급 한꺼번에)</td>
+<td>0단계 · 상태 “조치완료”</td>
+</tr>
+</tbody>
+</table></div>
 <ul>
-<li>운행을 다시 시작해도 <b>2 · 3단계 유지</b> (재시작으로 경고 끄기 방지) · 서버를 다시 켜도 DB 기록으로 단계 복원</li>
-<li>음성 퀴즈는 <b>올리는 근거만</b> (통과해도 그대로, 2번 실패 → +1) → 퀴즈 = 면죄부 ❌, 경고는 쉬어야만 풀림</li>
+<li>운행을 다시 시작해도 <strong>2 · 3단계 유지</strong> (재시작으로 경고 끄기 방지) · 서버를 다시 켜도 DB 기록으로 단계 복원</li>
+<li>음성 퀴즈는 <strong>올리는 근거만</strong> (통과해도 그대로, 2번 실패 → +1) → 퀴즈 = 면죄부 ❌, 경고는 쉬어야만 풀림</li>
 <li>1단계에서 또 졸면 최소 2단계 — 문장은 “주의 단계에서 또 졸았어요” (횟수와 말이 어긋나지 않게)</li>
 <li>경고 화면은 운행 화면 위에 띄움 → 카메라 · 판정 계속 (알람 · 음성 · 퀴즈 · 휴식 중에만 쉼) · 2단계 화면에서 새 경고가 오면 닫지 않고 그 자리에서 교체</li>
-<li>경고 화면에는 <b>규정 버튼이 없음</b> — 규정은 휴식 화면 [관련 규정 보기] · 경고 기록 상세 · 규정 도우미에서</li>
+<li>경고 화면에는 <strong>규정 버튼이 없음</strong> — 규정은 휴식 화면 [관련 규정 보기] · 경고 기록 상세 · 규정 도우미에서</li>
 </ul>
-<hr/>
+<hr>
 <h2>6. AI — LLM · RAG · Agent (응답 뒤에서 일하는 AI)</h2>
 <h3>6-1. 원칙: 경고는 규칙이 바로, AI는 뒤에서</h3>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>구분</b></th><th><b>누가</b></th><th><b>언제</b></th></tr></thead><tbody><tr><td>단계 · 기사 음성 · 퀴즈</td><td><b>규칙 · 코드</b> (<code>sleep_state</code> · <code>agent_service.rule_response</code> · <code>voice_quiz_service</code>)</td><td>바로 (응답 0.1초 미만)</td></tr><tr><td>상황 요약 · 근거 규정 · 관리자 보고서</td><td><b>LLM → RAG → Agent</b> (<code>detect._fill_ai_report</code>)</td><td>응답 뒤에서 (2단계부터, 약 3 ~ 6초) → 같은 경고 기록에 채움</td></tr><tr><td>운행 리포트 문장</td><td>Agent (<code>_fill_drive_report</code>)</td><td>[운행 종료] 뒤에서 (앱이 최대 40초 기다려 바꿔 끼움)</td></tr><tr><td>규정 도우미 답</td><td>LLM + RAG (<code>chat_service</code>)</td><td>기사가 물을 때 (쉬는 시간 · 운행 전)</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>구분</strong></th>
+<th><strong>누가</strong></th>
+<th><strong>언제</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>단계 · 기사 음성 · 퀴즈</td>
+<td><strong>규칙 · 코드</strong> (<code>sleep_state</code> · <code>agent_service.rule_response</code> · <code>voice_quiz_service</code>)</td>
+<td>바로 (응답 0.1초 미만)</td>
+</tr>
+<tr>
+<td>상황 요약 · 근거 규정 · 관리자 보고서</td>
+<td><strong>LLM → RAG → Agent</strong> (<code>detect._fill_ai_report</code>)</td>
+<td>응답 뒤에서 (2단계부터, 약 3 ~ 6초) → 같은 경고 기록에 채움</td>
+</tr>
+<tr>
+<td>운행 리포트 문장</td>
+<td>Agent (<code>_fill_drive_report</code>)</td>
+<td>[운행 종료] 뒤에서 (앱이 최대 40초 기다려 바꿔 끼움)</td>
+</tr>
+<tr>
+<td>규정 도우미 답</td>
+<td>LLM + RAG (<code>chat_service</code>)</td>
+<td>기사가 물을 때 (쉬는 시간 · 운행 전)</td>
+</tr>
+</tbody>
+</table></div>
 <ul>
-<li><b>왜:</b> AI를 기다리면 경고가 4.5 ~ 10.4초 늦고(503 · 시간 초과), 같은 상황에서 단계가 달라질 수 있음 → 안전 판단은 늘 같은 답을 내는 규칙에게, 설명 · 보고서는 AI에게</li>
-<li><b>1단계는 AI 없음:</b> 첫 졸음은 숫자 하나뿐이라 템플릿으로 충분 · 가장 자주 생겨 무료 한도 보호 · 가입 동의 “2단계부터 Gemini 전송”과 맞음</li>
-<li><b>AI 없이도 도는 구조:</b> <code>USE_REAL_AI</code>(진짜 AI ↔︎ 대체 응답 스위치) · <code>FALLBACK_ON_ERROR</code>(실패하면 대체 응답) · <code>_normalize</code>(AI 답을 정해진 모양으로) → API 키가 없어도 앱 전체 흐름이 돎</li>
-<li><b>“프롬프트는 부탁, 코드는 보증”</b> — AI 문장 속 숫자가 기록과 다르면 템플릿으로 교체</li>
+<li><strong>왜:</strong> AI를 기다리면 경고가 4.5 ~ 10.4초 늦고(503 · 시간 초과), 같은 상황에서 단계가 달라질 수 있음 → 안전 판단은 늘 같은 답을 내는 규칙에게, 설명 · 보고서는 AI에게</li>
+<li><strong>1단계는 AI 없음:</strong> 첫 졸음은 숫자 하나뿐이라 템플릿으로 충분 · 가장 자주 생겨 무료 한도 보호 · 가입 동의 “2단계부터 Gemini 전송”과 맞음</li>
+<li><strong>AI 없이도 도는 구조:</strong> <code>USE_REAL_AI</code>(진짜 AI ↔︎ 대체 응답 스위치) · <code>FALLBACK_ON_ERROR</code>(실패하면 대체 응답) · <code>_normalize</code>(AI 답을 정해진 모양으로) → API 키가 없어도 앱 전체 흐름이 돎</li>
+<li><strong>“프롬프트는 부탁, 코드는 보증”</strong> — AI 문장 속 숫자가 기록과 다르면 템플릿으로 교체</li>
 </ul>
 <h3>6-2. LLM — 상황 요약 (<code>llm_service.py</code>)</h3>
 <ul>
@@ -99,125 +457,609 @@
 </ul>
 <h3>6-4. Agent — 관리자 보고서 (<code>agent_service.py</code>)</h3>
 <ul>
-<li><b>도구 (Function Calling):</b> 최근 졸음 기록 조회 · 규정 검색 → 필요할 때 스스로 골라 씀</li>
-<li><b>출력 (4칸):</b></li>
+<li><strong>도구 (Function Calling):</strong> 최근 졸음 기록 조회 · 규정 검색 → 필요할 때 스스로 골라 씀</li>
+<li><strong>출력 (4칸):</strong></li>
 </ul>
 <pre><code class="language-json">{
-  "report": {
-    "situation": "10분 안에 두 번째 졸음이에요. 눈을 약 2초 감았어요.",
-    "stage_reason": "짧은 시간에 졸음이 반복돼 쉬어야 하는 단계예요.",
-    "regulation": "도로교통법 제45조 (과로한 때 등의 운전 금지)",
-    "recommended_action": "기사에게 전화해 쉼터에서 쉬고 있는지 확인해 주세요."
+  &quot;report&quot;: {
+    &quot;situation&quot;: &quot;10분 안에 두 번째 졸음이에요. 눈을 약 2초 감았어요.&quot;,
+    &quot;stage_reason&quot;: &quot;짧은 시간에 졸음이 반복돼 쉬어야 하는 단계예요.&quot;,
+    &quot;regulation&quot;: &quot;도로교통법 제45조 (과로한 때 등의 운전 금지)&quot;,
+    &quot;recommended_action&quot;: &quot;기사에게 전화해 쉼터에서 쉬고 있는지 확인해 주세요.&quot;
   }
-}</code></pre>
+}
+</code></pre>
 <p>(문장은 예시) · 위치 · 눈 숫자 · 퀴즈 · 휴식 · [깨어 있어요] 기록은 서버가 붙임</p>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>규칙</b></th><th><b>내용</b></th></tr></thead><tbody><tr><td>규정 고르기</td><td>연속 운전 2시간 미만 → 도로교통법 제45조만 / 이상 → 휴게시간 규정 + 제45조</td></tr><tr><td>말투</td><td>측정값(PERCLOS · EAR · 소수점) · AI 용어 금지, 관리자가 바로 읽는 쉬운 말</td></tr><tr><td>관리자 할 일</td><td><b>전화 · 정차 확인 · [조치완료]</b> 3가지로만, 단계별 한 문장 (2단계 “기사에게 전화해 쉼터에서 쉬고 있는지 확인해 주세요.” / 3단계 “바로 전화해 정차했는지 확인하고, 확인되면 [조치완료]를 눌러 주세요.”)</td></tr><tr><td>대기</td><td>한 번 15초 · 전체 30초 → 넘으면 템플릿 보고서</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>규칙</strong></th>
+<th><strong>내용</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>규정 고르기</td>
+<td>연속 운전 2시간 미만 → 도로교통법 제45조만 / 이상 → 휴게시간 규정 + 제45조</td>
+</tr>
+<tr>
+<td>말투</td>
+<td>측정값(PERCLOS · EAR · 소수점) · AI 용어 금지, 관리자가 바로 읽는 쉬운 말</td>
+</tr>
+<tr>
+<td>관리자 할 일</td>
+<td><strong>전화 · 정차 확인 · [조치완료]</strong> 3가지로만, 단계별 한 문장 (2단계 “기사에게 전화해 쉼터에서 쉬고 있는지 확인해 주세요.” / 3단계 “바로 전화해 정차했는지 확인하고, 확인되면 [조치완료]를 눌러 주세요.”)</td>
+</tr>
+<tr>
+<td>대기</td>
+<td>한 번 15초 · 전체 30초 → 넘으면 템플릿 보고서</td>
+</tr>
+</tbody>
+</table></div>
 <h3>6-5. 규정 도우미 (<code>chat_service.py</code> · <code>chat_screen.dart</code>)</h3>
 <ul>
-<li>쉬는 시간 · 운행 전 전용 (운전 중 화면 조작 X) · 답은 <b>해요체</b> · 답 아래 근거 규정 카드</li>
+<li>쉬는 시간 · 운행 전 전용 (운전 중 화면 조작 X) · 답은 <strong>해요체</strong> · 답 아래 근거 규정 카드</li>
 <li>일상어 질문 (“버스 기사인데 2시간 넘게 운전하면?”) → 검색어에만 법령 낱말 덧붙이기 · 법령이 없으면 법령 먼저</li>
 <li>자료에 없는 질문 → 카드 숨김 + “저는 규정 도우미예요. 졸음운전 · 휴게시간 규정을 물어봐 주세요.”</li>
 <li>주제는 맞는데 자료에 없는 대상 → “택시 규정은 제가 가진 자료에 없어요. 화물차 · 시외버스 · 전세버스 규정은 물어봐 주세요.”</li>
 <li>처벌 · 금지는 도로교통법으로 (모든 운전자) · 적용 여부는 “사안에 따라 다를 수 있어요” · 대기 20초</li>
 </ul>
-<hr/>
+<hr>
 <h1>🔵 졸고 난 뒤 (깨워 두기 → 쉬기 → 다시 출발)</h1>
 <h2>7. 음성 — 기사가 듣는 말 (TTS)</h2>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>때</b></th><th><b>알람</b></th><th><b>음성</b></th><th><b>누가</b></th></tr></thead><tbody><tr><td>1단계</td><td>✅</td><td>“○○님, 졸음이 감지됐어요. 정신 차려 주세요.”</td><td>앱 고정 문장</td></tr><tr><td>2단계</td><td>✅</td><td>“○○님, 쉼터에서 쉬어 가세요.” → 음성 퀴즈</td><td>서버 규칙 문장</td></tr><tr><td>퀴즈</td><td>❌</td><td>“깨어 있는지 확인할게요. 이십삼 더하기 사십오. 답을 말해 주세요.” → 정답 “확인했어요. 쉼터까지 조심히 가세요.” / 실패 “한 번 더 물어볼게요.” / 또 실패 “응답이 없어 관리자에게 알렸어요. 안전한 곳에 정차해 주세요.”</td><td>서버 (<code>voice_quiz_service</code> · <code>quiz.py</code>)</td></tr><tr><td>3단계</td><td>✅ (누를 때까지)</td><td>“○○님, 지금 바로 정차하세요.” 30초마다 (조치완료 전까지)</td><td>앱 고정 문장</td></tr><tr><td>2시간 연속 운전</td><td>❌</td><td>휴게 알림 1번 (3-2)</td><td>템플릿 + RAG 규정 이름</td></tr><tr><td>휴식 시작 · 재개</td><td>❌</td><td>“15분 쉬고 출발하세요” / “주의 단계로 다시 출발합니다”</td><td>서버</td></tr><tr><td>고개 숙임 뒤 취소</td><td>❌</td><td>“고개를 들고 앞을 봐 주세요”</td><td>앱</td></tr><tr><td>운행 중 앱이 뒤로 감</td><td>❌</td><td>“졸음 감지가 멈췄어요. 졸음 가드 앱으로 돌아와 주세요.”</td><td>앱</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>때</strong></th>
+<th><strong>알람</strong></th>
+<th><strong>음성</strong></th>
+<th><strong>누가</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1단계</td>
+<td>✅</td>
+<td>“○○님, 졸음이 감지됐어요. 정신 차려 주세요.”</td>
+<td>앱 고정 문장</td>
+</tr>
+<tr>
+<td>2단계</td>
+<td>✅</td>
+<td>“○○님, 쉼터에서 쉬어 가세요.” → 음성 퀴즈</td>
+<td>서버 규칙 문장</td>
+</tr>
+<tr>
+<td>퀴즈</td>
+<td>❌</td>
+<td>“깨어 있는지 확인할게요. 이십삼 더하기 사십오. 답을 말해 주세요.” → 정답 “확인했어요. 쉼터까지 조심히 가세요.” / 실패 “한 번 더 물어볼게요.” / 또 실패 “응답이 없어 관리자에게 알렸어요. 안전한 곳에 정차해 주세요.”</td>
+<td>서버 (<code>voice_quiz_service</code> · <code>quiz.py</code>)</td>
+</tr>
+<tr>
+<td>3단계</td>
+<td>✅ (누를 때까지)</td>
+<td>“○○님, 지금 바로 정차하세요.” 30초마다 (조치완료 전까지)</td>
+<td>앱 고정 문장</td>
+</tr>
+<tr>
+<td>2시간 연속 운전</td>
+<td>❌</td>
+<td>휴게 알림 1번 (3-2)</td>
+<td>템플릿 + RAG 규정 이름</td>
+</tr>
+<tr>
+<td>휴식 시작 · 재개</td>
+<td>❌</td>
+<td>“15분 쉬고 출발하세요” / “주의 단계로 다시 출발합니다”</td>
+<td>서버</td>
+</tr>
+<tr>
+<td>고개 숙임 뒤 취소</td>
+<td>❌</td>
+<td>“고개를 들고 앞을 봐 주세요”</td>
+<td>앱</td>
+</tr>
+<tr>
+<td>운행 중 앱이 뒤로 감</td>
+<td>❌</td>
+<td>“졸음 감지가 멈췄어요. 졸음 가드 앱으로 돌아와 주세요.”</td>
+<td>앱</td>
+</tr>
+</tbody>
+</table></div>
 <ul>
-<li><b>이름 + 할 일 하나만</b> — 숫자가 든 긴 문장은 운전 중에 끝까지 듣기 어려움 → 숫자는 관리자 보고서 · 운행 기록에</li>
+<li><strong>이름 + 할 일 하나만</strong> — 숫자가 든 긴 문장은 운전 중에 끝까지 듣기 어려움 → 숫자는 관리자 보고서 · 운행 기록에</li>
 <li>새 경고가 오면 이전 음성을 끊고 최신만 · TTS가 끝난 뒤에만 마이크</li>
-<li>“기사님께 전달한 안내”(경고 기록) = 기사가 <b>실제로 들은</b> 문장</li>
+<li>“기사님께 전달한 안내”(경고 기록) = 기사가 <strong>실제로 들은</strong> 문장</li>
 </ul>
 <h2>8. 운전 중 음성 퀴즈 (2단계)</h2>
 <h3>8-1. 원칙</h3>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>내용</b></th></tr></thead><tbody><tr><td>언제</td><td><b>2단계에 들어갈 때마다 반드시</b> 1문제 (간격 없음 · 2단계에서 또 졸면 3단계라 연달아 나오지 않음)</td></tr><tr><td>목적</td><td>쉼터까지 <b>깨워 두기</b> + 답하는지 확인 (2단계 = 이미 졸음이 쌓인 상태)</td></tr><tr><td>방식</td><td>음성으로 묻고 말로 답함 + 화면에 문제를 크게 (터치 입력 없음)</td></tr><tr><td>통과</td><td><b>단계 그대로</b> → [정차했어요] 켜짐</td></tr><tr><td>실패</td><td>한 번 더 (같은 유형 새 문제) → 또 실패 = 단계 +1 · 관리자 알림 (<code>reason = no_response</code>)</td></tr><tr><td>출제 · 채점</td><td>코드(<code>voice_quiz_service.py</code>)가 — LLM 안 씀 (지연 · 한도 · 계산 실수 방지)</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>항목</strong></th>
+<th><strong>내용</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>언제</td>
+<td><strong>2단계에 들어갈 때마다 반드시</strong> 1문제 (간격 없음 · 2단계에서 또 졸면 3단계라 연달아 나오지 않음)</td>
+</tr>
+<tr>
+<td>목적</td>
+<td>쉼터까지 <strong>깨워 두기</strong> + 답하는지 확인 (2단계 = 이미 졸음이 쌓인 상태)</td>
+</tr>
+<tr>
+<td>방식</td>
+<td>음성으로 묻고 말로 답함 + 화면에 문제를 크게 (터치 입력 없음)</td>
+</tr>
+<tr>
+<td>통과</td>
+<td><strong>단계 그대로</strong> → [정차했어요] 켜짐</td>
+</tr>
+<tr>
+<td>실패</td>
+<td>한 번 더 (같은 유형 새 문제) → 또 실패 = 단계 +1 · 관리자 알림 (<code>reason = no_response</code>)</td>
+</tr>
+<tr>
+<td>출제 · 채점</td>
+<td>코드(<code>voice_quiz_service.py</code>)가 — LLM 안 씀 (지연 · 한도 · 계산 실수 방지)</td>
+</tr>
+</tbody>
+</table></div>
 <h3>8-2. 유형 (매번 랜덤 1문제)</h3>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>유형</b></th><th><b>예시</b></th><th><b>채점</b></th></tr></thead><tbody><tr><td>따라 말하기</td><td>“졸리면 쉬어 가겠습니다” (안전 다짐 문장 100개, 헷갈리는 짝 0)</td><td>공백 · 문장부호 제거 후 <b>가장 비슷한 부분</b> 유사도 ≥ <b>0.7</b></td></tr><tr><td>덧셈</td><td>“이십삼 더하기 사십오” (받아올림 없는 두 자리)</td><td>아라비아 · 한글 숫자 → 정수, 마지막 두 자리 수 = 답</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>유형</strong></th>
+<th><strong>예시</strong></th>
+<th><strong>채점</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>따라 말하기</td>
+<td>“졸리면 쉬어 가겠습니다” (안전 다짐 문장 100개, 헷갈리는 짝 0)</td>
+<td>공백 · 문장부호 제거 후 <strong>가장 비슷한 부분</strong> 유사도 ≥ <strong>0.7</strong></td>
+</tr>
+<tr>
+<td>덧셈</td>
+<td>“이십삼 더하기 사십오” (받아올림 없는 두 자리)</td>
+<td>아라비아 · 한글 숫자 → 정수, 마지막 두 자리 수 = 답</td>
+</tr>
+</tbody>
+</table></div>
 <ul>
 <li>거꾸로 말하기는 넣지 않음 (OS 음성인식이 없는 단어를 고쳐 알아들음)</li>
 </ul>
 <h3>8-3. 듣는 방식 (<code>voice_service.dart</code>, 시연 폰 STT 시험으로 정함)</h3>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>규칙</b></th><th><b>내용</b></th></tr></thead><tbody><tr><td>듣기 10초</td><td>인식기가 혼자 끝나도 10초 안이면 다시 켬 (말 시작에만 약 3초)</td></tr><tr><td>유형별</td><td>덧셈: 두 자리 수가 들리면 끝 · 답이 0으로 끝나면 계속 듣기 / 따라 말하기: 쉬어도 이어 듣고, 문장과 비슷해지면 끝</td></tr><tr><td>‘바쁨’ 오류</td><td>이어지면 0.5 → 1 → 1.5초 쉬기 · 말이 들린 조각 뒤에만 바로 이어 듣기</td></tr><tr><td>늦은 최종 결과</td><td>최대 1.5초 기다림</td></tr><tr><td>안내</td><td>첫 띠링 “🎤 말씀해 주세요” / 두 번째부터 “🎤 다시 한번 말씀해 주세요” · 마이크는 TTS 1초 뒤</td></tr><tr><td>인식기 없음</td><td>퀴즈를 건너뛰고 기록 (<code>unavailable</code>, 실패로 안 셈)</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>규칙</strong></th>
+<th><strong>내용</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>듣기 10초</td>
+<td>인식기가 혼자 끝나도 10초 안이면 다시 켬 (말 시작에만 약 3초)</td>
+</tr>
+<tr>
+<td>유형별</td>
+<td>덧셈: 두 자리 수가 들리면 끝 · 답이 0으로 끝나면 계속 듣기 / 따라 말하기: 쉬어도 이어 듣고, 문장과 비슷해지면 끝</td>
+</tr>
+<tr>
+<td>‘바쁨’ 오류</td>
+<td>이어지면 0.5 → 1 → 1.5초 쉬기 · 말이 들린 조각 뒤에만 바로 이어 듣기</td>
+</tr>
+<tr>
+<td>늦은 최종 결과</td>
+<td>최대 1.5초 기다림</td>
+</tr>
+<tr>
+<td>안내</td>
+<td>첫 띠링 “🎤 말씀해 주세요” / 두 번째부터 “🎤 다시 한번 말씀해 주세요” · 마이크는 TTS 1초 뒤</td>
+</tr>
+<tr>
+<td>인식기 없음</td>
+<td>퀴즈를 건너뛰고 기록 (<code>unavailable</code>, 실패로 안 셈)</td>
+</tr>
+</tbody>
+</table></div>
 <h2>9. 휴식으로 2단계 해제</h2>
-<pre><code>2단계 → 퀴즈 통과 → [정차했어요] (확인 창, 1분 뒤 저절로 취소) → POST /drive/rest
+<pre><code class="language-txt">2단계 → 퀴즈 통과 → [정차했어요] (확인 창, 1분 뒤 저절로 취소) → POST /drive/rest
   → 휴식 화면: 카운트다운 (눈 판정 멈춤 · ping 계속) · [관련 규정 보기] (도로교통법 제45조 · 화물 제21조 제23호 · 여객 제44조의6)
   → 시간이 지나야 [운행 재개] → POST /drive/resume (서버 시각으로 다시 검사)
-  → 1단계로 운행 화면 · 경고 상태 “휴식완료” · 휴식 시각은 관리자 보고서에</code></pre>
+  → 1단계로 운행 화면 · 경고 상태 “휴식완료” · 휴식 시각은 관리자 보고서에
+</code></pre>
 <ul>
-<li>정차 판단은 GPS가 아니라 <b>기사의 확인 + 서버 시각</b> (한계로 발표)</li>
-<li>휴식 15분 · 시연 때만 <code>REST_WAIT_SEC</code>(예: 5초)로 짧게 → <b>시연 뒤 되돌리기</b></li>
+<li>정차 판단은 GPS가 아니라 <strong>기사의 확인 + 서버 시각</strong> (한계로 발표)</li>
+<li>휴식 15분 · 시연 때만 <code>REST_WAIT_SEC</code>(예: 5초)로 짧게 → <strong>시연 뒤 되돌리기</strong></li>
 <li>쉬고 난 뒤 복귀 퀴즈 없음 — 1단계로 출발해 카메라가 계속 지켜봄</li>
 </ul>
-<hr/>
+<hr>
 <h1>⚙️ 만들기</h1>
 <h2>10. 핵심 API: <code>POST /detect</code></h2>
 <h3>10-1. 앱이 보내는 것</h3>
 <p>로그인 토큰 · 사진(없어도 됨 — 얼굴이 화면 밖) · <code>reason</code>(<code>microsleep</code> / <code>perclos</code> / <code>half</code>, 비우면 사진 1장 테스트) · <code>closed_sec</code> · <code>perclos</code> · <code>eye_open_prob</code> · 위도 · 경도(기록용)</p>
 <h3>10-2. 서버 순서</h3>
-<pre><code>① 로그인 · 사진 확인
-② 확인 판정 (CNN + EAR)        → 취소면 바로 응답 (AI 안 부름)
-③ 졸음 기록 · 규칙 단계         sleep_state — 10분 안 횟수 + 1단계 이상에서 또 졸면 최소 한 단계 ↑ (올리기만)
-④ 응답 준비                     숫자 템플릿 요약 · 기사 음성(이름 + 할 일) · 단계 = 규칙 (rule_response)
-⑤ 저장                          사진 + DB 1줄 (guidance = 기사가 들은 문장)
-⑥ 음성 퀴즈                     2단계면 1문제 (quiz_id ↔ event_id 기억)
-⑦ 응답                          ← 여기까지 0.1초 미만
-⑧ 뒤에서 (2단계부터)            LLM → RAG → Agent → ⑤의 기록에 요약 · 보고서 채움 (단계 · 음성은 안 바꿈)
-마지막                          취소된 사진은 바로 삭제 (확정 사진만, 30일 뒤 자동 삭제)</code></pre>
+<pre><code class="language-txt">(1) 로그인 · 사진 확인
+(2) 확인 판정 (CNN + EAR)        → 취소면 바로 응답 (AI 안 부름)
+(3) 졸음 기록 · 규칙 단계         sleep_state — 10분 안 횟수 + 1단계 이상에서 또 졸면 최소 한 단계 ↑ (올리기만)
+(4) 응답 준비                     숫자 템플릿 요약 · 기사 음성(이름 + 할 일) · 단계 = 규칙 (rule_response)
+(5) 저장                          사진 + DB 1줄 (guidance = 기사가 들은 문장)
+(6) 음성 퀴즈                     2단계면 1문제 (quiz_id ↔ event_id 기억)
+(7) 응답                          ← 여기까지 0.1초 미만
+(8) 뒤에서 (2단계부터)            LLM → RAG → Agent → (5)의 기록에 요약 · 보고서 채움 (단계 · 음성은 안 바꿈)
+마지막                          취소된 사진은 바로 삭제 (확정 사진만, 30일 뒤 자동 삭제)
+</code></pre>
 <h3>10-3. 응답 (2단계 예시)</h3>
 <pre><code class="language-json">{
-  "is_sleep": true, "reason": "microsleep", "method": "cnn",
-  "stage": 2, "status": "휴식 권고",
-  "summary": "약 2초간 눈을 감은 미세수면 상태로 보여요. 10분 안에 두 번째 졸음이에요.",
-  "guidance": "김민준님, 쉼터에서 쉬어 가세요.",
-  "driver_voice": "김민준님, 쉼터에서 쉬어 가세요.",
-  "sleep_count_10min": 2,
-  "voice_quiz": {"quiz_id": "q_8f2a", "type": "add", "speak": "깨어 있는지 확인할게요. 이십삼 더하기 사십오. 답을 말해 주세요.", "display": "23 + 45 = ?", "listen_sec": 10},
-  "regulations": [],
-  "event_id": 17
-}</code></pre>
+  &quot;is_sleep&quot;: true, &quot;reason&quot;: &quot;microsleep&quot;, &quot;method&quot;: &quot;cnn&quot;,
+  &quot;stage&quot;: 2, &quot;status&quot;: &quot;휴식 권고&quot;,
+  &quot;summary&quot;: &quot;약 2초간 눈을 감은 미세수면 상태로 보여요. 10분 안에 두 번째 졸음이에요.&quot;,
+  &quot;guidance&quot;: &quot;김민준님, 쉼터에서 쉬어 가세요.&quot;,
+  &quot;driver_voice&quot;: &quot;김민준님, 쉼터에서 쉬어 가세요.&quot;,
+  &quot;sleep_count_10min&quot;: 2,
+  &quot;voice_quiz&quot;: {&quot;quiz_id&quot;: &quot;q_8f2a&quot;, &quot;type&quot;: &quot;add&quot;, &quot;speak&quot;: &quot;깨어 있는지 확인할게요. 이십삼 더하기 사십오. 답을 말해 주세요.&quot;, &quot;display&quot;: &quot;23 + 45 = ?&quot;, &quot;listen_sec&quot;: 10},
+  &quot;regulations&quot;: [],
+  &quot;event_id&quot;: 17
+}
+</code></pre>
 <p>(문장 · 숫자는 예시) · 1단계면 <code>voice_quiz: null</code>, 앱은 고정 문장을 말함 · 취소면 <code>is_sleep: false</code></p>
 <h3>10-4. 나머지 API</h3>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>API</b></th><th><b>용도</b></th></tr></thead><tbody><tr><td><code>POST /users/signup</code> · <code>/login</code> · <code>/google</code> · <code>GET /users/me</code> · <code>PATCH /users/me</code></td><td>가입 · 로그인 · 연락처(전화 · 차량번호)</td></tr><tr><td><code>POST /drive/start</code></td><td>운행 시작 (0 · 1단계만 0으로, 2 · 3단계 유지)</td></tr><tr><td><code>POST /drive/ping</code></td><td>30초마다 — <code>stage · status · drive_min · rest_due · rest_message</code> (+ 새 토큰)</td></tr><tr><td><code>POST /drive/calibrate</code></td><td>개인 기준 사진 5장</td></tr><tr><td><code>GET /drive/state</code></td><td>앱을 다시 켰을 때 단계 · 휴식 되살림</td></tr><tr><td><code>POST /drive/rest</code> · <code>/drive/resume</code></td><td>휴식 시작 · 운행 재개 (서버 시각 검사, 409 “N초 남음”)</td></tr><tr><td><code>POST /drive/wake</code></td><td>3단계 [깨어 있어요] <code>{pressed, sec}</code> → 보고서 <code>wake</code></td></tr><tr><td><code>POST /drive/end</code></td><td>운행 종료 → 숫자 템플릿 리포트 바로 + <code>report_id</code></td></tr><tr><td><code>GET /drive/report/{report_id}</code></td><td>뒤에서 채운 AI 리포트 (본인만, 10분 보관)</td></tr><tr><td><code>POST /quiz/answer</code></td><td>퀴즈 채점 → <code>passed · next_quiz · stage_up · stage · status · message</code></td></tr><tr><td><code>GET /events/my</code> · <code>GET /events/{id}/photo</code> · <code>PATCH /events/{id}/status</code></td><td>내 경고 · 경고 사진(본인 · 관리자) · 처리 상태 (조치완료 → 3단계 해제)</td></tr><tr><td><code>GET /chat/hello</code> · <code>POST /chat</code></td><td>규정 도우미</td></tr><tr><td><code>POST /rest-areas/road-distance</code></td><td>졸음쉼터 도로 거리 · 시간 (카카오모빌리티)</td></tr><tr><td><code>GET /admin</code> · <code>/admin/events</code> · <code>/admin/stats/*</code> · <code>/admin/users</code></td><td>관리자 웹</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>API</strong></th>
+<th><strong>용도</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST /users/signup</code> · <code>/login</code> · <code>/google</code> · <code>GET /users/me</code> · <code>PATCH /users/me</code></td>
+<td>가입 · 로그인 · 연락처(전화 · 차량번호)</td>
+</tr>
+<tr>
+<td><code>POST /drive/start</code></td>
+<td>운행 시작 (0 · 1단계만 0으로, 2 · 3단계 유지)</td>
+</tr>
+<tr>
+<td><code>POST /drive/ping</code></td>
+<td>30초마다 — <code>stage · status · drive_min · rest_due · rest_message</code> (+ 새 토큰)</td>
+</tr>
+<tr>
+<td><code>POST /drive/calibrate</code></td>
+<td>개인 기준 사진 5장</td>
+</tr>
+<tr>
+<td><code>GET /drive/state</code></td>
+<td>앱을 다시 켰을 때 단계 · 휴식 되살림</td>
+</tr>
+<tr>
+<td><code>POST /drive/rest</code> · <code>/drive/resume</code></td>
+<td>휴식 시작 · 운행 재개 (서버 시각 검사, 409 “N초 남음”)</td>
+</tr>
+<tr>
+<td><code>POST /drive/wake</code></td>
+<td>3단계 [깨어 있어요] <code>{pressed, sec}</code> → 보고서 <code>wake</code></td>
+</tr>
+<tr>
+<td><code>POST /drive/end</code></td>
+<td>운행 종료 → 숫자 템플릿 리포트 바로 + <code>report_id</code></td>
+</tr>
+<tr>
+<td><code>GET /drive/report/{report_id}</code></td>
+<td>뒤에서 채운 AI 리포트 (본인만, 10분 보관)</td>
+</tr>
+<tr>
+<td><code>POST /quiz/answer</code></td>
+<td>퀴즈 채점 → <code>passed · next_quiz · stage_up · stage · status · message</code></td>
+</tr>
+<tr>
+<td><code>GET /events/my</code> · <code>GET /events/{id}/photo</code> · <code>PATCH /events/{id}/status</code></td>
+<td>내 경고 · 경고 사진(본인 · 관리자) · 처리 상태 (조치완료 → 3단계 해제)</td>
+</tr>
+<tr>
+<td><code>GET /chat/hello</code> · <code>POST /chat</code></td>
+<td>규정 도우미</td>
+</tr>
+<tr>
+<td><code>POST /rest-areas/road-distance</code></td>
+<td>졸음쉼터 도로 거리 · 시간 (카카오모빌리티)</td>
+</tr>
+<tr>
+<td><code>GET /admin</code> · <code>/admin/events</code> · <code>/admin/stats/*</code> · <code>/admin/users</code></td>
+<td>관리자 웹</td>
+</tr>
+</tbody>
+</table></div>
 <h2>11. DB</h2>
 <p>테이블 2개 (<code>users</code> · <code>sleep_events</code>). <code>users</code>에 <code>phone</code> · <code>vehicle_no</code> (관리자가 기사에게 바로 연락), 경고별 세부 기록은 칸을 늘리지 않고 <code>report</code> JSON에 담음.</p>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>sleep_events 칸</b></th><th><b>뜻</b></th></tr></thead><tbody><tr><td>stage · reason · method</td><td>단계 · 종류(<code>microsleep</code> / <code>perclos</code> / <code>rest_overdue</code> / <code>no_response</code>) · 확인 방법(<code>cnn</code> / <code>ear</code> / <code>mlkit</code>)</td></tr><tr><td>ear · eye_closed_prob · perclos</td><td>서버 EAR · CNN 감음 확률 · 앱 PERCLOS</td></tr><tr><td>summary</td><td>처음엔 숫자 템플릿 → 2단계부터 뒤에서 LLM 요약</td></tr><tr><td>guidance</td><td>기사가 실제로 들은 문장</td></tr><tr><td>report (JSON)</td><td>Agent 보고서 4칸 + <code>eye</code> · <code>facts</code> · <code>driving_quiz</code> · <code>rest</code> · <code>wake</code> · <code>is_real</code></td></tr><tr><td>photo_path · 위도 · 경도 · status · created_at</td><td>확정 사진(없을 수 있음) · 위치 · 미확인 / 확인 / 조치완료 / 휴식완료 · 시각</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>sleep_events 칸</strong></th>
+<th><strong>뜻</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>stage · reason · method</td>
+<td>단계 · 종류(<code>microsleep</code> / <code>perclos</code> / <code>rest_overdue</code> / <code>no_response</code>) · 확인 방법(<code>cnn</code> / <code>ear</code> / <code>mlkit</code>)</td>
+</tr>
+<tr>
+<td>ear · eye_closed_prob · perclos</td>
+<td>서버 EAR · CNN 감음 확률 · 앱 PERCLOS</td>
+</tr>
+<tr>
+<td>summary</td>
+<td>처음엔 숫자 템플릿 → 2단계부터 뒤에서 LLM 요약</td>
+</tr>
+<tr>
+<td>guidance</td>
+<td>기사가 실제로 들은 문장</td>
+</tr>
+<tr>
+<td>report (JSON)</td>
+<td>Agent 보고서 4칸 + <code>eye</code> · <code>facts</code> · <code>driving_quiz</code> · <code>rest</code> · <code>wake</code> · <code>is_real</code></td>
+</tr>
+<tr>
+<td>photo_path · 위도 · 경도 · status · created_at</td>
+<td>확정 사진(없을 수 있음) · 위치 · 미확인 / 확인 / 조치완료 / 휴식완료 · 시각</td>
+</tr>
+</tbody>
+</table></div>
 <p>진행 중 상태(휴식 시작 · 퀴즈 실패 · 마지막 ping)는 서버 메모리(<code>sleep_state</code>), 서버를 다시 켜면 DB 기록으로 단계 복원.</p>
 <h2>12. 관리자 웹 (<code>static/admin.html</code>)</h2>
 <ul>
-<li>홈: 운행 중 기사 · 오늘 경고 · 휴게 미준수 · <b>긴급</b> (누르면 이름 목록)</li>
+<li>홈: 운행 중 기사 · 오늘 경고 · 휴게 미준수 · <strong>긴급</strong> (누르면 이름 목록)</li>
 <li>졸음 경고: 탭(전체 · 미확인 · 1단계 | 주의 · 2단계 | 휴식 권고 · 3단계 | 위험 · 긴급) · 처리 안 된 긴급은 줄 왼쪽 빨간 선 · 상세 창(사진 · 위치 · AI 보고서 · 퀴즈 · 휴식 · [깨어 있어요] 응답)</li>
 <li>새 긴급 → 알림음 · 탭 제목 깜빡임 · 알림 띠 · 서버 끊김 → ‘연결 끊김’ 표시</li>
 <li>[조치완료] = 같은 기사 미처리 긴급 한꺼번에 · [전화 걸기]</li>
 <li>관리자 로그인: 구글 id_token 검증 · 관리자 가입은 인증된 사번만 (지금은 모의 서버)</li>
 <li>빨강은 3단계 · 긴급 뜻으로만, 측정값 · AI 용어는 보여 주지 않음</li>
 </ul>
-<hr/>
+<hr>
 <h2>13. KPI (성과 측정)</h2>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>KPI</b></th><th><b>재는 방법</b></th><th><b>목표</b></th><th><b>결과 (11/18)</b></th><th><b>담당</b></th></tr></thead><tbody><tr><td>① 눈 판정 정확도</td><td>팀 사진 · 영상 428장 · 판정 방식 비교</td><td>—</td><td>완전히 감은 눈 CNN 100% · 반쯤 포함 94.2% · 처음 보는 데이터 97.3%</td><td>A · B</td></tr><tr><td>② 경고까지 시간</td><td>눈 감은 순간 → 화면, 20번</td><td>(측정 후)</td><td><b>미측정</b></td><td>C</td></tr><tr><td>③ 단계 전환</td><td>시나리오 12개 자동 시험</td><td>12/12</td><td><b>12/12 + 보너스 20개</b> (서버 자동 시험 · 폰 실기 아님)</td><td>팀장</td></tr><tr><td>④ RAG 효과</td><td>LLM만 vs LLM + RAG</td><td>근거 붙은 비율</td><td>본 시험 <b>미측정</b> · 일상어 질문 12개 × 3번 36/36 (자동 채점)</td><td>B</td></tr><tr><td>⑤ 음성 퀴즈 인식률</td><td>2유형 × 10문제, 조용한 곳 / 주행 소음</td><td>90%</td><td>조용한 곳 <b>95%</b> · 주행 소음 <b>75%</b> (11/02, 마지막 수정 전 · 11/18 밤 다시) · 1명</td><td>팀장 · B</td></tr><tr><td>⑥ 음성 보고 정확도</td><td>—</td><td>틀림 0건</td><td><b>다시 정하기</b> (기사 음성에 숫자 없음 → “AI 문장 숫자 틀림 0건”으로 바꿀지 · 뺄지)</td><td>팀장</td></tr><tr><td>⑦ 서버 전송량</td><td>30분 운행 사진 수 · 데이터량</td><td>1초마다 1,800장과 비교</td><td><b>미측정</b></td><td>C</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>KPI</strong></th>
+<th><strong>재는 방법</strong></th>
+<th><strong>목표</strong></th>
+<th><strong>결과 (11/18)</strong></th>
+<th><strong>담당</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(1) 눈 판정 정확도</td>
+<td>팀 사진 · 영상 428장 · 판정 방식 비교</td>
+<td>—</td>
+<td>완전히 감은 눈 CNN 100% · 반쯤 포함 94.2% · 처음 보는 데이터 97.3%</td>
+<td>A · B</td>
+</tr>
+<tr>
+<td>(2) 경고까지 시간</td>
+<td>눈 감은 순간 → 화면, 20번</td>
+<td>(측정 후)</td>
+<td><strong>미측정</strong></td>
+<td>C</td>
+</tr>
+<tr>
+<td>(3) 단계 전환</td>
+<td>시나리오 12개 자동 시험</td>
+<td>12/12</td>
+<td><strong>12/12 + 보너스 20개</strong> (서버 자동 시험 · 폰 실기 아님)</td>
+<td>팀장</td>
+</tr>
+<tr>
+<td>(4) RAG 효과</td>
+<td>LLM만 vs LLM + RAG</td>
+<td>근거 붙은 비율</td>
+<td>본 시험 <strong>미측정</strong> · 일상어 질문 12개 × 3번 36/36 (자동 채점)</td>
+<td>B</td>
+</tr>
+<tr>
+<td>(5) 음성 퀴즈 인식률</td>
+<td>2유형 × 10문제, 조용한 곳 / 주행 소음</td>
+<td>90%</td>
+<td>조용한 곳 <strong>95%</strong> · 주행 소음 <strong>75%</strong> (11/02, 마지막 수정 전 · 11/18 밤 다시) · 1명</td>
+<td>팀장 · B</td>
+</tr>
+<tr>
+<td>(6) 음성 보고 정확도</td>
+<td>—</td>
+<td>틀림 0건</td>
+<td><strong>다시 정하기</strong> (기사 음성에 숫자 없음 → “AI 문장 숫자 틀림 0건”으로 바꿀지 · 뺄지)</td>
+<td>팀장</td>
+</tr>
+<tr>
+<td>(7) 서버 전송량</td>
+<td>30분 운행 사진 수 · 데이터량</td>
+<td>1초마다 1,800장과 비교</td>
+<td><strong>미측정</strong></td>
+<td>C</td>
+</tr>
+</tbody>
+</table></div>
 <ul>
-<li>측정용 팀 사진은 학습에 쓰지 않음 · 모델 · 기준 고르는 시험은 <b>결과 보기 전에 규칙 커밋</b> (<code>notebooks/new_test_rules.md</code>) → 11/07 후보 <code>eye_cnn13_half1_s0</code> 탈락 (뜬 눈 오경보 3.4% → 6.2%)</li>
+<li>측정용 팀 사진은 학습에 쓰지 않음 · 모델 · 기준 고르는 시험은 <strong>결과 보기 전에 규칙 커밋</strong> (<code>notebooks/new_test_rules.md</code>) → 11/07 후보 <code>eye_cnn13_half1_s0</code> 탈락 (뜬 눈 오경보 3.4% → 6.2%)</li>
 <li>발표 숫자는 몇 명 · 몇 장 · 몇 번 기준인지, 자동 채점 · 예비 시험인지 같이 적기</li>
 </ul>
-<hr/>
+<hr>
 <h2>14. 한계와 대비책</h2>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>한계</b></th><th><b>대비책 · 발표에서 말할 것</b></th></tr></thead><tbody><tr><td>실내 · 정차 · 시연 폰 1대 · 표본 5명</td><td>한계로 먼저 말하기 · 향후 실제 주행 · 표본 확대</td></tr><tr><td>폰 카메라 적외선 없음 → 야간 · 역광</td><td>적외선용 <code>eye_cnn_aihub.pt</code> 보관</td></tr><tr><td>고개는 그대로 두고 눈만 내리깔기 · 내비를 3초 넘게 보기</td><td>고개 숙임 규칙의 한계</td></tr><tr><td>반쯤 감은 눈을 서버가 취소</td><td>취소는 CNN · EAR 둘 다 확실히 뜸일 때만 · PERCLOS · 반쯤 감은 눈 확인이 보완</td></tr><tr><td>처음부터 길게 감아도 첫 졸음은 1단계</td><td>향후 “한 번이라도 N초 이상 감으면 바로 2단계” 검토</td></tr><tr><td>정차를 GPS로 확인 안 함</td><td>서버 시각 검사 · 휴식 기록이 보고서에 · 쉬고 나서도 1단계로 감시</td></tr><tr><td>주행 소음 STT 75%</td><td>2번 기회 · 무응답이면 단계를 올려 관리자에게 (안전한 쪽) · 다시 시험</td></tr><tr><td>AI 느림 · 503 · 무료 한도</td><td>경고는 규칙으로 바로, AI는 뒤에서 · 실패하면 템플릿</td></tr><tr><td>Agent가 없는 기능을 시킴</td><td>할 일 3가지로 제한 → 6번 중 0번</td></tr><tr><td>배포 서버(Railway)는 EAR만 · 장시간 발열 미시험</td><td>시연은 팀장 PC 서버 + USB 연결</td></tr><tr><td>아이폰 빌드 불가 (Mac 필요)</td><td>안드로이드 시연 폰 · “Flutter라 같은 코드로 가능”</td></tr></tbody></table></div>
-<hr/>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>한계</strong></th>
+<th><strong>대비책 · 발표에서 말할 것</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>실내 · 정차 · 시연 폰 1대 · 표본 5명</td>
+<td>한계로 먼저 말하기 · 향후 실제 주행 · 표본 확대</td>
+</tr>
+<tr>
+<td>폰 카메라 적외선 없음 → 야간 · 역광</td>
+<td>적외선용 <code>eye_cnn_aihub.pt</code> 보관</td>
+</tr>
+<tr>
+<td>고개는 그대로 두고 눈만 내리깔기 · 내비를 3초 넘게 보기</td>
+<td>고개 숙임 규칙의 한계</td>
+</tr>
+<tr>
+<td>반쯤 감은 눈을 서버가 취소</td>
+<td>취소는 CNN · EAR 둘 다 확실히 뜸일 때만 · PERCLOS · 반쯤 감은 눈 확인이 보완</td>
+</tr>
+<tr>
+<td>처음부터 길게 감아도 첫 졸음은 1단계</td>
+<td>향후 “한 번이라도 N초 이상 감으면 바로 2단계” 검토</td>
+</tr>
+<tr>
+<td>정차를 GPS로 확인 안 함</td>
+<td>서버 시각 검사 · 휴식 기록이 보고서에 · 쉬고 나서도 1단계로 감시</td>
+</tr>
+<tr>
+<td>주행 소음 STT 75%</td>
+<td>2번 기회 · 무응답이면 단계를 올려 관리자에게 (안전한 쪽) · 다시 시험</td>
+</tr>
+<tr>
+<td>AI 느림 · 503 · 무료 한도</td>
+<td>경고는 규칙으로 바로, AI는 뒤에서 · 실패하면 템플릿</td>
+</tr>
+<tr>
+<td>Agent가 없는 기능을 시킴</td>
+<td>할 일 3가지로 제한 → 6번 중 0번</td>
+</tr>
+<tr>
+<td>배포 서버(Railway)는 EAR만 · 장시간 발열 미시험</td>
+<td>시연은 팀장 PC 서버 + USB 연결</td>
+</tr>
+<tr>
+<td>아이폰 빌드 불가 (Mac 필요)</td>
+<td>안드로이드 시연 폰 · “Flutter라 같은 코드로 가능”</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
 <h2>15. 발표 때 참고 (예상 질문)</h2>
 <ul>
-<li><b>왜 폰에서 판정하나요?</b> 1초마다 보내면 2시간에 7,200장 → 폰 ML Kit으로 판정, 의심 순간 사진만 서버로 (KPI ⑦)</li>
-<li><b>AI가 틀리면요?</b> 경고 단계와 음성은 규칙이 바로 정하고, AI는 그 뒤에 관리자 보고서만 씁니다. AI가 느리거나 틀려도 경고는 0.1초 안에 같은 기준으로 나갑니다.</li>
-<li><b>Agent가 단계를 안 정하면 Agent인가요?</b> 보고서를 쓸 때 ‘최근 졸음 기록’ · ‘규정 검색’ 도구를 스스로 골라 불러서 상황 설명 · 근거 규정 · 할 일을 정합니다. 처음엔 단계도 맡겼지만, 경고가 늦어지고 같은 상황에서 단계가 달라질 수 있어 안전 판단은 규칙에게 넘겼습니다.</li>
-<li><b>구글 걸 그대로 쓴 것 아닌가요?</b> ML Kit 결과를 서버 CNN · EAR로 다시 확인하고, 규칙(EAR) · 기성 모델(ML Kit) · 직접 학습(CNN)을 같은 사진으로 비교해서 골랐습니다.</li>
-<li><b>운전 중 퀴즈는 위험하지 않나요?</b> 화면을 누르지 않고 말로만, 쉬운 문제 1개를 휴식이 필요한 2단계에 들어갈 때만 냅니다.</li>
-<li><b>퀴즈를 맞히면 경고가 풀리나요?</b> 아닙니다. 깨워 두기 · 확인용이라 맞혀도 그대로, 두 번 못 하면 단계를 올립니다. 경고는 쉬어야만 풀립니다.</li>
-<li><b>왜 숫자를 말해 주지 않나요?</b> 운전 중엔 숫자를 끝까지 듣기 어려워 이름과 할 일 하나만 말하고, 숫자는 관리자 보고서 · 운행 기록에 남깁니다.</li>
-<li><b>개인정보는요?</b> 평소엔 얼굴 사진이 폰 밖으로 나가지 않고, 확정 순간 사진만 저장 · 관리자만 열람 · 30일 뒤 삭제 · Gemini 전송은 2단계부터 (가입 동의).</li>
-<li><b>졸기 전에 막을 수는요?</b> 연속 2시간이면 졸음이 없어도 휴게를 안내하고, 안 쉬면 관리자에게 ‘휴게 미준수’로 알립니다.</li>
+<li><strong>왜 폰에서 판정하나요?</strong> 1초마다 보내면 2시간에 7,200장 → 폰 ML Kit으로 판정, 의심 순간 사진만 서버로 (KPI (7))</li>
+<li><strong>AI가 틀리면요?</strong> 경고 단계와 음성은 규칙이 바로 정하고, AI는 그 뒤에 관리자 보고서만 씁니다. AI가 느리거나 틀려도 경고는 0.1초 안에 같은 기준으로 나갑니다.</li>
+<li><strong>Agent가 단계를 안 정하면 Agent인가요?</strong> 보고서를 쓸 때 ‘최근 졸음 기록’ · ‘규정 검색’ 도구를 스스로 골라 불러서 상황 설명 · 근거 규정 · 할 일을 정합니다. 처음엔 단계도 맡겼지만, 경고가 늦어지고 같은 상황에서 단계가 달라질 수 있어 안전 판단은 규칙에게 넘겼습니다.</li>
+<li><strong>구글 걸 그대로 쓴 것 아닌가요?</strong> ML Kit 결과를 서버 CNN · EAR로 다시 확인하고, 규칙(EAR) · 기성 모델(ML Kit) · 직접 학습(CNN)을 같은 사진으로 비교해서 골랐습니다.</li>
+<li><strong>운전 중 퀴즈는 위험하지 않나요?</strong> 화면을 누르지 않고 말로만, 쉬운 문제 1개를 휴식이 필요한 2단계에 들어갈 때만 냅니다.</li>
+<li><strong>퀴즈를 맞히면 경고가 풀리나요?</strong> 아닙니다. 깨워 두기 · 확인용이라 맞혀도 그대로, 두 번 못 하면 단계를 올립니다. 경고는 쉬어야만 풀립니다.</li>
+<li><strong>왜 숫자를 말해 주지 않나요?</strong> 운전 중엔 숫자를 끝까지 듣기 어려워 이름과 할 일 하나만 말하고, 숫자는 관리자 보고서 · 운행 기록에 남깁니다.</li>
+<li><strong>개인정보는요?</strong> 평소엔 얼굴 사진이 폰 밖으로 나가지 않고, 확정 순간 사진만 저장 · 관리자만 열람 · 30일 뒤 삭제 · Gemini 전송은 2단계부터 (가입 동의).</li>
+<li><strong>졸기 전에 막을 수는요?</strong> 연속 2시간이면 졸음이 없어도 휴게를 안내하고, 안 쉬면 관리자에게 ‘휴게 미준수’로 알립니다.</li>
 </ul>
-<hr/>
+<hr>
 <h2>16. 정해야 할 것 · 남은 일</h2>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>내용</b></th><th><b>언제 · 누가</b></th></tr></thead><tbody><tr><td>기능 동결</td><td>일정표상 11/12였지만 11/18까지 흐름 변경이 들어옴 → 날짜 · 예외 정하기</td><td>11/18 ~ 19 · 팀장</td></tr><tr><td>KPI ⑤ 주행 소음</td><td>마지막 수정 반영 뒤 다시 시험 (11/02와 같은 소음)</td><td>11/18 밤 · 팀장</td></tr><tr><td>KPI ⑥</td><td>바꿀지 · 뺄지</td><td>팀장</td></tr><tr><td>KPI ② · ⑦ / ④ 본 시험</td><td>폰 빌드로 측정 / 질문 칸 채우고 실행</td><td>C / B</td></tr><tr><td>사번 가입 진짜 서버 API</td><td>지금은 모의 서버만</td><td>D</td></tr><tr><td>3단계 해제 알림</td><td>[조치완료] 때 앱이 음성으로 알릴지 (지금은 다음 ping에서 초록으로만)</td><td>팀장</td></tr><tr><td>휴식 시간 되돌리기</td><td>시연 뒤 <code>REST_WAIT_SEC</code> 빼고 서버 켜기</td><td>시연 뒤 · 팀장</td></tr></tbody></table></div>
-<hr/>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>항목</strong></th>
+<th><strong>내용</strong></th>
+<th><strong>언제 · 누가</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>기능 동결</td>
+<td>일정표상 11/12였지만 11/18까지 흐름 변경이 들어옴 → 날짜 · 예외 정하기</td>
+<td>11/18 ~ 19 · 팀장</td>
+</tr>
+<tr>
+<td>KPI (5) 주행 소음</td>
+<td>마지막 수정 반영 뒤 다시 시험 (11/02와 같은 소음)</td>
+<td>11/18 밤 · 팀장</td>
+</tr>
+<tr>
+<td>KPI (6)</td>
+<td>바꿀지 · 뺄지</td>
+<td>팀장</td>
+</tr>
+<tr>
+<td>KPI (2) · (7) / (4) 본 시험</td>
+<td>폰 빌드로 측정 / 질문 칸 채우고 실행</td>
+<td>C / B</td>
+</tr>
+<tr>
+<td>사번 가입 진짜 서버 API</td>
+<td>지금은 모의 서버만</td>
+<td>D</td>
+</tr>
+<tr>
+<td>3단계 해제 알림</td>
+<td>[조치완료] 때 앱이 음성으로 알릴지 (지금은 다음 ping에서 초록으로만)</td>
+<td>팀장</td>
+</tr>
+<tr>
+<td>휴식 시간 되돌리기</td>
+<td>시연 뒤 <code>REST_WAIT_SEC</code> 빼고 서버 켜기</td>
+<td>시연 뒤 · 팀장</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
 <h2>변경 이력 (주요 결정)</h2>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>날짜</b></th><th><b>결정</b></th></tr></thead><tbody><tr><td>10/13</td><td>눈 판정 서버 → 폰(ML Kit) · 거꾸로 말하기 · GPS 속도 · 복귀 퀴즈 제외 · 눈만 판단</td></tr><tr><td>10/28</td><td>CNN 채택 (AI-Hub 미세조정, 0.4) · 앱 0.25 (→ 11/02 0.4) · 서버 EAR 0.23 · 취소는 CNN · EAR 둘 다 · 고개 숙임 규칙 · 사진 없는 졸음 받기</td></tr><tr><td>10/29</td><td>퀴즈 부품 A(운전 중 음성 퀴즈) 확정 · 듣기 10초 · 연락처 칸 2개</td></tr><tr><td>11/02</td><td>음성(<code>voice_service</code>) 팀장으로 · 따라 말하기 0.7 · 주행 소음 27% → 75%</td></tr><tr><td>11/03</td><td>서버 모델 <code>eye_cnn_548.pt</code> (컬러)</td></tr><tr><td>11/05 ~ 07</td><td>결과 보기 전 시험 규칙 커밋 → 후보 탈락, 548 유지</td></tr><tr><td>11/10 ~ 12</td><td>반쯤 감은 눈 확인 · 0.3초 깜빡 무시 · 경고 뒤 10초 봐주기 · 연락처 필수 · 휴식 시간 설정</td></tr><tr><td>11/15</td><td>1단계 = 화면 없는 가벼운 알림 · 퀴즈는 2단계만 · 3단계 [깨어 있어요] · 예비 경고 끔</td></tr><tr><td>11/16</td><td><b>경고는 규칙으로 바로 · AI는 뒤에서 보고서만</b> (<code>AGENT_MAX_STEP_UP</code> 1 → 0) · 1단계 AI 없음 · 2단계 뒤 10초 감음 → 3단계 · 운행 리포트 · 경고 기록 상세 · 관리자 웹 전면 교체</td></tr><tr><td>11/17</td><td>기사 음성 = 이름 + 할 일 · 앱 화면 전면 개편 (C) · 사번 가입 (모의)</td></tr><tr><td>11/18</td><td>2단계 퀴즈 필수 (2분 간격 뺌) · [정차했어요]는 퀴즈 뒤 · 경고 화면 규정 버튼 모두 뺌 → 휴식 화면 · Agent 보고서 정리 (규정 고르기 · 쉬운 말 · 할 일 3가지) · 운행 리포트 템플릿 먼저 · 규정 도우미 일상어 · 해요체 · 관리자 웹 ‘긴급’ 이름 통일</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>날짜</strong></th>
+<th><strong>결정</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10/13</td>
+<td>눈 판정 서버 → 폰(ML Kit) · 거꾸로 말하기 · GPS 속도 · 복귀 퀴즈 제외 · 눈만 판단</td>
+</tr>
+<tr>
+<td>10/28</td>
+<td>CNN 채택 (AI-Hub 미세조정, 0.4) · 앱 0.25 (→ 11/02 0.4) · 서버 EAR 0.23 · 취소는 CNN · EAR 둘 다 · 고개 숙임 규칙 · 사진 없는 졸음 받기</td>
+</tr>
+<tr>
+<td>10/29</td>
+<td>퀴즈 부품 A(운전 중 음성 퀴즈) 확정 · 듣기 10초 · 연락처 칸 2개</td>
+</tr>
+<tr>
+<td>11/02</td>
+<td>음성(<code>voice_service</code>) 팀장으로 · 따라 말하기 0.7 · 주행 소음 27% → 75%</td>
+</tr>
+<tr>
+<td>11/03</td>
+<td>서버 모델 <code>eye_cnn_548.pt</code> (컬러)</td>
+</tr>
+<tr>
+<td>11/05 ~ 07</td>
+<td>결과 보기 전 시험 규칙 커밋 → 후보 탈락, 548 유지</td>
+</tr>
+<tr>
+<td>11/10 ~ 12</td>
+<td>반쯤 감은 눈 확인 · 0.3초 깜빡 무시 · 경고 뒤 10초 봐주기 · 연락처 필수 · 휴식 시간 설정</td>
+</tr>
+<tr>
+<td>11/15</td>
+<td>1단계 = 화면 없는 가벼운 알림 · 퀴즈는 2단계만 · 3단계 [깨어 있어요] · 예비 경고 끔</td>
+</tr>
+<tr>
+<td>11/16</td>
+<td><strong>경고는 규칙으로 바로 · AI는 뒤에서 보고서만</strong> (<code>AGENT_MAX_STEP_UP</code> 1 → 0) · 1단계 AI 없음 · 2단계 뒤 10초 감음 → 3단계 · 운행 리포트 · 경고 기록 상세 · 관리자 웹 전면 교체</td>
+</tr>
+<tr>
+<td>11/17</td>
+<td>기사 음성 = 이름 + 할 일 · 앱 화면 전면 개편 (C) · 사번 가입 (모의)</td>
+</tr>
+<tr>
+<td>11/18</td>
+<td>2단계 퀴즈 필수 (2분 간격 뺌) · [정차했어요]는 퀴즈 뒤 · 경고 화면 규정 버튼 모두 뺌 → 휴식 화면 · Agent 보고서 정리 (규정 고르기 · 쉬운 말 · 할 일 3가지) · 운행 리포트 템플릿 먼저 · 규정 도우미 일상어 · 해요체 · 관리자 웹 ‘긴급’ 이름 통일</td>
+</tr>
+</tbody>
+</table></div>

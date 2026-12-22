@@ -1,13 +1,12 @@
-
 <pre><code class="language-dart">plugins {
-    id("com.android.application")
+    id(&quot;com.android.application&quot;)
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
-    id("dev.flutter.flutter-gradle-plugin")
-    id("com.google.gms.google-services")
+    id(&quot;dev.flutter.flutter-gradle-plugin&quot;)
+    id(&quot;com.google.gms.google-services&quot;)
 }
 
 android {
-    namespace = "com.example.sleep_detector_app"
+    namespace = &quot;com.example.sleep_detector_app&quot;
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -17,7 +16,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.sleep_detector_app"
+        applicationId = &quot;com.example.sleep_detector_app&quot;
 
         // ML Kit 및 Firebase 호환을 위해 23으로 고정
         minSdk = 23
@@ -30,7 +29,7 @@ android {
         release {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName(&quot;debug&quot;)
         }
     }
 }
@@ -42,9 +41,10 @@ kotlin {
 }
 
 dependencies {
-    implementation(platform("com.google.firebase:firebase-bom:34.17.0"))
+    implementation(platform(&quot;com.google.firebase:firebase-bom:34.17.0&quot;))
 }
 
 flutter {
-    source = "../.."
-}</code></pre>
+    source = &quot;../..&quot;
+}
+</code></pre>

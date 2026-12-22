@@ -1,12 +1,11 @@
 
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb">
-<h3>결과</h3>
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><h3>결과</h3>
 <ul>
 <li>완전히 감은 눈: 폰 EAR 만 71.1%, 나머지 방법 모두 100%</li>
 <li>반쯤 포함 균형 정확도: CNN MRL만 90.1% · 서버 EAR 89.6% · CNN 미세조정 89.0% · ML Kit 87.5% · 폰 EAR 64.9%</li>
 <li>서버 확인 (CNN · EAR 둘 다 뜸일 때만 취소): 진짜 졸음 취소 0 · 반쯤 취소 26.6 ~ 27.5%</li>
-</ul></div></div>
-<h3>실험 설정</h3>
+</ul>
+</div></div><h3>실험 설정</h3>
 <ul>
 <li>W&amp;B run: <code>a_kpi1_1028_base</code> (group kpi1)</li>
 <li>데이터: 팀원 5명 사진 · 앱 크기 영상 프레임 428장 (뜬 눈 160 · 반쯤 109 · 감음 159) + 조건 사진 30장 · 시연 확인용</li>
@@ -18,4 +17,6 @@
 <li>차이는 반쯤 감은 눈에서만 남 ⇒ 폰은 ML Kit, 서버는 CNN + EAR 도장 두 개</li>
 <li>폰 EAR 은 눈이 작게 찍혀 완전히 감은 눈도 놓침 (57.9%) ⇒ 사용 안 함</li>
 </ul>
-<embed source="https://forge.coreweave.com/wandb/ccanna95168-kwangwoon-university/eye-kpi1/runs/nzjf4f17"/>
+<embed source="https://forge.coreweave.com/wandb/ccanna95168-kwangwoon-university/eye-kpi1/runs/nzjf4f17">
+a_kpi1_1028_base
+</embed>

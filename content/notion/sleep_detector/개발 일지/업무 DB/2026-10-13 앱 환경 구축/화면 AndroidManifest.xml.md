@@ -1,0 +1,81 @@
+---
+id: 6b08f1a411a482f88b59016163182961
+제목: 화면 AndroidManifest.xml
+상위_페이지_id: dfb8f1a411a482d090f38112db5313cd
+순서: 103
+---
+
+- 음성 출력만 반영되어있던 코드에서 음성 인식과 , 위치 기능 관련 권한 추가
+
+```xml
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 앱이 기기의 특정 기능(인터넷, 갤러리, 카메라)에 접근할 수 있도록 사용자에게 허가를 요청하는 선언 -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- 사진 읽기 (Android 13+) -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
+    <!-- 사진 읽기 (Android 12 이하) -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <!-- GPS 위치: 정확(수 m) / 대략(수백 m) -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <!-- 운전 중 음성 퀴즈: 마이크로 기사 대답 듣기 (speech_to_text) -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <!-- 운행 중 화면 꺼짐 방지 (wakelock_plus) -->
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+
+
+    <application
+        android:label="sleep_detector"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher"
+        android:usesCleartextTraffic="true">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <!-- Specifies an Android theme to apply to this Activity as soon as
+                 the Android process has started. This theme is visible to the user
+                 while the Flutter UI initializes. After that, this theme continues
+                 to determine the Window background behind the Flutter UI. -->
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <!-- Don't delete the meta-data below.
+             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+    <!-- Required to query activities that can process text, see:
+         https://developer.android.com/training/package-visibility and
+         https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT.
+
+         In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+        <!-- Android 11+ : 폰의 음성인식(STT) · 음성합성(TTS) 엔진을 찾을 수 있게 선언 -->
+        <intent>
+            <action android:name="android.speech.RecognitionService"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE"/>
+        </intent>
+    </queries>
+</manifest>
+
+```

@@ -1,11 +1,11 @@
-
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb">
-<h3>이 페이지</h3>
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><h3>이 페이지</h3>
 <ul>
 <li>강사님 당부: 발표자는 <b>코드 · 로직을 직접 설명</b>할 수 있어야 함 → A 파트 (2부 졸음 감지) 핵심 함수만 모음</li>
 <li>개인 공부용 (팀 자료실로 옮기지 않음) · 코드는 11/11 a-face <code>60906c87</code> 기준</li>
 <li>한 줄 요약: <b>폰이 매 프레임 1차 판정 → 의심일 때만 사진 → 서버가 CNN + EAR 로 ‘확실히 뜸’이면 취소 → 아니면 단계</b></li>
-</ul></div></div>
+</ul>
+</div></div>
+
 <h3>0. 전체 흐름 (말로 30초)</h3>
 <ol>
 <li>카메라 프레임마다 ML Kit 가 눈 뜸 확률 · 웃음 확률 · 고개 각도를 줌 (<code>eye_monitor.dart</code> 프레임 처리)</li>
@@ -26,9 +26,10 @@ if (_graceArmed &amp;&amp; !eyesClosed) { _quietUntil = now + 10초; }       // 
 _checkAfterCancel(now, !_headDown &amp;&amp; !eyesClosed, avgProb);       // 서버 취소 뒤 재전송
 _judge(now, eyesClosed, ...);                                      // 미세수면 · PERCLOS
 _headDown ? _checkHeadDown(...) : _headUp(now);                     // 고개 숙임
-_maybeHalfCheck(now, eyesClosed || _headDown || smiling, ...);    // 반쯤 확인 10초마다</code></pre>
+_maybeHalfCheck(now, eyesClosed || _headDown || smiling, ...);    // 반쯤 확인 10초마다
+</code></pre>
 <ul>
-<li>설명 포인트: <b>‘모름’을 감김으로 세지 않는 것</b>이 헛경고 방지의 출발점. 웃는 프레임은 감김 · 숙임 둘 다에서 빠짐</li>
+<li>설명 포인트: <strong>‘모름’을 감김으로 세지 않는 것</strong>이 헛경고 방지의 출발점. 웃는 프레임은 감김 · 숙임 둘 다에서 빠짐</li>
 </ul>
 <h3>2. 미세수면 — <code>_judge</code> (연속 감김 1.5초)</h3>
 <pre><code class="language-dart">if (isClosed) {
@@ -40,7 +41,8 @@ _maybeHalfCheck(now, eyesClosed || _headDown || smiling, ...);    // 반쯤 확�
     _perclosTriggered = true;                     // 같은 감김이 PERCLOS 로 또 안 잡히게
     _send('microsleep', 'eye', ..., _spread(_streakShots));   // 처음 · 가운데 · 마지막 3장
   }
-} else { _closedStartTime = null; _microsleepTriggered = false; }</code></pre>
+} else { _closedStartTime = null; _microsleepTriggered = false; }
+</code></pre>
 <ul>
 <li>왜 사진을 감는 동안 보관하나: 의심 시점엔 이미 눈을 뜰 수 있음 → 감긴 순간 프레임을 보내야 서버가 볼 수 있음</li>
 <li>앱은 3장을 보내지만 서버에서는 마지막 1장만 판정함.</li>
@@ -49,10 +51,11 @@ _maybeHalfCheck(now, eyesClosed || _headDown || smiling, ...);    // 반쯤 확�
 <pre><code class="language-dart">_history.removeWhere((r) =&gt; r.time.isBefore(now - 30초));   // 30초 창
 perclos = 감김 프레임 수 / 전체 프레임 수                     // '모름' 은 아예 안 넣음
 if (창이 30초 다 참 &amp;&amp; perclos &gt;= 0.15 &amp;&amp; !_perclosTriggered &amp;&amp; !_microsleepTriggered &amp;&amp; !inCooldown) { _send('perclos', ...); }
-else if (perclos &lt; 0.15) _perclosTriggered = false;          // 기준 아래로 내려갔다 다시 넘어야 셈</code></pre>
+else if (perclos &lt; 0.15) _perclosTriggered = false;          // 기준 아래로 내려갔다 다시 넘어야 셈
+</code></pre>
 <ul>
 <li>inCooldown = 직전 의심 뒤 30초 → 같은 감김이 창에 남아 있어 또 세는 것 방지 (17초에 3번 경고 → 12 → 6번)</li>
-<li>서버는 PERCLOS 를 <b>사진과 상관없이 바로 확정</b> (누적 피로라서)</li>
+<li>서버는 PERCLOS 를 <strong>사진과 상관없이 바로 확정</strong> (누적 피로라서)</li>
 </ul>
 <h3>4. 고개 숙임 — <code>_isHeadDown</code> · <code>_checkHeadDown</code></h3>
 <pre><code class="language-dart">// 평소 각도 = 최근 60초 고개 각도의 중간값 (20프레임 이상일 때)
@@ -60,7 +63,8 @@ base = median(_headHistory);
 down = !smiling &amp;&amp; base != null &amp;&amp; base - headX &gt;= 6.0;
 if (!down &amp;&amp; !eyesClosed &amp;&amp; !smiling) _headHistory.add(headX);   // 숙인 · 감은 · 웃는 프레임은 평소 각도에 안 넣음
 // 숙임이 3초 이어지면 의심 (사진 1장), 고개를 0.5초 들면 처음부터
-if (sec &gt;= 3.0 &amp;&amp; !_headTriggered &amp;&amp; !_microsleepTriggered &amp;&amp; !_quiet(now)) _send('microsleep', 'head', ...);</code></pre>
+if (sec &gt;= 3.0 &amp;&amp; !_headTriggered &amp;&amp; !_microsleepTriggered &amp;&amp; !_quiet(now)) _send('microsleep', 'head', ...);
+</code></pre>
 <ul>
 <li>왜 ‘평소 각도’ 기준인가: 거치대 위치 · 사람마다 정면 각도가 1 ~ 14° 로 다름 → 절대 각도로는 못 정함</li>
 <li>왜 숙인 프레임을 평소 각도에서 빼나: 졸면서 숙인 각도가 ‘평소’가 되면 계속 숙여도 못 잡음</li>
@@ -71,13 +75,14 @@ if (sec &gt;= 3.0 &amp;&amp; !_headTriggered &amp;&amp; !_microsleepTriggered &a
   if (!_headTriggered &amp;&amp; !eyeStill) return;
   _cancelCause = eyeStill ? 'eye' : 'head';
   _cancelFace = !eyeStill &amp;&amp; faceFound == true;    // 숙임인데 서버가 얼굴을 보고 '뜸' 으로 취소
-  lastCancelHeadFace = _cancelFace;                // drive_screen 이 보고 "고개를 들고 앞을 봐 주세요"
+  lastCancelHeadFace = _cancelFace;                // drive_screen 이 보고 &quot;고개를 들고 앞을 봐 주세요&quot;
 }
 // 매 프레임: '고개 들고 눈 뜸' 이 0.5초 이어지면 재전송 해제, 아니면 시간 되면 사진 없이 한 번 더
 resendSec = _cancelFace ? 10 : 6;                 // 시작부터
-if (waited &gt;= resendSec - firstSec) _send('microsleep', '${cause}_resend', ..., const []);</code></pre>
+if (waited &gt;= resendSec - firstSec) _send('microsleep', '${cause}_resend', ..., const []);
+</code></pre>
 <ul>
-<li>사진 없이 보내면 서버는 <b>앱 판단대로 확정</b> (<code>detect.py</code> file 없음)</li>
+<li>사진 없이 보내면 서버는 <strong>앱 판단대로 확정</strong> (<code>detect.py</code> file 없음)</li>
 <li>11/11 바뀐 이유: 눈 뜬 채 숙임 (눈 비비기 · 화면 보기) 도 6초에 확정됨 → 얼굴이 보이면 10초 + 안내 음성</li>
 </ul>
 <h3>6. 경고 뒤 10초 봐주기 — <code>reset()</code> · <code>_quiet()</code></h3>
@@ -86,7 +91,8 @@ if (waited &gt;= resendSec - firstSec) _send('microsleep', '${cause}_resend', ..
   _graceArmed = true; _quietUntil = null;
 }
 bool _quiet(DateTime now) =&gt; _quietUntil != null &amp;&amp; now.isBefore(_quietUntil!);
-// 첫 '뜸' 프레임에서 _quietUntil = now + 10초 → 그 동안 미세수면 · 숙임 의심 안 냄</code></pre>
+// 첫 '뜸' 프레임에서 _quietUntil = now + 10초 → 그 동안 미세수면 · 숙임 의심 안 냄
+</code></pre>
 <ul>
 <li>계속 감고 있으면 ‘뜸’ 프레임이 없어 봐주기가 시작 안 됨 → 바로 다음 단계 (11/11 시험 c)</li>
 <li>PERCLOS 는 reset 에서 창을 비워서 30초를 다시 채워야 판정</li>
@@ -94,54 +100,58 @@ bool _quiet(DateTime now) =&gt; _quietUntil != null &amp;&amp; now.isBefore(_qui
 <h3>7. 반쯤 감은 눈 확인 — 앱 <code>_maybeHalfCheck</code> → 서버 <code>check_half</code> → <code>add_half</code></h3>
 <pre><code class="language-dart">if (!halfCheckOn || notOpen || _closedStartTime != null) return;   // 눈 뜬 상태만
 if (now - _lastHalfCheckAt &lt; 10초) return;
-onHalfCheck(jpg);                                                    // drive_screen → sendDetect(reason: 'half')</code></pre>
-<pre><code class="language-python">def check_half(image_path, user_id):
+onHalfCheck(jpg);                                                    // drive_screen → sendDetect(reason: 'half')
+</code></pre>
+<pre><code class="language-py">def check_half(image_path, user_id):
     baseline = sleep_state.get_open_ear(user_id)        # 출발 전 측정 뜬 눈 EAR 중간값
-    ear = _real(image_path, EAR_THRESHOLD)["ear"]        # CNN 은 안 씀 (반쯤을 뜸으로 봄)
+    ear = _real(image_path, EAR_THRESHOLD)[&quot;ear&quot;]        # CNN 은 안 씀 (반쯤을 뜸으로 봄)
     is_half = baseline and ear and ear &lt; baseline * 0.85
 
 def add_half(user_id, is_half):
     recent = 최근 60초 안 결과 + 이번 결과 → 마지막 4개
     fatigue = 반쯤 개수 &gt;= 3                              # 4번 중 3번
-    if fatigue: 기록 비움 → detect.py 가 reason='perclos' 로 확정 (report trigger 'half')</code></pre>
+    if fatigue: 기록 비움 → detect.py 가 reason='perclos' 로 확정 (report trigger 'half')
+</code></pre>
 <ul>
 <li>왜 비율 (× 0.85) 인가: 사람마다 뜬 눈 EAR 이 다름 (오늘 A 0.28 ~ 0.31 · 팀장 0.38) → 고정 0.23 은 반쯤 53/109 만, 비율은 50/59 · 뜬 눈 오탐 0/60</li>
 <li>왜 4번 중 3번인가: 1장은 깜빡임 · 각도로 흔들림 → 30초쯤 이어져야 피로</li>
 </ul>
 <h3>8. 서버 확정 · 취소 — <code>face_service._normalize</code></h3>
-<pre><code class="language-python">if not face_found or ear is None: is_closed = False; is_definitely_open = False
-elif method == "cnn":
+<pre><code class="language-py">if not face_found or ear is None: is_closed = False; is_definitely_open = False
+elif method == &quot;cnn&quot;:
     is_closed = cnn_prob &gt;= 0.4
     cnn_open = cnn_prob &lt; 0.4 - 0.1                       # 0.3 미만
     ear_open = ear &gt;= threshold + 0.03                    # 0.23 + 0.03 = 0.26 (개인 기준이면 그 값 + 0.03)
     is_definitely_open = cnn_open and ear_open            # 도장 두 개
-if reason == "perclos": is_sleep = True                   # 누적 피로 → 바로 확정
-elif reason == "microsleep":
-    if not face_found: is_sleep = bool(raw.get("error"))  # 얼굴 없음 → 취소 (서버 오류만 앱대로)
+if reason == &quot;perclos&quot;: is_sleep = True                   # 누적 피로 → 바로 확정
+elif reason == &quot;microsleep&quot;:
+    if not face_found: is_sleep = bool(raw.get(&quot;error&quot;))  # 얼굴 없음 → 취소 (서버 오류만 앱대로)
     elif is_definitely_open: is_sleep = False             # 확실히 뜸 → 취소
-    else: is_sleep = True                                 # 애매하면 확정</code></pre>
+    else: is_sleep = True                                 # 애매하면 확정
+</code></pre>
 <ul>
-<li>설명 포인트: <b>‘애매하면 확정’</b> — 진짜 졸음을 놓치는 쪽이 더 위험해서 취소는 둘 다 확실할 때만</li>
+<li>설명 포인트: <strong>‘애매하면 확정’</strong> — 진짜 졸음을 놓치는 쪽이 더 위험해서 취소는 둘 다 확실할 때만</li>
 </ul>
 <h3>9. 출발 전 측정 — <code>calibrate_detail</code></h3>
-<pre><code class="language-python">ears = [사진 5장 중 얼굴 잡힌 EAR]
+<pre><code class="language-py">ears = [사진 5장 중 얼굴 잡힌 EAR]
 if len(ears) &lt; 3: threshold = 0.23 (기본), open_ear = None   # 반쯤 판정도 안 함
 else:
     threshold = clamp(median(ears) * 0.7, 0.15, 0.25)          # 개인 감김 기준
     open_ear  = median(ears)                                   # 반쯤 확인 기준 (× 0.85 는 판정 때)
-sleep_state.set_open_ear(user_id, open_ear)</code></pre>
+sleep_state.set_open_ear(user_id, open_ear)
+</code></pre>
 <ul>
 <li>11/11 한계: 측정 때 눈을 크게 뜨면 open_ear 가 높게 저장 (0.434) → 평소 눈도 반쯤 → 정면 · 평소 눈으로 측정 안내 필요</li>
 </ul>
 <h3>10. 코드 관련 예상 질문</h3>
 <ul>
-<li><b>Q. 왜 서버로 매 프레임 안 보내나?</b> → 2시간 7,200장 · 개인정보 · 데이터 요금. 폰이 실시간 판정, 의심 순간만 사진 (반쯤 확인 포함 1시간 약 360장)</li>
-<li><b>Q. ML Kit 기준 0.4 는 어떻게 정했나?</b> → 확률이 0.99 / 0.01 로 양 끝에 몰려서 0.2 ~ 0.6 어디든 결과 거의 같음. 상태별 시험 (3명) 에서 정면 뜸 0 ~ 1.5% · 감음 90.9 ~ 100%</li>
-<li><b>Q. 1.5초 · 15% 는?</b> → 후보 4개를 같은 기록 (9.4분) 으로 재계산 → 1.0초는 오경보 많고 20% 는 놓침 → 1.5초 · 15%</li>
-<li><b>Q. 서버가 취소했는데 진짜 졸음이면?</b> → 그대로면 6초 (얼굴 보이는 숙임은 10초) 에 사진 없이 재전송 → 앱 판단대로 확정. PERCLOS 는 취소 없음</li>
-<li><b>Q. 고개 숙임과 졸음을 어떻게 구분?</b> → 각도만으로는 못 함 → 3초 · 서버 사진 확인 · 재전송 10초 · 안내 음성으로 단계를 나눔. 눈만 내리깔면 사진도 감은 눈이라 한계</li>
-<li><b>Q. 반쯤 감은 눈은 왜 따로?</b> → ML Kit · CNN 둘 다 반쯤을 ‘뜸’ 으로 봄 → 내 평소 눈과 비교하는 서버 EAR 비율로만 잡힘</li>
-<li><b>Q. 경고 뒤 10초 동안 진짜 졸면?</b> → 계속 감고 있으면 봐주기가 시작 안 됨 · 봐주기 안에서 시작한 감김도 끝나는 순간 바로 잡힘 · PERCLOS 는 그대로</li>
-<li><b>Q. 사진은 저장하나?</b> → 판정 뒤 바로 삭제 (출발 전 측정 · 반쯤 확인 · 취소된 의심). 확정된 경고 사진만 관리자 확인용</li>
+<li><strong>Q. 왜 서버로 매 프레임 안 보내나?</strong> → 2시간 7,200장 · 개인정보 · 데이터 요금. 폰이 실시간 판정, 의심 순간만 사진 (반쯤 확인 포함 1시간 약 360장)</li>
+<li><strong>Q. ML Kit 기준 0.4 는 어떻게 정했나?</strong> → 확률이 0.99 / 0.01 로 양 끝에 몰려서 0.2 ~ 0.6 어디든 결과 거의 같음. 상태별 시험 (3명) 에서 정면 뜸 0 ~ 1.5% · 감음 90.9 ~ 100%</li>
+<li><strong>Q. 1.5초 · 15% 는?</strong> → 후보 4개를 같은 기록 (9.4분) 으로 재계산 → 1.0초는 오경보 많고 20% 는 놓침 → 1.5초 · 15%</li>
+<li><strong>Q. 서버가 취소했는데 진짜 졸음이면?</strong> → 그대로면 6초 (얼굴 보이는 숙임은 10초) 에 사진 없이 재전송 → 앱 판단대로 확정. PERCLOS 는 취소 없음</li>
+<li><strong>Q. 고개 숙임과 졸음을 어떻게 구분?</strong> → 각도만으로는 못 함 → 3초 · 서버 사진 확인 · 재전송 10초 · 안내 음성으로 단계를 나눔. 눈만 내리깔면 사진도 감은 눈이라 한계</li>
+<li><strong>Q. 반쯤 감은 눈은 왜 따로?</strong> → ML Kit · CNN 둘 다 반쯤을 ‘뜸’ 으로 봄 → 내 평소 눈과 비교하는 서버 EAR 비율로만 잡힘</li>
+<li><strong>Q. 경고 뒤 10초 동안 진짜 졸면?</strong> → 계속 감고 있으면 봐주기가 시작 안 됨 · 봐주기 안에서 시작한 감김도 끝나는 순간 바로 잡힘 · PERCLOS 는 그대로</li>
+<li><strong>Q. 사진은 저장하나?</strong> → 판정 뒤 바로 삭제 (출발 전 측정 · 반쯤 확인 · 취소된 의심). 확정된 경고 사진만 관리자 확인용</li>
 </ul>
 <p></p>

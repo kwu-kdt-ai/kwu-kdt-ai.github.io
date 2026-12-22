@@ -1,15 +1,157 @@
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><p><strong>제출 목록</strong> / <strong>서버 · 관리자 웹 확인</strong> / <strong>APK</strong> / <strong>써 보는 순서</strong></p>
+</div></div>
 
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><p><b>제출 목록</b> / <b>서버 · 관리자 웹 확인</b> / <b>APK</b> / <b>써 보는 순서</b></p></div></div>
 <h2>1️⃣ 실행 결과물 목록</h2>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>내용</b></th></tr></thead><tbody><tr><td><b>서버 주소</b></td><td><code>https://sleepdetector-production-aecd7971.up.railway.app</code> (Railway 배포)</td></tr><tr><td><b>API 문서</b></td><td><code>https://sleepdetector-production-aecd7971.up.railway.app/docs</code></td></tr><tr><td><b>관리자 웹</b></td><td><code>https://sleepdetector-production-aecd7971.up.railway.app/admin</code></td></tr><tr><td><b>railway운영 기간</b></td><td>2026.12.26까지 (Railway 요금제 기간). 이후에는 서버가 멈춘다. ( 요금제에 따라 CNN 저장 공간이 부족해지고 , SMTP가 거부됨 ) — 이후에 필요할경우  팀장에게 문의</td></tr><tr><td><b>APK</b></td><td>졸음 가드 앱  Android 설치 파일  — 따로 파일 첨부</td></tr><tr><td><b>github 소스 코드</b></td><td><a href="https://github.com/eunbipark0223-max/sleep_detector">https://github.com/eunbipark0223-max/sleep_detector</a></td></tr></tbody></table></div>
-<hr/>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>항목</strong></th>
+<th><strong>내용</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>서버 주소</strong></td>
+<td><code>https://sleepdetector-production-aecd7971.up.railway.app</code> (Railway 배포)</td>
+</tr>
+<tr>
+<td><strong>API 문서</strong></td>
+<td><code>https://sleepdetector-production-aecd7971.up.railway.app/docs</code></td>
+</tr>
+<tr>
+<td><strong>관리자 웹</strong></td>
+<td><code>https://sleepdetector-production-aecd7971.up.railway.app/admin</code></td>
+</tr>
+<tr>
+<td><strong>railway운영 기간</strong></td>
+<td>2026.12.26까지 (Railway 요금제 기간). 이후에는 서버가 멈춘다. ( 요금제에 따라 CNN 저장 공간이 부족해지고 , SMTP가 거부됨 ) — 이후에 필요할경우  팀장에게 문의</td>
+</tr>
+<tr>
+<td><strong>APK</strong></td>
+<td>졸음 가드 앱  Android 설치 파일  — 따로 파일 첨부</td>
+</tr>
+<tr>
+<td><strong>github 소스 코드</strong></td>
+<td><a href="https://github.com/eunbipark0223-max/sleep_detector">https://github.com/eunbipark0223-max/sleep_detector</a></td>
+</tr>
+</tbody>
+</table></div>
+<hr>
 <h2>2️⃣ 서버 · 관리자 웹 확인 (2026.12.17)</h2>
 <p>배포 서버의 공개 주소를 직접 불러 확인했다.</p>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>주소</b></th><th><b>응답</b></th><th><b>내용</b></th></tr></thead><tbody><tr><td><b>/health</b></td><td>200</td><td>서버 상태 ok · 눈 판정 CNN(<code>eye_cnn_548.pt</code>) 불러옴 · 규정 검색(RAG) 준비됨</td></tr><tr><td><b>/docs</b></td><td>200</td><td>API 문서 화면</td></tr><tr><td><b>/openapi.json</b></td><td>200</td><td>API 43개 경로</td></tr><tr><td><b>/admin</b></td><td>307</td><td>관리자 로그인 화면(<code>/static/admin_login.html</code>, 200)으로 이동</td></tr></tbody></table></div>
-<p>⇒ 배포 서버도 PC 서버와 같이 <b>CNN + EAR</b>로 눈을 판정한다 (EAR 기준 0.23 · CNN 감음 기준 0.4)</p>
-<hr/>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>주소</strong></th>
+<th><strong>응답</strong></th>
+<th><strong>내용</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>/health</strong></td>
+<td>200</td>
+<td>서버 상태 ok · 눈 판정 CNN(<code>eye_cnn_548.pt</code>) 불러옴 · 규정 검색(RAG) 준비됨</td>
+</tr>
+<tr>
+<td><strong>/docs</strong></td>
+<td>200</td>
+<td>API 문서 화면</td>
+</tr>
+<tr>
+<td><strong>/openapi.json</strong></td>
+<td>200</td>
+<td>API 43개 경로</td>
+</tr>
+<tr>
+<td><strong>/admin</strong></td>
+<td>307</td>
+<td>관리자 로그인 화면(<code>/static/admin_login.html</code>, 200)으로 이동</td>
+</tr>
+</tbody>
+</table></div>
+<p>⇒ 배포 서버도 PC 서버와 같이 <strong>CNN + EAR</strong>로 눈을 판정한다 (EAR 기준 0.23 · CNN 감음 기준 0.4)</p>
+<hr>
 <h2>3️⃣ APK</h2>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>내용</b></th></tr></thead><tbody><tr><td><b>앱 이름</b></td><td>졸음 가드</td></tr><tr><td><b>패키지 이름</b></td><td><code>com.example.sleep_detector_app</code></td></tr><tr><td><b>버전</b></td><td>1.0.0+1 (최종 앱 11/28)</td></tr><tr><td><b>지원 기기</b></td><td>Android 7.0 이상 (minSdk 24) · 시연 폰 갤럭시 S10 5G</td></tr><tr><td><b>필요한 권한</b></td><td>카메라 (눈 감김 확인) · 마이크 (음성 퀴즈) · 위치 (경고 위치 · 졸음쉼터) · 인터넷 · 화면 켜짐 유지</td></tr><tr><td><b>빌드</b></td><td><code>flutter build apk --release</code>  • 빌드할 때 서버 주소(<code>API_BASE_URL</code>)와 지도 키(<code>KAKAO_JS_KEY</code>)를 <code>--dart-define</code>으로 넣는다. 키 값은 저장소에 없다</td></tr><tr><td><b>결과 파일</b></td><td><code>sleep_detector_app/build/app/outputs/flutter-apk/app-release.apk</code></td></tr><tr><td><b>서명</b></td><td>release 빌드도 debug 키로 서명 (시연 · 제출용)</td></tr></tbody></table></div>
-<hr/>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>항목</strong></th>
+<th><strong>내용</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>앱 이름</strong></td>
+<td>졸음 가드</td>
+</tr>
+<tr>
+<td><strong>패키지 이름</strong></td>
+<td><code>com.example.sleep_detector_app</code></td>
+</tr>
+<tr>
+<td><strong>버전</strong></td>
+<td>1.0.0+1 (최종 앱 11/28)</td>
+</tr>
+<tr>
+<td><strong>지원 기기</strong></td>
+<td>Android 7.0 이상 (minSdk 24) · 시연 폰 갤럭시 S10 5G</td>
+</tr>
+<tr>
+<td><strong>필요한 권한</strong></td>
+<td>카메라 (눈 감김 확인) · 마이크 (음성 퀴즈) · 위치 (경고 위치 · 졸음쉼터) · 인터넷 · 화면 켜짐 유지</td>
+</tr>
+<tr>
+<td><strong>빌드</strong></td>
+<td><code>flutter build apk --release</code>  • 빌드할 때 서버 주소(<code>API_BASE_URL</code>)와 지도 키(<code>KAKAO_JS_KEY</code>)를 <code>--dart-define</code>으로 넣는다. 키 값은 저장소에 없다</td>
+</tr>
+<tr>
+<td><strong>결과 파일</strong></td>
+<td><code>sleep_detector_app/build/app/outputs/flutter-apk/app-release.apk</code></td>
+</tr>
+<tr>
+<td><strong>서명</strong></td>
+<td>release 빌드도 debug 키로 서명 (시연 · 제출용)</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
 <h2>4️⃣ 써 보는 순서</h2>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>순서</b></th><th><b>기사 앱 / 관리자 웹</b></th></tr></thead><tbody><tr><td><b>① 가입</b></td><td>[회원가입] → 사번 확인. 서버의 사번 목록이 비어 있으면 시연용 사번 20개(20260001 ~ 20260020)가 자동으로 등록된다</td></tr><tr><td><b>② 정보 입력</b></td><td>이름 · 이메일 · 비밀번호 · 전화번호 · 차량번호 입력, 전화번호 · 이메일 인증, 개인정보 수집 동의 후 가입. 전화번호 인증은 시연용이라 인증번호가 화면에 나온다</td></tr><tr><td><b>③ 운행 시작</b></td><td>로그인 → 홈 [운행 시작] → 카메라 · 마이크 · 위치 허용 → 정면 5초 눈 측정 → 운행 화면</td></tr><tr><td><b>④ 졸음 경고</b></td><td>눈을 1.5초 넘게 감으면 1단계(주의), 10분 안에 다시 졸면 2단계(휴식 권고 · 음성 퀴즈 · 졸음쉼터), 한 번 더 졸거나 퀴즈 2번 실패면 3단계(긴급)</td></tr><tr><td><b>⑤ 휴식</b></td><td>2단계에서 [정차했어요] → 15분 휴식 → [운행 재개] → 1단계</td></tr><tr><td><b>⑥ 관리자</b></td><td>관리자 웹 로그인 → 경고 목록 · 상세 확인. 3단계는 알림음 · 긴급 표시가 뜨고 [조치완료]를 눌러야 풀린다. 관리자 계정은 로그인 화면의 [사번으로 가입하기]로 만든다</td></tr><tr><td><b>⑦ 운행 종료</b></td><td>[운행 종료] → 운행 리포트 (졸음 횟수 · 최고 단계 · 휴식 · AI 요약)</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th><strong>순서</strong></th>
+<th><strong>기사 앱 / 관리자 웹</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>① 가입</strong></td>
+<td>[회원가입] → 사번 확인. 서버의 사번 목록이 비어 있으면 시연용 사번 20개(20260001 ~ 20260020)가 자동으로 등록된다</td>
+</tr>
+<tr>
+<td><strong>② 정보 입력</strong></td>
+<td>이름 · 이메일 · 비밀번호 · 전화번호 · 차량번호 입력, 전화번호 · 이메일 인증, 개인정보 수집 동의 후 가입. 전화번호 인증은 시연용이라 인증번호가 화면에 나온다</td>
+</tr>
+<tr>
+<td><strong>③ 운행 시작</strong></td>
+<td>로그인 → 홈 [운행 시작] → 카메라 · 마이크 · 위치 허용 → 정면 5초 눈 측정 → 운행 화면</td>
+</tr>
+<tr>
+<td><strong>④ 졸음 경고</strong></td>
+<td>눈을 1.5초 넘게 감으면 1단계(주의), 10분 안에 다시 졸면 2단계(휴식 권고 · 음성 퀴즈 · 졸음쉼터), 한 번 더 졸거나 퀴즈 2번 실패면 3단계(긴급)</td>
+</tr>
+<tr>
+<td><strong>⑤ 휴식</strong></td>
+<td>2단계에서 [정차했어요] → 15분 휴식 → [운행 재개] → 1단계</td>
+</tr>
+<tr>
+<td><strong>⑥ 관리자</strong></td>
+<td>관리자 웹 로그인 → 경고 목록 · 상세 확인. 3단계는 알림음 · 긴급 표시가 뜨고 [조치완료]를 눌러야 풀린다. 관리자 계정은 로그인 화면의 [사번으로 가입하기]로 만든다</td>
+</tr>
+<tr>
+<td><strong>⑦ 운행 종료</strong></td>
+<td>[운행 종료] → 운행 리포트 (졸음 횟수 · 최고 단계 · 휴식 · AI 요약)</td>
+</tr>
+</tbody>
+</table></div>

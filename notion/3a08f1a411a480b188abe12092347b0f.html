@@ -1,11 +1,9 @@
-
 <h2>파생 변수 생성</h2>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb"><p>⇒ 파생 변수(v1) 생성 후 연관하여 예측할 수 있는 파생 변수 생성</p>
-<div class="n-tw"><table class="n-table"><tbody><tr><td><b>변수</b></td><td><b>설명</b></td></tr><tr><td><code>subway_last_mile_synergy</code></td><td>지하철 막차 시간대 (23~01시)<br/>지하철 역 개수와 심야 시간대 여부 (0/1)의 곱</td></tr><tr><td><code>pop_spike_ratio</code></td><td>대여소의 하루 평균 유동인구 대비 현재 시간대에 유동인구 비율 (현재 시간대 유동인구 ÷ 해당 대여소의 하루 평균 유동인구)</td></tr><tr><td><code>population_dynamic_flux</code></td><td>생활인구 유출입량<br/>현 시간대 생활인구 합과 1시간 전의 생활인구 합의 차</td></tr></tbody></table></div></div></div>
+<div class="n-tw"><table class="n-table"><tr><td><b>변수</b></td><td><b>설명</b></td></tr><tr><td><code>subway_last_mile_synergy</code></td><td>지하철 막차 시간대 (23~01시)<br/>지하철 역 개수와 심야 시간대 여부 (0/1)의 곱</td></tr><tr><td><code>pop_spike_ratio</code></td><td>대여소의 하루 평균 유동인구 대비 현재 시간대에 유동인구 비율 (현재 시간대 유동인구 ÷ 해당 대여소의 하루 평균 유동인구)</td></tr><tr><td><code>population_dynamic_flux</code></td><td>생활인구 유출입량<br/>현 시간대 생활인구 합과 1시간 전의 생활인구 합의 차</td></tr></table></div></div></div>
+
 <h2>모델 성능 비교</h2>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
-<div class="n-tw"><table class="n-table"><tbody><tr><td><b>타깃 (Target)</b></td><td><b>모델 (Model)</b></td><td><b>RMSLE</b></td><td>비고</td></tr><tr><td><b><code>general_rent_cnt</code></b></td><td><b>v4_XGBoost_general_rent_cnt</b></td><td><b>0.5649</b></td><td><b>최고 성능(v1+v4)</b></td></tr><tr><td></td><td>v4_LightGBM_general_rent_cnt</td><td>0.5754</td><td></td></tr><tr><td></td><td>LightGBM_Tuning_general_rent_cnt</td><td>0.5822</td><td></td></tr><tr><td></td><td>XGB_Tuning_general_rent_cnt</td><td>0.5943</td><td></td></tr><tr><td><b><code>sprout_rent_cnt</code></b></td><td><b>v4_LightGBM_sprout_rent_cnt</b></td><td><b>0.1900</b></td><td><b>최고 성능(v1+v4)</b></td></tr><tr><td></td><td>v4_GradientBoosting_sprout_rent_cnt</td><td>0.1904</td><td></td></tr><tr><td></td><td>v4_XGBoost_sprout_rent_cnt</td><td>0.1915</td><td></td></tr><tr><td></td><td>LightGBM_Tuning_sprout_rent_cnt</td><td>0.1946</td><td></td></tr><tr><td><b><code>general_rtn_cnt</code></b></td><td><b>GBM_Tuning_general_rtn_cnt</b></td><td><b>0.5037</b></td><td></td></tr><tr><td></td><td>v4_XGBoost_general_rtn_cnt</td><td>0.5397</td><td></td></tr><tr><td></td><td>v4_LightGBM_general_rtn_cnt</td><td>0.5535</td><td></td></tr><tr><td></td><td>v4_GradientBoosting_general_rtn_cnt</td><td>0.5614</td><td></td></tr><tr><td></td><td>v4_RandomForest_general_rtn_cnt</td><td>0.5657</td><td></td></tr><tr><td><b><code>sprout_rtn_cnt</code></b></td><td><b>ElasticNet_sprout_rtn_cnt</b></td><td><b>0.0981</b></td><td></td></tr><tr><td></td><td>v4_GradientBoosting_sprout_rtn_cnt</td><td>0.1866</td><td></td></tr><tr><td></td><td>v4_LightGBM_sprout_rtn_cnt</td><td>0.1867</td><td></td></tr><tr><td></td><td>v4_XGBoost_sprout_rtn_cnt</td><td>0.1880</td><td></td></tr><tr><td></td><td>v4_ElasticNet_sprout_rtn_cnt</td><td>0.1910</td><td></td></tr></tbody></table></div>
-<ul>
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb"><div class="n-tw"><table class="n-table"><tr><td><b>타깃 (Target)</b></td><td><b>모델 (Model)</b></td><td><b>RMSLE</b></td><td>비고</td></tr><tr><td><b><code>general_rent_cnt</code></b></td><td style="color:#d44c47;"><b>v4_XGBoost_general_rent_cnt</b></td><td style="color:#d44c47;"><b>0.5649</b></td><td style="color:#d44c47;"><b>최고 성능(v1+v4)</b></td></tr><tr><td>v4_LightGBM_general_rent_cnt</td><td>0.5754</td></tr><tr><td>LightGBM_Tuning_general_rent_cnt</td><td>0.5822</td></tr><tr><td>XGB_Tuning_general_rent_cnt</td><td>0.5943</td></tr><tr><td><b><code>sprout_rent_cnt</code></b></td><td style="color:#d44c47;"><b>v4_LightGBM_sprout_rent_cnt</b></td><td style="color:#d44c47;"><b>0.1900</b></td><td style="color:#d44c47;"><b>최고 성능(v1+v4)</b></td></tr><tr><td>v4_GradientBoosting_sprout_rent_cnt</td><td>0.1904</td></tr><tr><td>v4_XGBoost_sprout_rent_cnt</td><td>0.1915</td></tr><tr><td>LightGBM_Tuning_sprout_rent_cnt</td><td>0.1946</td></tr><tr><td><b><code>general_rtn_cnt</code></b></td><td style="color:#d44c47;"><b>GBM_Tuning_general_rtn_cnt</b></td><td style="color:#d44c47;"><b>0.5037</b></td></tr><tr><td>v4_XGBoost_general_rtn_cnt</td><td>0.5397</td></tr><tr><td>v4_LightGBM_general_rtn_cnt</td><td>0.5535</td></tr><tr><td>v4_GradientBoosting_general_rtn_cnt</td><td>0.5614</td></tr><tr><td>v4_RandomForest_general_rtn_cnt</td><td>0.5657</td></tr><tr><td><b><code>sprout_rtn_cnt</code></b></td><td style="color:#d44c47;"><b>ElasticNet_sprout_rtn_cnt</b></td><td style="color:#d44c47;"><b>0.0981</b></td></tr><tr><td>v4_GradientBoosting_sprout_rtn_cnt</td><td>0.1866</td></tr><tr><td>v4_LightGBM_sprout_rtn_cnt</td><td>0.1867</td></tr><tr><td>v4_XGBoost_sprout_rtn_cnt</td><td>0.1880</td></tr><tr><td>v4_ElasticNet_sprout_rtn_cnt</td><td>0.1910</td></tr></table></div><ul>
 <li><b>일반 따릉이</b>
 <ul>
 <li><code>XGBoost</code> 계열이 전반적으로 우세</li>
@@ -17,14 +15,14 @@
 <li>트리 계열 모델들이 상위권 차지 중, <code>rtn_cnt</code>에서는 <code>ElasticNet</code>이 우세</li>
 </ul>
 </li>
-</ul></div></div>
+</ul>
+</div></div>
+
 <h2>피처 중요도</h2>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
-<ul>
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb"><ul>
 <li><span style="background:rgba(212,76,71,.13);">중요도 높음 </span></li>
 </ul>
-<div class="n-tw"><table class="n-table"><tbody><tr><td><b>순위</b></td><td><b>변수명 (Feature)</b></td><td><b>평균 중요도</b></td><td><b>특징</b></td></tr><tr><td>1</td><td><b><code>sprout_rent_cnt_roll3h_mean</code></b></td><td>0.7749</td><td>새싹 대여량 3시간 이동평균</td></tr><tr><td>2</td><td><b><code>general_rtn_cnt_lag1h</code></b></td><td>0.5364</td><td>일반 반납량 1시간 전 데이터</td></tr><tr><td>3</td><td><b><code>sprout_rtn_cnt_roll3h_mean</code></b></td><td>0.4737</td><td>새싹 반납량 3시간 이동평균</td></tr><tr><td>4</td><td><b><code>sprout_rent_cnt_lag1h</code></b></td><td>0.3948</td><td>새싹 대여량 1시간 전 데이터</td></tr><tr><td>5</td><td><b><code>general_rent_cnt_lag1h</code></b></td><td>0.3023</td><td>일반 대여량 1시간 전 데이터</td></tr></tbody></table></div>
-<ul>
+<div class="n-tw"><table class="n-table"><tr><td><b>순위</b></td><td><b>변수명 (Feature)</b></td><td><b>평균 중요도</b></td><td><b>특징</b></td></tr><tr><td>1</td><td><b><code>sprout_rent_cnt_roll3h_mean</code></b></td><td>0.7749</td><td>새싹 대여량 3시간 이동평균</td></tr><tr><td>2</td><td><b><code>general_rtn_cnt_lag1h</code></b></td><td>0.5364</td><td>일반 반납량 1시간 전 데이터</td></tr><tr><td>3</td><td><b><code>sprout_rtn_cnt_roll3h_mean</code></b></td><td>0.4737</td><td>새싹 반납량 3시간 이동평균</td></tr><tr><td>4</td><td><b><code>sprout_rent_cnt_lag1h</code></b></td><td>0.3948</td><td>새싹 대여량 1시간 전 데이터</td></tr><tr><td>5</td><td><b><code>general_rent_cnt_lag1h</code></b></td><td>0.3023</td><td>일반 대여량 1시간 전 데이터</td></tr></table></div><ul>
 <li><span style="background:rgba(51,126,169,.13);">중요도 낮음</span>
 <ul>
 <li><code>biz_cnt_300m</code></li>
@@ -36,4 +34,5 @@
 <li><code>pm10_grade</code> (미세먼지 등급)</li>
 </ul>
 </li>
-</ul></div></div>
+</ul>
+</div></div>

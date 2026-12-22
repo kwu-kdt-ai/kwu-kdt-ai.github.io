@@ -1,47 +1,102 @@
-
 <h1>오경고 수정 — 얼굴 없음 취소 · 재전송 · 웃음 규칙 (11.04)</h1>
-<blockquote class="n-quote"><p>담당: A · 커밋 <code>52654876</code> · <code>8b8d1d4b</code> (main 반영 <code>281258ff</code>)<br/>대상: <code>services/face_service.py</code> · <code>lib/services/eye_monitor.dart</code> · <code>lib/config.dart</code> · <code>tools/eye_replay.py</code> · 측정 도구 2개<br/>함께 들어간 수정: C <code>drive_screen.dart</code> <code>serverCancelled()</code> 호출, 팀장 KPI ③ 시나리오 9 기대값 변경 (12/12)</p></blockquote>
+<blockquote>
+<p>담당: A · 커밋 <code>52654876</code> · <code>8b8d1d4b</code> (main 반영 <code>281258ff</code>)<br/>대상: <code>services/face_service.py</code> · <code>lib/services/eye_monitor.dart</code> · <code>lib/config.dart</code> · <code>tools/eye_replay.py</code> · 측정 도구 2개<br/>함께 들어간 수정: C <code>drive_screen.dart</code> <code>serverCancelled()</code> 호출, 팀장 KPI (3) 시나리오 9 기대값 변경 (12/12)</p>
+</blockquote>
+
 <h2>1. 얼굴 없음 취소</h2>
-<p><b>문제</b></p>
+<p><strong>문제</strong></p>
 <ul>
 <li>손으로 얼굴을 가리면 경고가 올라감 (17:45 두 번으로 1단계 → 3단계)</li>
 <li>ML Kit 은 얼굴로 잡고 눈 확률을 내고, 서버는 사진에서 얼굴을 못 찾음 → “얼굴 없음이면 앱 판단대로” 규칙으로 확정</li>
 <li>폰을 천장으로 돌릴 때도 같은 경로 (18:06)</li>
 </ul>
-<p><b>시도</b></p>
+<p><strong>시도</strong></p>
 <ul>
 <li>1차: 앱 눈 뜸 확률 0.2 이상이면 취소 → 실패. 손 가린 사진에서 앱 확률 0.07, 앱 값으로 못 가림</li>
 <li>2차: 사진이 있는데 서버가 얼굴을 못 찾으면 취소 → 채택 (팀장 동의)</li>
 </ul>
-<div class="n-tw"><table class="n-table"><thead><tr><th>상황</th><th>전</th><th>후</th></tr></thead><tbody><tr><td>사진 있음, 서버 얼굴 못 찾음</td><td>확정</td><td><b>취소</b></td></tr><tr><td>사진 없음</td><td>확정</td><td>확정</td></tr><tr><td>서버 판정 오류</td><td>확정</td><td>확정</td></tr><tr><td>PERCLOS 의심</td><td>확정</td><td>확정</td></tr></tbody></table></div>
-<p><b>영향 (팀 사진, 시연 확인용)</b></p>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th>상황</th>
+<th>전</th>
+<th>후</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>사진 있음, 서버 얼굴 못 찾음</td>
+<td>확정</td>
+<td><strong>취소</strong></td>
+</tr>
+<tr>
+<td>사진 없음</td>
+<td>확정</td>
+<td>확정</td>
+</tr>
+<tr>
+<td>서버 판정 오류</td>
+<td>확정</td>
+<td>확정</td>
+</tr>
+<tr>
+<td>PERCLOS 의심</td>
+<td>확정</td>
+<td>확정</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>영향 (팀 사진, 시연 확인용)</strong></p>
 <ul>
 <li>폰은 감음인데 서버가 얼굴을 못 찾은 사진: 폰 감김 235장 중 1장 (d 마스크 감은 눈), 기본 조건 0/208</li>
 <li>사진에는 고개를 떨구는 움직임이 없어 실제보다 적게 나올 수 있음</li>
 </ul>
 <h2>2. 취소 뒤 재전송</h2>
-<p><b>문제</b></p>
+<p><strong>문제</strong></p>
 <ul>
 <li>얼굴 없음 취소 뒤 재시험: 눈 감고 떨구기 첫 판정이 취소 (18:17:40), 경고는 고개를 들 때 남</li>
 <li>같은 숙임에서 앱이 다시 보내지 않음 → 숙인 채 계속 자면 들 때까지 경고 없음</li>
 </ul>
-<p><b>수정</b></p>
+<p><strong>수정</strong></p>
 <ul>
 <li>서버 취소 뒤 얼굴이 정상 (고개 들고 눈 뜸) 으로 돌아오지 않으면 숙임 6초에 사진 없이 한 번 더 전송 → 서버가 앱 판단대로 확정</li>
 <li>첫 판정이 확정이면 다시 보내지 않음 (한 숙임으로 단계가 두 번 오르지 않게)</li>
 <li>코드: <code>serverCancelled()</code> · <code>_checkAfterCancel()</code> · <code>headResendSec = 6.0</code></li>
 </ul>
-<p><b>결과</b></p>
-<div class="n-tw"><table class="n-table"><thead><tr><th>시각</th><th>값</th><th>서버</th><th>결과</th></tr></thead><tbody><tr><td>19:20:04</td><td>3.04초, 사진 있음</td><td>얼굴 없음</td><td>취소</td></tr><tr><td>19:20:07</td><td>6.07초, 사진 없음</td><td>앱 판단대로</td><td>확정, 2단계</td></tr></tbody></table></div>
+<p><strong>결과</strong></p>
+<div class="n-tw"><table class="n-table">
+<thead>
+<tr>
+<th>시각</th>
+<th>값</th>
+<th>서버</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>19:20:04</td>
+<td>3.04초, 사진 있음</td>
+<td>얼굴 없음</td>
+<td>취소</td>
+</tr>
+<tr>
+<td>19:20:07</td>
+<td>6.07초, 사진 없음</td>
+<td>앱 판단대로</td>
+<td>확정, 2단계</td>
+</tr>
+</tbody>
+</table></div>
 <ul>
-<li>재전송 동작은 <b>1번만 확인</b> → 11/05 더 시험</li>
+<li>재전송 동작은 <strong>1번만 확인</strong> → 11/05 더 시험</li>
 <li>1차 구현 (숙임 시간 기준) 은 재전송이 안 됐음 → 얼굴이 돌아오는지를 기준으로 변경</li>
 </ul>
 <h2>3. 웃음 규칙</h2>
 <ul>
 <li>크게 웃으면 눈이 가늘어져 감김으로 오판 → 웃음 확률 0.8 이상이면 감김으로 세지 않음 (‘뜸’ 으로 셈)</li>
 <li><code>config.dart</code> <code>smileOpenProb = 0.8</code></li>
-<li><b>0.8 은 임시값</b>, 측정 근거 없음 → 11/05 웃는 사진으로 확인</li>
+<li><strong>0.8 은 임시값</strong>, 측정 근거 없음 → 11/05 웃는 사진으로 확인</li>
 </ul>
 <h2>4. 남은 한계</h2>
 <ul>
