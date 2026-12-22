@@ -1,0 +1,48 @@
+# 노션 두 프로젝트 페이지를 1시간마다 읽어 content/notion/ 과 notion/img/ 에 백업하고 사이트를 다시 만듭니다.
+# 노션을 못 읽거나 글 수가 크게 줄면 아무것도 바꾸지 않고 멈춥니다 (tools/notion_sync.py).
+name: 노션 백업
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:  # 시험용: 병합 전에 지움
+    branches: [feat/notion-auto-sync]
+    paths: ['tools/notion_sync.py', 'tools/notion_sync.yml', '.github/workflows/notion-sync.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-build
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 필요한 도구 설치
+        run: pip install markdown==3.11.4 pyyaml==6.0.3 requests==2.32.5
+      - name: 노션 읽어서 글 파일 만들기
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        run: python tools/notion_sync.py
+      - name: 사이트 만들기
+        run: python tools/build.py
+      - name: 바뀐 파일 올리기
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A content/notion notion index.html readme tools/notion_state.json
+          if git diff --cached --quiet; then
+            echo "노션에서 바뀐 것 없음"
+            exit 0
+          fi
+          git commit -q -m "노션 백업: 노션에서 바뀐 글 반영"
+          git pull -q --rebase origin "${GITHUB_REF_NAME}"
+          git push -q origin "HEAD:${GITHUB_REF_NAME}"
