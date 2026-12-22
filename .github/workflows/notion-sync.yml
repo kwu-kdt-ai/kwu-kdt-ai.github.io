@@ -11,9 +11,6 @@ on:
         description: '많이 지워도 됨 (노션에서 글을 한꺼번에 지웠을 때만)'
         type: boolean
         default: false
-  push:  # 시험용: 병합 전에 지움
-    branches: [feat/notion-auto-sync]
-    paths: ['tools/notion_sync.py', 'tools/notion_sync.yml', '.github/workflows/notion-sync.yml']
 
 permissions:
   contents: write
