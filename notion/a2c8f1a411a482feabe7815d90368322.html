@@ -2,23 +2,23 @@
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📱</div><div class="n-cb">
 <h3>운행 화면 구성</h3>
 <ul>
-<li><b>파일</b> · <code>sleep_detector_app/lib/screens/drive_screen.dart</code> (운행 화면)</li>
-<li><b>판정 흐름</b> · 전면 카메라 ⇒ 김세호 <code>lib/services/eye_monitor.dart</code> (실시간 눈 판정) ⇒ 의심 사진 1장 ⇒ 서버 /detect (위도 · 경도 포함)</li>
-<li><b>주기 갱신</b> · 30초마다 /drive/ping ⇒ 단계 색 · 운행 시간 · 휴게 배너</li>
-<li><b>화면 꺼짐 방지</b> · wakelock_plus</li>
+<li><b>파일</b>: <code>sleep_detector_app/lib/screens/drive_screen.dart</code> (운행 화면)</li>
+<li><b>판정 흐름</b>: 전면 카메라 ⇒ 김세호 <code>lib/services/eye_monitor.dart</code> (실시간 눈 판정) ⇒ 의심 사진 1장 ⇒ 서버 /detect (위도 및 경도 포함)</li>
+<li><b>주기 갱신</b>: 30초마다 /drive/ping ⇒ 단계 색, 운행 시간, 휴게 배너</li>
+<li><b>화면 꺼짐 방지</b>: wakelock_plus</li>
 <li><b>화면 배치</b>
 <ul>
 <li>최상단 [운행 중]</li>
 <li>대형 카메라 영역 (화면 높이 50%)</li>
-<li>Headspace 카드 (큰 문장 · 운전 시간 · [● 2단계 | 휴식 권고] · 단계별 표정 캐릭터)</li>
+<li>Headspace 카드 (큰 문장, 운전 시간, [● 2단계 | 휴식 권고], 단계별 표정 캐릭터)</li>
 <li>최하단 버튼</li>
 </ul>
 </li>
 </ul>
 <pre class="mermaid">flowchart LR
     A["전면 카메라"] --&gt; B["eye_monitor.dart&lt;br/&gt;실시간 눈 판정"]
-    B --&gt;|"의심 사진 1장&lt;br/&gt;+ 위도 · 경도"| C["서버 /detect"]
-    D["30초 주기&lt;br/&gt;/drive/ping"] --&gt; E["단계 색 · 운행 시간&lt;br/&gt;· 휴게 배너"]
+    B --&gt;|"의심 사진 1장&lt;br/&gt;+ 위도 및 경도"| C["서버 /detect"]
+    D["30초 주기&lt;br/&gt;/drive/ping"] --&gt; E["단계 색, 운행 시간,&lt;br/&gt;휴게 배너"]
     C --&gt; E
 
     classDef app fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
@@ -29,10 +29,10 @@
     class E out</pre></div></div>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🔧</div><div class="n-cb">
 <h3>문제 ⇒ 해결</h3>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>문제</b></th><th><b>해결</b></th></tr></thead><tbody><tr><th><b>얼굴이 카메라 영역 끝에서 잘림</b></th><td>넓은 화각 + 얼굴 추적 (11/05)</td></tr><tr><th><b>얼굴 미검출</b></th><td>카메라 안내 배너 + 10초마다 음성 안내</td></tr><tr><th><b>인터넷 연결 끊김</b></th><td>[다시 시도] 창 + 음성 안내 1회 (11/10)</td></tr><tr><th><b>카메라 영역이 작아 얼굴 확인 어려움</b></th><td>상단 머리줄 제거 · 카메라 36% ⇒ 50% (11/19)</td></tr><tr><th><b>고개를 옆으로 돌려도 졸음으로 인식</b></th><td>고개 좌우 25° 초과 시 눈 감김 집계 제외 (11/19)</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>문제</b></th><th><b>해결</b></th></tr></thead><tbody><tr><th><b>얼굴이 카메라 영역 끝에서 잘림</b></th><td>넓은 화각 + 얼굴 추적 (11/05)</td></tr><tr><th><b>얼굴 미검출</b></th><td>카메라 안내 배너 + 10초마다 음성 안내</td></tr><tr><th><b>인터넷 연결 끊김</b></th><td>[다시 시도] 창 + 음성 안내 1회 (11/10)</td></tr><tr><th><b>카메라 영역이 작아 얼굴 확인 어려움</b></th><td>상단 머리줄 제거, 카메라 36% ⇒ 50% (11/19)</td></tr><tr><th><b>고개를 옆으로 돌려도 졸음으로 인식</b></th><td>고개 좌우 25° 초과 시 눈 감김 집계 제외 (11/19)</td></tr></tbody></table></div>
 <ul>
-<li><b>원인 ⇒ 결과</b> · 옆을 보면 ML Kit 눈 뜸 확률이 낮게 산출 ⇒ 거울 · 사이드미러 확인 시 오경고 ⇒ 각도 조건으로 감소</li>
-<li><b>발견 사항</b> · 거치대 위치는 사람마다 다름 ⇒ 화면 배치는 [하단 · 크게]가 기본</li>
+<li><b>원인 ⇒ 결과</b>: 옆을 보면 ML Kit 눈 뜸 확률이 낮게 산출 ⇒ 거울과 사이드미러 확인 시 오경고 ⇒ 각도 조건으로 감소</li>
+<li><b>발견 사항</b>: 거치대 위치는 사람마다 다름 ⇒ 화면 배치는 [하단, 크게]가 기본</li>
 </ul></div></div>
 <hr/>
 <h3>캡처</h3>

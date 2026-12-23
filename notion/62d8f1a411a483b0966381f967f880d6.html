@@ -2,38 +2,38 @@
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb">
 <h3>웹캠 도구 요약</h3>
 <ul>
-<li><b>도구</b> · <code>tools/webcam_eye_cnn.py</code> · 서버와 같은 눈 전처리로 CNN · EAR 판정을 실시간 확인</li>
-<li><b>용도</b> · 빠른 확인 · 시연용 (KPI ① 근거로는 사용 불가)</li>
-<li><b>추천 활용</b> · 웹캠 ⇒ 실제 서버 <code>/detect</code> 비상 시연 · 판정을 서버와 동일하게 · 정직한 채점 · 처리 속도 표시</li>
+<li><b>도구</b>: <code>tools/webcam_eye_cnn.py</code>, 서버와 같은 눈 전처리로 CNN 및 EAR 판정을 실시간 확인</li>
+<li><b>용도</b>: 빠른 확인 및 시연용 (KPI 1️⃣ 근거로는 사용 불가)</li>
+<li><b>추천 활용</b>: 웹캠 ⇒ 실제 서버 <code>/detect</code> 비상 시연, 판정을 서버와 동일하게, 정직한 채점, 처리 속도 표시</li>
 </ul></div></div>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">✅</div><div class="n-cb">
 <h3>현재 기능</h3>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>내용</b></th></tr></thead><tbody><tr><th><b>서버와 같은 계산</b></th><td>서버 <code>crop_eye</code> · <code>prep_eye</code>를 그대로 호출 · 두 눈 평균도 서버와 동일</td></tr><tr><th><b>두 모델 실시간 비교</b></th><td>MRL 단독 vs 미세조정 · 기준값 0.4 · 0.5를 한 화면에서 비교</td></tr><tr><th><b>CNN 입력 확인</b></th><td>모델 입력 64×64 눈 두 장을 좌측 상단에 표시 ⇒ 발표 [CNN이 무엇을 보는지]</td></tr><tr><th><b>EAR 동시 표시</b></th><td>서버 기준값 <code>config.EAR_THRESHOLD</code>로 판정 표시 (저장소판은 config에서 읽음)</td></tr><tr><th><b>정답 키 채점</b></th><td><code>o</code> 뜸 / <code>h</code> 반쯤 / <code>c</code> 감음을 누르고 있기 ⇒ <code>q</code>로 종료 시 모델 · 기준값별 정확도</td></tr><tr><th><b>개인정보</b></th><td>사진 미저장 · 수치만 CSV (<code>사용자 폴더\sleep_detector_webcam\</code>, 저장소 외부)</td></tr><tr><th><b>시작 직후 처리</b></th><td>첫 1초 (카메라 밝기 조정)는 기록 제외</td></tr><tr><th><b>경로</b></th><td>모델 · 얼굴 특징점 모델 · 저장 폴더를 옵션으로 지정 (<code>--model_dir</code> · <code>--landmarker</code> · <code>--out_dir</code> · <code>--cam</code>)</td></tr></tbody></table></div></div></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>내용</b></th></tr></thead><tbody><tr><th><b>서버와 같은 계산</b></th><td>서버 <code>crop_eye</code>와 <code>prep_eye</code>를 그대로 호출, 두 눈 평균도 서버와 동일</td></tr><tr><th><b>두 모델 실시간 비교</b></th><td>MRL 단독 vs 미세조정, 기준값 0.4 / 0.5를 한 화면에서 비교</td></tr><tr><th><b>CNN 입력 확인</b></th><td>모델 입력 64×64 눈 두 장을 좌측 상단에 표시 ⇒ 발표 [CNN이 무엇을 보는지]</td></tr><tr><th><b>EAR 동시 표시</b></th><td>서버 기준값 <code>config.EAR_THRESHOLD</code>로 판정 표시 (저장소판은 config에서 읽음)</td></tr><tr><th><b>정답 키 채점</b></th><td><code>o</code> 뜸 / <code>h</code> 반쯤 / <code>c</code> 감음을 누르고 있기 ⇒ <code>q</code>로 종료 시 모델 및 기준값별 정확도</td></tr><tr><th><b>개인정보</b></th><td>사진 미저장, 수치만 CSV (<code>사용자 폴더\sleep_detector_webcam\</code>, 저장소 외부)</td></tr><tr><th><b>시작 직후 처리</b></th><td>첫 1초 (카메라 밝기 조정)는 기록 제외</td></tr><tr><th><b>경로</b></th><td>모델, 얼굴 특징점 모델, 저장 폴더를 옵션으로 지정 (<code>--model_dir</code>, <code>--landmarker</code>, <code>--out_dir</code>, <code>--cam</code>)</td></tr></tbody></table></div></div></div>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">⚠️</div><div class="n-cb">
 <h3>한계</h3>
 <ul>
-<li><b>KPI ① 근거로 사용 불가</b> · 웹캠은 시연 휴대폰과 해상도 · 렌즈 · 화각 · 보정이 다름 ⇒ 기준값은 시연 휴대폰 사진 · 영상으로 결정 · 이 도구는 <b>빠른 확인 · 시연용</b></li>
-<li><b>정확도 과대 추정</b> · 초당 30프레임을 모두 집계해 거의 같은 프레임을 반복 채점 (영상 프레임을 초당 1장만 추출한 것과 같은 이유)</li>
-<li><b>키 입력 시점 ≠ 눈 상태</b> · 감으면서 누르면 감는 중인 프레임이 [감음]으로 기록</li>
-<li><b>ML Kit 없음</b> · ML Kit은 휴대폰 내부에서만 동작</li>
-<li><b>서버와 다른 판정</b> · 감음 확률 · EAR만 표시하고 서버 확인 규칙 (감음 / 애매 ⇒ 경고 · 확실히 뜸 ⇒ 취소)은 미적용</li>
+<li><b>KPI 1️⃣ 근거로 사용 불가</b>: 웹캠은 시연 휴대폰과 해상도, 렌즈, 화각, 보정이 다름 ⇒ 기준값은 시연 휴대폰 사진 및 영상으로 결정, 이 도구는 <b>빠른 확인 및 시연용</b></li>
+<li><b>정확도 과대 추정</b>: 초당 30프레임을 모두 집계해 거의 같은 프레임을 반복 채점 (영상 프레임을 초당 1장만 추출한 것과 같은 이유)</li>
+<li><b>키 입력 시점 ≠ 눈 상태</b>: 감으면서 누르면 감는 중인 프레임이 [감음]으로 기록</li>
+<li><b>ML Kit 없음</b>: ML Kit은 휴대폰 내부에서만 동작</li>
+<li><b>서버와 다른 판정</b>: 감음 확률과 EAR만 표시하고 서버 확인 규칙 (감음 / 애매 ⇒ 경고, 확실히 뜸 ⇒ 취소)은 미적용</li>
 </ul></div></div>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🚀</div><div class="n-cb">
 <h3>개선 활용 방안 (추천 순)</h3>
-<h4>1️⃣ ⭐ 발표용 비상 시연 · 웹캠 ⇒ 실제 서버 <code>/detect</code></h4>
+<h4>1️⃣ 발표용 비상 시연 (핵심): 웹캠 ⇒ 실제 서버 <code>/detect</code></h4>
 <ul>
 <li>앱 판정 (연속 감김 1.5초 ⇒ 순간 졸음 (미세수면))을 연결하고, 졸음이면 해당 프레임을 로컬 서버 <code>/detect</code>로 전송</li>
-<li>응답 (단계 색 · 음성 보고 문장 · 규정)을 화면에 표시</li>
-<li>⇒ 휴대폰 없이 노트북 하나로 <b>눈 감음 ⇒ 서버 확인 ⇒ AI ⇒ 경고 1 · 2 · 3단계</b> 실시간 시연</li>
+<li>응답 (단계 색, 음성 보고 문장, 규정)을 화면에 표시</li>
+<li>⇒ 휴대폰 없이 노트북 하나로 <b>눈 감음 ⇒ 서버 확인 ⇒ AI ⇒ 경고 1, 2, 3단계</b> 실시간 시연</li>
 <li>관리자 웹을 옆 창에 띄우면 경고가 쌓이는 장면까지 시연 가능</li>
-<li>시연 휴대폰 · 앱이 발표 당일 문제를 일으킬 때의 <b>대비책</b></li>
+<li>시연 휴대폰이나 앱이 발표 당일 문제를 일으킬 때의 <b>대비책</b></li>
 </ul>
 <pre class="mermaid">flowchart LR
     A["웹캠"] --&gt; B["앱 판정 재현&lt;br/&gt;연속 감김 1.5초"]
     B --&gt;|"졸음"| C["로컬 서버&lt;br/&gt;/detect"]
     C --&gt; D["서버 확인&lt;br/&gt;CNN + EAR"]
     D --&gt; E["AI 안내"]
-    E --&gt; F["경고 1 · 2 · 3단계&lt;br/&gt;화면 표시"]
+    E --&gt; F["경고 1, 2, 3단계&lt;br/&gt;화면 표시"]
     C -.-&gt; G["관리자 웹&lt;br/&gt;경고 누적"]
 
     classDef cam fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
@@ -44,36 +44,36 @@
     class F,G out</pre>
 <h4>2️⃣ 판정을 서버와 동일하게</h4>
 <ul>
-<li><b>현재</b> · EAR을 도구 내부에서 별도 계산 · 서버 확인 규칙 없음</li>
-<li><b>변경 시</b> · 서버 <code>face_service</code> 확인 규칙 + <code>config.py</code> 기준값을 그대로 사용 ⇒ 기준값 · 취소 규칙 ([둘 다 확실히 뜸일 때만 취소])을 눈으로 즉시 확인</li>
-<li><b>방법</b> · 김세호가 <code>face_service</code>에 사진 배열을 직접 받는 함수 <code>check_eyes_array(bgr)</code> 추가 (현재 <code>check_eyes</code>는 파일 경로만 받음) ⇒ 웹캠 · 시험 코드가 서버 판정 재사용</li>
+<li><b>현재</b>: EAR을 도구 내부에서 별도 계산, 서버 확인 규칙 없음</li>
+<li><b>변경 시</b>: 서버 <code>face_service</code> 확인 규칙 + <code>config.py</code> 기준값을 그대로 사용 ⇒ 기준값과 취소 규칙 ([둘 다 확실히 뜸일 때만 취소])을 눈으로 즉시 확인</li>
+<li><b>방법</b>: 김세호가 <code>face_service</code>에 사진 배열을 직접 받는 함수 <code>check_eyes_array(bgr)</code> 추가 (현재 <code>check_eyes</code>는 파일 경로만 받음) ⇒ 웹캠 및 시험 코드가 서버 판정 재사용</li>
 </ul>
 <h4>3️⃣ 정직한 채점 (실험용)</h4>
 <ul>
 <li>초당 1프레임만 집계</li>
-<li>키 대신 <b>자동 구간 진행</b> · 화면 안내 [open 5초 ⇒ half 5초 ⇒ closed 5초], 구간 중앙만 기록</li>
-<li>⇒ 시연 휴대폰 촬영 방식 (<code>kpi_frames.py</code> · 구간마다 1.5 · 2.5 · 3.5초)과 같아져 동일 기준으로 비교 가능</li>
+<li>키 대신 <b>자동 구간 진행</b>: 화면 안내 [open 5초 ⇒ half 5초 ⇒ closed 5초], 구간 중앙만 기록</li>
+<li>⇒ 시연 휴대폰 촬영 방식 (<code>kpi_frames.py</code>, 구간마다 1.5, 2.5, 3.5초)과 같아져 동일 기준으로 비교 가능</li>
 </ul>
 <h4>4️⃣ 처리 속도 표시</h4>
 <ul>
-<li>MediaPipe · CNN 각각의 처리 시간 (ms)을 화면에 표시</li>
-<li>발표 수치 · [서버에서 CNN이 두 눈에 ○○ms]</li>
+<li>MediaPipe와 CNN 각각의 처리 시간 (ms)을 화면에 표시</li>
+<li>발표 수치: [서버에서 CNN이 두 눈에 ○○ms]</li>
 </ul></div></div>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🧑‍💻</div><div class="n-cb">
 <h3>김세호 작업 활용</h3>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>작업</b></th><th><b>웹캠 도구 활용</b></th></tr></thead><tbody><tr><th><b>EAR 기준값 (0.20 · 여유 0.03)</b></th><td>[판정을 서버와 동일하게] 적용 시 기준값을 바꿔 가며 [확실히 뜸 / 애매 / 감음] 구분을 즉시 확인 (최종 값은 휴대폰 사진으로)</td></tr><tr><th><b>고개 규칙 (돌림 · 숙임)</b></th><td>MediaPipe 얼굴 변환 행렬 ⇒ 좌우 · 상하 각도 · 판정이 흔들리는 각도와 얼굴을 놓치는 시점을 실시간 확인</td></tr><tr><th><b>개인 기준 측정</b></th><td>정면 5초 ⇒ 중앙값 × 0.7을 웹캠으로 재현 ⇒ 사람별 기준 차이 확인</td></tr><tr><th><b>CNN 채택 (11/4)</b></th><td>회의에서 두 모델을 직접 비교하는 보조 자료</td></tr></tbody></table></div></div></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>작업</b></th><th><b>웹캠 도구 활용</b></th></tr></thead><tbody><tr><th><b>EAR 기준값 (0.20, 여유 0.03)</b></th><td>[판정을 서버와 동일하게] 적용 시 기준값을 바꿔 가며 [확실히 뜸 / 애매 / 감음] 구분을 즉시 확인 (최종 값은 휴대폰 사진으로)</td></tr><tr><th><b>고개 규칙 (돌림, 숙임)</b></th><td>MediaPipe 얼굴 변환 행렬 ⇒ 좌우 및 상하 각도, 판정이 흔들리는 각도와 얼굴을 놓치는 시점을 실시간 확인</td></tr><tr><th><b>개인 기준 측정</b></th><td>정면 5초 ⇒ 중앙값 × 0.7을 웹캠으로 재현 ⇒ 사람별 기준 차이 확인</td></tr><tr><th><b>CNN 채택 (11/4)</b></th><td>회의에서 두 모델을 직접 비교하는 보조 자료</td></tr></tbody></table></div></div></div>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🎤</div><div class="n-cb">
 <h3>발표 활용</h3>
 <ul>
-<li><b>실시간 시연</b> · 웹캠 ⇒ 서버 ⇒ 경고 단계 (앱 · 휴대폰 불가 시 비상용)</li>
-<li><b>딥러닝 슬라이드</b> · MRL 단독 vs 미세조정을 같은 눈에 동시 표시 · 확률 막대 + 64×64 눈</li>
-<li><span style="color:#d44c47;">⚠️ </span><span style="color:#d44c47;"><b>화면 녹화 시 얼굴 노출</b></span><span style="color:#d44c47;"> ⇒ 촬영되는 팀원 동의, 또는 얼굴 흐림 처리 후 64×64 눈 · 수치만 보이는 옵션 추가</span></li>
+<li><b>실시간 시연</b>: 웹캠 ⇒ 서버 ⇒ 경고 단계 (앱/휴대폰 불가 시 비상용)</li>
+<li><b>딥러닝 슬라이드</b>: MRL 단독 vs 미세조정을 같은 눈에 동시 표시, 확률 막대 + 64×64 눈</li>
+<li><span style="color:#d44c47;"><b>화면 녹화 시 얼굴 노출</b></span><span style="color:#d44c47;"> ⇒ 촬영되는 팀원 동의, 또는 얼굴 흐림 처리 후 64×64 눈과 수치만 보이는 옵션 추가</span></li>
 </ul></div></div>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">👥</div><div class="n-cb">
 <h3>역할 분담</h3>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>담당</b></th><th><b>작업</b></th></tr></thead><tbody><tr><th><b>장수연</b></th><td>  • CNN 부분<br/>  • 정직한 채점 · 처리 속도 표시<br/>  • 녹화용 얼굴 흐림 옵션</td></tr><tr><th><b>김세호</b></th><td>  • EAR · 고개 각도<br/>  • <code>face_service.check_eyes_array(bgr)</code> 추가</td></tr><tr><th><b>팀장</b></th><td>  • 서버 <code>/detect</code> 연결<br/>  • 시연 흐름 (비상 시연)</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>담당</b></th><th><b>작업</b></th></tr></thead><tbody><tr><th><b>장수연</b></th><td>  • CNN 부분<br/>  • 정직한 채점 및 처리 속도 표시<br/>  • 녹화용 얼굴 흐림 옵션</td></tr><tr><th><b>김세호</b></th><td>  • EAR 및 고개 각도<br/>  • <code>face_service.check_eyes_array(bgr)</code> 추가</td></tr><tr><th><b>팀장</b></th><td>  • 서버 <code>/detect</code> 연결<br/>  • 시연 흐름 (비상 시연)</td></tr></tbody></table></div>
 <ul>
-<li>저장소에는 코드만 포함 (<code>tools/webcam_eye_cnn.py</code>) · 경로는 옵션으로 · 기록 CSV는 저장소 외부</li>
-<li>모델 (<code>.pt</code>) · <code>face_landmarker.task</code> / 기록 CSV는 계속 GitHub 외부 보관</li>
+<li>저장소에는 코드만 포함 (<code>tools/webcam_eye_cnn.py</code>), 경로는 옵션으로, 기록 CSV는 저장소 외부</li>
+<li>모델 (<code>.pt</code>), <code>face_landmarker.task</code>, 기록 CSV는 계속 GitHub 외부 보관</li>
 <li>비상 시연을 별도로 만들 경우 이름 <code>tools/webcam_demo.py</code> 제안 (현재 도구는 확인용으로 유지)</li>
 </ul></div></div>

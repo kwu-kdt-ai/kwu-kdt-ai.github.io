@@ -1,15 +1,15 @@
 
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🏠</div><div class="n-cb">
-<h3>홈 · 운행별 리포트 구성</h3>
+<h3>홈 및 운행별 리포트 구성</h3>
 <ul>
-<li><b>파일</b> · <code>sleep_detector_app/lib/screens/home_screen.dart</code> (홈) · <code>lib/services/drive_log.dart</code> (운행 시작 · 종료 시각 기록)</li>
-<li><b>상단 Headspace [오늘] 카드</b> · 날짜 · 큰 문구 · 단계 색 하늘 배경 + 떠오르는 캐릭터 · [운행 시작] / [이어서 운행]</li>
-<li><b>리포트</b> · 날짜 · 이번 주 · 긴급 건수 ⇒ 운행 ① ② ③별 1 · 2 · 3단계 건수 · 최신순 정렬 · 선택 시 해당 운행 타임라인</li>
+<li><b>파일</b>: <code>sleep_detector_app/lib/screens/home_screen.dart</code> (홈), <code>lib/services/drive_log.dart</code> (운행 시작 및 종료 시각 기록)</li>
+<li><b>상단 Headspace [오늘] 카드</b>: 날짜, 큰 문구, 단계 색 하늘 배경 + 떠오르는 캐릭터, [운행 시작] / [이어서 운행]</li>
+<li><b>리포트</b>: 날짜, 이번 주, 긴급 건수 ⇒ 운행 1️⃣ 2️⃣ 3️⃣별 1, 2, 3단계 건수, 최신순 정렬, 선택 시 해당 운행 타임라인</li>
 </ul>
 <pre class="mermaid">flowchart LR
-    A["홈 · 오늘 카드"] --&gt; B["운행 시작"]
+    A["홈 오늘 카드"] --&gt; B["운행 시작"]
     B --&gt; C["운행 종료&lt;br/&gt;시각 기록 (drive_log)"]
-    C --&gt; D["운행별 리포트&lt;br/&gt;1 · 2 · 3단계 건수"]
+    C --&gt; D["운행별 리포트&lt;br/&gt;1, 2, 3단계 건수"]
     D --&gt; E["운행 타임라인"]
 
     classDef s fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
@@ -18,7 +18,7 @@
     class D,E e</pre></div></div>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🔧</div><div class="n-cb">
 <h3>문제 ⇒ 해결</h3>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>문제</b></th><th><b>해결</b></th></tr></thead><tbody><tr><th><b>경고를 한 줄씩 나열 ⇒ 어느 운행에서 졸았는지 파악 불가</b></th><td>[운행 종료] 기준으로 운행별 묶음 (11/19)</td></tr><tr><th><b>서버가 지난 운행 시각을 저장하지 않음</b></th><td>앱이 휴대폰에 시작 · 종료 시각 저장</td></tr></tbody></table></div></div></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>문제</b></th><th><b>해결</b></th></tr></thead><tbody><tr><th><b>경고를 한 줄씩 나열 ⇒ 어느 운행에서 졸았는지 파악 불가</b></th><td>[운행 종료] 기준으로 운행별 묶음 (11/19)</td></tr><tr><th><b>서버가 지난 운행 시각을 저장하지 않음</b></th><td>앱이 휴대폰에 시작 및 종료 시각 저장</td></tr></tbody></table></div></div></div>
 <hr/>
 <h3>캡처</h3>
 <ul>

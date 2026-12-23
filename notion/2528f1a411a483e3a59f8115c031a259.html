@@ -7,29 +7,29 @@
 <p>AI 기반 상용차 운전자 졸음 감지 및 능동형 안전 대응 앱 서비스 (<code>sleep_detector</code>)</p>
 </li>
 <li><b>한 줄 소개</b>
-<p>스마트폰 전면 카메라 사진으로 눈 감김 판정 ⇒ 졸음 감지 ⇒ LLM · RAG · Agent가 상황 설명 · 규정 안내 · 경고 단계 · 관리자 보고 담당</p>
+<p>스마트폰 전면 카메라 사진으로 눈 감김 판정 ⇒ 졸음 감지 ⇒ LLM, RAG, Agent가 상황 설명, 규정 안내, 경고 단계, 관리자 보고 담당</p>
 </li>
 </ul>
 <hr/>
 <h4>2️⃣ 핵심 흐름</h4>
 <pre class="mermaid">flowchart LR
     A["얼굴 사진&lt;br/&gt;1초마다 1장 전송"] --&gt; B["눈 감김 판정&lt;br/&gt;EAR 또는 CNN"]
-    B --&gt; C["졸음 판정&lt;br/&gt;연속 감김 · PERCLOS"]
+    B --&gt; C["졸음 판정&lt;br/&gt;연속 감김/PERCLOS"]
     C --&gt; D["LLM&lt;br/&gt;상황 요약"]
     D --&gt; E["RAG&lt;br/&gt;규정 검색"]
-    E --&gt; F["Agent&lt;br/&gt;경고 단계 1 · 2 · 3"]
+    E --&gt; F["Agent&lt;br/&gt;경고 단계 1, 2, 3"]
     F --&gt; G["기사 앱&lt;br/&gt;경고"]
-    F --&gt; H["관리자 웹&lt;br/&gt;사진 · 위치 · 보고서"]</pre>
+    F --&gt; H["관리자 웹&lt;br/&gt;사진, 위치, 보고서"]</pre>
 <hr/>
 <h4>3️⃣ 성공 기준</h4>
-<div class="n-tw"><table class="n-table"><tbody><tr><th><b>필수</b></th><td>[감지 ⇒ 경고 ⇒ 관리자 전송] 단일 흐름의 전 구간 동작</td></tr><tr><th><b>옵션</b></th><td>음성 · 쉼터 지도 · CNN (필수 흐름 완성 후 추가)</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><tbody><tr><th><b>필수</b></th><td>[감지 ⇒ 경고 ⇒ 관리자 전송] 단일 흐름의 전 구간 동작</td></tr><tr><th><b>옵션</b></th><td>음성, 쉼터 지도, CNN (필수 흐름 완성 후 추가)</td></tr></tbody></table></div>
 <hr/>
 <h4>4️⃣ 차별점</h4>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>구분</b></th><th><b>관리 범위</b></th></tr></thead><tbody><tr><th><b>기존 DMS</b> (Driver Monitoring System)</th><td>졸음 <b>발생 순간</b>만 감지</td></tr><tr><th><b>본 프로젝트</b></th><td>졸음 <b>예방 · 감지 · 상태 확인</b> 전 과정 관리</td></tr></tbody></table></div></div></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>구분</b></th><th><b>관리 범위</b></th></tr></thead><tbody><tr><th><b>기존 DMS</b> (Driver Monitoring System)</th><td>졸음 <b>발생 순간</b>만 감지</td></tr><tr><th><b>본 프로젝트</b></th><td>졸음 <b>예방, 감지, 상태 확인</b> 전 과정 관리</td></tr></tbody></table></div></div></div>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">⚙</div><div class="n-cb">
-<h3>기술 · 데이터</h3>
+<h3>기술 및 데이터</h3>
 <h4>1️⃣ 기술</h4>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>기술</b></th><th><b>설명</b></th><th><b>역할</b></th></tr></thead><tbody><tr><th><b>MediaPipe</b></th><td>Google의 사전 학습 얼굴 인식 딥러닝 모델 (눈 · 코 · 입 특징점 좌표 추출)</td><td>얼굴 특징점 468개 중 <b>눈 특징점 12개</b>(양쪽 6개씩)로 눈 위치 탐지</td></tr><tr><th><b>EAR (Eye Aspect Ratio)</b></th><td>눈 특징점 6개로 산출하는 눈 종횡비</td><td>눈 열림 정도 수치화</td></tr><tr><th><b>CNN</b></th><td>직접 학습하는 이미지 분류 딥러닝 모델</td><td>눈 사진 기반 감김 확률 산출 (EAR과 비교 후 채택 여부 결정)</td></tr><tr><th><b>PERCLOS</b></th><td>졸음 연구의 <b>피로</b> 지표 (눈 감김 비율)</td><td>최근 30초 중 눈 감은 비율로 피로 누적 판단</td></tr><tr><th><b>LLM (Gemini)</b></th><td>텍스트를 이해하고 생성하는 대규모 언어 모델</td><td>졸음 상황을 자연어 문장으로 요약</td></tr><tr><th><b>RAG</b></th><td>문서에서 근거를 검색해 LLM에 제공 (환각 방지)</td><td>졸음운전 · 휴게시간 규정 근거 제시</td></tr><tr><th><b>Agent</b></th><td>도구를 스스로 선택 · 활용해 판단하는 LLM</td><td>경고 단계 결정, 안내문 · 관리자 보고서 작성</td></tr><tr><th><b>JWT</b></th><td>로그인 인증 토큰</td><td>전송 사진의 기사 식별</td></tr><tr><th><b>MySQL</b></th><td>데이터베이스</td><td>졸음 기록(사진 · 위치 · 단계 · 보고서) 저장</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>기술</b></th><th><b>설명</b></th><th><b>역할</b></th></tr></thead><tbody><tr><th><b>MediaPipe</b></th><td>Google의 사전 학습 얼굴 인식 딥러닝 모델 (눈, 코, 입 특징점 좌표 추출)</td><td>얼굴 특징점 468개 중 <b>눈 특징점 12개</b>(양쪽 6개씩)로 눈 위치 탐지</td></tr><tr><th><b>EAR (Eye Aspect Ratio)</b></th><td>눈 특징점 6개로 산출하는 눈 종횡비</td><td>눈 열림 정도 수치화</td></tr><tr><th><b>CNN</b></th><td>직접 학습하는 이미지 분류 딥러닝 모델</td><td>눈 사진 기반 감김 확률 산출 (EAR과 비교 후 채택 여부 결정)</td></tr><tr><th><b>PERCLOS</b></th><td>졸음 연구의 <b>피로</b> 지표 (눈 감김 비율)</td><td>최근 30초 중 눈 감은 비율로 피로 누적 판단</td></tr><tr><th><b>LLM (Gemini)</b></th><td>텍스트를 이해하고 생성하는 대규모 언어 모델</td><td>졸음 상황을 자연어 문장으로 요약</td></tr><tr><th><b>RAG</b></th><td>문서에서 근거를 검색해 LLM에 제공 (환각 방지)</td><td>졸음운전 및 휴게시간 규정 근거 제시</td></tr><tr><th><b>Agent</b></th><td>도구를 스스로 선택 및 활용해 판단하는 LLM</td><td>경고 단계 결정, 안내문 및 관리자 보고서 작성</td></tr><tr><th><b>JWT</b></th><td>로그인 인증 토큰</td><td>전송 사진의 기사 식별</td></tr><tr><th><b>MySQL</b></th><td>데이터베이스</td><td>졸음 기록(사진, 위치, 단계, 보고서) 저장</td></tr></tbody></table></div>
 <hr/>
 <h4>2️⃣ 데이터</h4>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>출처</b></th><th><b>데이터</b></th><th><b>사용처</b></th><th><b>비고</b></th></tr></thead><tbody><tr><th><b>Kaggle</b></th><td><a href="https://www.kaggle.com/datasets/akashshingha850/mrl-eye-dataset">MRL Eye Dataset</a> (눈만 잘린 흑백 사진)</td><td>CNN 학습 (주 데이터)</td><td>[데이터 자료실] 참고, 보조 데이터 추가 가능성</td></tr><tr><th><b>법령</b></th><td>도로교통법, 화물자동차 운수사업법 등 (미정)</td><td>RAG, 퀴즈 문제</td><td>[데이터 자료실] 참고</td></tr><tr><th><b>공공데이터포털</b></th><td><a href="https://www.data.go.kr/data/15028203/standard.do">전국 졸음쉼터 표준 데이터</a></td><td>앱 지도 마커</td><td>[데이터 자료실] 참고</td></tr></tbody></table></div></div></div>
@@ -38,8 +38,8 @@
 <pre class="mermaid">flowchart LR
     subgraph BEFORE["🟢 졸음 전 예방"]
         direction TB
-        B1["개인 기준 측정&lt;br/&gt;(운행 시작 5초 · MediaPipe + EAR)"]
-        B2["휴게 알림&lt;br/&gt;(연속 운전 2시간 · RAG 규정)"]
+        B1["개인 기준 측정&lt;br/&gt;(운행 시작 5초, MediaPipe + EAR)"]
+        B2["휴게 알림&lt;br/&gt;(연속 운전 2시간, RAG 규정)"]
     end
     subgraph DURING["🟡 졸음 중 감지"]
         direction TB
@@ -47,12 +47,12 @@
         D2 --&gt; D3{"2초 연속 감김&lt;br/&gt;또는 PERCLOS"}
         D3 --&gt;|졸음| D4["LLM&lt;br/&gt;상황 요약"]
         D4 --&gt; D5["RAG&lt;br/&gt;규정 근거"]
-        D5 --&gt; D6["Agent&lt;br/&gt;단계 · 안내문 · 보고서"]
+        D5 --&gt; D6["Agent&lt;br/&gt;단계, 안내문, 보고서"]
         D6 --&gt; D7["MySQL 저장&lt;br/&gt;⇒ 관리자 웹 전송"]
     end
     subgraph AFTER["🔵 졸음 후 확인"]
         direction TB
-        A1["확인 퀴즈&lt;br/&gt;(정차 후 · 반응 문제 + 안전 지식 문제)"]
+        A1["확인 퀴즈&lt;br/&gt;(정차 후, 반응 문제 + 안전 지식 문제)"]
         A2["통과 시 2단계 ⇒ 1단계&lt;br/&gt;(3단계는 관리자 해제)"]
         A1 --&gt; A2
     end
@@ -82,29 +82,29 @@
 <li>연속 운전 시간 측정 ⇒ 졸음 전 휴식 안내 목적 (휴게시간 규정 근거)</li>
 </ul>
 <p><span style="background:rgba(120,120,120,.12);">⚠️ 규정 수치(2시간 운전 후 15분 휴식)는 법령 원문 재확인 필요</span></p>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>내용</b></th></tr></thead><tbody><tr><th><b>안내문</b></th><td>[연속 2시간 운전했습니다. 규정상 15분 이상 휴식이 필요합니다. 가까운 졸음쉼터를 확인하세요.] + RAG 규정 제목 (실패 시 고정 문구)</td></tr><tr><th><b>앱 표시</b></th><td>경고 단계 색 유지, <b>상단 배너 + TTS 음성 1회</b> (졸음 경고와 구분) · 알림 우선 구현, TTS는 여유 시 추가</td></tr><tr><th><b>휴식 판단</b></th><td>GPS 속도 3km/h 미만 15분 지속 시 [휴식함] 처리 ⇒ 운전 시간 초기화 · 앱 사진 미전송 15분 이상도 휴식으로 인정 (휴게소에서의 앱 종료 대비)</td></tr><tr><th><b>중복 방지</b></th><td>1회 알림 후 휴식 전까지 재알림 없음</td></tr><tr><th><b>졸음 단계</b></th><td><b>단계 상승 없음</b> (졸음 아님) ⇒ 관리자 보고서 · 운행 기록에만 표시</td></tr><tr><th><b>휴식 미준수</b></th><td>15분 뒤 관리자에게 [휴게 미준수] 전송 + 재알림</td></tr></tbody></table></div></div></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>내용</b></th></tr></thead><tbody><tr><th><b>안내문</b></th><td>[연속 2시간 운전했습니다. 규정상 15분 이상 휴식이 필요합니다. 가까운 졸음쉼터를 확인하세요.] + RAG 규정 제목 (실패 시 고정 문구)</td></tr><tr><th><b>앱 표시</b></th><td>경고 단계 색 유지, <b>상단 배너 + TTS 음성 1회</b> (졸음 경고와 구분), 알림 우선 구현, TTS는 여유 시 추가</td></tr><tr><th><b>휴식 판단</b></th><td>GPS 속도 3km/h 미만 15분 지속 시 [휴식함] 처리 ⇒ 운전 시간 초기화, 앱 사진 미전송 15분 이상도 휴식으로 인정 (휴게소에서의 앱 종료 대비)</td></tr><tr><th><b>중복 방지</b></th><td>1회 알림 후 휴식 전까지 재알림 없음</td></tr><tr><th><b>졸음 단계</b></th><td><b>단계 상승 없음</b> (졸음 아님) ⇒ 관리자 보고서 및 운행 기록에만 표시</td></tr><tr><th><b>휴식 미준수</b></th><td>15분 뒤 관리자에게 [휴게 미준수] 전송 + 재알림</td></tr></tbody></table></div></div></div>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🟡</div><div class="n-cb">
 <h3>눈 감김 판정</h3>
 <h4>1️⃣ EAR</h4>
 <pre><code>\mathrm{EAR} = \frac{\lVert p_2 - p_6 \rVert + \lVert p_3 - p_5 \rVert}{2\,\lVert p_1 - p_4 \rVert}</code></pre>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>내용</b></th></tr></thead><tbody><tr><th><b>특징점 위치</b></th><td>p1 · p4 = 눈 양 끝 / p2 · p3 = 윗눈꺼풀 / p5 · p6 = 아랫눈꺼풀</td></tr><tr><th><b>MediaPipe 인덱스</b></th><td>왼눈 <b>33 · 160 · 158 · 133 · 153 · 144</b> / 오른눈 <b>362 · 385 · 387 · 263 · 373 · 380</b></td></tr><tr><th><b>판정 기준</b></th><td>뜬 눈 약 0.25 ~ 0.30, 감은 눈 0.20 미만 ⇒ 양 눈 평균이 기준값(초기 0.20, 개인 기준 측정 시 개인별 상이) 미만이면 [감음]</td></tr><tr><th><b>사전 확인</b></th><td>사진 위에 특징점을 표시해 실제 눈 위치와 일치하는지 확인</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>내용</b></th></tr></thead><tbody><tr><th><b>특징점 위치</b></th><td>p1, p4 = 눈 양 끝 / p2, p3 = 윗눈꺼풀 / p5, p6 = 아랫눈꺼풀</td></tr><tr><th><b>MediaPipe 인덱스</b></th><td>왼눈 <b>33, 160, 158, 133, 153, 144</b> / 오른눈 <b>362, 385, 387, 263, 373, 380</b></td></tr><tr><th><b>판정 기준</b></th><td>뜬 눈 약 0.25 ~ 0.30, 감은 눈 0.20 미만 ⇒ 양 눈 평균이 기준값(초기 0.20, 개인 기준 측정 시 개인별 상이) 미만이면 [감음]</td></tr><tr><th><b>사전 확인</b></th><td>사진 위에 특징점을 표시해 실제 눈 위치와 일치하는지 확인</td></tr></tbody></table></div>
 <hr/>
 <h4>2️⃣ CNN 입력</h4>
 <pre class="mermaid">flowchart LR
     A["얼굴 전체 사진 전송"] --&gt; B["MediaPipe&lt;br/&gt;특징점 468개 탐지"]
     B --&gt; C["EAR 계산&lt;br/&gt;(항상)"]
-    B --&gt; D["왼눈 · 오른눈 영역 추출&lt;br/&gt;흑백 64×64 변환"]
+    B --&gt; D["왼눈 및 오른눈 영역 추출&lt;br/&gt;흑백 64×64 변환"]
     D --&gt; E["CNN 판단&lt;br/&gt;(CNN 사용 시)"]</pre>
 <ul>
-<li>판단 대상은 눈 감김 여부뿐이므로 눈 영역만으로 충분 (얼굴 전체 학습 시 배경 · 생김새까지 학습해 훨씬 많은 데이터 필요)</li>
+<li>판단 대상은 눈 감김 여부뿐이므로 눈 영역만으로 충분 (얼굴 전체 학습 시 배경과 생김새까지 학습해 훨씬 많은 데이터 필요)</li>
 <li>고개를 깊이 숙인 채 조는 경우 눈 영역만으로는 감지 누락 가능 ⇒ 발표 시 한계로 명시</li>
 </ul>
 <hr/>
 <h4>3️⃣ CNN 학습</h4>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>내용</b></th></tr></thead><tbody><tr><th><b>모델</b></th><td>전이학습 (수업 <b>딥러닝 14차시</b> 방식 적용)</td></tr><tr><th><b>학습 데이터</b></th><td><b>MRL Eye Dataset</b> (Kaggle <code>akashshingha850/mrl-eye-dataset</code>) · 적외선 눈 사진 약 8.5만 장, 37명, <code>awake</code> / <code>sleepy</code> 폴더 ⇒ 다운로드 후 <b>파일명의 인물 번호 포함 여부</b> 우선 확인</td></tr><tr><th><b>보조 데이터</b></th><td>AI-Hub 173 샘플 (보유, 눈 위치 + 뜸/감음 라벨, <b>재배포 금지</b>) · Kaggle <code>prasadvpatil/mrl-dataset</code> (MRL+CEW 4천 장, MRL 중복 포함으로 <b>학습 보조용</b>, 정확도 측정 미사용)</td></tr><tr><th><b>전처리</b></th><td><b>흑백</b> 통일, 밝기 · 대비 · 흐림 기본 증강 (수업 8차시)</td></tr><tr><th><b>분할</b></th><td><b>사람 단위</b> train / test 분할 (동일 인물이 양쪽에 포함되면 정확도 과대평가)</td></tr><tr><th><b>결과물</b></th><td><code>ml_models/eye_cnn.pt</code></td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>내용</b></th></tr></thead><tbody><tr><th><b>모델</b></th><td>전이학습 (수업 <b>딥러닝 14차시</b> 방식 적용)</td></tr><tr><th><b>학습 데이터</b></th><td><b>MRL Eye Dataset</b> (Kaggle <code>akashshingha850/mrl-eye-dataset</code>), 적외선 눈 사진 약 8.5만 장, 37명, <code>awake</code> / <code>sleepy</code> 폴더 ⇒ 다운로드 후 <b>파일명의 인물 번호 포함 여부</b> 우선 확인</td></tr><tr><th><b>보조 데이터</b></th><td>AI-Hub 173 샘플 (보유, 눈 위치 + 뜸/감음 라벨, <b>재배포 금지</b>), Kaggle <code>prasadvpatil/mrl-dataset</code> (MRL+CEW 4천 장, MRL 중복 포함으로 <b>학습 보조용</b>, 정확도 측정 미사용)</td></tr><tr><th><b>전처리</b></th><td><b>흑백</b> 통일, 밝기, 대비, 흐림 기본 증강 (수업 8차시)</td></tr><tr><th><b>분할</b></th><td><b>사람 단위</b> train / test 분할 (동일 인물이 양쪽에 포함되면 정확도 과대평가)</td></tr><tr><th><b>결과물</b></th><td><code>ml_models/eye_cnn.pt</code></td></tr></tbody></table></div>
 <hr/>
 <h4>4️⃣ CNN 채택 기준</h4>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>상황</b></th><th><b>대응</b></th></tr></thead><tbody><tr><th><b>팀 사진에서 CNN 정확도 ≥ EAR 정확도</b></th><td>CNN 스위치 활성화 및 채택 + Grad-CAM 시각화 1장 (CNN의 판단 근거 영역)</td></tr><tr><th><b>근소하게 열세</b></th><td>팀원 눈 사진으로 단기 추가 학습 (fine-tuning) · AI 생성 사진은 실제 카메라 사진과 특성이 달라 보조 용도로 한정</td></tr><tr><th><b>추가 학습 후에도 열세</b></th><td>CNN 스위치 비활성화, EAR만 사용 ⇒ [CNN도 학습했으나 휴대폰 환경에서는 EAR이 우수]를 <b>비교 결과로 발표</b></td></tr></tbody></table></div></div></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>상황</b></th><th><b>대응</b></th></tr></thead><tbody><tr><th><b>팀 사진에서 CNN 정확도 ≥ EAR 정확도</b></th><td>CNN 스위치 활성화 및 채택 + Grad-CAM 시각화 1장 (CNN의 판단 근거 영역)</td></tr><tr><th><b>근소하게 열세</b></th><td>팀원 눈 사진으로 단기 추가 학습 (fine-tuning), AI 생성 사진은 실제 카메라 사진과 특성이 달라 보조 용도로 한정</td></tr><tr><th><b>추가 학습 후에도 열세</b></th><td>CNN 스위치 비활성화, EAR만 사용 ⇒ [CNN도 학습했으나 휴대폰 환경에서는 EAR이 우수]를 <b>비교 결과로 발표</b></td></tr></tbody></table></div></div></div>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">😴</div><div class="n-cb">
 <h3>졸음 판정</h3>
 <h4>1️⃣ 졸음 종류</h4>
@@ -117,11 +117,11 @@
 <h4>2️⃣ 판정 조건</h4>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>구분</b></th><th><b>조건</b></th><th><b>중복 방지</b></th></tr></thead><tbody><tr><th><b>미세수면</b></th><td>[눈 감음] 사진 <b>2장 연속</b> (약 2초)</td><td><b>눈을 한 번 뜬 뒤</b> 재집계 (한 번의 긴 감김 중복 집계 방지)</td></tr><tr><th><b>피로 누적 (PERCLOS)</b></th><td>최근 <b>30장(30초)</b> 중 감은 비율 <b>30% 이상</b></td><td>비율이 기준 아래로 <b>내려갔다가 다시 넘을 때</b> 재집계</td></tr><tr><th><b>얼굴 없음</b></th><td>얼굴 <b>3장 연속</b> 미검출</td><td>졸음 집계 제외 + [카메라를 확인하세요] 안내</td></tr></tbody></table></div></div></div>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🖥️</div><div class="n-cb">
-<h3>LLM · RAG · Agent</h3>
+<h3>LLM, RAG, Agent</h3>
 <ul>
 <li>졸음일 때만 LLM ⇒ RAG ⇒ Agent 순서로 호출 (평소엔 호출 없음)</li>
 </ul>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>구분</b></th><th><b>LLM</b></th><th><b>RAG</b></th><th><b>Agent</b></th></tr></thead><tbody><tr><th><b>역할</b></th><td>상황을 <b>자연어 문장</b>으로 요약</td><td>규정 <b>근거</b> 검색</td><td><b>판단 · 결정</b></td></tr><tr><th><b>입력</b></th><td>사진 + 판정 수치 (EAR, PERCLOS, 졸음 종류)</td><td>LLM 요약 + [졸음운전 휴게 규정]</td><td>눈 결과 + LLM 요약 + 규정 + 규칙 단계</td></tr><tr><th><b>처리</b></th><td>Gemini에 사진과 수치 함께 전송</td><td>규정 문서 ⇒ 문단 ⇒ 임베딩 ⇒ 벡터DB(Chroma) ⇒ 유사 문단 검색</td><td><b>도구 자율 선택 · 활용</b> (Function Calling)</td></tr><tr><th><b>출력</b></th><td>상황 요약 한두 문장</td><td>규정 2 ~ 3개 (제목 · 출처 · 내용)</td><td>단계 + 안내문 + 관리자 보고서</td></tr><tr><th><b>실패 시</b></th><td>기본 문장</td><td>사전 등록한 대표 규정 3개</td><td>규칙 단계 유지 + 기본 안내문</td></tr><tr><th><b>수업</b></th><td>딥러닝 20차시</td><td>딥러닝 21차시</td><td>딥러닝 22차시</td></tr><tr><th><b>담당</b></th><td>장수연</td><td>장수연</td><td>박은비</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>구분</b></th><th><b>LLM</b></th><th><b>RAG</b></th><th><b>Agent</b></th></tr></thead><tbody><tr><th><b>역할</b></th><td>상황을 <b>자연어 문장</b>으로 요약</td><td>규정 <b>근거</b> 검색</td><td><b>판단 및 결정</b></td></tr><tr><th><b>입력</b></th><td>사진 + 판정 수치 (EAR, PERCLOS, 졸음 종류)</td><td>LLM 요약 + [졸음운전 휴게 규정]</td><td>눈 결과 + LLM 요약 + 규정 + 규칙 단계</td></tr><tr><th><b>처리</b></th><td>Gemini에 사진과 수치 함께 전송</td><td>규정 문서 ⇒ 문단 ⇒ 임베딩 ⇒ 벡터DB(Chroma) ⇒ 유사 문단 검색</td><td><b>도구 자율 선택 및 활용</b> (Function Calling)</td></tr><tr><th><b>출력</b></th><td>상황 요약 한두 문장</td><td>규정 2 ~ 3개 (제목, 출처, 내용)</td><td>단계 + 안내문 + 관리자 보고서</td></tr><tr><th><b>실패 시</b></th><td>기본 문장</td><td>사전 등록한 대표 규정 3개</td><td>규칙 단계 유지 + 기본 안내문</td></tr><tr><th><b>수업</b></th><td>딥러닝 20차시</td><td>딥러닝 21차시</td><td>딥러닝 22차시</td></tr><tr><th><b>담당</b></th><td>장수연</td><td>장수연</td><td>박은비</td></tr></tbody></table></div>
 <hr/>
 <h4>1️⃣ LLM</h4>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>내용</b></th></tr></thead><tbody><tr><th><b>모델</b></th><td>Gemini (수업 코드의 OpenAI 호환 방식 유지, <b>API 주소와 모델명만</b> 변경)</td></tr><tr><th><b>입력</b></th><td>사진 + 판정 결과 (예: EAR 0.13, 2초 연속 감김, PERCLOS 33%, 10분 안 두 번째 졸음)</td></tr><tr><th><b>프롬프트</b></th><td>[운전자 졸음 상황을 관리자가 읽을 한두 문장으로 요약. 사진에 보이는 것과 숫자만 근거로 하고 추측하지 말 것]</td></tr><tr><th><b>출력 예</b></th><td>[운전자가 약 2초간 눈을 감은 미세수면 상태로 보입니다. 10분 안에 두 번째 졸음입니다.]</td></tr><tr><th><b>도입 이유</b></th><td>EAR 0.13 같은 수치만으로는 관리자의 상황 파악이 어려움 ⇒ <b>이해하기 쉬운 문장</b>으로 변환</td></tr></tbody></table></div>
@@ -135,12 +135,12 @@
         K["규정 문서&lt;br/&gt;(knowledge/)"] --&gt; S["문단 단위 분할"] --&gt; E["임베딩"] --&gt; V[("벡터DB&lt;br/&gt;Chroma")]
     end
     subgraph EACH["졸음 발생 시"]
-        Q["[졸음운전 휴게 규정]&lt;br/&gt;+ LLM 요약"] --&gt; R["유사도 상위 문단 2 ~ 3개"] --&gt; O["제목 · 출처 · 내용"]
+        Q["[졸음운전 휴게 규정]&lt;br/&gt;+ LLM 요약"] --&gt; R["유사도 상위 문단 2 ~ 3개"] --&gt; O["제목, 출처, 내용"]
     end
     V -.-&gt; R</pre>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>수록 문서 (후보)</b></th><th><b>사용처</b></th></tr></thead><tbody><tr><th><b>도로교통법</b> (과로 · 졸음 운전 금지 조항)</th><td>경고 안내문 근거</td></tr><tr><th><b>화물자동차 운수사업법 시행규칙</b> (운수종사자 휴게시간)</th><td>휴게 알림, 퀴즈</td></tr><tr><th><b>여객자동차 운수사업법 시행규칙</b> (운수종사자 휴게시간)</th><td>버스 기사용 안내</td></tr><tr><th><b>한국도로공사 · 한국교통안전공단</b> 졸음운전 예방 자료</th><td>휴식 방법 안내, 퀴즈</td></tr><tr><th><b>가상의 회사 안전 매뉴얼</b> (파일 이름에 [가상] 표시)</th><td>관리자 보고서 권장 조치</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>수록 문서 (후보)</b></th><th><b>사용처</b></th></tr></thead><tbody><tr><th><b>도로교통법</b> (과로 및 졸음 운전 금지 조항)</th><td>경고 안내문 근거</td></tr><tr><th><b>화물자동차 운수사업법 시행규칙</b> (운수종사자 휴게시간)</th><td>휴게 알림, 퀴즈</td></tr><tr><th><b>여객자동차 운수사업법 시행규칙</b> (운수종사자 휴게시간)</th><td>버스 기사용 안내</td></tr><tr><th><b>한국도로공사 및 한국교통안전공단</b> 졸음운전 예방 자료</th><td>휴식 방법 안내, 퀴즈</td></tr><tr><th><b>가상의 회사 안전 매뉴얼</b> (파일 이름에 [가상] 표시)</th><td>관리자 보고서 권장 조치</td></tr></tbody></table></div>
 <ul>
-<li>RAG 결과는 Agent 보고서 <code>regulation</code> 칸 · 앱 [규정 보기] · 휴게 알림 안내문 · 퀴즈 2️⃣ 출제 · (여유 시) 규정 도우미 채팅에 활용</li>
+<li>RAG 결과는 Agent 보고서 <code>regulation</code> 칸, 앱 [규정 보기], 휴게 알림 안내문, 퀴즈 2️⃣ 출제, (여유 시) 규정 도우미 채팅에 활용</li>
 <li>수업 코드는 OpenAI 임베딩 사용 ⇒ <b>Gemini 임베딩 교체 가능 여부 확인 필요</b></li>
 </ul>
 <hr/>
@@ -148,33 +148,33 @@
 <ul>
 <li>LLM과 달리 필요한 정보를 도구로 직접 조회한 뒤 결정 (Function Calling)</li>
 </ul>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>Agent 도구</b></th><th><b>역할</b></th></tr></thead><tbody><tr><th><b>최근 졸음 기록 조회</b></th><td>해당 기사의 최근 10분 졸음 횟수 · 시각 · 종류</td></tr><tr><th><b>규정 검색 (RAG)</b></th><td>필요한 규정 문단 추가 검색</td></tr><tr><th><b>(3주차) 퀴즈 출제</b></th><td>규정 문서 기반 4지선다 문제 생성</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>Agent 도구</b></th><th><b>역할</b></th></tr></thead><tbody><tr><th><b>최근 졸음 기록 조회</b></th><td>해당 기사의 최근 10분 졸음 횟수, 시각, 종류</td></tr><tr><th><b>규정 검색 (RAG)</b></th><td>필요한 규정 문단 추가 검색</td></tr><tr><th><b>(3주차) 퀴즈 출제</b></th><td>규정 문서 기반 4지선다 문제 생성</td></tr></tbody></table></div>
 <pre class="mermaid">sequenceDiagram
-    participant S as 서버 (규칙 단계 2 · 10분 안 졸음 2회)
+    participant S as 서버 (규칙 단계 2, 10분 안 졸음 2회)
     participant A as Agent
-    participant T1 as 도구 · 최근 졸음 기록
-    participant T2 as 도구 · 규정 검색
+    participant T1 as 도구(최근 졸음 기록)
+    participant T2 as 도구(규정 검색)
     S-&gt;&gt;A: 눈 결과 + LLM 요약 + RAG 규정 + 규칙 단계 2
     A-&gt;&gt;T1: 최근 기록 조회
     T1--&gt;&gt;A: 2회 모두 새벽 3시대, PERCLOS 높은 수준 지속
     A-&gt;&gt;T2: 휴게 규정 검색
     T2--&gt;&gt;A: 2시간 연속 운전 후 15분 이상 휴식
     A--&gt;&gt;S: 3단계 제안 + 기사 안내문 + 관리자 보고서
-    S-&gt;&gt;S: 바닥 · 천장 규칙 검사 (허용 2 ~ 3) ⇒ 3단계 통과</pre>
+    S-&gt;&gt;S: 바닥 및 천장 규칙 검사 (허용 2 ~ 3) ⇒ 3단계 통과</pre>
 <ul>
 <li>Agent 산출물은 1️⃣ 경고 단계 2️⃣ 기사 안내문 3️⃣ 관리자 보고서 3가지</li>
-<li>응답은 <b>고정 필드의 JSON</b>으로 수신, 빈 값 · 잘못된 값은 서버가 기본값으로 보정</li>
+<li>응답은 <b>고정 필드의 JSON</b>으로 수신, 빈 값 및 잘못된 값은 서버가 기본값으로 보정</li>
 </ul>
 <hr/>
 <h4>4️⃣ 단계 규칙</h4>
 <ul>
 <li>Agent 단계는 규칙 단계 이상, 규칙 단계 + 1 이하로 제한</li>
 </ul>
-<details class="n-toggle"><summary><span style="background:rgba(120,120,120,.12);"><b>보충 설명</b></span></summary><div class="n-tb"><p>Agent는 간혹 상황과 맞지 않는 판단을 내릴 수 있음 (예: 10분 안 졸음 3회에도 [괜찮습니다] 응답) ⇒ <span style="background:rgba(120,120,120,.12);"><code>규칙</code></span>이 감독해 경고 단계(1 · 2 · 3)를 AI 단독으로 결정하지 못하도록 제한</p>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb"><p>비유 · 신입 직원과 팀장</p>
+<details class="n-toggle"><summary><span style="background:rgba(120,120,120,.12);"><b>보충 설명</b></span></summary><div class="n-tb"><p>Agent는 간혹 상황과 맞지 않는 판단을 내릴 수 있음 (예: 10분 안 졸음 3회에도 [괜찮습니다] 응답) ⇒ <span style="background:rgba(120,120,120,.12);"><code>규칙</code></span>이 감독해 경고 단계(1, 2, 3)를 AI 단독으로 결정하지 못하도록 제한</p>
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb"><p>비유: 신입 직원과 팀장</p>
 <ul>
-<li><code>규칙</code>은 팀장 · "10분 안에 1회 졸면 1단계, 2회면 2단계, 3회 이상이면 3단계입니다."</li>
-<li>Agent는 신입 직원 · 상황을 보고 단계를 제안</li>
+<li><code>규칙</code>은 팀장: "10분 안에 1회 졸면 1단계, 2회면 2단계, 3회 이상이면 3단계입니다."</li>
+<li>Agent는 신입 직원: 상황을 보고 단계를 제안</li>
 <li>팀장이 정한 두 가지 조건
 <ul>
 <li>"정해 둔 단계보다 낮출 수 없습니다." (바닥)</li>
@@ -182,11 +182,11 @@
 </ul>
 </li>
 </ul></div></div></div></details>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>규칙</b></th><th><b>내용</b></th></tr></thead><tbody><tr><th><b>바닥 규칙</b></th><td>10분 안 졸음 1회 = 1단계 / 2회 = 2단계 / 3회 이상 = 3단계</td></tr><tr><th><b>천장 규칙</b></th><td>Agent 단계는 최대 [규칙 단계 + 1], 3단계 초과 불가</td></tr><tr><th><b>검사</b></th><td>Agent 응답을 <b>서버 코드가 재검증</b> (AI가 규칙을 벗어나도 코드가 교정)</td></tr><tr><th><b>수업 원칙</b></th><td>1️⃣ 모의 ↔ 실제 AI 전환 스위치 <code>USE_REAL_AI</code> (AI 없이도 전체 흐름 테스트 가능)<br/>2️⃣ 실패 시 모의 응답으로 자동 대체 <code>FALLBACK_ON_ERROR</code><br/>3️⃣ AI 응답을 정해진 형식으로 정규화 <code>_normalize</code></td></tr><tr><th><b>발표 포인트</b></th><td>LLM 오류 시에도 경고 단계는 규칙 단계 미만으로 하향되지 않음 · API 키 없이도 앱 정상 동작</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>규칙</b></th><th><b>내용</b></th></tr></thead><tbody><tr><th><b>바닥 규칙</b></th><td>10분 안 졸음 1회 = 1단계 / 2회 = 2단계 / 3회 이상 = 3단계</td></tr><tr><th><b>천장 규칙</b></th><td>Agent 단계는 최대 [규칙 단계 + 1], 3단계 초과 불가</td></tr><tr><th><b>검사</b></th><td>Agent 응답을 <b>서버 코드가 재검증</b> (AI가 규칙을 벗어나도 코드가 교정)</td></tr><tr><th><b>수업 원칙</b></th><td>1️⃣ 모의 ↔ 실제 AI 전환 스위치 <code>USE_REAL_AI</code> (AI 없이도 전체 흐름 테스트 가능)<br/>2️⃣ 실패 시 모의 응답으로 자동 대체 <code>FALLBACK_ON_ERROR</code><br/>3️⃣ AI 응답을 정해진 형식으로 정규화 <code>_normalize</code></td></tr><tr><th><b>발표 포인트</b></th><td>LLM 오류 시에도 경고 단계는 규칙 단계 미만으로 하향되지 않음, API 키 없이도 앱 정상 동작</td></tr></tbody></table></div>
 <hr/>
 <h4>5️⃣ 관리자 보고서</h4>
 <ul>
-<li>Agent 작성 ⇒ 서버가 빈 항목 · 단계 보정 (수업 신고서 6개 항목 ⇒ 5개 항목)</li>
+<li>Agent 작성 ⇒ 서버가 빈 항목 및 단계 보정 (수업 신고서 6개 항목 ⇒ 5개 항목)</li>
 </ul>
 <pre><code class="language-json">{
   "stage": 2,
@@ -199,7 +199,7 @@
     "location": "37.12345, 127.12345"
   }
 }</code></pre>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>내용</b></th></tr></thead><tbody><tr><th><b><code>situation</code></b></th><td>발생 상황</td></tr><tr><th><b><code>stage_reason</code></b></th><td>단계 판단 근거</td></tr><tr><th><b><code>regulation</code></b></th><td>근거 규정 (RAG)</td></tr><tr><th><b><code>recommended_action</code></b></th><td>관리자 권장 조치</td></tr><tr><th><b><code>location</code></b></th><td>졸음 발생 위치</td></tr><tr><th><b><code>quiz</code></b> (퀴즈 후 추가)</th><td>퀴즈 통과 여부 · 반응 시간 · 시도 횟수</td></tr></tbody></table></div></div></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>내용</b></th></tr></thead><tbody><tr><th><b><code>situation</code></b></th><td>발생 상황</td></tr><tr><th><b><code>stage_reason</code></b></th><td>단계 판단 근거</td></tr><tr><th><b><code>regulation</code></b></th><td>근거 규정 (RAG)</td></tr><tr><th><b><code>recommended_action</code></b></th><td>관리자 권장 조치</td></tr><tr><th><b><code>location</code></b></th><td>졸음 발생 위치</td></tr><tr><th><b><code>quiz</code></b> (퀴즈 후 추가)</th><td>퀴즈 통과 여부, 반응 시간, 시도 횟수</td></tr></tbody></table></div></div></div>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🚦</div><div class="n-cb">
 <h3>경고 단계</h3>
 <ul>
@@ -219,10 +219,10 @@
     S3 --&gt; S0: 관리자 [조치완료]</pre>
 <hr/>
 <h4>1️⃣ 단계별 화면</h4>
-<div class="n-tw"><table class="n-table"><thead><tr><th></th><th><b>발생 조건</b></th><th><b>기사 앱</b></th><th><b>관리자 웹</b></th></tr></thead><tbody><tr><th><b>0단계</b> (정상)</th><td>졸음 없음</td><td>초록 화면, 눈 상태 수치만 표시</td><td>표시 없음</td></tr><tr><th><b>1단계</b> (주의)</th><td>10분 안 졸음 1회</td><td>노랑 화면 + 안내문 + 음성 안내</td><td>기록만 저장</td></tr><tr><th><b>2단계</b> (휴식 권고)</th><td>10분 안 졸음 2회</td><td>주황 화면 + 규정 근거 + 가까운 졸음쉼터</td><td>사진 · 위치 · Agent 보고서</td></tr><tr><th><b>3단계</b> (긴급)</th><td>10분 안 졸음 3회 이상</td><td>빨강 전체 화면 + [관리자에게 알렸습니다]</td><td>긴급 표시(빨간 줄) ⇒ 관리자가 기사에게 직접 연락</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th></th><th><b>발생 조건</b></th><th><b>기사 앱</b></th><th><b>관리자 웹</b></th></tr></thead><tbody><tr><th><b>0단계</b> (정상)</th><td>졸음 없음</td><td>초록 화면, 눈 상태 수치만 표시</td><td>표시 없음</td></tr><tr><th><b>1단계</b> (주의)</th><td>10분 안 졸음 1회</td><td>노랑 화면 + 안내문 + 음성 안내</td><td>기록만 저장</td></tr><tr><th><b>2단계</b> (휴식 권고)</th><td>10분 안 졸음 2회</td><td>주황 화면 + 규정 근거 + 가까운 졸음쉼터</td><td>사진, 위치, Agent 보고서</td></tr><tr><th><b>3단계</b> (긴급)</th><td>10분 안 졸음 3회 이상</td><td>빨강 전체 화면 + [관리자에게 알렸습니다]</td><td>긴급 표시(빨간 줄) ⇒ 관리자가 기사에게 직접 연락</td></tr></tbody></table></div>
 <hr/>
 <h4>2️⃣ 해제</h4>
-<div class="n-tw"><table class="n-table"><thead><tr><th></th><th><b>해제 방식</b></th><th><b>해제 후</b></th></tr></thead><tbody><tr><th><b>1단계 </b>(주의)</th><td>10분 동안 졸음 없음 ⇒ 자동 해제</td><td>0단계로</td></tr><tr><th><b>2단계</b> (휴식 권고)</th><td>정차 후 졸음 상태 확인 퀴즈 통과 시 (실패 시 5분 추가 휴식 후 재응시)</td><td>1단계로 · 경고 상태 [퀴즈통과], 퀴즈 결과 보고서 기록</td></tr><tr><th><b>3단계 </b>(긴급)</th><td>관리자 웹 [조치완료] 버튼 (기사 해제 불가)</td><td>0단계로 · 경고 상태 [조치완료]</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th></th><th><b>해제 방식</b></th><th><b>해제 후</b></th></tr></thead><tbody><tr><th><b>1단계 </b>(주의)</th><td>10분 동안 졸음 없음 ⇒ 자동 해제</td><td>0단계로</td></tr><tr><th><b>2단계</b> (휴식 권고)</th><td>정차 후 졸음 상태 확인 퀴즈 통과 시 (실패 시 5분 추가 휴식 후 재응시)</td><td>1단계로, 경고 상태 [퀴즈통과], 퀴즈 결과 보고서 기록</td></tr><tr><th><b>3단계 </b>(긴급)</th><td>관리자 웹 [조치완료] 버튼 (기사 해제 불가)</td><td>0단계로, 경고 상태 [조치완료]</td></tr></tbody></table></div>
 <ul>
 <li>퀴즈 통과 시에도 1단계까지만 해제 (직전 졸음 이력을 고려해 당분간 주의 단계 유지)</li>
 </ul></div></div>
@@ -232,7 +232,7 @@
 <li>2단계 휴식 후 [운행 재개] 버튼 선택 시 출제 (운전 중 풀이는 위험)</li>
 </ul>
 <pre class="mermaid">flowchart LR
-    A["2단계 (휴식 권고)&lt;br/&gt;[쉼터에서 쉬세요]"] --&gt; B["정차 · 휴식"] --&gt; C["[운행 재개] 버튼"]
+    A["2단계 (휴식 권고)&lt;br/&gt;[쉼터에서 쉬세요]"] --&gt; B[\"정차 및 휴식\"] --&gt; C["[운행 재개] 버튼"]
     C --&gt; D{"정차 확인&lt;br/&gt;GPS 속도 ≈ 0"}
     D --&gt;|위치 수신 실패| D2["[정차하셨나요?]&lt;br/&gt;확인 버튼"] --&gt; E
     D --&gt;|정차| E["퀴즈 2문제"]
@@ -241,25 +241,25 @@
     G --&gt;|5분 후 재응시| E</pre>
 <hr/>
 <h4>1️⃣ 문제</h4>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>문제</b></th><th><b>출제 방식</b></th><th><b>평가 항목</b></th><th><b>기술</b></th></tr></thead><tbody><tr><th><b>1️⃣ 반응 문제</b></th><td>화면의 숫자 4개를 오름차순으로 선택 (매회 무작위 배치)</td><td>반응 시간 기반 각성 여부</td><td>코드 생성</td></tr><tr><th><b>2️⃣ 안전 지식 문제</b></th><td><b>Agent가 RAG 규정에서 4지선다 출제</b> (예: [2시간 연속 운전 후 몇 분 이상 쉬어야 하나요?])</td><td>판단력 · 안전 교육</td><td>LLM + RAG + Agent</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>문제</b></th><th><b>출제 방식</b></th><th><b>평가 항목</b></th><th><b>기술</b></th></tr></thead><tbody><tr><th><b>1️⃣ 반응 문제</b></th><td>화면의 숫자 4개를 오름차순으로 선택 (매회 무작위 배치)</td><td>반응 시간 기반 각성 여부</td><td>코드 생성</td></tr><tr><th><b>2️⃣ 안전 지식 문제</b></th><td><b>Agent가 RAG 규정에서 4지선다 출제</b> (예: [2시간 연속 운전 후 몇 분 이상 쉬어야 하나요?])</td><td>판단력 및 안전 교육</td><td>LLM + RAG + Agent</td></tr></tbody></table></div>
 <hr/>
 <h4>2️⃣ 운영 기준</h4>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>내용</b></th></tr></thead><tbody><tr><th><b>통과 조건</b></th><td>1️⃣ · 2️⃣ 모두 정답 <b>+</b> 반응 시간 10초 이내 (팀 실측 후 조정)</td></tr><tr><th><b>결과 기록</b></th><td>별도 퀴즈 테이블 없이 해당 2단계 경고의 관리자 보고서에 <code>"quiz": {"passed": true, "reaction_sec": 3.2, "tries": 1}</code> 추가 ⇒ 관리자 웹에 통과 여부 · 반응 시간 · 시도 횟수 표시</td></tr><tr><th><b>단계적 구현</b></th><td>LLM 없이 문제 은행으로 우선 완성 ⇒ 이후 LLM · RAG 출제로 교체 (수업의 모의 ⇒ 실제 전환 방식)</td></tr><tr><th><b>변경 후보</b></th><td>반응 검사를 수면 연구 표준 <b>PVT</b>(신호 표시 즉시 누르기 5 ~ 10회)로 교체 · 퀴즈 중 카메라로 EAR · PERCLOS 동시 측정</td></tr></tbody></table></div></div></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>내용</b></th></tr></thead><tbody><tr><th><b>통과 조건</b></th><td>1️⃣, 2️⃣ 모두 정답 <b>+</b> 반응 시간 10초 이내 (팀 실측 후 조정)</td></tr><tr><th><b>결과 기록</b></th><td>별도 퀴즈 테이블 없이 해당 2단계 경고의 관리자 보고서에 <code>"quiz": {"passed": true, "reaction_sec": 3.2, "tries": 1}</code> 추가 ⇒ 관리자 웹에 통과 여부, 반응 시간, 시도 횟수 표시</td></tr><tr><th><b>단계적 구현</b></th><td>LLM 없이 문제 은행으로 우선 완성 ⇒ 이후 LLM 및 RAG 출제로 교체 (수업의 모의 ⇒ 실제 전환 방식)</td></tr><tr><th><b>변경 후보</b></th><td>반응 검사를 수면 연구 표준 <b>PVT</b>(신호 표시 즉시 누르기 5 ~ 10회)로 교체, 퀴즈 중 카메라로 EAR 및 PERCLOS 동시 측정</td></tr></tbody></table></div></div></div>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🛠️</div><div class="n-cb">
 <h3>API</h3>
 <h4>1️⃣ <code>/detect</code> 요청</h4>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>내용</b></th><th><b>비고</b></th></tr></thead><tbody><tr><th><b>로그인 토큰 (JWT)</b></th><td>기사 식별</td><td>미포함 시 요청 거부 (기사별 졸음 기록 필요 ⇒ 로그인 필수)</td></tr><tr><th><b>사진</b></th><td>얼굴 사진 1장</td><td>jpg · png 등, 10MB 이하</td></tr><tr><th><b>위도 · 경도</b></th><td>GPS 위치</td><td>수업과 동일</td></tr><tr><th><b>GPS 속도</b></th><td>km/h</td><td>(선택) 연속 운전 시간 · 정차 확인용</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>내용</b></th><th><b>비고</b></th></tr></thead><tbody><tr><th><b>로그인 토큰 (JWT)</b></th><td>기사 식별</td><td>미포함 시 요청 거부 (기사별 졸음 기록 필요 ⇒ 로그인 필수)</td></tr><tr><th><b>사진</b></th><td>얼굴 사진 1장</td><td>jpg, png 등, 10MB 이하</td></tr><tr><th><b>위도 및 경도</b></th><td>GPS 위치</td><td>수업과 동일</td></tr><tr><th><b>GPS 속도</b></th><td>km/h</td><td>(선택) 연속 운전 시간 및 정차 확인용</td></tr></tbody></table></div>
 <hr/>
 <h4>2️⃣ 처리 순서</h4>
 <pre class="mermaid">flowchart LR
-    A["1️⃣ 로그인 · 사진 확인&lt;br/&gt;(검사 중에만 임시 보관)"] --&gt; B["2️⃣ 눈 검사&lt;br/&gt;MediaPipe ⇒ EAR(또는 CNN) 감음 / 뜸"]
+    A["1️⃣ 로그인 및 사진 확인&lt;br/&gt;(검사 중에만 임시 보관)"] --&gt; B["2️⃣ 눈 검사&lt;br/&gt;MediaPipe ⇒ EAR(또는 CNN) 감음 / 뜸"]
     B --&gt; C{"3️⃣ 졸음 판정&lt;br/&gt;연속 2장 감김 또는 PERCLOS 30% 이상"}
-    C --&gt;|졸음 아님| R["즉시 응답&lt;br/&gt;(LLM 미호출 · 지연 및 비용 없음)"]
+    C --&gt;|졸음 아님| R["즉시 응답&lt;br/&gt;(LLM 미호출, 지연 및 비용 없음)"]
     C --&gt;|졸음| D["4️⃣ 상황 요약 (LLM)&lt;br/&gt;사진 + 판정 수치 ⇒ 한두 문장"]
-    D --&gt; E["5️⃣ 규정 검색 (RAG)&lt;br/&gt;졸음운전 · 휴게시간 규정 2 ~ 3개"]
-    E --&gt; F["6️⃣ 단계 결정 (Agent)&lt;br/&gt;도구 사용 ⇒ 단계 · 안내문 · 보고서&lt;br/&gt;⇒ 바닥 · 천장 규칙 재검사"]
+    D --&gt; E["5️⃣ 규정 검색 (RAG)&lt;br/&gt;졸음운전 및 휴게시간 규정 2 ~ 3개"]
+    E --&gt; F["6️⃣ 단계 결정 (Agent)&lt;br/&gt;도구 사용 ⇒ 단계, 안내문, 보고서&lt;br/&gt;⇒ 바닥 및 천장 규칙 재검사"]
     F --&gt; G["7️⃣ 저장&lt;br/&gt;졸음 시에만 사진 + DB 1행 ⇒ 관리자 웹"]
-    G --&gt; H["마지막 · 임시 사진 삭제&lt;br/&gt;(개인정보 보호)"]
+    G --&gt; H["마지막, 임시 사진 삭제&lt;br/&gt;(개인정보 보호)"]
     R --&gt; H</pre>
 <hr/>
 <h4>3️⃣ 응답 예시 (졸음 발생 시)</h4>
@@ -286,10 +286,10 @@
 }</code></pre>
 <hr/>
 <h4>4️⃣ 응답 항목</h4>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>구분</b></th><th><b>항목</b></th><th><b>의미</b></th></tr></thead><tbody><tr><th><b>눈 검사</b></th><td><code>face_found</code></td><td>얼굴 탐지 여부</td></tr><tr><th></th><td><code>ear</code></td><td>눈 열림 정도 (뜬 눈 약 0.3, 감은 눈 약 0.1)</td></tr><tr><th></th><td><code>eye_closed_prob</code></td><td>CNN 감김 확률 (CNN 미사용 시 빈 값)</td></tr><tr><th></th><td><code>method</code></td><td>판정 방법 <code>ear</code> / <code>cnn</code></td></tr><tr><th></th><td><code>ear_threshold</code></td><td>해당 기사의 개인 기준</td></tr><tr><th><b>졸음 판정</b></th><td><code>perclos</code></td><td>최근 30초 중 눈 감은 비율</td></tr><tr><th></th><td><code>is_sleep</code></td><td>해당 사진의 졸음 판정 여부</td></tr><tr><th></th><td><code>reason</code></td><td>졸음 종류 <code>microsleep</code>(미세수면) / <code>perclos</code>(피로 누적)</td></tr><tr><th><b>경고</b></th><td><code>stage</code>, <code>status</code></td><td>단계 번호(0 ~ 3)와 명칭 ⇒ <b>앱 화면 색 변경 기준</b></td></tr><tr><th></th><td><code>summary</code></td><td>LLM 상황 요약</td></tr><tr><th></th><td><code>guidance</code></td><td>Agent의 기사 안내 (앱 표시 · 음성 낭독)</td></tr><tr><th></th><td><code>regulations</code></td><td>RAG 규정 근거 ([규정 보기] 화면)</td></tr><tr><th></th><td><code>event_id</code></td><td>DB 저장 경고 번호</td></tr><tr><th></th><td><code>action</code></td><td>앱 동작 지시 · 평소 <code>none</code>, 얼굴 3장 연속 미검출 시 <code>check_camera</code></td></tr><tr><th><b>휴게 알림</b></th><td><code>drive_min</code></td><td>연속 운전 시간 (분)</td></tr><tr><th></th><td><code>rest_due</code>, <code>rest_message</code></td><td>2시간 도달 시 <code>true</code> · 휴식 안내문 ⇒ 앱 상단 배너</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>구분</b></th><th><b>항목</b></th><th><b>의미</b></th></tr></thead><tbody><tr><th><b>눈 검사</b></th><td><code>face_found</code></td><td>얼굴 탐지 여부</td></tr><tr><th></th><td><code>ear</code></td><td>눈 열림 정도 (뜬 눈 약 0.3, 감은 눈 약 0.1)</td></tr><tr><th></th><td><code>eye_closed_prob</code></td><td>CNN 감김 확률 (CNN 미사용 시 빈 값)</td></tr><tr><th></th><td><code>method</code></td><td>판정 방법 <code>ear</code> / <code>cnn</code></td></tr><tr><th></th><td><code>ear_threshold</code></td><td>해당 기사의 개인 기준</td></tr><tr><th><b>졸음 판정</b></th><td><code>perclos</code></td><td>최근 30초 중 눈 감은 비율</td></tr><tr><th></th><td><code>is_sleep</code></td><td>해당 사진의 졸음 판정 여부</td></tr><tr><th></th><td><code>reason</code></td><td>졸음 종류 <code>microsleep</code>(미세수면) / <code>perclos</code>(피로 누적)</td></tr><tr><th><b>경고</b></th><td><code>stage</code>, <code>status</code></td><td>단계 번호(0 ~ 3)와 명칭 ⇒ <b>앱 화면 색 변경 기준</b></td></tr><tr><th></th><td><code>summary</code></td><td>LLM 상황 요약</td></tr><tr><th></th><td><code>guidance</code></td><td>Agent의 기사 안내 (앱 표시 및 음성 낭독)</td></tr><tr><th></th><td><code>regulations</code></td><td>RAG 규정 근거 ([규정 보기] 화면)</td></tr><tr><th></th><td><code>event_id</code></td><td>DB 저장 경고 번호</td></tr><tr><th></th><td><code>action</code></td><td>앱 동작 지시, 평소 <code>none</code>, 얼굴 3장 연속 미검출 시 <code>check_camera</code></td></tr><tr><th><b>휴게 알림</b></th><td><code>drive_min</code></td><td>연속 운전 시간 (분)</td></tr><tr><th></th><td><code>rest_due</code>, <code>rest_message</code></td><td>2시간 도달 시 <code>true</code>, 휴식 안내문 ⇒ 앱 상단 배너</td></tr></tbody></table></div>
 <ul>
 <li>눈을 뜬 상태에서는 <code>is_sleep: false</code>, <code>stage</code>와 눈 수치만 응답</li>
 </ul>
 <hr/>
 <h4>5️⃣ 기타 API</h4>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>API</b></th><th><b>용도</b></th><th><b>수업 코드</b></th></tr></thead><tbody><tr><th><code>POST /users/signup</code>, <code>/users/login</code>, <code>/users/google</code>, <code>GET /users/me</code></th><td>회원가입 · 로그인</td><td>변경 없음</td></tr><tr><th><code>POST /drive/start</code></th><td>운행 시작 ⇒ 졸음 기록 · 단계 초기화, 연속 운전 시간 측정 시작</td><td>신규</td></tr><tr><th><code>POST /drive/calibrate</code></th><td>개인 기준 측정 사진 1장씩 수신, 5장 수집 시 개인 기준 확정</td><td>신규 (<code>/detect</code> 모양)</td></tr><tr><th><code>GET /events/my</code></th><td>내 경고 목록 (운행 기록 화면)</td><td><code>/hazards/my</code> 수정</td></tr><tr><th><code>PATCH /events/{id}/status</code></th><td>관리자 처리 상태 변경, <b>조치완료 시 3단계 해제</b></td><td><code>/hazards/{id}/status</code> 수정</td></tr><tr><th><code>POST /quiz</code>, <code>POST /quiz/answer</code></th><td>퀴즈 출제 / 채점 (답 + 반응 시간), <b>통과 시 1단계로 하향</b></td><td>신규</td></tr><tr><th><code>GET /chat/hello</code>, <code>POST /chat</code></th><td>규정 도우미 채팅 (RAG)</td><td>변경 없음</td></tr><tr><th><code>GET /admin/events</code>, <code>GET /admin/stats/*</code>, <code>GET /admin/users</code></th><td>관리자 웹 (경고 목록 · 통계 · 기사 목록)</td><td><code>/admin/hazards</code> 등 수정</td></tr></tbody></table></div></div></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>API</b></th><th><b>용도</b></th><th><b>수업 코드</b></th></tr></thead><tbody><tr><th><code>POST /users/signup</code>, <code>/users/login</code>, <code>/users/google</code>, <code>GET /users/me</code></th><td>회원가입 및 로그인</td><td>변경 없음</td></tr><tr><th><code>POST /drive/start</code></th><td>운행 시작 ⇒ 졸음 기록 및 단계 초기화, 연속 운전 시간 측정 시작</td><td>신규</td></tr><tr><th><code>POST /drive/calibrate</code></th><td>개인 기준 측정 사진 1장씩 수신, 5장 수집 시 개인 기준 확정</td><td>신규 (<code>/detect</code> 모양)</td></tr><tr><th><code>GET /events/my</code></th><td>내 경고 목록 (운행 기록 화면)</td><td><code>/hazards/my</code> 수정</td></tr><tr><th><code>PATCH /events/{id}/status</code></th><td>관리자 처리 상태 변경, <b>조치완료 시 3단계 해제</b></td><td><code>/hazards/{id}/status</code> 수정</td></tr><tr><th><code>POST /quiz</code>, <code>POST /quiz/answer</code></th><td>퀴즈 출제 / 채점 (답 + 반응 시간), <b>통과 시 1단계로 하향</b></td><td>신규</td></tr><tr><th><code>GET /chat/hello</code>, <code>POST /chat</code></th><td>규정 도우미 채팅 (RAG)</td><td>변경 없음</td></tr><tr><th><code>GET /admin/events</code>, <code>GET /admin/stats/*</code>, <code>GET /admin/users</code></th><td>관리자 웹 (경고 목록, 통계, 기사 목록)</td><td><code>/admin/hazards</code> 등 수정</td></tr></tbody></table></div></div></div>
