@@ -140,7 +140,7 @@
     V -.-&gt; R</pre>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>수록 문서 (후보)</b></th><th><b>사용처</b></th></tr></thead><tbody><tr><th><b>도로교통법</b> (과로 · 졸음 운전 금지 조항)</th><td>경고 안내문 근거</td></tr><tr><th><b>화물자동차 운수사업법 시행규칙</b> (운수종사자 휴게시간)</th><td>휴게 알림, 퀴즈</td></tr><tr><th><b>여객자동차 운수사업법 시행규칙</b> (운수종사자 휴게시간)</th><td>버스 기사용 안내</td></tr><tr><th><b>한국도로공사 · 한국교통안전공단</b> 졸음운전 예방 자료</th><td>휴식 방법 안내, 퀴즈</td></tr><tr><th><b>가상의 회사 안전 매뉴얼</b> (파일 이름에 [가상] 표시)</th><td>관리자 보고서 권장 조치</td></tr></tbody></table></div>
 <ul>
-<li>RAG 결과는 Agent 보고서 <code>regulation</code> 칸 · 앱 [규정 보기] · 휴게 알림 안내문 · 퀴즈 ② 출제 · (여유 시) 규정 도우미 채팅에 활용</li>
+<li>RAG 결과는 Agent 보고서 <code>regulation</code> 칸 · 앱 [규정 보기] · 휴게 알림 안내문 · 퀴즈 2️⃣ 출제 · (여유 시) 규정 도우미 채팅에 활용</li>
 <li>수업 코드는 OpenAI 임베딩 사용 ⇒ <b>Gemini 임베딩 교체 가능 여부 확인 필요</b></li>
 </ul>
 <hr/>
@@ -162,7 +162,7 @@
     A--&gt;&gt;S: 3단계 제안 + 기사 안내문 + 관리자 보고서
     S-&gt;&gt;S: 바닥 · 천장 규칙 검사 (허용 2 ~ 3) ⇒ 3단계 통과</pre>
 <ul>
-<li>Agent 산출물은 ① 경고 단계 ② 기사 안내문 ③ 관리자 보고서 3가지</li>
+<li>Agent 산출물은 1️⃣ 경고 단계 2️⃣ 기사 안내문 3️⃣ 관리자 보고서 3가지</li>
 <li>응답은 <b>고정 필드의 JSON</b>으로 수신, 빈 값 · 잘못된 값은 서버가 기본값으로 보정</li>
 </ul>
 <hr/>
@@ -170,7 +170,7 @@
 <ul>
 <li>Agent 단계는 규칙 단계 이상, 규칙 단계 + 1 이하로 제한</li>
 </ul>
-<details class="n-toggle"><summary><span style="background:rgba(120,120,120,.12);"><b>보충 설명</b></span></summary><div class="n-tb"><p>Agent는 간혹 상황과 맞지 않는 판단을 내릴 수 있음 (예: 10분 안 졸음 3회에도 "괜찮습니다" 응답) ⇒ <span style="background:rgba(120,120,120,.12);"><code>규칙</code></span>이 감독해 경고 단계(1 · 2 · 3)를 AI 단독으로 결정하지 못하도록 제한</p>
+<details class="n-toggle"><summary><span style="background:rgba(120,120,120,.12);"><b>보충 설명</b></span></summary><div class="n-tb"><p>Agent는 간혹 상황과 맞지 않는 판단을 내릴 수 있음 (예: 10분 안 졸음 3회에도 [괜찮습니다] 응답) ⇒ <span style="background:rgba(120,120,120,.12);"><code>규칙</code></span>이 감독해 경고 단계(1 · 2 · 3)를 AI 단독으로 결정하지 못하도록 제한</p>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb"><p>비유 · 신입 직원과 팀장</p>
 <ul>
 <li><code>규칙</code>은 팀장 · "10분 안에 1회 졸면 1단계, 2회면 2단계, 3회 이상이면 3단계입니다."</li>
@@ -182,7 +182,7 @@
 </ul>
 </li>
 </ul></div></div></div></details>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>규칙</b></th><th><b>내용</b></th></tr></thead><tbody><tr><th><b>바닥 규칙</b></th><td>10분 안 졸음 1회 = 1단계 / 2회 = 2단계 / 3회 이상 = 3단계</td></tr><tr><th><b>천장 규칙</b></th><td>Agent 단계는 최대 [규칙 단계 + 1], 3단계 초과 불가</td></tr><tr><th><b>검사</b></th><td>Agent 응답을 <b>서버 코드가 재검증</b> (AI가 규칙을 벗어나도 코드가 교정)</td></tr><tr><th><b>수업 원칙</b></th><td>① 모의 ↔ 실제 AI 전환 스위치 <code>USE_REAL_AI</code> (AI 없이도 전체 흐름 테스트 가능)<br/>② 실패 시 모의 응답으로 자동 대체 <code>FALLBACK_ON_ERROR</code><br/>③ AI 응답을 정해진 형식으로 정규화 <code>_normalize</code></td></tr><tr><th><b>발표 포인트</b></th><td>LLM 오류 시에도 경고 단계는 규칙 단계 미만으로 하향되지 않음 · API 키 없이도 앱 정상 동작</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>규칙</b></th><th><b>내용</b></th></tr></thead><tbody><tr><th><b>바닥 규칙</b></th><td>10분 안 졸음 1회 = 1단계 / 2회 = 2단계 / 3회 이상 = 3단계</td></tr><tr><th><b>천장 규칙</b></th><td>Agent 단계는 최대 [규칙 단계 + 1], 3단계 초과 불가</td></tr><tr><th><b>검사</b></th><td>Agent 응답을 <b>서버 코드가 재검증</b> (AI가 규칙을 벗어나도 코드가 교정)</td></tr><tr><th><b>수업 원칙</b></th><td>1️⃣ 모의 ↔ 실제 AI 전환 스위치 <code>USE_REAL_AI</code> (AI 없이도 전체 흐름 테스트 가능)<br/>2️⃣ 실패 시 모의 응답으로 자동 대체 <code>FALLBACK_ON_ERROR</code><br/>3️⃣ AI 응답을 정해진 형식으로 정규화 <code>_normalize</code></td></tr><tr><th><b>발표 포인트</b></th><td>LLM 오류 시에도 경고 단계는 규칙 단계 미만으로 하향되지 않음 · API 키 없이도 앱 정상 동작</td></tr></tbody></table></div>
 <hr/>
 <h4>5️⃣ 관리자 보고서</h4>
 <ul>
@@ -222,7 +222,7 @@
 <div class="n-tw"><table class="n-table"><thead><tr><th></th><th><b>발생 조건</b></th><th><b>기사 앱</b></th><th><b>관리자 웹</b></th></tr></thead><tbody><tr><th><b>0단계</b> (정상)</th><td>졸음 없음</td><td>초록 화면, 눈 상태 수치만 표시</td><td>표시 없음</td></tr><tr><th><b>1단계</b> (주의)</th><td>10분 안 졸음 1회</td><td>노랑 화면 + 안내문 + 음성 안내</td><td>기록만 저장</td></tr><tr><th><b>2단계</b> (휴식 권고)</th><td>10분 안 졸음 2회</td><td>주황 화면 + 규정 근거 + 가까운 졸음쉼터</td><td>사진 · 위치 · Agent 보고서</td></tr><tr><th><b>3단계</b> (긴급)</th><td>10분 안 졸음 3회 이상</td><td>빨강 전체 화면 + [관리자에게 알렸습니다]</td><td>긴급 표시(빨간 줄) ⇒ 관리자가 기사에게 직접 연락</td></tr></tbody></table></div>
 <hr/>
 <h4>2️⃣ 해제</h4>
-<div class="n-tw"><table class="n-table"><thead><tr><th></th><th><b>해제 방식</b></th><th><b>해제 후</b></th></tr></thead><tbody><tr><th><b>1단계 (주의)</b></th><td>10분 동안 졸음 없음 ⇒ 자동 해제</td><td>0단계로</td></tr><tr><th><b>2단계 (휴식 권고)</b></th><td>정차 후 졸음 상태 확인 퀴즈 통과 시 (실패 시 5분 추가 휴식 후 재응시)</td><td>1단계로 · 경고 상태 [퀴즈통과], 퀴즈 결과 보고서 기록</td></tr><tr><th><b>3단계 (긴급)</b></th><td>관리자 웹 [조치완료] 버튼 (기사 해제 불가)</td><td>0단계로 · 경고 상태 [조치완료]</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th></th><th><b>해제 방식</b></th><th><b>해제 후</b></th></tr></thead><tbody><tr><th><b>1단계 </b>(주의)</th><td>10분 동안 졸음 없음 ⇒ 자동 해제</td><td>0단계로</td></tr><tr><th><b>2단계</b> (휴식 권고)</th><td>정차 후 졸음 상태 확인 퀴즈 통과 시 (실패 시 5분 추가 휴식 후 재응시)</td><td>1단계로 · 경고 상태 [퀴즈통과], 퀴즈 결과 보고서 기록</td></tr><tr><th><b>3단계 </b>(긴급)</th><td>관리자 웹 [조치완료] 버튼 (기사 해제 불가)</td><td>0단계로 · 경고 상태 [조치완료]</td></tr></tbody></table></div>
 <ul>
 <li>퀴즈 통과 시에도 1단계까지만 해제 (직전 졸음 이력을 고려해 당분간 주의 단계 유지)</li>
 </ul></div></div>
@@ -241,10 +241,10 @@
     G --&gt;|5분 후 재응시| E</pre>
 <hr/>
 <h4>1️⃣ 문제</h4>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>문제</b></th><th><b>출제 방식</b></th><th><b>평가 항목</b></th><th><b>기술</b></th></tr></thead><tbody><tr><th><b>① 반응 문제</b></th><td>화면의 숫자 4개를 오름차순으로 선택 (매회 무작위 배치)</td><td>반응 시간 기반 각성 여부</td><td>코드 생성</td></tr><tr><th><b>② 안전 지식 문제</b></th><td><b>Agent가 RAG 규정에서 4지선다 출제</b> (예: [2시간 연속 운전 후 몇 분 이상 쉬어야 하나요?])</td><td>판단력 · 안전 교육</td><td>LLM + RAG + Agent</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>문제</b></th><th><b>출제 방식</b></th><th><b>평가 항목</b></th><th><b>기술</b></th></tr></thead><tbody><tr><th><b>1️⃣ 반응 문제</b></th><td>화면의 숫자 4개를 오름차순으로 선택 (매회 무작위 배치)</td><td>반응 시간 기반 각성 여부</td><td>코드 생성</td></tr><tr><th><b>2️⃣ 안전 지식 문제</b></th><td><b>Agent가 RAG 규정에서 4지선다 출제</b> (예: [2시간 연속 운전 후 몇 분 이상 쉬어야 하나요?])</td><td>판단력 · 안전 교육</td><td>LLM + RAG + Agent</td></tr></tbody></table></div>
 <hr/>
 <h4>2️⃣ 운영 기준</h4>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>내용</b></th></tr></thead><tbody><tr><th><b>통과 조건</b></th><td>① · ② 모두 정답 <b>+</b> 반응 시간 10초 이내 (팀 실측 후 조정)</td></tr><tr><th><b>결과 기록</b></th><td>별도 퀴즈 테이블 없이 해당 2단계 경고의 관리자 보고서에 <code>"quiz": {"passed": true, "reaction_sec": 3.2, "tries": 1}</code> 추가 ⇒ 관리자 웹에 통과 여부 · 반응 시간 · 시도 횟수 표시</td></tr><tr><th><b>단계적 구현</b></th><td>LLM 없이 문제 은행으로 우선 완성 ⇒ 이후 LLM · RAG 출제로 교체 (수업의 모의 ⇒ 실제 전환 방식)</td></tr><tr><th><b>변경 후보</b></th><td>반응 검사를 수면 연구 표준 <b>PVT</b>(신호 표시 즉시 누르기 5 ~ 10회)로 교체 · 퀴즈 중 카메라로 EAR · PERCLOS 동시 측정</td></tr></tbody></table></div></div></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>내용</b></th></tr></thead><tbody><tr><th><b>통과 조건</b></th><td>1️⃣ · 2️⃣ 모두 정답 <b>+</b> 반응 시간 10초 이내 (팀 실측 후 조정)</td></tr><tr><th><b>결과 기록</b></th><td>별도 퀴즈 테이블 없이 해당 2단계 경고의 관리자 보고서에 <code>"quiz": {"passed": true, "reaction_sec": 3.2, "tries": 1}</code> 추가 ⇒ 관리자 웹에 통과 여부 · 반응 시간 · 시도 횟수 표시</td></tr><tr><th><b>단계적 구현</b></th><td>LLM 없이 문제 은행으로 우선 완성 ⇒ 이후 LLM · RAG 출제로 교체 (수업의 모의 ⇒ 실제 전환 방식)</td></tr><tr><th><b>변경 후보</b></th><td>반응 검사를 수면 연구 표준 <b>PVT</b>(신호 표시 즉시 누르기 5 ~ 10회)로 교체 · 퀴즈 중 카메라로 EAR · PERCLOS 동시 측정</td></tr></tbody></table></div></div></div>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🛠️</div><div class="n-cb">
 <h3>API</h3>
 <h4>1️⃣ <code>/detect</code> 요청</h4>
@@ -252,13 +252,13 @@
 <hr/>
 <h4>2️⃣ 처리 순서</h4>
 <pre class="mermaid">flowchart LR
-    A["① 로그인 · 사진 확인&lt;br/&gt;(검사 중에만 임시 보관)"] --&gt; B["② 눈 검사&lt;br/&gt;MediaPipe ⇒ EAR(또는 CNN) 감음 / 뜸"]
-    B --&gt; C{"③ 졸음 판정&lt;br/&gt;연속 2장 감김 또는 PERCLOS 30% 이상"}
+    A["1️⃣ 로그인 · 사진 확인&lt;br/&gt;(검사 중에만 임시 보관)"] --&gt; B["2️⃣ 눈 검사&lt;br/&gt;MediaPipe ⇒ EAR(또는 CNN) 감음 / 뜸"]
+    B --&gt; C{"3️⃣ 졸음 판정&lt;br/&gt;연속 2장 감김 또는 PERCLOS 30% 이상"}
     C --&gt;|졸음 아님| R["즉시 응답&lt;br/&gt;(LLM 미호출 · 지연 및 비용 없음)"]
-    C --&gt;|졸음| D["④ 상황 요약 (LLM)&lt;br/&gt;사진 + 판정 수치 ⇒ 한두 문장"]
-    D --&gt; E["⑤ 규정 검색 (RAG)&lt;br/&gt;졸음운전 · 휴게시간 규정 2 ~ 3개"]
-    E --&gt; F["⑥ 단계 결정 (Agent)&lt;br/&gt;도구 사용 ⇒ 단계 · 안내문 · 보고서&lt;br/&gt;⇒ 바닥 · 천장 규칙 재검사"]
-    F --&gt; G["⑦ 저장&lt;br/&gt;졸음 시에만 사진 + DB 1행 ⇒ 관리자 웹"]
+    C --&gt;|졸음| D["4️⃣ 상황 요약 (LLM)&lt;br/&gt;사진 + 판정 수치 ⇒ 한두 문장"]
+    D --&gt; E["5️⃣ 규정 검색 (RAG)&lt;br/&gt;졸음운전 · 휴게시간 규정 2 ~ 3개"]
+    E --&gt; F["6️⃣ 단계 결정 (Agent)&lt;br/&gt;도구 사용 ⇒ 단계 · 안내문 · 보고서&lt;br/&gt;⇒ 바닥 · 천장 규칙 재검사"]
+    F --&gt; G["7️⃣ 저장&lt;br/&gt;졸음 시에만 사진 + DB 1행 ⇒ 관리자 웹"]
     G --&gt; H["마지막 · 임시 사진 삭제&lt;br/&gt;(개인정보 보호)"]
     R --&gt; H</pre>
 <hr/>

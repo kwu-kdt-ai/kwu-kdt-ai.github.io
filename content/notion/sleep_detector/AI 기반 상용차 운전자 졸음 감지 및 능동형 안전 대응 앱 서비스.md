@@ -12,7 +12,7 @@ id: 5758f1a411a483edb971017795de5808
 <p><a class="n-page" href="#sleep_detector/n/d148f1a411a483b48d8b0112e8c4da9a">팀 소개</a></p>
 <p><a class="n-page" href="#sleep_detector/n/e848f1a411a4822d8d2101f8228de571">개발 일지</a></p>
 <p><a class="n-page" href="#sleep_detector/n/8ae8f1a411a4820cbaf98715c50acea4">W&amp;B 실험 관리 기록</a></p>
-<p><a class="n-page" href="#sleep_detector/n/fc48f1a411a48261973b8125cc03189d">CLAUDE 꿀팁</a></p>
+<p><a class="n-page" href="#sleep_detector/n/fc48f1a411a48261973b8125cc03189d">Claude TIP</a></p>
 <h2>프로젝트 데이터</h2>
 <hr/>
 <p><a class="n-page" href="#sleep_detector/n/7b08f1a411a4826395f981d159319293">데이터 보관소</a></p>
@@ -22,4 +22,3 @@ id: 5758f1a411a483edb971017795de5808
 <p></p></div><div class="n-col"><h2>프로젝트 일정</h2>
 <hr/>
 <div class="n-db" data-ds="68d8f1a411a48350962587a2298e3db8"><div class="n-db-t">업무 DB</div></div></div></div>
-<p></p>

@@ -26,9 +26,9 @@
 <li>앱이 1초마다 얼굴 사진 1장을 서버로 전송, 졸음일 때만 LLM ⇒ RAG ⇒ Agent가 경고와 보고서를 생성하는 흐름</li>
 <li>시나리오 차별점
 <ul>
-<li>① 개인별 눈 기준 설정</li>
-<li>② 휴식 후 확인 퀴즈</li>
-<li>③ 졸음 전 휴게 알림</li>
+<li>1️⃣ 개인별 눈 기준 설정</li>
+<li>2️⃣ 휴식 후 확인 퀴즈</li>
+<li>3️⃣ 졸음 전 휴게 알림</li>
 </ul>
 </li>
 </ul>
@@ -47,7 +47,7 @@
 <li>앱 안내 [정면을 보고 눈을 편하게 뜨세요. 5초면 됩니다.]</li>
 <li>사진 5장 각각 <code>MediaPipe</code>로 눈 탐지 ⇒ <code>EAR</code>로 눈 열림 정도 측정</li>
 </ol>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>구분</b></th><th><b>내용</b></th></tr></thead><tbody><tr><th><b>예시</b></th><td>눈이 작은 기사는 평소 EAR 0.26 ⇒ 일괄 기준(0.20) 적용 시 눈을 뜬 상태에서도 [졸음]으로 오판 가능</td></tr><tr><th><b>차별점 ①</b></th><td>개인별 눈 크기에 맞춘 기준</td></tr></tbody></table></div></div></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>구분</b></th><th><b>내용</b></th></tr></thead><tbody><tr><th><b>예시</b></th><td>눈이 작은 기사는 평소 EAR 0.26 ⇒ 일괄 기준(0.20) 적용 시 눈을 뜬 상태에서도 [졸음]으로 오판 가능</td></tr><tr><th><b>차별점 1️⃣</b></th><td>개인별 눈 크기에 맞춘 기준</td></tr></tbody></table></div></div></div>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🟢</div><div class="n-cb">
 <h3>0단계 | 정상</h3>
 <pre class="mermaid">flowchart LR
@@ -68,7 +68,7 @@
 <ul>
 <li>졸음 확인 후 LLM ⇒ RAG ⇒ Agent 순서로 동작</li>
 </ul>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>순서</b></th><th><b>역할</b></th><th><b>결과 예시</b></th></tr></thead><tbody><tr><th><b>① LLM</b></th><td>사진과 수치(EAR 0.13, 2초 감음)를 Gemini에 전송 ⇒ 상황 요약</td><td>[운전자가 약 2초간 눈을 감은 미세수면 상태로 보입니다.]</td></tr><tr><th><b>② RAG</b></th><td>교통안전 규정 문서에서 유사도 상위 내용 검색 ⇒ 근거 제시 (환각 방지)</td><td>[운수종사자는 2시간 연속 운전 후 15분 이상 휴게시간을 가져야 한다]</td></tr><tr><th><b>③ Agent</b></th><td>최근 10분 졸음 횟수 · 관련 규정을 도구로 직접 조회 후 판단 ⇒ 관리자 보고서(상황 · 단계 판단 근거 · 근거 규정 · 권장 조치 · 위치) 작성</td><td>[1단계 주의. 졸음이 감지되었습니다. 창문을 열고 환기해 주세요.]</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>순서</b></th><th><b>역할</b></th><th><b>결과 예시</b></th></tr></thead><tbody><tr><th><b>1️⃣ LLM</b></th><td>사진과 수치(EAR 0.13, 2초 감음)를 Gemini에 전송 ⇒ 상황 요약</td><td>[운전자가 약 2초간 눈을 감은 미세수면 상태로 보입니다.]</td></tr><tr><th><b>2️⃣ RAG</b></th><td>교통안전 규정 문서에서 유사도 상위 내용 검색 ⇒ 근거 제시 (환각 방지)</td><td>[운수종사자는 2시간 연속 운전 후 15분 이상 휴게시간을 가져야 한다]</td></tr><tr><th><b>3️⃣ Agent</b></th><td>최근 10분 졸음 횟수 · 관련 규정을 도구로 직접 조회 후 판단 ⇒ 관리자 보고서(상황 · 단계 판단 근거 · 근거 규정 · 권장 조치 · 위치) 작성</td><td>[1단계 주의. 졸음이 감지되었습니다. 창문을 열고 환기해 주세요.]</td></tr></tbody></table></div>
 <ul>
 <li>기사 앱은 🟡 노란 화면 표시, 얼굴 사진 · 위치 · 보고서는 MySQL 저장 후 관리자 웹에 반영</li>
 </ul>
@@ -91,10 +91,10 @@
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🔵</div><div class="n-cb">
 <h3>휴식 · 확인 퀴즈</h3>
 <ul>
-<li>휴게소에서 20분 휴식 후 출발 전 앱 안내 [졸음 상태를 확인하겠습니다.] <s>GPS 속도가 0이라 정차 중일 때만 퀴즈 출제</s></li>
-<li>차별점 ② 기존 제품은 경고로 종료, 본 프로젝트는 실제 각성 여부까지 확인</li>
+<li>휴게소에서 20분 휴식 후 출발 전 앱 안내 [졸음 상태를 확인하겠습니다.]</li>
+<li>차별점 2️⃣ 기존 제품은 경고로 종료, 본 프로젝트는 실제 각성 여부까지 확인</li>
 </ul>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>문제</b></th><th><b>방식</b></th><th><b>평가 항목</b></th></tr></thead><tbody><tr><th><b>① 반응 속도</b></th><td>[화면에 나오는 숫자를 순서대로 누르세요.] (코드 생성 · 시간 측정)</td><td>반응 속도 (졸음 시 저하)</td></tr><tr><th><b>② 안전 상식</b></th><td>Agent + RAG가 규정 문서 기반 4지선다 출제 (예: [연속 운전 2시간 후 필요한 휴게시간은? ① 5분 ② 10분 ③ 15분 ④ 30분])</td><td>판단력 · 안전 교육</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>문제</b></th><th><b>방식</b></th><th><b>평가 항목</b></th></tr></thead><tbody><tr><th><b>1️⃣ 반응 속도</b></th><td>[화면에 나오는 숫자를 순서대로 누르세요.] (코드 생성 · 시간 측정)</td><td>반응 속도 (졸음 시 저하)</td></tr><tr><th><b>2️⃣ 안전 상식</b></th><td>Agent + RAG가 규정 문서 기반 4지선다 출제 (예: [연속 운전 2시간 후 필요한 휴게시간은? 1️⃣ 5분 2️⃣ 10분 3️⃣ 15분 4️⃣ 30분])</td><td>판단력 · 안전 교육</td></tr></tbody></table></div>
 <pre class="mermaid">flowchart LR
     A["퀴즈 2문제"] --&gt; B{"모두 정답&lt;br/&gt;+ 10초 이내"}
     B --&gt;|통과| C["2단계 (휴식 권고)&lt;br/&gt;⇒ 1단계 (주의)"]
@@ -112,7 +112,7 @@
 <ul>
 <li>졸음 이력과 무관하게 연속 운전 시간 측정</li>
 <li>앱은 GPS 속도 기반으로 운전 시간 측정</li>
-<li>차별점 ③ 졸음 발생 전 선제 예방</li>
+<li>차별점 3️⃣ 졸음 발생 전 선제 예방</li>
 </ul>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>상황</b></th><th><b>동작</b></th></tr></thead><tbody><tr><th><b>2시간 연속 운전</b></th><td>[휴식이 필요한 시간입니다] 안내 + RAG 휴게시간 규정 근거 병기</td></tr><tr><th><b>15분 이상 정차</b></th><td>휴식으로 간주해 운전 시간 초기화</td></tr><tr><th><b>안내 후에도 미휴식</b></th><td>관리자 웹에 [휴게 미준수]로 기록</td></tr></tbody></table></div></div></div>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🌊</div><div class="n-cb">
