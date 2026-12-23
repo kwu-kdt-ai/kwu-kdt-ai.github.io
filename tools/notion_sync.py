@@ -331,6 +331,35 @@ def icon_of(obj):
     return ic.get('emoji', '') if ic.get('type') == 'emoji' else ''
 
 
+ICON_DIR = os.path.join(ROOT, 'notion', 'icons')
+
+
+def page_icon(obj):
+    """글 아이콘: 이모지는 그대로, 노션 기본 아이콘(type icon)은 SVG 를 notion/icons/ 에 한 번 받아 두고 그 주소"""
+    ic = (obj or {}).get('icon') or {}
+    if ic.get('type') == 'emoji':
+        return ic.get('emoji', '')
+    if ic.get('type') != 'icon':
+        return ''
+    d = ic.get('icon') or {}
+    name, color = str(d.get('name') or ''), str(d.get('color') or 'gray')
+    if not re.fullmatch(r'[a-z0-9_-]+', name) or not re.fullmatch(r'[a-z0-9_-]+', color):
+        return ''
+    fn = f'{name}_{color}.svg'
+    full = os.path.join(ICON_DIR, fn)
+    if not os.path.exists(full):
+        try:
+            r = requests.get(f'https://www.notion.so/icons/{fn}', timeout=30)
+            if r.status_code != 200 or b'<svg' not in r.content[:2000]:
+                return ''
+            os.makedirs(ICON_DIR, exist_ok=True)
+            with open(full, 'wb') as f:
+                f.write(r.content)
+        except requests.RequestException:
+            return ''
+    return f'/notion/icons/{fn}'
+
+
 def lang_of(lang):
     lang = (lang or 'plain text').lower()
     return {'plain text': '', 'c++': 'cpp', 'c#': 'csharp', 'shell': 'bash', 'powershell': 'powershell'}.get(lang, re.sub(r'[^a-z0-9]+', '', lang))
@@ -745,7 +774,7 @@ class Sync:
         self.pages[pid] = None  # 자리 맡기 (돌고 도는 링크 막기)
         body = self.render_page(ctx, pid, p.get('last_edited_time', ''))
         del self.pages[pid]
-        self.add_page(ctx, pid, title, parent, body, icon=icon_of(p), order=order)
+        self.add_page(ctx, pid, title, parent, body, icon=page_icon(p), order=order)
 
     def child_database(self, ctx, b, parent):
         dbid = nid(b['id'])
@@ -768,7 +797,7 @@ class Sync:
             return embed
         # 전체 페이지 DB → 글 하나로 만들고 링크
         pid = ds_show  # 지난번처럼 데이터 소스 id 를 글 id 로 (링크 유지)
-        self.add_page(ctx, pid, clean_title(title), parent, embed, icon=icon_of(db), order=self.next_order())
+        self.add_page(ctx, pid, clean_title(title), parent, embed, icon=page_icon(db), order=self.next_order())
         return f'<p><a class="n-page" href="#{ctx.proj}/n/{pid}">{esc(clean_title(title))}</a></p>'
 
     def rows(self, ctx, dsid, parent):
@@ -795,7 +824,7 @@ class Sync:
             if empty and (title in ('', '새 페이지', 'Untitled', '제목 없음') or len(title) <= 2):
                 self.skipped_rows.append(pid)  # 빈 행
                 continue
-            self.add_page(ctx, pid, title, parent, body, icon=icon_of(p), ds=dsid,
+            self.add_page(ctx, pid, title, parent, body, icon=page_icon(p), ds=dsid,
                           date=date, end=end, people=people, status=status)
 
     def run_project(self, proj, root):
@@ -804,7 +833,7 @@ class Sync:
         p = self.api.page(root)
         title = title_of_props(p.get('properties', {}))
         body = self.render_page(ctx, root, p.get('last_edited_time', ''))
-        self.add_page(ctx, root, title, '', body, icon=icon_of(p), order=0)
+        self.add_page(ctx, root, title, '', body, icon=page_icon(p), order=0)
 
     # ── 파일로 쓰기 ──
     def files(self):
