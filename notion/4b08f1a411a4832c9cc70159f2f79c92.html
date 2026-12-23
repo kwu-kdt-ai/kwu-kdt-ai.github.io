@@ -1,20 +1,19 @@
 
 <p><span style="background:rgba(212,76,71,.13);"><b>📢 각자 </b></span><span style="background:rgba(212,76,71,.13);"><b><code>.env</code></b></span><span style="background:rgba(212,76,71,.13);"><b>의 </b></span><span style="background:rgba(212,76,71,.13);"><b><code>GEMINI_EMBEDDING_MODEL</code></b></span><span style="background:rgba(212,76,71,.13);"><b>을 </b></span><span style="background:rgba(212,76,71,.13);"><b><code>gemini-embedding-2</code></b></span><span style="background:rgba(212,76,71,.13);"><b>로 교체 필요</b></span></p>
 <figure class="n-img"><img alt="" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></figure>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">✅</div><div class="n-cb">
-<h3>작업 내용 요약</h3>
+<h3><span style="background:rgba(68,131,97,.14);">✅ 작업 내용 요약</span></h3>
 <ul>
 <li>중간 점검 피드백 반영 ⇒ 기준값 곡선, 고정 보고 형식, 조건별 표, CEW 원인 확인 (해상도는 일부 원인)</li>
-<li>세로 누르기 증강(vscale) 5개 설정 × MRL → AI-Hub 173 → AI-Hub 548 재학습 ⇒ 548 학습용 val 115명으로 고르기 및 시드 재확인 ⇒ <code>eye_cnn12_k085_100_s0</code> + 기준 0.11 선정</li>
-<li>Validation 151명 1회 측정 ⇒ 반쯤 감은 눈 취소 43.6% → 34.9%, 감은 눈 취소 <span style="background:rgba(68,131,97,.14);"><b>0%</b></span>, 단 뜬 눈 오경보 3.2% → <span style="background:rgba(212,76,71,.13);"><b>5.1%</b></span>, vscale 우위 <span style="background:rgba(212,76,71,.13);"><b>재현 안 됨</b></span> ⇒ 서버는 <code>eye_cnn_548.pt</code> + 0.4 유지, 강사님 보고 뒤 결정</li>
+<li>세로 누르기 증강(vscale) 5개 설정 × MRL ⇒ AI-Hub 173 ⇒ AI-Hub 548 재학습 ⇒ 548 학습용 val 115명으로 고르기 및 시드 재확인 ⇒ <code>eye_cnn12_k085_100_s0</code> + 기준 0.11 선정</li>
+<li>Validation 151명 1회 측정 ⇒ 반쯤 감은 눈 취소 43.6% ⇒ 34.9%, 감은 눈 취소 <span style="background:rgba(68,131,97,.14);"><b>0%</b></span>, 단 뜬 눈 오경보 3.2% ⇒ <span style="background:rgba(212,76,71,.13);"><b>5.1%</b></span>, vscale 우위 <span style="background:rgba(212,76,71,.13);"><b>재현 안 됨</b></span> ⇒ 서버는 <code>eye_cnn_548.pt</code> + 0.4 유지, 강사님 보고 뒤 결정</li>
 <li>모델 전체 비교 (학습 O / X, 국내 / 국외, 적외선 / 컬러) ⇒ AI-Hub 71421 오경보 40 ~ 50% 는 EAR 조건 원인</li>
-<li>RAG 임베딩 <code>gemini-embedding-001</code> → <code>gemini-embedding-2</code> ⇒ 문단 1위 11 → <span style="background:rgba(68,131,97,.14);"><b>12 / 12</b></span>, 졸음운전 처벌 질문 거절 지시문 수정</li>
-</ul></div></div>
+<li>RAG 임베딩 <code>gemini-embedding-001</code> ⇒ <code>gemini-embedding-2</code> ⇒ 문단 1위 11 ⇒ <span style="background:rgba(68,131,97,.14);"><b>12 / 12</b></span>, 졸음운전 처벌 질문 거절 지시문 수정</li>
+</ul>
 <div class="n-tabs"><div class="n-tabbar"><button class="on">CNN 중간 점검 기준값 곡선</button><button class="">CNN 중간 점검 조건별 표</button><button class="">CNN 중간 점검 CEW 원인</button><button class="">CNN 세로 누르기 증강</button><button class="">CNN 시드 재확인 및 측정</button><button class="">CNN 팀 사진 안전 확인</button><button class="">RAG 임베딩 교체</button><button class="">RAG 처벌 질문 지시문</button></div><div class="n-tab on"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3><b>결과</b></h3>
 <ul>
-<li>오경보 정의 변경 ⇒ CNN 감음 판정(0.8%) → <span style="background:rgba(203,145,47,.15);"><b>뜬 눈인데 서버가 취소 못 함</b></span> (실제 앱 경고, 3.2%)</li>
-<li>오경보 3% 고정 ⇒ 반쯤 감은 눈 취소 55.9% → <span style="background:rgba(68,131,97,.14);"><b>50.2%</b></span>, 감은 눈 취소 6.6% → <span style="background:rgba(68,131,97,.14);"><b>0.7%</b></span></li>
+<li>오경보 정의 변경 ⇒ CNN 감음 판정(0.8%) ⇒ <span style="background:rgba(203,145,47,.15);"><b>뜬 눈인데 서버가 취소 못 함</b></span> (실제 앱 경고, 3.2%)</li>
+<li>오경보 3% 고정 ⇒ 반쯤 감은 눈 취소 55.9% ⇒ <span style="background:rgba(68,131,97,.14);"><b>50.2%</b></span>, 감은 눈 취소 6.6% ⇒ <span style="background:rgba(68,131,97,.14);"><b>0.7%</b></span></li>
 <li>0.15 ~ 0.95 전 구간 새 곡선이 아래 ⇒ 단 반쯤 감은 눈은 사람 단위 95% 범위 겹침 ⇒ <span style="background:rgba(217,115,13,.13);"><b>개선 경향</b></span></li>
 <li>151명 곡선 위 기준값(0.62 등)은 보고용 ⇒ 서버 기준값으로 안 씀</li>
 </ul></div></div>
@@ -40,10 +39,10 @@
 <li>차이 원인 ⇒ 취소에는 EAR 도 확실히 뜸이어야 함 (졸음을 놓치지 않는 쪽 규칙)</li>
 </ul>
 <h3>(2) 곡선 비교 (151명)</h3>
-<div class="n-tw"><table class="n-table"><thead><tr><th>비교 (오경보 고정)</th><th>기존 <code>eye_cnn_aihub</code></th><th>새 <code>eye_cnn_548</code></th></tr></thead><tbody><tr><td>서버 규칙, 오경보 3% → 반쯤 감은 눈 취소</td><td>55.9% <span style="background:rgba(120,120,120,.12);">기준 0.25</span></td><td><span style="background:rgba(68,131,97,.14);"><b>50.2%</b></span> <span style="background:rgba(120,120,120,.12);">기준 0.62</span></td></tr><tr><td>같은 지점 감은 눈 취소</td><td>6.6%</td><td><span style="background:rgba(68,131,97,.14);"><b>0.7%</b></span></td></tr><tr><td>CNN 단독, 오경보 1% → 반쯤 감은 눈 취소</td><td>64.3% <span style="background:rgba(120,120,120,.12);">기준 0.18</span></td><td><span style="background:rgba(68,131,97,.14);"><b>46.4%</b></span> <span style="background:rgba(120,120,120,.12);">기준 0.38</span></td></tr><tr><td>같은 지점 감은 눈 취소</td><td>10.9%</td><td><span style="background:rgba(68,131,97,.14);"><b>0.0%</b></span></td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th>비교 (오경보 고정)</th><th>기존 <code>eye_cnn_aihub</code></th><th>새 <code>eye_cnn_548</code></th></tr></thead><tbody><tr><td>서버 규칙, 오경보 3% ⇒ 반쯤 감은 눈 취소</td><td>55.9% <span style="color:#787774;">기준 0.25</span></td><td><span style="background:rgba(68,131,97,.14);"><b>50.2%</b></span> <span style="color:#787774;">기준 0.62</span></td></tr><tr><td>같은 지점 감은 눈 취소</td><td>6.6%</td><td><span style="background:rgba(68,131,97,.14);"><b>0.7%</b></span></td></tr><tr><td>CNN 단독, 오경보 1% ⇒ 반쯤 감은 눈 취소</td><td>64.3% <span style="color:#787774;">기준 0.18</span></td><td><span style="background:rgba(68,131,97,.14);"><b>46.4%</b></span> <span style="color:#787774;">기준 0.38</span></td></tr><tr><td>같은 지점 감은 눈 취소</td><td>10.9%</td><td><span style="background:rgba(68,131,97,.14);"><b>0.0%</b></span></td></tr></tbody></table></div>
 <ul>
 <li>서버 규칙은 EAR 조건 때문에 오경보가 2.8% 아래로 안 내려감 (EAR 단독 오경보 2.8%)</li>
-<li>감은 눈 취소 9.2% → 0.0% (기준 0.4) ⇒ 확실한 개선</li>
+<li>감은 눈 취소 9.2% ⇒ 0.0% (기준 0.4) ⇒ 확실한 개선</li>
 </ul>
 <h3>(3) 151명 고정 형식 (기준 0.4)</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th>모델</th><th>뜬 눈 오경보</th><th>반쯤 감은 눈 취소</th><th>감은 눈 취소</th></tr></thead><tbody><tr><td>기존 <code>eye_cnn_aihub</code></td><td>2.8% (209 / 7,380)</td><td>61.5% (498 / 810)</td><td><span style="background:rgba(212,76,71,.13);"><b>9.2%</b></span> (83 / 900)</td></tr><tr><td>새 <code>eye_cnn_548</code></td><td>3.2% (236 / 7,380)</td><td>43.6% (353 / 810)</td><td><span style="background:rgba(68,131,97,.14);"><b>0.0%</b></span> (0 / 900)</td></tr></tbody></table></div>
@@ -59,7 +58,7 @@
 <details class="n-toggle"><summary><span style="background:rgba(212,76,71,.13);"><b>한계</b></span></summary><div class="n-tb"><ul>
 <li>반쯤 감은 눈 810장 ⇒ 사람 단위로 보면 범위 넓음</li>
 <li>기존 및 새 모델 곡선 모두 151명 한 번 계산 (새 시험지 아님)</li>
-</ul></div></details></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb">
+</ul></div></details></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3><b>결과</b></h3>
 <ul>
 <li>감은 눈 취소 ⇒ 전 조건 <span style="background:rgba(68,131,97,.14);"><b>0</b></span></li>
@@ -91,11 +90,11 @@
 <details class="n-toggle"><summary><span style="background:rgba(212,76,71,.13);"><b>한계</b></span></summary><div class="n-tb"><ul>
 <li>조건마다 10 ~ 20장 소규모</li>
 <li>한 장씩 판정, 실제 운행 영상 값 아님</li>
-</ul></div></details></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb">
+</ul></div></details></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3><b>결과</b></h3>
 <ul>
 <li>얼굴 검출 실패 0.8% ⇒ 원인 아님</li>
-<li>눈 폭 CEW 15px vs 548 46px ⇒ 548 을 같은 크기로 줄이면 CNN 단독 오경보 0.9% → 6.3% ⇒ <span style="background:rgba(217,115,13,.13);"><b>해상도는 일부 원인</b></span></li>
+<li>눈 폭 CEW 15px vs 548 46px ⇒ 548 을 같은 크기로 줄이면 CNN 단독 오경보 0.9% ⇒ 6.3% ⇒ <span style="background:rgba(217,115,13,.13);"><b>해상도는 일부 원인</b></span></li>
 <li>EAR 단독 오경보도 CEW 32.0% (548 2.8%) ⇒ 사진 자체 차이 큼</li>
 <li>⇒ 해상도 일부 + CEW 사진 자체 차이 + 548 미세 학습으로 일반성 손실 <br/>⇒ [외국인 눈이라서] 가 아니라 확인된 원인으로 설명</li>
 </ul></div></div>
@@ -116,7 +115,7 @@
 <h3>(1) 결과</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th>확인</th><th>CEW</th><th>548</th><th>548 축소</th></tr></thead><tbody><tr><td>얼굴 검출 실패</td><td>0.8%</td><td>—</td><td>—</td></tr><tr><td>눈 폭 (두 눈꼬리 사이)</td><td>15px</td><td>46px</td><td>약 15px</td></tr><tr><td>CNN 단독 '확실히 뜸 아님' (새 모델)</td><td><span style="background:rgba(212,76,71,.13);"><b>67.9%</b></span></td><td>0.9%</td><td>6.3%</td></tr><tr><td>CNN 단독 (기존 <code>eye_cnn_aihub</code>)</td><td>33.0%</td><td>—</td><td>—</td></tr><tr><td>EAR 단독 '확실히 뜸 아님'</td><td><span style="background:rgba(212,76,71,.13);"><b>32.0%</b></span></td><td>2.8%</td><td>2.9%</td></tr></tbody></table></div>
 <ul>
-<li>축소만으로는 CNN 0.9 → 6.3% ⇒ CEW 67.9% 를 다 설명 못 함</li>
+<li>축소만으로는 CNN 0.9 ⇒ 6.3% ⇒ CEW 67.9% 를 다 설명 못 함</li>
 <li>EAR 은 548 을 줄여도 거의 그대로 ⇒ CEW 얼굴 및 눈 모양 자체 차이</li>
 </ul>
 <hr/>
@@ -128,10 +127,10 @@
 <details class="n-toggle"><summary><span style="background:rgba(212,76,71,.13);"><b>한계</b></span></summary><div class="n-tb"><ul>
 <li>CEW 는 라벨 기준과 촬영 조건이 우리와 다름</li>
 <li>축소 실험은 1/3 한 가지 배율</li>
-</ul></div></details></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb">
+</ul></div></details></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3><b>결과</b></h3>
 <ul>
-<li>세로 누르기 5개 설정 × MRL → AI-Hub 173 → AI-Hub 548 처음부터 재학습, W&amp;B run 5개 (group <code>vscale12</code>)</li>
+<li>세로 누르기 5개 설정 × MRL ⇒ AI-Hub 173 ⇒ AI-Hub 548 처음부터 재학습, W&amp;B run 5개 (group <code>vscale12</code>)</li>
 <li>548 학습용 val 115명 고르기 ⇒ 5개 모두 후보 (오경보 ≤ 3%, 감은 눈 취소 0)</li>
 <li>반쯤 감은 눈 취소 ⇒ 0.8 고정 <span style="background:rgba(68,131,97,.14);"><b>27.7%</b></span>, 기준 31.2%, 지금 서버 모델 43.5%</li>
 <li>단 같은 기준값 0.4 로 맞추면 5개 모두 42 ~ 46% ⇒ <span style="background:rgba(217,115,13,.13);"><b>줄어든 대부분은 기준값을 다시 고른 효과</b></span></li>
@@ -147,7 +146,7 @@
 <li>세로를 눌러 크게 뜬 눈을 가늘게 뜬 눈처럼 보이게 하면 경계를 더 배울 것</li>
 </ul></div></div>
 <h3>구현</h3>
-<div class="n-tw"><table class="n-table"><thead><tr><th>방법</th><th>내용</th></tr></thead><tbody><tr><td>세로 누르기</td><td><code>eye_preprocess.vscale(img, k)</code> ⇒ 세로만 k배, 가로 그대로, 빈 위와 아래는 원래 사진 맨 위와 맨 아래 줄 복사</td></tr><tr><td>적용 위치</td><td>MRL train 만, 불러올 때마다 k = 균등(K_MIN, K_MAX), 라벨 상관없이, 세로 누르기 → 증강 → <code>prep_eye</code></td></tr><tr><td>안 넣는 곳</td><td>MRL val 및 test, AI-Hub 173, AI-Hub 548, 서버 추론 (<code>face_service</code> 는 <code>crop_eye</code> 및 <code>prep_eye</code> 만)</td></tr><tr><td>설정 5개</td><td>(1.0, 1.0) 기준 / (0.85, 1.0) / (0.75, 1.0) / (0.75, 0.9) / (0.8, 0.8)</td></tr><tr><td>학습</td><td>ResNet18, 64×64 흑백, batch 256, AdamW, 시드 0 ⇒ MRL (ImageNet 시작, 학습률 3e-4, 최대 12, patience 3) → 173 (3e-5, 5 / 2) → 548 (3e-5, 5 / 2), 173 및 548 감음 / 뜸 반반 뽑기</td></tr><tr><td>548 데이터</td><td>763명 = train 648 / val 115 (G1 324명 예전 분할 그대로 + G2 195명 + U1 244명), 눈 뜸 90,458, 감음 8,502, 반쯤 5,726 (반쯤 학습 제외)</td></tr><tr><td>이어받기</td><td>설정, 시드, 단계마다 따로 (<code>v12_&lt;설정&gt;_s&lt;시드&gt;_&lt;단계&gt;_last.pt</code>)</td></tr><tr><td>고르기</td><td>548 학습용 val 115명 얼굴 사진 → 서버 판정 (<code>aihub548.py eval --set trainval --models</code> → <code>pick</code>)</td></tr><tr><td>기준 모델</td><td>지금 서버 <code>eye_cnn_548.pt</code> (324명) 아님 ⇒ 763명 및 같은 시드로 새로 학습한 (1.0, 1.0)</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th>방법</th><th>내용</th></tr></thead><tbody><tr><td>세로 누르기</td><td><code>eye_preprocess.vscale(img, k)</code> ⇒ 세로만 k배, 가로 그대로, 빈 위와 아래는 원래 사진 맨 위와 맨 아래 줄 복사</td></tr><tr><td>적용 위치</td><td>MRL train 만, 불러올 때마다 k = 균등(K_MIN, K_MAX), 라벨 상관없이, 세로 누르기 ⇒ 증강 ⇒ <code>prep_eye</code></td></tr><tr><td>안 넣는 곳</td><td>MRL val 및 test, AI-Hub 173, AI-Hub 548, 서버 추론 (<code>face_service</code> 는 <code>crop_eye</code> 및 <code>prep_eye</code> 만)</td></tr><tr><td>설정 5개</td><td>(1.0, 1.0) 기준 / (0.85, 1.0) / (0.75, 1.0) / (0.75, 0.9) / (0.8, 0.8)</td></tr><tr><td>학습</td><td>ResNet18, 64×64 흑백, batch 256, AdamW, 시드 0 ⇒ MRL (ImageNet 시작, 학습률 3e-4, 최대 12, patience 3) ⇒ 173 (3e-5, 5 / 2) ⇒ 548 (3e-5, 5 / 2), 173 및 548 감음 / 뜸 반반 뽑기</td></tr><tr><td>548 데이터</td><td>763명 = train 648 / val 115 (G1 324명 예전 분할 그대로 + G2 195명 + U1 244명), 눈 뜸 90,458, 감음 8,502, 반쯤 5,726 (반쯤 학습 제외)</td></tr><tr><td>이어받기</td><td>설정, 시드, 단계마다 따로 (<code>v12_&lt;설정&gt;_s&lt;시드&gt;_&lt;단계&gt;_last.pt</code>)</td></tr><tr><td>고르기</td><td>548 학습용 val 115명 얼굴 사진 ⇒ 서버 판정 (<code>aihub548.py eval --set trainval --models</code> ⇒ <code>pick</code>)</td></tr><tr><td>기준 모델</td><td>지금 서버 <code>eye_cnn_548.pt</code> (324명) 아님 ⇒ 763명 및 같은 시드로 새로 학습한 (1.0, 1.0)</td></tr></tbody></table></div>
 <h3>확정 규칙</h3>
 <ol>
 <li>세로 누르기 빈칸 = 원래 사진 위와 아래 복사</li>
@@ -181,7 +180,7 @@
 <h3>(3) 같은 기준값 비교</h3>
 <ul>
 <li>기준값 0.4 로 맞추면 반쯤 감은 눈 취소 ⇒ 5개 모두 42.2 ~ 45.7% (지금 서버 모델 43.5%)</li>
-<li>⇒ 개선 대부분 = 기준값 0.4 → 0.11 ~ 0.13</li>
+<li>⇒ 개선 대부분 = 기준값 0.4 ⇒ 0.11 ~ 0.13</li>
 <li>새 모델은 뜬 눈을 감음 확률 거의 0 으로 봄 ⇒ 바닥 근처 기준값에서 이미 오경보 3% 만족</li>
 </ul>
 <hr/>
@@ -193,7 +192,7 @@
 <details class="n-toggle"><summary><span style="background:rgba(212,76,71,.13);"><b>한계</b></span></summary><div class="n-tb"><ul>
 <li>시드 0 결과만으로는 흔들림 모름 ⇒ 시드 재확인</li>
 <li>설정 2개가 범위 하한 0.11 에 걸림 ⇒ 완전히 같은 조건 비교 아님</li>
-</ul></div></details></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb">
+</ul></div></details></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3><b>결과</b></h3>
 <ul>
 <li>시드 재확인 ⇒ <span style="background:rgba(203,145,47,.15);"><b>0.85 ~ 1.0 채택</b></span> (반쯤 취소 평균 29.6%, 기준 32.7%보다 3.1%p ↓) ⇒ <code>eye_cnn12_k085_100_s0</code> + 기준값 0.11</li>
@@ -203,7 +202,7 @@
 <li>같은 오경보에서 곡선 거의 겹침 ⇒ 반쯤 취소 감소는 기준값을 낮춘 효과</li>
 </ul></div></div>
 <h3>구현</h3>
-<div class="n-tw"><table class="n-table"><thead><tr><th>방법</th><th>내용</th></tr></thead><tbody><tr><td>시드 재확인</td><td>0.8 고정, 0.85 ~ 1.0, 기준을 시드 1로 다시 학습 (Colab), 115명 다시 평가 → <code>pick</code></td></tr><tr><td>151명 측정</td><td><code>eye_cnn12_k085_100_s0</code> (0.11) 및 <code>eye_cnn12_k100_100_s0</code> (0.12) 각 1회 (<code>eval --set val</code> → <code>final</code>)</td></tr><tr><td>곡선</td><td>기존 <code>eye_cnn_aihub</code>, 지금 <code>eye_cnn_548</code>, 기준, 최종 한 그림 (보고용)</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th>방법</th><th>내용</th></tr></thead><tbody><tr><td>시드 재확인</td><td>0.8 고정, 0.85 ~ 1.0, 기준을 시드 1로 다시 학습 (Colab), 115명 다시 평가 ⇒ <code>pick</code></td></tr><tr><td>151명 측정</td><td><code>eye_cnn12_k085_100_s0</code> (0.11) 및 <code>eye_cnn12_k100_100_s0</code> (0.12) 각 1회 (<code>eval --set val</code> ⇒ <code>final</code>)</td></tr><tr><td>곡선</td><td>기존 <code>eye_cnn_aihub</code>, 지금 <code>eye_cnn_548</code>, 기준, 최종 한 그림 (보고용)</td></tr></tbody></table></div>
 <hr/>
 <h3>(1) 시드 재확인</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th>설정</th><th>시드 0 <span style="color:#787774;">기준값 / 오경보 / 반쯤</span></th><th>시드 1 <span style="color:#787774;">기준값 / 오경보 / 반쯤</span></th><th>반쯤 평균</th></tr></thead><tbody><tr><td><b>0.85 ~ 1.0</b></td><td>0.11 / 2.5% / 29.6%</td><td>0.11 / 2.5% / 29.6%</td><td><span style="background:rgba(68,131,97,.14);"><b>29.6%</b></span></td></tr><tr><td>0.8 고정</td><td>0.13 / 2.5% / 27.7%</td><td>0.11 / 2.2% / <span style="color:#d44c47;">32.8%</span></td><td>30.2%</td></tr><tr><td>기준 1.0</td><td>0.12 / 2.8% / 31.2%</td><td>0.11 / 2.0% / 34.2%</td><td>32.7%</td></tr></tbody></table></div>
@@ -232,13 +231,13 @@
 <details class="n-toggle"><summary><span style="background:rgba(212,76,71,.13);"><b>한계</b></span></summary><div class="n-tb"><ul>
 <li>시드 2개 ⇒ 흔들림 추정 거침</li>
 <li>151명 = 학습과 같은 촬영 환경 (사람만 다름)</li>
-</ul></div></details></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb">
+</ul></div></details></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3><b>결과</b></h3>
 <ul>
 <li>고르기에 안 쓰고 안전 확인용으로만 비교 (규칙 11)</li>
 <li>감은 눈 취소 ⇒ 세 모델 모두 <span style="background:rgba(68,131,97,.14);"><b>0</b></span> (마스크 및 선글라스 포함)</li>
-<li>최종 모델 ⇒ 반쯤 감은 눈 취소 22.9% → <span style="background:rgba(68,131,97,.14);"><b>6.4%</b></span>, 대신 일반 뜬 눈 오경보 0.6% → <span style="background:rgba(212,76,71,.13);"><b>5.6%</b></span>, 고개 돌림 0 → 3 / 20</li>
-<li>선글라스 뜬 눈 6 / 10 → 10 / 10 ⇒ 폰이 의심 안 해 서버까지 안 옴</li>
+<li>최종 모델 ⇒ 반쯤 감은 눈 취소 22.9% ⇒ <span style="background:rgba(68,131,97,.14);"><b>6.4%</b></span>, 대신 일반 뜬 눈 오경보 0.6% ⇒ <span style="background:rgba(212,76,71,.13);"><b>5.6%</b></span>, 고개 돌림 0 ⇒ 3 / 20</li>
+<li>선글라스 뜬 눈 6 / 10 ⇒ 10 / 10 ⇒ 폰이 의심 안 해 서버까지 안 옴</li>
 </ul></div></div>
 <h3>구현</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th>방법</th><th>내용</th></tr></thead><tbody><tr><td>데이터</td><td>팀 사진 일반 428장 (뜸 160, 감음 159, 반쯤 109) + 조건 사진 (고개 돌림 20, 숙임 10, 마스크 20, 선글라스 20)</td></tr><tr><td>비교</td><td>지금 <code>eye_cnn_548</code> (0.4) / 최종 (0.11) / 기준 (0.12)</td></tr><tr><td>분포</td><td>일반 뜬 눈 CNN 감음 확률이 0.01, 0.03, 0.1, 0.3 을 넘는 장수</td></tr><tr><td>도구</td><td><code>aihub548.py safety</code></td></tr></tbody></table></div>
@@ -260,11 +259,11 @@
 </ul>
 <details class="n-toggle"><summary><span style="background:rgba(212,76,71,.13);"><b>한계</b></span></summary><div class="n-tb"><ul>
 <li>팀원 5명, 조건별 10 ~ 20장 소규모</li>
-</ul></div></details></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb">
+</ul></div></details></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3><b>결과</b></h3>
 <ul>
-<li><code>gemini-embedding-001</code> → <code>gemini-embedding-2</code> (3072차원), 색인 다시 만듦 (문단 108개)</li>
-<li>문단 1위 11 → <span style="background:rgba(68,131,97,.14);"><b>12 / 12</b></span>, 규정 질문 1위가 법령 3 → <span style="background:rgba(68,131,97,.14);"><b>5 / 6</b></span>, 상위 3 안 잡음 문단 5 → 1</li>
+<li><code>gemini-embedding-001</code> ⇒ <code>gemini-embedding-2</code> (3072차원), 색인 다시 만듦 (문단 108개)</li>
+<li>문단 1위 11 ⇒ <span style="background:rgba(68,131,97,.14);"><b>12 / 12</b></span>, 규정 질문 1위가 법령 3 ⇒ <span style="background:rgba(68,131,97,.14);"><b>5 / 6</b></span>, 상위 3 안 잡음 문단 5 ⇒ 1</li>
 <li>서버 그대로 16개 질문 정답 3위 이내 16 / 16 유지</li>
 <li>작업 표시 없이 쓰면 자료 밖 질문과 점수 겹침 증가 ⇒ 서버처럼 표시 붙이면 001 과 같음</li>
 </ul></div></div>
@@ -281,17 +280,17 @@
 <h3>(3) 서버 그대로 16개 질문</h3>
 <ul>
 <li>10/14 자료 혼재 질문 12개 + 앱 예시 4개, 정답 파일 미리 정함</li>
-<li>서버 (라우팅 + 고르기, 4개) 정답 3위 이내 ⇒ 16 / 16 → 16 / 16 (전부 1위)</li>
-<li>임베딩만 (필터 및 라우팅 없이 상위 10) ⇒ 1위 14 → <b>15 / 16</b>, MRR 0.891 → <b>0.948</b>
+<li>서버 (라우팅 + 고르기, 4개) 정답 3위 이내 ⇒ 16 / 16 ⇒ 16 / 16 (전부 1위)</li>
+<li>임베딩만 (필터 및 라우팅 없이 상위 10) ⇒ 1위 14 ⇒ <b>15 / 16</b>, MRR 0.891 ⇒ <b>0.948</b>
 <ul>
-<li>[졸음운전 휴게시간 규정] 4위 → 1위, [졸음운전으로 사고 나면 처벌은?] 10위 밖 → 6위</li>
+<li>[졸음운전 휴게시간 규정] 4위 ⇒ 1위, [졸음운전으로 사고 나면 처벌은?] 10위 밖 ⇒ 6위</li>
 </ul>
 </li>
 </ul>
 <h3>(4) 같은 질문 6개 비교</h3>
 <ul>
 <li>정답 1위 문서 6 / 6 같음, 핵심 경로 (제45조 + 화물 1 + 여객 1) 같음</li>
-<li>바뀐 점 ⇒ [화물차 2시간 연속운전] 2위가 여객 → 화물 제21조 제23호 (연장운행 사유), [졸음운전 처벌] 제45조 ② → 교통사고처리 특례법 제3조</li>
+<li>바뀐 점 ⇒ [화물차 2시간 연속운전] 2위가 여객 ⇒ 화물 제21조 제23호 (연장운행 사유), [졸음운전 처벌] 제45조 ② ⇒ 교통사고처리 특례법 제3조</li>
 </ul>
 <hr/>
 <h3>고려사항</h3>
@@ -302,11 +301,11 @@
 <details class="n-toggle"><summary><span style="background:rgba(212,76,71,.13);"><b>한계</b></span></summary><div class="n-tb"><ul>
 <li>질문 12 ~ 16개 소규모</li>
 <li>KPI ④ 공식 (LLM만 vs RAG) 은 팀원 질문 대기로 아직 못 잼</li>
-</ul></div></details></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb">
+</ul></div></details></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3><b>결과</b></h3>
 <ul>
 <li>[졸음운전으로 사고 나면 처벌은?] ⇒ 근거는 맞게 찾는데 [제공된 자료에서 확인되지 않습니다] (원래 지시문 5 / 5 거절)</li>
-<li>원인 ⇒ <span style="background:rgba(212,76,71,.13);"><b>채팅 지시문</b></span>의 [다른 대상 근거 대신 적용 금지] 가 졸음 → 과로 연결까지 막음</li>
+<li>원인 ⇒ <span style="background:rgba(212,76,71,.13);"><b>채팅 지시문</b></span>의 [다른 대상 근거 대신 적용 금지] 가 졸음 ⇒ 과로 연결까지 막음</li>
 <li>지시문 한 문장 추가 ⇒ 답함, 다른 질문 그대로</li>
 <li>단정 표현 위험 ⇒ [관련 근거로 안내 + 적용은 사안에 따라 다름] 으로 완화, 이 질문은 KPI ④ 집계 제외</li>
 </ul></div></div>
@@ -332,7 +331,7 @@
 <li>최종 ⇒ [졸음운전에 관한 처벌이나 의무를 물으면, 과로로 정상적으로 운전하지 못할 우려가 있는 상태의 운전을 다루는 법령을 관련 근거로 안내하되, 실제 적용 여부는 사안에 따라 다르다고 함께 말하라]
 <ul>
 <li>a3 ⇒ 제154조 30만원 이하 벌금 및 구류 [1] + [실제 처벌 여부는 사안에 따라 다를 수 있음] + 교특법 5년 이하 금고 및 2천만원 이하 벌금 [2]</li>
-<li>a1 [화물차 몇 시간 운전하면 쉬어야 해?] ⇒ 그대로 (2시간 → 15분, 연장 1시간 → 30분)</li>
+<li>a1 [화물차 몇 시간 운전하면 쉬어야 해?] ⇒ 그대로 (2시간 ⇒ 15분, 연장 1시간 ⇒ 30분)</li>
 </ul>
 </li>
 <li>KPI ④ 의 LLM만 지시문도 같은 문장 ⇒ 두 조건 공정성 유지</li>

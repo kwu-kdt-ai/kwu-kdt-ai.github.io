@@ -1,5 +1,6 @@
 
 <h2>1️⃣ 전체 구조</h2>
+<p>그림 1-1. 시스템 아키텍처 — 운전자 앱, API 서버, 외부 서비스, 관리자 웹 (최종 발표 자료 10쪽)</p>
 <pre class="mermaid">flowchart LR
     subgraph APP["운전자 앱 (Flutter)"]
         A1["1️⃣ 졸음 감지&lt;br/&gt;카메라, ML Kit 1차 판정, 개인 기준"]
@@ -80,6 +81,7 @@
 <p>⇒ 폰에서 실시간으로 눈 상태를 보다가 의심 순간과 10초마다 1회(반쯤 감은 눈 확인)만 서버로 사진 전송, 서버는 사진 재확인 후 <b>규칙으로 즉시 경고</b>, AI는 그 <b>뒤에서</b> 관리자 보고서 작성 (관리자 웹은 같은 서버에서 제공)</p>
 <hr/>
 <h2>2️⃣ 구성 요소</h2>
+<p>그림 2-1. 코드 기준 구성도</p>
 <pre class="mermaid">flowchart LR
     DRV["운전 기사&lt;br/&gt;전면 카메라 앞"]
 
@@ -93,7 +95,7 @@
     B2["눈 확인 판정&lt;br/&gt;MediaPipe EAR + CNN"]
     B3["졸음 단계, 운전 시간&lt;br/&gt;서버 메모리 (0~3단계)"]
     B4["음성 퀴즈&lt;br/&gt;따라 말하기, 유사도 채점"]
-    B5["AI 관리자 보고서&lt;br/&gt;LLM → RAG → Agent"]
+    B5["AI 관리자 보고서&lt;br/&gt;LLM ⇒ RAG ⇒ Agent"]
     B6["규정 도우미 API&lt;br/&gt;/chat, RAG 근거 답변"]
     B7["쉼터 도로 거리 API&lt;br/&gt;/rest-areas/road-distance"]
     B8["관리자 API&lt;br/&gt;/admin/*, 통계"]
@@ -133,8 +135,8 @@
     subgraph NOTE["요약"]
         N1["폰에서 1차 감지&lt;br/&gt;- ML Kit 눈 뜸 확률로 연속 감김 1.5초 / PERCLOS 판단&lt;br/&gt;- 의심일 때만 사진 1장 전송, 평소엔 30초 ping"]
         N2["서버에서 확인 및 단계&lt;br/&gt;- MediaPipe EAR + CNN(resnet18)으로 확정/취소&lt;br/&gt;- 10분 안 졸음 횟수로 0~3단계, 2단계는 음성 퀴즈"]
-        N3["AI는 응답 뒤에서&lt;br/&gt;- 경고는 규칙으로 바로 응답&lt;br/&gt;- 2단계부터 LLM → RAG → Agent가 관리자 보고서만 채움&lt;br/&gt;- 얼굴 사진은 AI에 보내지 않음"]
-        N4["로그인 및 배포&lt;br/&gt;- 앱 로그인: 이메일 /users/login → JWT, 구글은 Firebase Auth&lt;br/&gt;- 모든 앱 요청에 JWT, 계정은 MySQL users&lt;br/&gt;- 서버는 Railway (uvicorn main:app)"]
+        N3["AI는 응답 뒤에서&lt;br/&gt;- 경고는 규칙으로 바로 응답&lt;br/&gt;- 2단계부터 LLM ⇒ RAG ⇒ Agent가 관리자 보고서만 채움&lt;br/&gt;- 얼굴 사진은 AI에 보내지 않음"]
+        N4["로그인 및 배포&lt;br/&gt;- 앱 로그인: 이메일 /users/login ⇒ JWT, 구글은 Firebase Auth&lt;br/&gt;- 모든 앱 요청에 JWT, 계정은 MySQL users&lt;br/&gt;- 서버는 Railway (uvicorn main:app)"]
     end
 
     classDef front fill:#e7f5ff,stroke:#4dabf7,color:#212529
@@ -162,7 +164,7 @@
 <li>하나의 서버에서 기사 앱과 관리자 웹의 요청을 모두 처리</li>
 <li>주소별 입구(라우터)에서 아래 다섯 기능으로 분기</li>
 </ul>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>기능</b></th><th><b>역할</b></th><th><b>사용 기술</b></th><th><b>응답 시간</b></th></tr></thead><tbody><tr><td><b>1️⃣ 요청 입구</b></td><td>주소별 요청 수신, 로그인 토큰 확인 후 기능별 전달</td><td>  • FastAPI<br/>  • JWT</td><td>—</td></tr><tr><td><b>2️⃣ 2차 판정</b></td><td>사진에서 눈 위치를 찾아 잘라 낸 뒤 CNN 감음 확률과 EAR로 졸음 재확인</td><td>  • MediaPipe Face Landmarker<br/>  • PyTorch CNN(ResNet18)<br/>  • OpenCV</td><td>서버 판정 전체 0.1초 미만</td></tr><tr><td><b>3️⃣ 단계 관리</b></td><td>  • 10분 내 졸음 횟수로 0 ~ 3단계 결정<br/>  • 운전 시간, 휴식, 퀴즈 실패 횟수 관리</td><td>규칙 기반 (AI 미사용)</td><td>위에 포함</td></tr><tr><td><b>4️⃣ AI 보고</b></td><td>경고 후 LLM 요약 → RAG 법령 검색 → Agent 보고서 작성</td><td>  • Gemini 3.5 Flash-Lite<br/>  • gemini-embedding-2<br/>  • ChromaDB<br/>  • Function Calling</td><td>경고 응답과 무관 (응답 후 처리, 최대 30초)</td></tr><tr><td><b>5️⃣ 부가 기능</b></td><td>  • 음성 퀴즈 출제 및 채점<br/>  • 규정 도우미 챗봇<br/>  • 졸음쉼터 도로 거리<br/>  • 인증 메일</td><td>  • 규칙 채점<br/>  • LLM + RAG<br/>  • 카카오모빌리티<br/>  • 구글 메일(SMTP)</td><td>—</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>기능</b></th><th><b>역할</b></th><th><b>사용 기술</b></th><th><b>응답 시간</b></th></tr></thead><tbody><tr><td><b>1️⃣ 요청 입구</b></td><td>주소별 요청 수신, 로그인 토큰 확인 후 기능별 전달</td><td>  • FastAPI<br/>  • JWT</td><td>—</td></tr><tr><td><b>2️⃣ 2차 판정</b></td><td>사진에서 눈 위치를 찾아 잘라 낸 뒤 CNN 감음 확률과 EAR로 졸음 재확인</td><td>  • MediaPipe Face Landmarker<br/>  • PyTorch CNN(ResNet18)<br/>  • OpenCV</td><td>서버 판정 전체 0.1초 미만</td></tr><tr><td><b>3️⃣ 단계 관리</b></td><td>  • 10분 내 졸음 횟수로 0 ~ 3단계 결정<br/>  • 운전 시간, 휴식, 퀴즈 실패 횟수 관리</td><td>규칙 기반 (AI 미사용)</td><td>위에 포함</td></tr><tr><td><b>4️⃣ AI 보고</b></td><td>경고 후 LLM 요약 ⇒ RAG 법령 검색 ⇒ Agent 보고서 작성</td><td>  • Gemini 3.5 Flash-Lite<br/>  • gemini-embedding-2<br/>  • ChromaDB<br/>  • Function Calling</td><td>경고 응답과 무관 (응답 후 처리, 최대 30초)</td></tr><tr><td><b>5️⃣ 부가 기능</b></td><td>  • 음성 퀴즈 출제 및 채점<br/>  • 규정 도우미 챗봇<br/>  • 졸음쉼터 도로 거리<br/>  • 인증 메일</td><td>  • 규칙 채점<br/>  • LLM + RAG<br/>  • 카카오모빌리티<br/>  • 구글 메일(SMTP)</td><td>—</td></tr></tbody></table></div>
 <h3>3️⃣ 관리자 웹</h3>
 <div class="n-tw"><table class="n-table"><tbody><tr><th><b>형태</b></th><td>별도 서버 없이 API 서버가 제공하는 웹 페이지 (<code>/admin</code>)</td></tr><tr><th><b>기술</b></th><td>HTML, JavaScript</td></tr><tr><th><b>갱신 방식</b></th><td>10초마다 서버에 새 경고 조회, 새 긴급(3단계) 발생 시 알림음, 탭 제목 깜빡임, 알림 띠 표시</td></tr><tr><th><b>주요 화면</b></th><td>  • 홈<br/>  • 졸음 경고 (목록, 상세, 조치완료)<br/>  • 기사 관리<br/>  • 통계</td></tr><tr><th><b>로그인</b></th><td>관리자 계정(허용된 사번으로만 가입) 또는 구글 로그인, 서버에서 관리자 권한 확인</td></tr></tbody></table></div>
 <h3>4️⃣ 저장소</h3>
@@ -171,6 +173,7 @@
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>서비스</b></th><th><b>사용처</b></th><th><b>주고받는 데이터</b></th></tr></thead><tbody><tr><td><b>Google Gemini</b></td><td>  • AI 보고서<br/>  • 운행 리포트<br/>  • 규정 도우미<br/>  • 법령 검색 색인</td><td>판정 숫자, 질문, 법령 문장 (<b>얼굴 사진은 전송하지 않음</b>)</td></tr><tr><td><b>Firebase Authentication</b></td><td>기사 앱과 관리자 웹의 구글 로그인</td><td>구글 인증 결과 (서버에서 재검증)</td></tr><tr><td><b>카카오</b></td><td>  • 졸음쉼터 지도 (앱)<br/>  • 졸음쉼터까지 도로 거리 및 시간 (서버, 카카오모빌리티)<br/>  • 관리자 웹에서 기사 위치를 카카오맵으로 열기</td><td>위치 좌표</td></tr><tr><td><b>구글 메일(SMTP)</b></td><td>회원가입 이메일 인증번호 발송</td><td>이메일 주소, 인증번호</td></tr><tr><td><b>공공데이터 / 국가법령정보센터</b></td><td>  • 전국 졸음쉼터 목록<br/>  • 법령 원문<br/>(미리 받아 저장해 사용)</td><td>—</td></tr></tbody></table></div>
 <hr/>
 <h2>3️⃣ 핵심 처리 흐름</h2>
+<p>그림 3-1. 서비스 흐름도 — 운행 준비 ⇒ 운행 중(앱, 서버) ⇒ 긴급 대응 ⇒ 휴식 및 종료 (최종 발표 자료 9쪽)</p>
 <pre class="mermaid">flowchart LR
     subgraph PREP["운행 준비"]
         L["로그인&lt;br/&gt;이메일, 구글, 사번"] --&gt; C["개인 눈 측정&lt;br/&gt;기준값 5초 측정"]
@@ -206,9 +209,10 @@
     WARN --&gt; E
     ST -- "3단계" --&gt; AL --&gt; AG --&gt; DONE
     DONE -. "0단계 초기화" .-&gt; ST</pre>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">⚠️</div><div class="n-cb"><p>그림에는 Agent 보고서가 긴급 대응(3단계) 쪽에 있으나, 실제로는 <b>2단계부터</b> 경고 후 AI 보고서 작성 (1단계는 AI 미사용)</p></div></div>
-<h3>1️⃣ 졸음 감지 → 경고 → AI 보고서</h3>
+<p><span style="background:rgba(120,120,120,.12);">⚠️ 그림에는 Agent 보고서가 긴급 대응(3단계) 쪽에 있으나, 실제로는 </span><span style="background:rgba(120,120,120,.12);"><b>2단계부터</b></span><span style="background:rgba(120,120,120,.12);"> 경고 후 AI 보고서 작성 (1단계는 AI 미사용)</span></p>
+<h3>1️⃣ 졸음 감지 ⇒ 경고 ⇒ AI 보고서</h3>
 <p>경고를 빠르게 내는 <b>응답 전</b> 처리와 설명을 채우는 <b>응답 후</b> 처리의 분리 (이 구조의 핵심)</p>
+<p>그림 3-2. POST /detect 처리 순서 — 응답 전 1️⃣ ~ 4️⃣ 규칙만(0.1초 미만), 응답 후 5️⃣ ~ 8️⃣ 2단계부터 AI (최종 발표 자료 14쪽)</p>
 <pre class="mermaid">---
 title: POST /detect 처리 순서
 ---
@@ -234,38 +238,38 @@ flowchart LR
         P-&gt;&gt;S: 운행 신호 (POST /drive/ping)
         S--&gt;&gt;P: 현재 단계, 운전 시간, 휴게 알림 여부 (필요 시 새 로그인 토큰)
     end
-    Note over S: 연속 2시간 → 휴게 알림 ("2시간 연속 운전했어요. 15분 이상 쉬어 가세요.")
+    Note over S: 연속 2시간 ⇒ 휴게 알림 ("2시간 연속 운전했어요. 15분 이상 쉬어 가세요.")
     Note over S: 알림 후 15분 안에 쉬지 않으면
-    S-&gt;&gt;D: '휴게 미준수' 기록 → 관리자 웹에 표시
-    P-&gt;&gt;S: [정차했어요] (POST /drive/rest) → 15분 뒤 [운행 재개] (POST /drive/resume)
-    S--&gt;&gt;P: 서버 시각으로 15분 확인 → 1단계로 재개</pre>
-<h3>3️⃣ 긴급 대응 (3단계 → 조치완료)</h3>
+    S-&gt;&gt;D: '휴게 미준수' 기록 ⇒ 관리자 웹에 표시
+    P-&gt;&gt;S: [정차했어요] (POST /drive/rest) ⇒ 15분 뒤 [운행 재개] (POST /drive/resume)
+    S--&gt;&gt;P: 서버 시각으로 15분 확인 ⇒ 1단계로 재개</pre>
+<h3>3️⃣ 긴급 대응 (3단계 ⇒ 조치완료)</h3>
 <pre class="mermaid">sequenceDiagram
     participant P as 기사 앱
     participant S as API 서버
     participant W as 관리자 웹
 
-    P-&gt;&gt;S: 졸음 확정 → 3단계
+    P-&gt;&gt;S: 졸음 확정 ⇒ 3단계
     S--&gt;&gt;P: 빨간 화면, 10초마다 "지금 바로 정차하세요"
     loop 10초마다
         W-&gt;&gt;S: 새 경고 조회 (GET /admin/events)
     end
-    S--&gt;&gt;W: 새 긴급 → 알림음, 긴급 표시
+    S--&gt;&gt;W: 새 긴급 ⇒ 알림음, 긴급 표시
     W-&gt;&gt;W: 사진, 위치, AI 보고서 확인 및 [전화 걸기]
     W-&gt;&gt;S: [조치완료] (PATCH /events/{id}/status)
-    S-&gt;&gt;S: 3단계 해제 → 0단계
+    S-&gt;&gt;S: 3단계 해제 ⇒ 0단계
     loop 3단계 동안 2초마다
         P-&gt;&gt;S: 상태 조회 (GET /drive/state)
     end
-    S--&gt;&gt;P: 0단계 → 정상 화면</pre>
+    S--&gt;&gt;P: 0단계 ⇒ 정상 화면</pre>
 <hr/>
 <h2>4️⃣ 데이터 흐름</h2>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>데이터</b></th><th><b>생성 위치</b></th><th><b>이동</b></th><th><b>저장 및 보관</b></th></tr></thead><tbody><tr><td><b>카메라 영상</b></td><td>폰</td><td><b>폰 밖으로 전송하지 않음</b></td><td>저장하지 않음</td></tr><tr><td><b>출발 전 눈 측정 사진 5장</b></td><td>폰</td><td>서버로 5장</td><td>개인 기준 계산 직후 삭제</td></tr><tr><td><b>졸음 의심 순간 사진</b></td><td>폰</td><td>서버로 1장</td><td>  • 취소 시 최대 60초 임시 보관 후 삭제<br/>  • 확정 시 서버에 30일 보관 후 자동 삭제<br/>  • 열람은 본인과 관리자만 가능</td></tr><tr><td><b>반쯤 감은 눈 확인 사진</b></td><td>폰</td><td>눈을 뜬 동안 10초마다 서버로 1장</td><td>  • 서버에서 EAR만 측정 후 바로 삭제<br/>  • 최근 4번 중 3번이 '반쯤 감김'이면 피로 경고로 확정해 30일 보관</td></tr><tr><td><b>판정 숫자</b> (감은 시간, PERCLOS, 눈 뜸 확률, EAR, CNN 확률)</td><td>폰, 서버</td><td>서버 → Gemini (2단계부터)</td><td>경고 기록에 저장</td></tr><tr><td><b>위치</b> (위도, 경도)</td><td>폰</td><td>서버, 카카오</td><td>경고 기록에 저장 (관리자 확인용)</td></tr><tr><td><b>기사 음성</b></td><td>폰</td><td>폰 음성 엔진이 글자로 변환 → 글자만 서버로 전송</td><td>음성 파일은 저장하지 않음</td></tr><tr><td><b>계정 정보</b></td><td>폰, 관리자 웹</td><td>서버</td><td>MySQL (비밀번호는 암호화해 저장)</td></tr><tr><td><b>인증번호</b></td><td>서버</td><td>  • 이메일은 구글 메일로 발송<br/>  • 전화번호는 <b>시연용</b>으로 문자 대신 앱 화면에 번호 표시</td><td>5분 후 만료</td></tr><tr><td><b>AI 보고서</b></td><td>서버, Gemini</td><td>서버 → 관리자 웹</td><td>경고 기록에 저장</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>데이터</b></th><th><b>생성 위치</b></th><th><b>이동</b></th><th><b>저장 및 보관</b></th></tr></thead><tbody><tr><td><b>카메라 영상</b></td><td>폰</td><td><b>폰 밖으로 전송하지 않음</b></td><td>저장하지 않음</td></tr><tr><td><b>출발 전 눈 측정 사진 5장</b></td><td>폰</td><td>서버로 5장</td><td>개인 기준 계산 직후 삭제</td></tr><tr><td><b>졸음 의심 순간 사진</b></td><td>폰</td><td>서버로 1장</td><td>  • 취소 시 최대 60초 임시 보관 후 삭제<br/>  • 확정 시 서버에 30일 보관 후 자동 삭제<br/>  • 열람은 본인과 관리자만 가능</td></tr><tr><td><b>반쯤 감은 눈 확인 사진</b></td><td>폰</td><td>눈을 뜬 동안 10초마다 서버로 1장</td><td>  • 서버에서 EAR만 측정 후 바로 삭제<br/>  • 최근 4번 중 3번이 '반쯤 감김'이면 피로 경고로 확정해 30일 보관</td></tr><tr><td><b>판정 숫자</b> (감은 시간, PERCLOS, 눈 뜸 확률, EAR, CNN 확률)</td><td>폰, 서버</td><td>서버 ⇒ Gemini (2단계부터)</td><td>경고 기록에 저장</td></tr><tr><td><b>위치</b> (위도, 경도)</td><td>폰</td><td>서버, 카카오</td><td>경고 기록에 저장 (관리자 확인용)</td></tr><tr><td><b>기사 음성</b></td><td>폰</td><td>폰 음성 엔진이 글자로 변환 ⇒ 글자만 서버로 전송</td><td>음성 파일은 저장하지 않음</td></tr><tr><td><b>계정 정보</b></td><td>폰, 관리자 웹</td><td>서버</td><td>MySQL (비밀번호는 암호화해 저장)</td></tr><tr><td><b>인증번호</b></td><td>서버</td><td>  • 이메일은 구글 메일로 발송<br/>  • 전화번호는 <b>시연용</b>으로 문자 대신 앱 화면에 번호 표시</td><td>5분 후 만료</td></tr><tr><td><b>AI 보고서</b></td><td>서버, Gemini</td><td>서버 ⇒ 관리자 웹</td><td>경고 기록에 저장</td></tr></tbody></table></div>
 <p>⇒ 평소 영상은 폰 안에만, 서버에는 <b>의심 순간 사진과 10초마다 확인 사진 1장씩</b>만 전송 (확정되지 않으면 바로 삭제), 외부 AI에는 <b>숫자만</b> 전송</p>
 <hr/>
 <h2>5️⃣ 배포 구조</h2>
 <pre class="mermaid">flowchart TB
-    DEV["팀원별 작업 공간&lt;br/&gt;(GitHub 브랜치)"] -- "팀장 확인 후 병합" --&gt; MAIN["최종 코드&lt;br/&gt;(main)"]
+    DEV["팀원별 작업 공간&lt;br/&gt;(GitHub 브랜치)"] -- "박은비 확인 후 병합" --&gt; MAIN["최종 코드&lt;br/&gt;(main)"]
     MAIN -- "자동 배포" --&gt; RW["Railway&lt;br/&gt;API 서버 + 관리자 웹"]
     RW --- MYSQL[("MySQL")]
     APK["기사 앱 APK&lt;br/&gt;(배포 서버 주소 포함)"] -- "HTTPS" --&gt; RW
@@ -275,10 +279,11 @@ flowchart LR
 <p>같은 앱 코드에서 서버 주소만 바꿔 세 환경에 연결</p>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>환경</b></th><th><b>서버</b></th><th><b>사용 시점</b></th></tr></thead><tbody><tr><td><b>배포</b></td><td>Railway (실제 서버 코드 + MySQL, 시연 모드 꺼짐)</td><td>  • 최종 시연<br/>  • 관리자 웹 운영</td></tr><tr><td><b>로컬 개발</b></td><td>팀원 PC에서 실제 서버 코드 실행 (<code>python main.py</code>), 폰은 USB 연결 또는 같은 와이파이로 PC 주소에 접속</td><td>  • 개발 및 디버깅<br/>  • KPI 2 경고 지연 측정</td></tr><tr><td><b>시험용 서버</b></td><td><code>mock_server.py</code>: 실제 서버와 <b>같은 주소, 같은 응답 모양</b>을 흉내 내는 가짜 서버 (AI 및 눈 판정 없음)</td><td>  • 서버 완성 전 앱 화면 개발<br/>  • KPI 6 전송량 측정</td></tr></tbody></table></div>
 <ul>
-<li><b>시연 모드</b> (<code>DEMO_MODE</code>): 켜면 시간 기준 단축 (10분 → 3분, 15분 → 1분, 2시간 → 2분). 발표장에서 단계 변화를 짧게 보여 주기 위한 설정이며, 배포 서버에서는 꺼짐</li>
+<li><b>시연 모드</b> (<code>DEMO_MODE</code>): 켜면 시간 기준 단축 (10분 ⇒ 3분, 15분 ⇒ 1분, 2시간 ⇒ 2분). 발표장에서 단계 변화를 짧게 보여 주기 위한 설정이며, 배포 서버에서는 꺼짐</li>
 </ul>
 <hr/>
 <h2>6️⃣ 장애 대응 설계</h2>
+<p>그림 6-1. 안정성 및 API 구조 — 3단계 발생부터 조치완료까지, 상태 유지 및 복원 구조, 관리자 주요 API (최종 발표 자료 62쪽)</p>
 <pre class="mermaid">flowchart TB
     subgraph FLOW["3단계 발생부터 조치완료까지"]
         direction LR
@@ -312,7 +317,7 @@ flowchart LR
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>경계</b></th><th><b>방법</b></th></tr></thead><tbody><tr><td><b>기사 ↔ 서버</b></td><td>모든 요청에 로그인 토큰(JWT) 사용, 본인의 경고와 사진만 열람 가능</td></tr><tr><td><b>관리자 ↔ 서버</b></td><td>  • 관리자 권한이 있는 계정만 관리자 기능 사용<br/>  • 관리자 가입은 허용된 사번만 가능<br/>  • 같은 접속 주소에서 사번 5번 오류 시 10분 차단</td></tr><tr><td><b>사진</b></td><td>공개 주소로 열 수 없고, 권한을 확인하는 API로만 제공</td></tr><tr><td><b>비밀번호</b></td><td>암호화(Argon2)해 저장, 원문은 저장하지 않음</td></tr><tr><td><b>외부 AI</b></td><td>얼굴 사진 없이 판정 숫자만 전송, 1단계는 AI 미사용</td></tr><tr><td><b>비밀 키</b></td><td>저장소(GitHub)에 올리지 않고 서버 환경 변수와 각자의 비공개 설정 파일에만 보관</td></tr><tr><td><b>인증 메일</b></td><td>같은 이메일로 재발송 시 60초 대기, 1시간에 최대 5번</td></tr><tr><td><b>GitHub 업로드 제외</b></td><td>  • <code>.env</code> (비밀 키)<br/>  • <code>google-services.json</code> (Firebase 설정)<br/>  • <code>kaggle.json</code><br/>  • <code>uploads/</code> (얼굴 사진)<br/>  • 팀 촬영 사진<br/>  • 학습 데이터<br/>  • 자른 눈 묶음 (<code>*.npz</code>)<br/>(보안과 데이터 이용 약관 때문, AI-Hub 데이터 재배포 금지)</td></tr></tbody></table></div>
 <hr/>
 <h2>8️⃣ 기술 선택 이유</h2>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>선택</b></th><th><b>대안</b></th><th><b>선택 이유</b></th></tr></thead><tbody><tr><td><b>폰에서 1차 판정 (ML Kit)</b></td><td>1초마다 사진을 서버로 보내 판정</td><td>  • 전송량 90% 감소<br/>  • 평소 영상이 폰 밖으로 나가지 않음<br/>  • 인터넷이 약해도 감지 지속</td></tr><tr><td><b>폰 판정에 ML Kit 확률 사용</b></td><td>폰에서 EAR 직접 계산</td><td>시험 결과 폰 EAR 정확도 71.1%로 낮음 (기술 검증 기록 참고)</td></tr><tr><td><b>서버에서 CNN + EAR 두 방법</b></td><td>한 방법만 사용</td><td>보는 방식이 다른 두 방법이 모두 "떴다"고 할 때만 취소해 졸음 누락 방지</td></tr><tr><td><b>경고는 규칙, 보고서는 AI</b></td><td>AI가 단계까지 결정</td><td>AI를 기다리면 경고가 3초 넘게 늦어지고, 같은 상황에서도 결과가 달라질 수 있음</td></tr><tr><td><b>RAG로 법령 원문 근거</b></td><td>LLM 단독 답변</td><td>LLM 단독은 없는 조항을 지어냄 (159개 답 중 26개) → RAG 적용 후 0개</td></tr><tr><td><b>관리자 웹을 같은 서버에서 제공</b></td><td>별도 웹 서버</td><td>배포, 로그인, 권한 관리를 한 곳에서 처리, 운영 비용 절감</td></tr><tr><td><b>Railway 배포</b></td><td>팀원 PC 서버</td><td>최종 코드에 병합하면 자동 배포, 누구나 같은 주소로 접속</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>선택</b></th><th><b>대안</b></th><th><b>선택 이유</b></th></tr></thead><tbody><tr><td><b>폰에서 1차 판정 (ML Kit)</b></td><td>1초마다 사진을 서버로 보내 판정</td><td>  • 전송량 90% 감소<br/>  • 평소 영상이 폰 밖으로 나가지 않음<br/>  • 인터넷이 약해도 감지 지속</td></tr><tr><td><b>폰 판정에 ML Kit 확률 사용</b></td><td>폰에서 EAR 직접 계산</td><td>시험 결과 폰 EAR 정확도 71.1%로 낮음 (기술 검증 기록 참고)</td></tr><tr><td><b>서버에서 CNN + EAR 두 방법</b></td><td>한 방법만 사용</td><td>보는 방식이 다른 두 방법이 모두 "떴다"고 할 때만 취소해 졸음 누락 방지</td></tr><tr><td><b>경고는 규칙, 보고서는 AI</b></td><td>AI가 단계까지 결정</td><td>AI를 기다리면 경고가 3초 넘게 늦어지고, 같은 상황에서도 결과가 달라질 수 있음</td></tr><tr><td><b>RAG로 법령 원문 근거</b></td><td>LLM 단독 답변</td><td>LLM 단독은 없는 조항을 지어냄 (159개 답 중 26개) ⇒ RAG 적용 후 0개</td></tr><tr><td><b>관리자 웹을 같은 서버에서 제공</b></td><td>별도 웹 서버</td><td>배포, 로그인, 권한 관리를 한 곳에서 처리, 운영 비용 절감</td></tr><tr><td><b>Railway 배포</b></td><td>팀원 PC 서버</td><td>최종 코드에 병합하면 자동 배포, 누구나 같은 주소로 접속</td></tr></tbody></table></div>
 <hr/>
 <h2>9️⃣ 기술 스택과 버전</h2>
 <p>서버는 <code>sleep_detector_api/requirements.txt</code>, 앱은 <code>sleep_detector_app/pubspec.yaml</code> 기준 버전 (서버 패키지는 실제 설치 버전으로 <code>==</code> 고정)</p>

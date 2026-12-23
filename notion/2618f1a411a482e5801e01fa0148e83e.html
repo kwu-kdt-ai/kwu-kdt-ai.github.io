@@ -4,7 +4,7 @@
 <h2>1. 결과</h2>
 <div class="n-tw"><table class="n-table"><thead><tr><th>방법</th><th>완전히 감음 놓침</th><th>반쯤 포함 놓침</th><th>뜬 눈 오탐</th><th>균형 정확도 (완전히 감음)</th><th>균형 정확도 (반쯤 포함)</th></tr></thead><tbody><tr><td>폰 EAR &lt; 0.2 (안 씀)</td><td>57.9%</td><td>70.2%</td><td>0%</td><td>71.1%</td><td>64.9%</td></tr><tr><td>앱 ML Kit &lt; 0.4</td><td>0%</td><td>22.4%</td><td>0%</td><td>100%</td><td>88.8%</td></tr><tr><td>CNN 미세조정 ≥ 0.4</td><td>0%</td><td>22.0%</td><td>0%</td><td>100%</td><td>89.0%</td></tr><tr><td>서버 EAR &lt; 0.23</td><td>0%</td><td>20.9%</td><td>0%</td><td>100%</td><td>89.6%</td></tr><tr><td>CNN MRL 만 ≥ 0.4</td><td>0%</td><td>19.8%</td><td>0%</td><td>100%</td><td>90.1%</td></tr><tr><td><b>CNN 548 (채택) ≥ 0.4</b></td><td>0%</td><td><b>11.6%</b></td><td>0%</td><td>100%</td><td><b>94.2%</b></td></tr></tbody></table></div>
 <ul>
-<li>개인 기준 EAR: 반쯤 포함 88.8% (얼굴을 잡은 403장 기준) → 고정 기준과 차이 없음</li>
+<li>개인 기준 EAR: 반쯤 포함 88.8% (얼굴을 잡은 403장 기준) ⇒ 고정 기준과 차이 없음</li>
 <li>그래프: <code>D:\kpi_raw\kpi_eye\final\kpi1_miss_rate.png</code>, 표: <code>kpi1_final_table.csv</code></li>
 </ul>
 <h2>2. 서버 취소 규칙 (548)</h2>
@@ -23,5 +23,5 @@
 <h2>4. 상태</h2>
 <ul>
 <li>사진 및 CSV 는 PC 에만 (<code>D:\kpi_raw\kpi_eye</code>). 드라이브는 팀원 요청 시</li>
-<li><b><code>eye_cnn_548.pt</code></b><b> 설정 (</b><b><code>bd0d5216</code></b><b>) 은 확인 당시 main 에 없음</b> → 합쳐져야 앱 + 서버 전체가 이 표의 조건이 됨</li>
+<li><b><code>eye_cnn_548.pt</code></b><b> 설정 (</b><b><code>bd0d5216</code></b><b>) 은 확인 당시 main 에 없음</b> ⇒ 합쳐져야 앱 + 서버 전체가 이 표의 조건이 됨</li>
 </ul>

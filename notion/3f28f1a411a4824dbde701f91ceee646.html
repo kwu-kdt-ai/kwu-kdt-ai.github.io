@@ -1,15 +1,17 @@
 
-<h2>1️⃣ 테마 (디자인 시스템)</h2>
+<h2>1️⃣ 디자인 시스템</h2>
+<h3>1️⃣ 정리 순서</h3>
 <pre class="mermaid">flowchart LR
     A["앱 분석"] --&gt; B["목적 설정"] --&gt; C["레퍼런스 탐색"] --&gt; D["디자인 토큰"] --&gt; E["디자인 시스템"]</pre>
 <ul>
 <li><b>앱 분석 ⇒ 목적 설정 ⇒ 레퍼런스 탐색 ⇒ 디자인 토큰 ⇒ 디자인 시스템</b> 순서로 정리</li>
 <li>값은 <code>design_tokens.dart</code>, <code>theme.dart</code>에 한 번만 정의, 모든 화면은 이름으로 참조</li>
 </ul>
+<h3>2️⃣ 디자인 기준</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>기준</b></th></tr></thead><tbody><tr><td><b>레퍼런스</b></td><td>  • Headspace (따뜻한 캐릭터, 둥근 느낌)<br/>  • Apple 가이드라인 (글자 크기 단계, 간격)</td></tr><tr><td><b>브랜드 색</b></td><td>남색 <code>#1F2A5C</code> (관리자 웹과 같은 값)</td></tr><tr><td><b>단계 색</b></td><td>  • 0단계 (정상) <code>#2E9E5B</code><br/>  • 1단계 (주의) <code>#F2B01E</code><br/>  • 2단계 (휴식 권고) <code>#F28C28</code><br/>  • 3단계 (긴급) <code>#D93025</code><br/>앱과 관리자 웹 공통</td></tr><tr><td><b>화면 바탕</b></td><td><code>#F0F4FB</code></td></tr><tr><td><b>글꼴</b></td><td>스포카 한 산스 Neo</td></tr><tr><td><b>원칙</b></td><td>  • 이모지는 보조 수단으로만 사용<br/>  • 운행 중 화면의 버튼과 글씨는 크게<br/>  • 안내는 음성 중심</td></tr></tbody></table></div>
 <hr/>
-<h2>2️⃣ 기사 앱 화면</h2>
-<h3>2-1. 사이트맵</h3>
+<h2>2️⃣ 기사 앱</h2>
+<h3>1️⃣ 사이트맵</h3>
 <pre class="mermaid">flowchart LR
     ROOT["졸음 가드 기사 앱"]
     TAB["하단 탭 5개"]
@@ -44,16 +46,16 @@
 
     COM --&gt; S17["S-17&lt;br/&gt;알림"]</pre>
 <ul>
-<li>홈 아래 S-06 ~ S-11은 [운행 시작]으로 진입하는 화면 (화면 전환 순서는 2-2 화면 흐름도 참고)</li>
+<li>홈 아래 S-06 ~ S-11은 [운행 시작]으로 진입하는 화면 (화면 전환 순서는 2️⃣의 화면 흐름도 참고)</li>
 </ul>
-<h3>2-2. 화면 흐름도</h3>
+<h3>2️⃣ 화면 흐름도</h3>
 <pre class="mermaid">flowchart TB
     subgraph TOP[" "]
         direction LR
-        N1["1⃣ 스플래시&lt;br/&gt;로그인 상태 확인"] --&gt; N2["2⃣ 로그인, 회원가입&lt;br/&gt;이메일, 구글, 사번 확인"] --&gt; N3["3⃣ 홈&lt;br/&gt;오늘 카드, [운행 시작], [이어서 운행]"] --&gt; N4["4⃣ 개인 기준 측정&lt;br/&gt;5초, 새 운행마다 측정"]
+        N1["1️⃣ 스플래시&lt;br/&gt;로그인 상태 확인"] --&gt; N2["2️⃣ 로그인, 회원가입&lt;br/&gt;이메일, 구글, 사번 확인"] --&gt; N3["3️⃣ 홈&lt;br/&gt;오늘 카드, [운행 시작], [이어서 운행]"] --&gt; N4["4️⃣ 개인 기준 측정&lt;br/&gt;5초, 새 운행마다 측정"]
     end
 
-    subgraph RUN["5⃣ 운행: 카메라 실시간 감시 ⇒ 30초마다 ping / 연속 운전 시간 2시간 ⇒ 휴게 알림"]
+    subgraph RUN["5️⃣ 운행: 카메라 실시간 감시 ⇒ 30초마다 ping / 연속 운전 시간 2시간 ⇒ 휴게 알림"]
         direction LR
         A1["1단계&lt;br/&gt;노랑 카드, 알림 + 음성"] --&gt; A2["운행 계속&lt;br/&gt;경고 화면 없음, 감시 유지"] --&gt; A3["10분 지켜보기&lt;br/&gt;카메라 감시 계속"] --&gt; A4["결과&lt;br/&gt;졸음 없음 ⇒ 0단계,&lt;br/&gt;또 졸음 ⇒ 2단계"]
         B1["2단계&lt;br/&gt;주황 카드 + 음성"] --&gt; B2["음성 퀴즈&lt;br/&gt;따라 말하기, 2번 실패 ⇒ 3단계"] --&gt; B3["졸음쉼터 지도&lt;br/&gt;도로 거리순, 길찾기"] --&gt; B4["휴식 15분&lt;br/&gt;[정차했어요] ⇒ 재개, 1단계"]
@@ -62,7 +64,7 @@
 
     subgraph BOT[" "]
         direction LR
-        N6["6⃣ 운행 종료&lt;br/&gt;[운행 종료] 버튼"] --&gt; N7["7⃣ 운행 리포트&lt;br/&gt;Agent 보고서, 단계별 건수"] --&gt; N8["8⃣ 운행 기록, 경고 상세&lt;br/&gt;달력, 날짜별 타임라인"] --&gt; N9["9⃣ 규정 안내 챗봇, MY&lt;br/&gt;운행 전, 쉬는 시간 전용"]
+        N6["6️⃣ 운행 종료&lt;br/&gt;[운행 종료] 버튼"] --&gt; N7["7️⃣ 운행 리포트&lt;br/&gt;Agent 보고서, 단계별 건수"] --&gt; N8["8️⃣ 운행 기록, 경고 상세&lt;br/&gt;달력, 날짜별 타임라인"] --&gt; N9["9️⃣ 규정 안내 챗봇, MY&lt;br/&gt;운행 전, 쉬는 시간 전용"]
     end
 
     TOP --&gt; RUN --&gt; BOT
@@ -73,16 +75,15 @@
     class A1 s1
     class B1 s2
     class C1 s3</pre>
-<h3>2-3. 화면 목록</h3>
+<h3>3️⃣ 화면 목록</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>ID</b></th><th><b>화면</b></th><th><b>파일</b></th><th><b>주요 요소</b></th><th><b>호출 API</b></th><th><b>관련 요구사항</b></th></tr></thead><tbody><tr><td><b>S-01</b></td><td>스플래시 및 자동 로그인</td><td><code>splash_screen.dart</code></td><td>  • 로고<br/>  • 저장된 로그인 확인</td><td><code>GET /users/me</code></td><td>FR-01</td></tr><tr><td><b>S-02</b></td><td>로그인</td><td><code>login_screen.dart</code></td><td>  • 이메일 및 비밀번호<br/>  • Google로 계속하기<br/>  • 이메일 및 비밀번호 찾기</td><td>  • <code>POST /users/login</code><br/>  • <code>POST /users/google</code></td><td>FR-01</td></tr><tr><td><b>S-03</b></td><td>회원가입</td><td><code>signup_screen.dart</code></td><td>  • 사번 확인<br/>  • 정보 입력<br/>  • 전화 및 이메일 인증<br/>  • 개인정보 동의</td><td>  • <code>POST /users/employee/check</code><br/>  • <code>/users/phone/send</code><br/>  • <code>/users/phone/verify</code><br/>  • <code>/users/email/send</code><br/>  • <code>/users/email/verify</code><br/>  • <code>/users/signup</code></td><td>FR-01</td></tr><tr><td><b>S-04</b></td><td>이메일 및 비밀번호 찾기</td><td><code>find_account_screens.dart</code></td><td>  • 전화번호 인증<br/>  • 이메일 인증<br/>  • 새 비밀번호</td><td>  • <code>POST /users/find-email</code><br/>  • <code>POST /users/password/reset</code></td><td>FR-01</td></tr><tr><td><b>S-05</b></td><td>홈</td><td><code>home_screen.dart</code></td><td>  • 현재 단계 카드<br/>  • 장치 상태 (카메라, 음성, 위치, 관제 서버)<br/>  • 운행별 리포트<br/>  • 개인정보 처리방침</td><td>  • <code>GET /drive/state</code><br/>  • <code>GET /events/my</code><br/>  • <code>POST /drive/start</code></td><td>FR-05, FR-10</td></tr><tr><td><b>S-06</b></td><td>개인 기준 측정</td><td><code>calibration_screen.dart</code></td><td>  • 정면 5초 측정<br/>  • 거치대 고정 안내<br/>  • 측정 카드</td><td><code>POST /drive/calibrate</code></td><td>FR-02</td></tr><tr><td><b>S-07</b></td><td>운행</td><td><code>drive_screen.dart</code></td><td>  • 상태 바<br/>  • 카메라 프레임<br/>  • 상태 카드<br/>  • 화면 꺼짐 방지</td><td>  • <code>POST /detect</code><br/>  • <code>POST /drive/ping</code><br/>  • <code>POST /drive/end</code></td><td>FR-03, FR-04, FR-08</td></tr><tr><td><b>S-08</b></td><td>경고 (1, 2, 3단계)</td><td>  • <code>drive_screen.dart</code> (1, 2단계)<br/>  • <code>warning_screen.dart</code> (3단계)</td><td>  • 단계 배경색<br/>  • 상태 카드<br/>  • [쉼터 안내]<br/>  • [정차했어요]<br/>  • [깨어 있어요]</td><td><code>POST /drive/wake</code></td><td>FR-05, FR-07</td></tr><tr><td><b>S-09</b></td><td>음성 퀴즈</td><td><code>quiz_screen.dart</code></td><td>  • 따라 말할 문장<br/>  • 마이크 버튼<br/>  • 들은 문장</td><td>  • <code>POST /quiz/answer</code><br/>  • <code>POST /quiz/no-response-photo</code></td><td>FR-06</td></tr><tr><td><b>S-10</b></td><td>휴식</td><td><code>rest_screen.dart</code></td><td>  • 남은 휴식 시간 막대<br/>  • 휴식 정보<br/>  • 관련 규정<br/>  • [운행 재개]</td><td>  • <code>POST /drive/rest</code><br/>  • <code>POST /drive/resume</code></td><td>FR-07</td></tr><tr><td><b>S-11</b></td><td>운행 종료 보고서</td><td><code>drive_report_screen.dart</code></td><td>  • 오늘 요약<br/>  • 경고 목록<br/>  • 다음 운행 조언</td><td>  • <code>POST /drive/end</code><br/>  • <code>GET /drive/report/{id}</code></td><td>FR-09</td></tr><tr><td><b>S-12</b></td><td>운행 기록</td><td><code>history_screen.dart</code></td><td>  • 월별 리포트<br/>  • 단계별 건수<br/>  • 캘린더<br/>  • 타임라인<br/>  • 단계 필터</td><td><code>GET /events/my</code></td><td>FR-10</td></tr><tr><td><b>S-13</b></td><td>경고 상세 (AI 보고서)</td><td><code>event_detail_screen.dart</code></td><td>  • 경고 요약<br/>  • 졸음 순간 사진<br/>  • 위치<br/>  • AI 분석<br/>  • 법규 및 안내<br/>  • 대응 기록</td><td>  • <code>GET /events/my</code><br/>  • <code>GET /events/{id}/photo</code></td><td>FR-09, FR-10</td></tr><tr><td><b>S-14</b></td><td>가까운 졸음쉼터</td><td><code>map_screen.dart</code></td><td>  • 카카오맵<br/>  • 거리순 및 시간순 목록<br/>  • [길찾기]</td><td><code>POST /rest-areas/road-distance</code></td><td>FR-10</td></tr><tr><td><b>S-15</b></td><td>규정 도우미</td><td><code>chat_screen.dart</code></td><td>  • 채팅<br/>  • 추천 질문<br/>  • 참고 규정 및 원문 보기<br/>  • [어떻게 쓰나요?] 사용 가이드 바로가기</td><td><code>POST /chat</code></td><td>FR-10</td></tr><tr><td><b>S-16</b></td><td>내 정보</td><td>  • <code>profile_screen.dart</code><br/>  • <code>account_edit_screens.dart</code><br/>  • <code>privacy_screen.dart</code></td><td>  • 프로필 사진<br/>  • 정보 수정<br/>  • 비밀번호 및 이메일 변경<br/>  • 개인정보 처리방침<br/>  • 사용 가이드</td><td>  • <code>GET·PATCH /users/me</code><br/>  • <code>/users/me/photo</code><br/>  • <code>PUT /users/me/password</code></td><td>FR-01</td></tr><tr><td><b>S-17</b></td><td>알림</td><td><code>notice_screen.dart</code></td><td>  • 3단계 경고 및 관리자 조치 완료 알림 목록<br/>  • 알림 표시</td><td><code>GET /events/my</code></td><td>FR-09</td></tr></tbody></table></div>
 <ul>
 <li>S-08 경고는 단계별로 표시 위치가 다름</li>
 <li>1, 2단계는 운행 화면 위에서 색과 알림음 및 음성으로 알림</li>
 <li>3단계만 별도 경고 화면을 띄워 관리자 [조치완료] 전까지 잠금</li>
 </ul>
-<h3>2-4. 화면 캡처</h3>
-<h4>S-01 ~ S-04 스플래시, 로그인, 회원가입, 계정 찾기</h4>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_ea795f2c6dcc.png"/><figcaption class="n-cap">S-01 스플래시</figcaption></figure>
+<h3>4️⃣ 화면 캡처</h3>
+<details class="n-toggle"><summary><h4>S-01 ~ S-04 스플래시, 로그인, 회원가입, 계정 찾기</h4></summary><div class="n-tb"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_ea795f2c6dcc.png"/><figcaption class="n-cap">S-01 스플래시</figcaption></figure>
 <p>S-01 스플래시</p>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_a51995c9cb8a.png"/><figcaption class="n-cap">S-02 로그인</figcaption></figure>
 <p>S-02 로그인</p>
@@ -99,105 +100,95 @@
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_547180abbbd6.png"/><figcaption class="n-cap">S-04 비밀번호 찾기 ① 이메일 인증</figcaption></figure>
 <p>S-04 비밀번호 찾기 ① 이메일 인증</p>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_80092b337ceb.png"/><figcaption class="n-cap">S-04 비밀번호 찾기 ② 새 비밀번호</figcaption></figure>
-<p>S-04 비밀번호 찾기 ② 새 비밀번호</p>
-<h4>S-05 홈</h4>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_24ec56f2e078.png"/><figcaption class="n-cap">S-05 홈</figcaption></figure>
+<p>S-04 비밀번호 찾기 ② 새 비밀번호</p></div></details>
+<details class="n-toggle"><summary><h4>S-05 홈</h4></summary><div class="n-tb"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_24ec56f2e078.png"/><figcaption class="n-cap">S-05 홈</figcaption></figure>
 <p>S-05 홈</p>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_4807a5e971de.png"/><figcaption class="n-cap">S-05 운행별 리포트</figcaption></figure>
 <p>S-05 운행별 리포트</p>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_37f82e5fa53c.png"/><figcaption class="n-cap">S-05 개인정보 처리방침</figcaption></figure>
-<p>S-05 개인정보 처리방침</p>
-<h4>S-06 개인 기준 측정</h4>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_0fd818839609.png"/><figcaption class="n-cap">S-06 개인 기준 측정 ①</figcaption></figure>
+<p>S-05 개인정보 처리방침</p></div></details>
+<details class="n-toggle"><summary><h4>S-06 개인 기준 측정</h4></summary><div class="n-tb"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_0fd818839609.png"/><figcaption class="n-cap">S-06 개인 기준 측정 ①</figcaption></figure>
 <p>S-06 개인 기준 측정 ①</p>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_95dc173d7615.png"/><figcaption class="n-cap">S-06 개인 기준 측정 ②</figcaption></figure>
-<p>S-06 개인 기준 측정 ②</p>
-<h4>S-07 운행</h4>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_6f777625ce3f.png"/><figcaption class="n-cap">S-07 운행 화면</figcaption></figure>
-<p>S-07 운행 화면</p>
-<h4>S-08 경고 (1, 2, 3단계)</h4>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_9fea07bed290.png"/><figcaption class="n-cap">S-08 경고 ①</figcaption></figure>
+<p>S-06 개인 기준 측정 ②</p></div></details>
+<details class="n-toggle"><summary><h4>S-07 운행</h4></summary><div class="n-tb"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_6f777625ce3f.png"/><figcaption class="n-cap">S-07 운행 화면</figcaption></figure>
+<p>S-07 운행 화면</p></div></details>
+<details class="n-toggle"><summary><h4>S-08 경고 (1, 2, 3단계)</h4></summary><div class="n-tb"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_9fea07bed290.png"/><figcaption class="n-cap">S-08 경고 ①</figcaption></figure>
 <p>S-08 경고 ①</p>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_73a197335d1a.png"/><figcaption class="n-cap">S-08 경고 ②</figcaption></figure>
 <p>S-08 경고 ②</p>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_b2771ccc26cb.png"/><figcaption class="n-cap">S-08 경고 ③</figcaption></figure>
 <p>S-08 경고 ③</p>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_ff12c0f5f3a7.png"/><figcaption class="n-cap">S-08 경고 ④</figcaption></figure>
-<p>S-08 경고 ④</p>
-<h4>S-09 음성 퀴즈, S-10 휴식, S-11 운행 종료 보고서</h4>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_88a1384fafb9.png"/><figcaption class="n-cap">S-09 음성 퀴즈</figcaption></figure>
+<p>S-08 경고 ④</p></div></details>
+<details class="n-toggle"><summary><h4>S-09 음성 퀴즈, S-10 휴식, S-11 운행 종료 보고서</h4></summary><div class="n-tb"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_88a1384fafb9.png"/><figcaption class="n-cap">S-09 음성 퀴즈</figcaption></figure>
 <p>S-09 음성 퀴즈</p>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_4bbd194446b7.png"/><figcaption class="n-cap">S-10 휴식</figcaption></figure>
 <p>S-10 휴식</p>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_62604fada617.png"/><figcaption class="n-cap">S-10 휴식 · 관련 규정</figcaption></figure>
-<p>S-10 휴식 · 관련 규정</p>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_62604fada617.png"/><figcaption class="n-cap">S-10 휴식 및 관련 규정</figcaption></figure>
+<p>S-10 휴식 및 관련 규정</p>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_37e50aca5d03.png"/><figcaption class="n-cap">S-11 운행 종료 보고서</figcaption></figure>
-<p>S-11 운행 종료 보고서</p>
-<h4>S-12 운행 기록</h4>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_ec27a79caf8d.png"/><figcaption class="n-cap">S-12 운행 기록</figcaption></figure>
+<p>S-11 운행 종료 보고서</p></div></details>
+<details class="n-toggle"><summary><h4>S-12 운행 기록</h4></summary><div class="n-tb"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_ec27a79caf8d.png"/><figcaption class="n-cap">S-12 운행 기록</figcaption></figure>
 <p>S-12 운행 기록</p>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_2215f3e02be3.png"/><figcaption class="n-cap">S-12 날짜별</figcaption></figure>
-<p>S-12 날짜별</p>
-<h4>S-13 경고 상세 (AI 보고서), S-14 졸음쉼터</h4>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_5ab32feda2c7.png"/><figcaption class="n-cap">S-13 경고 상세 (AI 보고서)</figcaption></figure>
+<p>S-12 날짜별</p></div></details>
+<details class="n-toggle"><summary><h4>S-13 경고 상세 (AI 보고서), S-14 졸음쉼터</h4></summary><div class="n-tb"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_5ab32feda2c7.png"/><figcaption class="n-cap">S-13 경고 상세 (AI 보고서)</figcaption></figure>
 <p>S-13 경고 상세 (AI 보고서)</p>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_712e608da7d0.png"/><figcaption class="n-cap">S-14 카카오맵 길찾기 (내 위치 → 쉼터)</figcaption></figure>
-<p>S-14 카카오맵 길찾기 (내 위치 → 쉼터)</p>
-<h4>S-15 규정 도우미, S-16 내 정보</h4>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_137caa459128.png"/><figcaption class="n-cap">S-15 규정 도우미 ①</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_712e608da7d0.png"/><figcaption class="n-cap">S-14 카카오맵 길찾기 (내 위치 ⇒ 쉼터)</figcaption></figure>
+<p>S-14 카카오맵 길찾기 (내 위치 ⇒ 쉼터)</p></div></details>
+<details class="n-toggle"><summary><h4>S-15 규정 도우미, S-16 내 정보</h4></summary><div class="n-tb"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_137caa459128.png"/><figcaption class="n-cap">S-15 규정 도우미 ①</figcaption></figure>
 <p>S-15 규정 도우미 ①</p>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_ab0627d383f2.png"/><figcaption class="n-cap">S-15 규정 도우미 ②</figcaption></figure>
 <p>S-15 규정 도우미 ②</p>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_33dd77815d94.png"/><figcaption class="n-cap">S-16 MY ①</figcaption></figure>
 <p>S-16 MY ①</p>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_5e0cfbb8b0e8.png"/><figcaption class="n-cap">S-16 MY ② 내 정보</figcaption></figure>
-<p>S-16 MY ② 내 정보</p>
-<h4>S-17 알림</h4>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_edcc8b1c8bd5.png"/><figcaption class="n-cap">S-17 알림 (3단계 경고 · 조치완료)</figcaption></figure>
-<p>S-17 알림 (3단계 경고 · 조치완료)</p>
-<h3>2-5. 영역 번호 상세</h3>
+<p>S-16 MY ② 내 정보</p></div></details>
+<details class="n-toggle"><summary><h4>S-17 알림</h4></summary><div class="n-tb"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_edcc8b1c8bd5.png"/><figcaption class="n-cap">S-17 알림 (3단계 경고 및 조치완료)</figcaption></figure>
+<p>S-17 알림 (3단계 경고 및 조치완료)</p></div></details>
+<h3>5️⃣ 영역 번호 상세</h3>
 <h4>S-08 경고 화면 (1, 2, 3단계)</h4>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>영역</b></th><th><b>내용</b></th><th><b>데이터</b></th></tr></thead><tbody><tr><td><b>1️⃣ 상태 바</b></td><td>  • 운행 시간<br/>  • 졸음 감지 여부<br/>  • 서버 연결 상태</td><td>  • <code>driveMin</code><br/>  • 연결 상태</td></tr><tr><td><b>2️⃣ 카메라 프레임</b></td><td>  • 기사님 얼굴 자동 인식<br/>  • 화면 꺼짐 없음</td><td>전면 카메라 영상</td></tr><tr><td><b>3️⃣ 상태 카드</b></td><td>  • 단계별 배경색과 이모지 카드<br/>  • 짧은 문구<br/>  • 음성 안내</td><td>  • <code>stage</code><br/>  • <code>driverVoice</code></td></tr><tr><td><b>4️⃣ [쉼터 안내]</b></td><td>  • 2단계, 3단계는 [깨어 있어요]를 누른 뒤 졸음쉼터 화면으로 연결<br/>  • 화면과 글씨 크게</td><td>가까운 쉼터</td></tr><tr><td><b>5️⃣ [정차했어요]</b></td><td>쉼터나 안전한 곳에 정차 ⇒ 정차 확인 ⇒ 휴식 화면</td><td><code>POST /drive/rest</code></td></tr><tr><td><b>6️⃣ [깨어 있어요]</b></td><td>3단계에서 누르면 10초 반복 음성 중단, 2단계와 같은 버튼으로 전환</td><td><code>POST /drive/wake</code></td></tr></tbody></table></div>
-<blockquote class="n-quote"><p>그림의 번호 1~6은 위 표의 1️⃣~6️⃣과 동일, 왼쪽부터 1단계, 2단계, 3단계 경고 (카메라 칸은 회색 처리)</p></blockquote>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_53ecb5b41142.png"/><figcaption class="n-cap">S-08 경고 화면 영역 번호 (① 상태 바 · ② 카메라 프레임 · ③ 상태 카드 · ④ 쉼터 안내 · ⑤ 정차했어요 · ⑥ 깨어 있어요)</figcaption></figure>
-<p>S-08 경고 화면 영역 번호 (① 상태 바 · ② 카메라 프레임 · ③ 상태 카드 · ④ 쉼터 안내 · ⑤ 정차했어요 · ⑥ 깨어 있어요)</p>
-<h4>다른 화면</h4>
-<blockquote class="n-quote"><p>S-08 외 다른 화면도 영역별 번호로 설명 (그림 안 번호와 오른쪽 설명이 대응)</p></blockquote>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_afb9a1aea67e.png"/><figcaption class="n-cap">S-05 홈 · 운행별 리포트 영역 번호</figcaption></figure>
-<p>S-05 홈 · 운행별 리포트 영역 번호</p>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_a47908b07c73.png"/><figcaption class="n-cap">S-06 개인 기준 측정 · S-07 운행 화면 영역 번호</figcaption></figure>
-<p>S-06 개인 기준 측정 · S-07 운행 화면 영역 번호</p>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_972e6afefd42.png"/><figcaption class="n-cap">S-10 휴식 · S-09 음성 퀴즈 영역 번호</figcaption></figure>
-<p>S-10 휴식 · S-09 음성 퀴즈 영역 번호</p>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_8fd75d4eee44.png"/><figcaption class="n-cap">S-08 음성 안내 문구 · S-11 운행 종료 보고서 영역 번호</figcaption></figure>
-<p>S-08 음성 안내 문구 · S-11 운행 종료 보고서 영역 번호</p>
+<details class="n-toggle"><summary><h4>S-08 영역 번호 그림</h4></summary><div class="n-tb"><blockquote class="n-quote"><p>그림의 번호 1~6은 위 표의 1️⃣~6️⃣과 동일, 왼쪽부터 1단계, 2단계, 3단계 경고 (카메라 칸은 회색 처리)</p></blockquote>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_53ecb5b41142.png"/><figcaption class="n-cap">S-08 경고 화면 영역 번호 (① 상태 바, ② 카메라 프레임, ③ 상태 카드, ④ 쉼터 안내, ⑤ 정차했어요, ⑥ 깨어 있어요)</figcaption></figure>
+<p>S-08 경고 화면 영역 번호 (① 상태 바, ② 카메라 프레임, ③ 상태 카드, ④ 쉼터 안내, ⑤ 정차했어요, ⑥ 깨어 있어요)</p></div></details>
+<details class="n-toggle"><summary><h4>다른 화면 영역 번호 그림 (S-05 ~ S-15)</h4></summary><div class="n-tb"><blockquote class="n-quote"><p>S-08 외 다른 화면도 영역별 번호로 설명 (그림 안 번호와 오른쪽 설명이 대응)</p></blockquote>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_afb9a1aea67e.png"/><figcaption class="n-cap">S-05 홈 및 운행별 리포트 영역 번호</figcaption></figure>
+<p>S-05 홈 및 운행별 리포트 영역 번호</p>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_a47908b07c73.png"/><figcaption class="n-cap">S-06 개인 기준 측정, S-07 운행 화면 영역 번호</figcaption></figure>
+<p>S-06 개인 기준 측정, S-07 운행 화면 영역 번호</p>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_972e6afefd42.png"/><figcaption class="n-cap">S-10 휴식, S-09 음성 퀴즈 영역 번호</figcaption></figure>
+<p>S-10 휴식, S-09 음성 퀴즈 영역 번호</p>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_8fd75d4eee44.png"/><figcaption class="n-cap">S-08 음성 안내 문구, S-11 운행 종료 보고서 영역 번호</figcaption></figure>
+<p>S-08 음성 안내 문구, S-11 운행 종료 보고서 영역 번호</p>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_56abb9fb8abb.png"/><figcaption class="n-cap">S-12 운행 기록 영역 번호</figcaption></figure>
 <p>S-12 운행 기록 영역 번호</p>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_b2a711c99069.png"/><figcaption class="n-cap">S-14 졸음쉼터 · S-15 규정 도우미 영역 번호</figcaption></figure>
-<p>S-14 졸음쉼터 · S-15 규정 도우미 영역 번호</p>
-<h3>2-6. 예외 화면</h3>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_b2a711c99069.png"/><figcaption class="n-cap">S-14 졸음쉼터, S-15 규정 도우미 영역 번호</figcaption></figure>
+<p>S-14 졸음쉼터, S-15 규정 도우미 영역 번호</p></div></details>
+<h3>6️⃣ 예외 화면</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>상황</b></th><th><b>화면 동작</b></th><th><b>관련 요구사항</b></th><th><b>캡처</b></th></tr></thead><tbody><tr><td><b>서버 연결 끊김</b></td><td>  • [다시 시도] 창과 음성 안내<br/>  • 연결되면 자동으로 닫힘</td><td>NFR-08</td><td>아래 캡처 ①</td></tr><tr><td><b>서버 응답이 10초 이상 없음</b></td><td>앱이 먼저 알람을 울려 기사님을 깨움 (단계 상승 없음)</td><td>NFR-08</td><td>— (소리만)</td></tr><tr><td><b>얼굴이 3초 이상 안 보임</b></td><td>카메라 위치 확인 안내</td><td>FR-03</td><td>아래 캡처 ② ③</td></tr><tr><td><b>앱이 뒤로 가거나 화면 잠김</b></td><td>"졸음 감지가 멈췄어요. 졸음 가드 앱으로 돌아와 주세요" 음성 안내 (졸음쉼터 길찾기로 나갈 때는 안내 없음)</td><td>FR-03, NFR-08</td><td>— (음성만)</td></tr><tr><td><b>3단계 경고 중 뒤로 가기</b></td><td>잠금 (관리자 [조치완료] 전까지 경고 화면 유지)</td><td>FR-07, FR-09</td><td>S-08 경고 ③ (3단계) 캡처와 동일 (눌러도 화면 유지)</td></tr><tr><td><b>위치 권한 거부</b></td><td>위치 없이 진행 (졸음 기록의 위치는 빈칸)</td><td>FR-09</td><td>아래 캡처 ④ ⑤ ⑥</td></tr></tbody></table></div>
-<blockquote class="n-quote"><p>카메라 칸은 개인정보 보호를 위해 회색 처리</p></blockquote>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_d5beaf8dd0de.png"/><figcaption class="n-cap">① 서버 연결 끊김 · [다시 시도] 창</figcaption></figure>
-<p>① 서버 연결 끊김 · [다시 시도] 창</p>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_24b781fa708b.png"/><figcaption class="n-cap">② 얼굴 안 보임 · 운행 중 (카메라 확인 안내)</figcaption></figure>
-<p>② 얼굴 안 보임 · 운행 중 (카메라 확인 안내)</p>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_fe309cb38921.png"/><figcaption class="n-cap">③ 얼굴 안 보임 · 눈 기준 측정 중</figcaption></figure>
-<p>③ 얼굴 안 보임 · 눈 기준 측정 중</p>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_1b977c0d46b3.png"/><figcaption class="n-cap">④ 위치 권한 거부 · 홈 장치 상태 (위치 권한 필요)</figcaption></figure>
-<p>④ 위치 권한 거부 · 홈 장치 상태 (위치 권한 필요)</p>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_002c263b8cb6.png"/><figcaption class="n-cap">⑤ 위치 권한 거부 · 운행 시작 전 안내창</figcaption></figure>
-<p>⑤ 위치 권한 거부 · 운행 시작 전 안내창</p>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_e52965132e90.png"/><figcaption class="n-cap">⑥ 위치 권한 거부 · 거부해도 운행은 그대로</figcaption></figure>
-<p>⑥ 위치 권한 거부 · 거부해도 운행은 그대로</p>
+<details class="n-toggle"><summary><h4>예외 화면 캡처 (①~⑥)</h4></summary><div class="n-tb"><blockquote class="n-quote"><p>카메라 칸은 개인정보 보호를 위해 회색 처리</p></blockquote>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_d5beaf8dd0de.png"/><figcaption class="n-cap">① 서버 연결 끊김, [다시 시도] 창</figcaption></figure>
+<p>① 서버 연결 끊김, [다시 시도] 창</p>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_24b781fa708b.png"/><figcaption class="n-cap">② 얼굴 안 보임, 운행 중 (카메라 확인 안내)</figcaption></figure>
+<p>② 얼굴 안 보임, 운행 중 (카메라 확인 안내)</p>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_fe309cb38921.png"/><figcaption class="n-cap">③ 얼굴 안 보임, 눈 기준 측정 중</figcaption></figure>
+<p>③ 얼굴 안 보임, 눈 기준 측정 중</p>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_1b977c0d46b3.png"/><figcaption class="n-cap">④ 위치 권한 거부, 홈 장치 상태 (위치 권한 필요)</figcaption></figure>
+<p>④ 위치 권한 거부, 홈 장치 상태 (위치 권한 필요)</p>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_002c263b8cb6.png"/><figcaption class="n-cap">⑤ 위치 권한 거부, 운행 시작 전 안내창</figcaption></figure>
+<p>⑤ 위치 권한 거부, 운행 시작 전 안내창</p>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_e52965132e90.png"/><figcaption class="n-cap">⑥ 위치 권한 거부, 거부해도 운행은 그대로</figcaption></figure>
+<p>⑥ 위치 권한 거부, 거부해도 운행은 그대로</p></div></details>
 <hr/>
-<h2>3️⃣ 관리자 웹 화면</h2>
-<h3>3-1. 사이트맵</h3>
+<h2>3️⃣ 관리자 웹</h2>
+<h3>1️⃣ 사이트맵</h3>
 <pre class="mermaid">flowchart TB
     subgraph TOP[" "]
         direction LR
-        W1["1⃣ 로그인, 사번 가입&lt;br/&gt;구글 로그인, id_token 검증"] --&gt; W2["2⃣ 관리자 웹&lt;br/&gt;이메일, 구글, 사번 확인"]
-        W2 -.- W3["3⃣ 공통, 10초 자동 갱신&lt;br/&gt;알림 띠, 알림음, 탭 제목 깜빡임"]
+        W1["1️⃣ 로그인, 사번 가입&lt;br/&gt;구글 로그인, id_token 검증"] --&gt; W2["2️⃣ 관리자 웹&lt;br/&gt;이메일, 구글, 사번 확인"]
+        W2 -.- W3["3️⃣ 공통, 10초 자동 갱신&lt;br/&gt;알림 띠, 알림음, 탭 제목 깜빡임"]
     end
 
     subgraph HOME["홈"]
@@ -224,7 +215,7 @@
     TOP --&gt; ALERT
     TOP --&gt; DRIVER
     TOP --&gt; STAT</pre>
-<h3>3-2. 화면 흐름도</h3>
+<h3>2️⃣ 화면 흐름도</h3>
 <pre class="mermaid">flowchart TD
     W01["W-01 관리자 로그인"] --&gt;|"사번으로 가입하기"| W02["W-02 사번으로 가입"]
     W02 --&gt;|"가입 완료"| W01
@@ -234,39 +225,34 @@
     W03 --&gt;|"사이드 메뉴"| W06["W-06 통계"]
     W04 --&gt;|"조치완료"| W03
     W07["W-07 긴급 알림 띠"] -.-&gt;|"바로 보기"| W04</pre>
-<h3>3-3. 화면 목록</h3>
+<h3>3️⃣ 화면 목록</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>ID</b></th><th><b>화면</b></th><th><b>파일</b></th><th><b>주요 요소</b></th><th><b>호출 API</b></th><th><b>관련 요구사항</b></th></tr></thead><tbody><tr><td><b>W-01</b></td><td>관리자 로그인</td><td><code>static/admin_login.html</code></td><td>  • 이메일 및 비밀번호<br/>  • Google로 계속하기<br/>  • 사번으로 가입하기 링크</td><td>  • <code>POST /users/login</code><br/>  • <code>POST /users/google</code></td><td>FR-01</td></tr><tr><td><b>W-02</b></td><td>사번으로 가입</td><td><code>static/admin_signup.html</code></td><td>  • 사번 확인<br/>  • 계정 정보 입력</td><td>  • <code>POST /admin/signup/check</code><br/>  • <code>POST /admin/signup</code></td><td>FR-01</td></tr><tr><td><b>W-03</b></td><td>홈</td><td><code>static/admin.html</code></td><td>  • 긴급 카드<br/>  • 요약 3칸 (운행 중, 오늘 경고, 휴게 미준수)<br/>  • 기사 이름 목록</td><td>  • <code>GET /admin/events</code><br/>  • <code>GET /admin/users</code></td><td>FR-09</td></tr><tr><td><b>W-04</b></td><td>졸음 경고</td><td><code>static/admin.html</code> (탭)</td><td>  • 달력<br/>  • 월별 도넛<br/>  • 단계 탭<br/>  • 경고 목록<br/>  • 경고 상세 (사진, 위치, AI 분석, 전화, [조치완료])</td><td>  • <code>GET /admin/events</code><br/>  • <code>PATCH /events/{id}/status</code><br/>  • <code>GET /events/{id}/photo</code></td><td>FR-07, FR-09</td></tr><tr><td><b>W-05</b></td><td>기사 관리</td><td><code>static/admin.html</code> (탭)</td><td>  • 운행 중 및 운행 안 함 카드<br/>  • 기사 상세 (차량번호, 연락처, 달력)<br/>  • 전화 연결</td><td><code>GET /admin/users</code></td><td>FR-09, FR-10</td></tr><tr><td><b>W-06</b></td><td>통계</td><td><code>static/admin.html</code> (탭)</td><td>  • 시간대별 경고<br/>  • 기사 상태<br/>  • 주간 경고 추이<br/>  • 경고 분석</td><td>  • <code>GET /admin/stats/stage</code><br/>  • <code>GET /admin/stats/hourly</code></td><td>FR-10</td></tr><tr><td><b>W-07</b></td><td>긴급 알림 (공통)</td><td><code>static/admin.html</code> (위쪽 띠)</td><td>  • 알림 띠 (새 3단계, 퀴즈 응답 없음)<br/>  • 알림음<br/>  • 탭 제목 깜빡임<br/>  • [바로 보기], [닫기]</td><td><code>GET /admin/events</code> (10초마다 자동 갱신)</td><td>FR-09</td></tr></tbody></table></div>
-<h3>3-4. 화면 캡처</h3>
-<h4>W-01 관리자 로그인, W-02 사번으로 가입</h4>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_310cdbcb2d93.png"/><figcaption class="n-cap">W-01 관리자 로그인</figcaption></figure>
+<h3>4️⃣ 화면 캡처</h3>
+<details class="n-toggle"><summary><h4>W-01 관리자 로그인, W-02 사번으로 가입</h4></summary><div class="n-tb"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_310cdbcb2d93.png"/><figcaption class="n-cap">W-01 관리자 로그인</figcaption></figure>
 <p>W-01 관리자 로그인</p>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_459fbf3dc57e.png"/><figcaption class="n-cap">W-02 사번으로 가입</figcaption></figure>
-<p>W-02 사번으로 가입</p>
-<h4>W-03 홈, W-07 긴급 알림</h4>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_5b04344cb3b9.png"/><figcaption class="n-cap">W-03 홈 (긴급 카드 · 요약 3칸 · 기사 목록)</figcaption></figure>
-<p>W-03 홈 (긴급 카드 · 요약 3칸 · 기사 목록)</p>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_333e95eb8bd1.png"/><figcaption class="n-cap">W-07 긴급 알림 띠 (새 3단계 경고 · [닫기] [바로 보기])</figcaption></figure>
-<p>W-07 긴급 알림 띠 (새 3단계 경고 · [닫기] [바로 보기])</p>
-<h4>W-04 졸음 경고</h4>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_d7144e2a6060.png"/><figcaption class="n-cap">W-04 졸음 경고 (달력 · 월별 도넛 · 단계 탭 · 경고 목록)</figcaption></figure>
-<p>W-04 졸음 경고 (달력 · 월별 도넛 · 단계 탭 · 경고 목록)</p>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_08b68db80410.png"/><figcaption class="n-cap">W-04 경고 상세 (사진 · 위치 · 차량번호 · 연락처 · AI 분석)</figcaption></figure>
-<p>W-04 경고 상세 (사진 · 위치 · 차량번호 · 연락처 · AI 분석)</p>
-<h4>W-05 기사 관리</h4>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_975aab3e2ce4.png"/><figcaption class="n-cap">W-05 기사 관리 (운행 중 · 운행 안 함)</figcaption></figure>
-<p>W-05 기사 관리 (운행 중 · 운행 안 함)</p>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_15c22394d8d2.png"/><figcaption class="n-cap">W-05 기사 상세 (차량번호 · 연락처 · 달력 · 전화 연결)</figcaption></figure>
-<p>W-05 기사 상세 (차량번호 · 연락처 · 달력 · 전화 연결)</p>
-<h4>W-06 통계</h4>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_f7e8620d84b7.png"/><figcaption class="n-cap">W-06 통계 (시간대별 경고 · 기사 상태 · 주간 추이 · 경고 분석)</figcaption></figure>
-<p>W-06 통계 (시간대별 경고 · 기사 상태 · 주간 추이 · 경고 분석)</p>
-<h3>3-5. 영역 번호 상세</h3>
+<p>W-02 사번으로 가입</p></div></details>
+<details class="n-toggle"><summary><h4>W-03 홈, W-07 긴급 알림</h4></summary><div class="n-tb"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_5b04344cb3b9.png"/><figcaption class="n-cap">W-03 홈 (긴급 카드, 요약 3칸, 기사 목록)</figcaption></figure>
+<p>W-03 홈 (긴급 카드, 요약 3칸, 기사 목록)</p>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_333e95eb8bd1.png"/><figcaption class="n-cap">W-07 긴급 알림 띠 (새 3단계 경고, [닫기] [바로 보기])</figcaption></figure>
+<p>W-07 긴급 알림 띠 (새 3단계 경고, [닫기] [바로 보기])</p></div></details>
+<details class="n-toggle"><summary><h4>W-04 졸음 경고</h4></summary><div class="n-tb"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_d7144e2a6060.png"/><figcaption class="n-cap">W-04 졸음 경고 (달력, 월별 도넛, 단계 탭, 경고 목록)</figcaption></figure>
+<p>W-04 졸음 경고 (달력, 월별 도넛, 단계 탭, 경고 목록)</p>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_08b68db80410.png"/><figcaption class="n-cap">W-04 경고 상세 (사진, 위치, 차량번호, 연락처, AI 분석)</figcaption></figure>
+<p>W-04 경고 상세 (사진, 위치, 차량번호, 연락처, AI 분석)</p></div></details>
+<details class="n-toggle"><summary><h4>W-05 기사 관리</h4></summary><div class="n-tb"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_975aab3e2ce4.png"/><figcaption class="n-cap">W-05 기사 관리 (운행 중 및 운행 안 함)</figcaption></figure>
+<p>W-05 기사 관리 (운행 중 및 운행 안 함)</p>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_15c22394d8d2.png"/><figcaption class="n-cap">W-05 기사 상세 (차량번호, 연락처, 달력, 전화 연결)</figcaption></figure>
+<p>W-05 기사 상세 (차량번호, 연락처, 달력, 전화 연결)</p></div></details>
+<details class="n-toggle"><summary><h4>W-06 통계</h4></summary><div class="n-tb"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_f7e8620d84b7.png"/><figcaption class="n-cap">W-06 통계 (시간대별 경고, 기사 상태, 주간 추이, 경고 분석)</figcaption></figure>
+<p>W-06 통계 (시간대별 경고, 기사 상태, 주간 추이, 경고 분석)</p></div></details>
+<h3>5️⃣ 영역 번호 상세</h3>
 <blockquote class="n-quote"><p>화면 영역별 번호로 설명 (그림 안 번호와 아래 설명이 대응)</p></blockquote>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_d424e616ac09.png"/><figcaption class="n-cap">W-01 관리자 로그인 · W-02 사번으로 가입 영역 번호</figcaption></figure>
-<p>W-01 관리자 로그인 · W-02 사번으로 가입 영역 번호</p>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_700f326923a0.png"/><figcaption class="n-cap">W-03 홈 · W-04 졸음 경고 영역 번호</figcaption></figure>
-<p>W-03 홈 · W-04 졸음 경고 영역 번호</p>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_337235aa0cf6.png"/><figcaption class="n-cap">W-05 기사 관리 · 기사 상세 영역 번호</figcaption></figure>
-<p>W-05 기사 관리 · 기사 상세 영역 번호</p>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_eb9c65347ed1.png"/><figcaption class="n-cap">W-06 통계 · W-07 긴급 알림 영역 번호</figcaption></figure>
-<p>W-06 통계 · W-07 긴급 알림 영역 번호</p>
+<details class="n-toggle"><summary><h4>영역 번호 그림 (W-01 ~ W-07)</h4></summary><div class="n-tb"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_d424e616ac09.png"/><figcaption class="n-cap">W-01 관리자 로그인, W-02 사번으로 가입 영역 번호</figcaption></figure>
+<p>W-01 관리자 로그인, W-02 사번으로 가입 영역 번호</p>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_700f326923a0.png"/><figcaption class="n-cap">W-03 홈, W-04 졸음 경고 영역 번호</figcaption></figure>
+<p>W-03 홈, W-04 졸음 경고 영역 번호</p>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_337235aa0cf6.png"/><figcaption class="n-cap">W-05 기사 관리 및 기사 상세 영역 번호</figcaption></figure>
+<p>W-05 기사 관리 및 기사 상세 영역 번호</p>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_eb9c65347ed1.png"/><figcaption class="n-cap">W-06 통계, W-07 긴급 알림 영역 번호</figcaption></figure>
+<p>W-06 통계, W-07 긴급 알림 영역 번호</p></div></details>

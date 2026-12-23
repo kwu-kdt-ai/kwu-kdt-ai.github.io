@@ -1,14 +1,14 @@
 
 <div class="n-tabs"><div class="n-tabbar"><button class="on">앱 미세수면 사진 3장</button><button class="">앱 웃음 + 고개 숙임</button><button class="">측정 상태별 ML Kit</button><button class="">측정 평소 자세 및 fps</button></div><div class="n-tab on"><p><b>무엇, 왜</b></p>
 <ul>
-<li>박은비 검토: 서버 재확인 사진 1장 → 3장 (서버 다수결)</li>
-<li>근거: 11/07 박은비 시험 (팀 영상 프레임 58묶음, 174장, 1초 간격 3장) <code>eye_cnn_548</code> 1장 → 3장: 뜬 눈 오경보 1/60 (1.7%) → 0/20 (0%), 감은 눈 취소 0 → 0, 반쯤 취소 33.3% → 31.6%</li>
+<li>박은비 검토: 서버 재확인 사진 1장 ⇒ 3장 (서버 다수결)</li>
+<li>근거: 11/07 박은비 시험 (팀 영상 프레임 58묶음, 174장, 1초 간격 3장) <code>eye_cnn_548</code> 1장 ⇒ 3장: 뜬 눈 오경보 1/60 (1.7%) ⇒ 0/20 (0%), 감은 눈 취소 0 ⇒ 0, 반쯤 취소 33.3% ⇒ 31.6%</li>
 <li>김세호 맡은 부분: <code>eye_monitor</code> 에서 프레임 저장 및 넘기기. 여러 장 전송 및 서버 판단은 박은비와 전지혜</li>
 </ul>
 <p><b>어떻게</b></p>
 <ul>
-<li>감는 동안 0.2초 간격으로 프레임 보관 (첫 장 고정, 간격 안 프레임은 마지막 장을 새것으로) → 1.5초 동안 최대 약 8장 (medium 1장 약 0.5MB, 약 4MB)</li>
-<li>의심 때 시간이 고르게 퍼진 3장 (처음, 가운데, 마지막) → JPG → 보관 프레임 바로 비움, 눈 뜨면 비움</li>
+<li>감는 동안 0.2초 간격으로 프레임 보관 (첫 장 고정, 간격 안 프레임은 마지막 장을 새것으로) ⇒ 1.5초 동안 최대 약 8장 (medium 1장 약 0.5MB, 약 4MB)</li>
+<li>의심 때 시간이 고르게 퍼진 3장 (처음, 가운데, 마지막) ⇒ JPG ⇒ 보관 프레임 바로 비움, 눈 뜨면 비움</li>
 <li>넘기는 형태: <code>onSuspect</code> 는 그대로 (<code>jpg</code> = 마지막 장, 지금 <code>drive_screen</code> 그대로 동작) + <code>lastSuspectJpgs</code> (List&lt;Uint8List&gt;, 찍은 순서), <code>lastSuspectTimes</code>, <code>lastSuspectCause</code> (eye, head, head_resend, perclos), <code>lastJpgMs</code></li>
 <li>설정: <code>config.dart</code> <code>microsleepPhotos = 3</code>, <code>photoGapSec = 0.2</code></li>
 <li>커밋: <code>6368253a</code> (a-face 푸시)</li>
@@ -16,40 +16,40 @@
 <p><b>폰 확인 (시연 폰, medium, 1명)</b></p>
 <div class="n-tw"><table class="n-table"><thead><tr><th>경로</th><th>사진</th><th>간격 (마지막 장 기준)</th><th>JPG 변환</th></tr></thead><tbody><tr><td>눈 감김</td><td>3장, 각 39~41KB</td><td>약 1.6, 0.8, 0초 전</td><td>114~440ms</td></tr><tr><td>고개 숙임</td><td>1장</td><td>-</td><td>44~251ms</td></tr></tbody></table></div>
 <ul>
-<li>주의: 3장 변환이 1장의 약 3배 → 경고가 그만큼 늦어짐. 폰이 데워질수록 늘어남</li>
+<li>주의: 3장 변환이 1장의 약 3배 ⇒ 경고가 그만큼 늦어짐. 폰이 데워질수록 늘어남</li>
 </ul>
 <p><b>박은비 결정 (11/09)</b></p>
 <ul>
 <li>3장은 눈 감김 미세수면에만</li>
-<li>PERCLOS: 지금처럼 바로 확정, 사진은 기록 및 관리자 확인용 → 1장</li>
+<li>PERCLOS: 지금처럼 바로 확정, 사진은 기록 및 관리자 확인용 ⇒ 1장</li>
 <li>고개 숙임: 1장 (재전송이 있고, 숙이면 얼굴 없는 사진이 많음)</li>
 <li>카메라: medium</li>
 <li>서버 다수결은 박은비가 main 에, <code>lastSuspectJpgs</code> 전송은 전지혜가 연결</li>
-<li>PERCLOS 를 서버가 판단하면 안 되는 이유 (김세호 의견): 548 이 반쯤 감은 사진을 3장 기준으로도 31.6% 취소 → 반쯤 감은 눈을 PERCLOS 로 잡으려는 목적과 부딪힘</li>
+<li>PERCLOS 를 서버가 판단하면 안 되는 이유 (김세호 의견): 548 이 반쯤 감은 사진을 3장 기준으로도 31.6% 취소 ⇒ 반쯤 감은 눈을 PERCLOS 로 잡으려는 목적과 부딪힘</li>
 <li>숙임 및 PERCLOS 3장 설정 코드는 만들었다가 결정에 따라 버림 (푸시 전)</li>
 </ul></div><div class="n-tab"><p><b>문제 (11/05)</b></p>
 <ul>
-<li>정면에서 웃는데 숙임 3초로 잡힘 → 서버 CNN 0.998 확정. 웃음 규칙은 눈 감김 경로만 막았음</li>
+<li>정면에서 웃는데 숙임 3초로 잡힘 ⇒ 서버 CNN 0.998 확정. 웃음 규칙은 눈 감김 경로만 막았음</li>
 </ul>
 <p><b>해결 (박은비 요청)</b></p>
 <ul>
 <li>웃음 확률 <code>smileOpenProb</code> (0.8) 이상 프레임은 숙임으로 보지 않고 평소 각도 계산에도 안 넣음</li>
 <li>코드: <code>eye_monitor._isHeadDown(…, smiling)</code>, 커밋 <code>6368253a</code></li>
-<li>미리 재생 (11/05 기록): 눈 감고 떨구기, 손 가리기 경고 6번 그대로, 웃음 많은 박은비 기록 15 → 13번</li>
+<li>미리 재생 (11/05 기록): 눈 감고 떨구기, 손 가리기 경고 6번 그대로, 웃음 많은 박은비 기록 15 ⇒ 13번</li>
 </ul>
 <p><b>폰 확인 (11/09, 1명)</b></p>
 <ul>
-<li>정면 웃음 14초 (웃음 확률 0.82~0.99), 고개 각도 8~13° (평소 17.5°) → 규칙이 없었으면 숙임으로 잡힐 각도</li>
+<li>정면 웃음 14초 (웃음 확률 0.82~0.99), 고개 각도 8~13° (평소 17.5°) ⇒ 규칙이 없었으면 숙임으로 잡힐 각도</li>
 <li>결과: 숙임 0번</li>
 <li>웃음을 멈춘 직후 화면을 보려고 숙인 3초는 숙임 경고 (규칙대로)</li>
 </ul></div><div class="n-tab"><p><b>무엇, 왜 (박은비 요청)</b></p>
 <ul>
-<li>반쯤 감은 눈을 사진 1장이 아니라 PERCLOS (30초 누적) 로 잡는 구조 검토 → ML Kit 이 반쯤 감은 눈을 감음 (0.4 미만) 으로 세는지 확인</li>
+<li>반쯤 감은 눈을 사진 1장이 아니라 PERCLOS (30초 누적) 로 잡는 구조 검토 ⇒ ML Kit 이 반쯤 감은 눈을 감음 (0.4 미만) 으로 세는지 확인</li>
 </ul>
 <p><b>어떻게</b></p>
 <ul>
 <li>시연 폰 거치, 실내, medium, 김세호, 전지혜, 박은비 각 1번, 2명씩 (측정받는 사람 + 버튼)</li>
-<li>정면 60초 (평소 각도) → ① 정면 뜸 ② 실눈 ③ 감음 ④ 고개 그대로 시선만 아래 ⑤ 숙이고 뜸, 각 10초</li>
+<li>정면 60초 (평소 각도) ⇒ ① 정면 뜸 ② 실눈 ③ 감음 ④ 고개 그대로 시선만 아래 ⑤ 숙이고 뜸, 각 10초</li>
 <li>도구: <code>lib/tools/eye_live_main.dart</code> 사람 및 상태 버튼, 고개 각도 및 경고 원인 기록 / <code>tools/eye_replay.py states</code> 표 및 CSV (커밋 <code>2472d971</code>)</li>
 <li>기록: <code>D:\kpi_raw\phone_log\states_a/c/t_1109.txt</code>, CSV <code>D:\kpi_raw\1109_measure\</code> (숫자만, 드라이브에만)</li>
 </ul>
@@ -58,30 +58,30 @@
 <ul>
 <li>숙임 판정: ⑤ 3명 모두 100% (숙인 정도 9.7~18°), ①~④ 0%. 단 김세호는 실눈 때 고개도 7.5° 내려가 81% 숙임</li>
 <li>경고: ② 김세호 눈 감김, 숙임 / 전지혜 눈 감김 2, PERCLOS 1 / 박은비 없음, ③ 3명 모두 눈 감김, ⑤ 김세호, 전지혜 숙임 / 박은비 눈 감김</li>
-<li>주의: 자세를 버튼보다 먼저 잡아 경고 일부가 '0 쉼' 에 찍힘 → 직전 몇 초는 그 상태로 봄. 김세호 측정 뒤 장난친 구간 경고 4번은 뺌</li>
+<li>주의: 자세를 버튼보다 먼저 잡아 경고 일부가 '0 쉼' 에 찍힘 ⇒ 직전 몇 초는 그 상태로 봄. 김세호 측정 뒤 장난친 구간 경고 4번은 뺌</li>
 </ul>
 <p><b>알아낸 점</b></p>
 <ul>
 <li>실눈은 사람마다 정반대: 김세호, 전지혜는 감음, 박은비는 뜸 (11/05 전지혜 91.7%, 박은비 3.8% 와 같음)</li>
-<li>0.5 로 올려도 박은비 11% → PERCLOS 15% 미달 → 기준 변경 근거 약함</li>
+<li>0.5 로 올려도 박은비 11% ⇒ PERCLOS 15% 미달 ⇒ 기준 변경 근거 약함</li>
 <li>박은비는 완전히 감아도 0.35 (여유 적음), 숙이면 눈 떠도 57% 감음</li>
 <li>시선만 아래는 오경보 없음</li>
 </ul></div><div class="n-tab"><p><b>평소 운전 자세 5분 (1명, 눈 뜬 채)</b></p>
 <div class="n-tw"><table class="n-table"><thead><tr><th></th><th>본 앱 + 서버</th><th>시험 앱</th></tr></thead><tbody><tr><td>동작</td><td>고개 돌림 4, 내비 5</td><td>고개 돌림 4, 계기판 4</td></tr><tr><td>눈 감김 / PERCLOS</td><td>0 / 0</td><td>0 / 0</td></tr><tr><td>고개 숙임</td><td>0 (서버로 간 의심 0번)</td><td>1 (계기판 3.6초, 약 20°)</td></tr></tbody></table></div>
 <ul>
-<li>18:04 '휴게 미준수' 1단계는 <code>DEMO_MODE</code> 연속 운전 2분 규칙 → 눈 판정과 무관</li>
-<li>계기판 나머지는 2.7~2.8초 → 3초 기준에 가까움</li>
+<li>18:04 '휴게 미준수' 1단계는 <code>DEMO_MODE</code> 연속 운전 2분 규칙 ⇒ 눈 판정과 무관</li>
+<li>계기판 나머지는 2.7~2.8초 ⇒ 3초 기준에 가까움</li>
 <li>시험 앱 계산과 앱 실제 경고 일치 (1 = 1)</li>
 </ul>
 <p><b>fps (시연 폰, medium)</b></p>
 <div class="n-tw"><table class="n-table"><thead><tr><th>기록</th><th>fps</th><th>처리</th></tr></thead><tbody><tr><td>동작 확인 (식은 폰)</td><td>8.9~9.7</td><td>74~81ms</td></tr><tr><td>김세호</td><td>8.6</td><td>약 75ms</td></tr><tr><td>전지혜, 박은비, 평소 자세</td><td>6.3~6.6</td><td>113~128ms</td></tr></tbody></table></div>
 <ul>
-<li>폰 온도 37.2 → 39.2°C → 열 때문으로 보임 (확인은 못 함)</li>
-<li>1.5초 동안 약 9~14프레임 → 3장 고르기엔 충분</li>
+<li>폰 온도 37.2 ⇒ 39.2°C ⇒ 열 때문으로 보임 (확인은 못 함)</li>
+<li>1.5초 동안 약 9~14프레임 ⇒ 3장 고르기엔 충분</li>
 </ul>
 <p><b>카메라 해상도</b></p>
 <ul>
-<li>앱이 처음부터 medium (720×480, <code>calibration_screen</code> 10/27, <code>drive_screen</code> 10/29), 시험 앱도 같은 조건 → 지금까지 모든 시험이 medium</li>
-<li>max (1440×1080) 와 비교한 적 없음. 전지혜 브랜치 max 는 카메라 칸 얼굴 잘림 때문 → 박은비 medium 결정</li>
+<li>앱이 처음부터 medium (720×480, <code>calibration_screen</code> 10/27, <code>drive_screen</code> 10/29), 시험 앱도 같은 조건 ⇒ 지금까지 모든 시험이 medium</li>
+<li>max (1440×1080) 와 비교한 적 없음. 전지혜 브랜치 max 는 카메라 칸 얼굴 잘림 때문 ⇒ 박은비 medium 결정</li>
 <li>비교용 시험 앱 미리 빌드: <code>D:\kpi_raw\apk\eyetest_medium.apk</code>, <code>eyetest_max.apk</code></li>
 </ul></div></div>

@@ -7,7 +7,7 @@ id: 3988f1a411a483158f8301114249a730
 형식: html
 ---
 
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🎯</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>회의 목적</h3>
 <ul>
 <li><b>결정 사항</b>: 서버 확인 단계의 CNN 사용 여부(<code>config.USE_CNN</code>), 사용 시 모델 및 기준값(<code>CNN_MODEL_PATH</code> / <code>CNN_CLOSED_PROB</code>) 결정</li>
@@ -25,7 +25,7 @@ id: 3988f1a411a483158f8301114249a730
     C --&gt; D["CNN 채택 여부"]
     C --&gt; E["모델 선택"]
     C --&gt; F["기준값"]</pre></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🧪</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>AI-Hub test 비교</h3>
 <ul>
 <li><b>시행일</b>: 10/27</li>
@@ -42,7 +42,7 @@ id: 3988f1a411a483158f8301114249a730
 <hr/>
 <h4>1️⃣ 기준별 미세조정 결과</h4>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>기준</b></th><th><b>감음 재현율</b></th><th><b>뜸 재현율</b></th><th><b>균형 정확도</b></th><th><b>감음 정밀도</b></th></tr></thead><tbody><tr><th><b>0.4</b></th><td>93.2%</td><td>95.1%</td><td><b>94.1%</b></td><td>78.6%</td></tr><tr><th><b>0.5</b></th><td>91.7%</td><td>95.9%</td><td>93.8%</td><td>81.2%</td></tr></tbody></table></div></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📸</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>팀 사진 및 영상 프레임 (KPI 1️⃣, 10/28 결과)</h3>
 <ul>
 <li><b>자료</b>: <code>images/</code> <b>458장</b>
@@ -90,8 +90,7 @@ id: 3988f1a411a483158f8301114249a730
 <li>앱 <code>eyeClosedProb</code> 0.2 ⇒ <b>0.25</b>, 서버 <code>EAR_THRESHOLD</code> 0.2 ⇒ <b>0.23</b> (현재 값에서 놓친 1~2장을 없애는 소폭 조정)</li>
 <li>휴대폰 EAR(<code>useContourEar</code>)은 비활성화 유지, 전체 균형 정확도 71.1%, 앱 크기 프레임에서 눈 폭 약 17px ⇒ 120장은 값 미산출, 노트북 추천 <code>earClosed</code> 0.35는 오탐률 69% ⇒ 미반영</li>
 </ul></div></details></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">✅</div><div class="n-cb">
-<h3>결정 사항</h3>
+<h3><span style="background:rgba(68,131,97,.14);">✅ 결정 사항</span></h3>
 <h4>1️⃣ CNN 채택</h4>
 <ul class="n-todo">
 <li>✅ 예</li>
@@ -118,13 +117,12 @@ id: 3988f1a411a483158f8301114249a730
 </ul>
 <ul>
 <li><b>제안 (0.4)</b>: 미세조정 0.4는 팀 자료에서 오탐 및 조건 사진 오판 증가 없이 영상 놓친 비율 34.7% ⇒ 33.1%, AI-Hub에서도 균형 정확도 최고 (94.1%, 정밀도 81.2% ⇒ 78.6%)</li>
-</ul></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">⚠️</div><div class="n-cb">
-<h3>참고 및 한계</h3>
+</ul>
+<h3><span style="background:rgba(120,120,120,.12);">⚠️ 참고 및 한계</span></h3>
 <ul>
 <li>AI-Hub도 적외선 영상 ⇒ [외국인 ⇒ 한국인] 차이는 해결, [적외선 ⇒ 휴대폰 카메라] 차이는 KPI 1️⃣로 확인 (완전히 감음 100%)</li>
 <li>팀 사진 및 영상은 CNN 학습 미사용 (평가 전용)</li>
 <li>팀 자료는 5명, 458장 ⇒ 수 %p 차이는 1~2장 차이</li>
 <li>웹캠 테스트(<code>webcam_eye_cnn.py</code>)는 보조 근거, 사진 결과의 서버 EAR 및 CNN 확률과 유사한지만 확인</li>
 <li>출처: AI-Hub [졸음운전 예방을 위한 운전자 상태 정보 영상] (한국지능정보사회진흥원)</li>
-</ul></div></div>
+</ul>

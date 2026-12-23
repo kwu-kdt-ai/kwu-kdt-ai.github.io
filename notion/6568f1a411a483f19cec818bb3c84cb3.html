@@ -1,32 +1,32 @@
 
-<h2>1⃣ 팀 구성</h2>
+<h2>1️⃣ 팀 구성</h2>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>팀원</b></th><th><b>담당</b></th><th><b>역할 요약</b></th><th><b>발표</b></th></tr></thead><tbody><tr><td><b>권덕윤</b></td><td>관리자 웹, DB, 운영</td><td>관리자 웹, 데이터 저장 구조, 계정과 개인정보, 서버 운영 개발</td><td>6장 관리자 웹, DB, 운영</td></tr><tr><td><b>김세호</b></td><td>졸음 감지</td><td>폰과 서버에서 "지금 눈을 감았는가"를 판단하는 기능 개발</td><td>3장 졸음 감지</td></tr><tr><td><b>박은비 (팀장)</b></td><td>서버 흐름, 경고 설계, 통합</td><td>졸음 확인 이후의 대응 순서(경고, 퀴즈, 휴식, AI 보고서) 설계 및 팀원 작업 통합</td><td>  • 1장 개요 및 시스템 설계<br/>  • 2장 경고 및 대응 설계<br/>  • 7장 한계 및 향후 방향</td></tr><tr><td><b>장수연</b></td><td>AI 모델 및 대응 기능</td><td>눈 판정 CNN 학습, LLM과 RAG, 음성 퀴즈, 규정 도우미 개발</td><td>4장 AI 모델 및 대응 기능</td></tr><tr><td><b>전지혜</b></td><td>기사 앱</td><td>기사가 보는 앱 화면과 서버 통신 개발</td><td>5장 운전자 앱</td></tr></tbody></table></div>
 <hr/>
-<h2>2⃣ 서비스 흐름별 담당</h2>
+<h2>2️⃣ 서비스 흐름별 담당</h2>
 <p>졸음 가드의 동작 순서와 단계별 담당</p>
 <pre class="mermaid">flowchart LR
-    F1["1⃣ 로그인, 출발 전 눈 측정"] --&gt; F2["2⃣ 폰 1차 감지"] --&gt; F3["3⃣ 서버 2차 판정"] --&gt; F4["4⃣ 단계 결정 및 경고"]
-    F4 --&gt; F5["5⃣ 음성 퀴즈, 휴식, 졸음쉼터"] --&gt; F6["6⃣ AI 관리자 보고서"] --&gt; F7["7⃣ 관리자 관제 및 조치완료"]</pre>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>흐름</b></th><th><b>역할</b></th><th><b>주 담당</b></th><th><b>협업</b></th></tr></thead><tbody><tr><td><b>1⃣ 로그인 및 눈 측정</b></td><td>사번 가입과 로그인, 출발 전 평소 눈 측정</td><td>권덕윤 (계정, 측정 화면)</td><td>  • 전지혜 (로그인 화면)<br/>  • 김세호 (눈 기준 계산)<br/>  • 박은비 (구글 로그인 연결)</td></tr><tr><td><b>2⃣ 폰 1차 감지</b></td><td>ML Kit로 순간 졸음, 누적 피로, 고개 숙임, 반쯤 감은 눈 의심</td><td>김세호</td><td>전지혜 (운행 화면)</td></tr><tr><td><b>3⃣ 서버 2차 판정</b></td><td>CNN + EAR로 사진 재확인, 확실히 뜬 눈이면 취소</td><td>김세호 (판정 규칙)</td><td>장수연 (CNN 모델)</td></tr><tr><td><b>4⃣ 단계 결정 및 경고</b></td><td>10분 안 졸음 횟수로 0 ~ 3단계 결정, 경고 화면과 알람, 음성</td><td>박은비 (판정 API 흐름, 단계별 경고, 음성)</td><td>  • 김세호 (졸음 횟수, 단계 상태)<br/>  • 전지혜 (경고 화면)</td></tr><tr><td><b>5⃣ 각성 확인 및 휴식</b></td><td>  • 음성 퀴즈<br/>  • 휴식 15분과 운행 재개<br/>  • 연속 운전 휴게 알림<br/>  • 졸음쉼터 안내</td><td>박은비 (퀴즈, 휴식, 휴게 알림 서버 흐름)</td><td>  • 장수연 (퀴즈 문장과 채점, 졸음쉼터)<br/>  • 권덕윤 (휴식 화면)</td></tr><tr><td><b>6⃣ AI 보고서</b></td><td>LLM 요약 → RAG 법령 검색 → Agent 보고서, 운행 리포트</td><td>박은비 (Agent, 운행 리포트)</td><td>  • 장수연 (LLM, RAG)<br/>  • 전지혜 (리포트 화면)</td></tr><tr><td><b>7⃣ 관리자 관제</b></td><td>  • 경고 목록<br/>  • 긴급 알림<br/>  • 전화<br/>  • [조치완료]<br/>  • 통계</td><td>권덕윤</td><td>박은비 (조치완료 뒤 단계 해제)</td></tr><tr><td><b>부가</b></td><td>규정 도우미 챗봇, 운행 기록</td><td>  • 장수연 (규정 도우미)<br/>  • 전지혜 (운행 기록)</td><td>—</td></tr><tr><td><b>운영</b></td><td>배포 서버, 개인정보 처리</td><td>권덕윤 (배포, 동의, 접근 제한)</td><td>박은비 (배포 서버 AI 모델 반영)</td></tr></tbody></table></div>
+    F1["1️⃣ 로그인, 출발 전 눈 측정"] --&gt; F2["2️⃣ 폰 1차 감지"] --&gt; F3["3️⃣ 서버 2차 판정"] --&gt; F4["4️⃣ 단계 결정 및 경고"]
+    F4 --&gt; F5["5️⃣ 음성 퀴즈, 휴식, 졸음쉼터"] --&gt; F6["6️⃣ AI 관리자 보고서"] --&gt; F7["7️⃣ 관리자 관제 및 조치완료"]</pre>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>흐름</b></th><th><b>역할</b></th><th><b>주 담당</b></th><th><b>협업</b></th></tr></thead><tbody><tr><td><b>1️⃣ 로그인 및 눈 측정</b></td><td>사번 가입과 로그인, 출발 전 평소 눈 측정</td><td>권덕윤 (계정, 측정 화면)</td><td>  • 전지혜 (로그인 화면)<br/>  • 김세호 (눈 기준 계산)<br/>  • 박은비 (구글 로그인 연결)</td></tr><tr><td><b>2️⃣ 폰 1차 감지</b></td><td>ML Kit로 순간 졸음, 누적 피로, 고개 숙임, 반쯤 감은 눈 의심</td><td>김세호</td><td>전지혜 (운행 화면)</td></tr><tr><td><b>3️⃣ 서버 2차 판정</b></td><td>CNN + EAR로 사진 재확인, 확실히 뜬 눈이면 취소</td><td>김세호 (판정 규칙)</td><td>장수연 (CNN 모델)</td></tr><tr><td><b>4️⃣ 단계 결정 및 경고</b></td><td>10분 안 졸음 횟수로 0 ~ 3단계 결정, 경고 화면과 알람, 음성</td><td>박은비 (판정 API 흐름, 단계별 경고, 음성)</td><td>  • 김세호 (졸음 횟수, 단계 상태)<br/>  • 전지혜 (경고 화면)</td></tr><tr><td><b>5️⃣ 각성 확인 및 휴식</b></td><td>  • 음성 퀴즈<br/>  • 휴식 15분과 운행 재개<br/>  • 연속 운전 휴게 알림<br/>  • 졸음쉼터 안내</td><td>박은비 (퀴즈, 휴식, 휴게 알림 서버 흐름)</td><td>  • 장수연 (퀴즈 문장과 채점, 졸음쉼터)<br/>  • 권덕윤 (휴식 화면)</td></tr><tr><td><b>6️⃣ AI 보고서</b></td><td>LLM 요약 ⇒ RAG 법령 검색 ⇒ Agent 보고서, 운행 리포트</td><td>박은비 (Agent, 운행 리포트)</td><td>  • 장수연 (LLM, RAG)<br/>  • 전지혜 (리포트 화면)</td></tr><tr><td><b>7️⃣ 관리자 관제</b></td><td>  • 경고 목록<br/>  • 긴급 알림<br/>  • 전화<br/>  • [조치완료]<br/>  • 통계</td><td>권덕윤</td><td>박은비 (조치완료 뒤 단계 해제)</td></tr><tr><td><b>부가</b></td><td>규정 도우미 챗봇, 운행 기록</td><td>  • 장수연 (규정 도우미)<br/>  • 전지혜 (운행 기록)</td><td>—</td></tr><tr><td><b>운영</b></td><td>배포 서버, 개인정보 처리</td><td>권덕윤 (배포, 동의, 접근 제한)</td><td>박은비 (배포 서버 AI 모델 반영)</td></tr></tbody></table></div>
 <hr/>
-<h2>3⃣ 영역별 담당</h2>
+<h2>3️⃣ 영역별 담당</h2>
 <p>● 주 담당 / ○ 공동 담당</p>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>영역</b></th><th><b>권덕윤</b></th><th><b>김세호</b></th><th><b>박은비</b></th><th><b>장수연</b></th><th><b>전지혜</b></th></tr></thead><tbody><tr><td><b>앱: 화면, 디자인, 서버 통신</b></td><td>○ 측정, 휴식, 내 정보</td><td>○ 운행 중 눈 감시</td><td>○ 경고 및 퀴즈 흐름</td><td>○ 지도, 챗봇</td><td>●</td></tr><tr><td><b>앱: 음성 (TTS, STT)</b></td><td></td><td></td><td>●</td><td>○ 퀴즈 문장</td><td>○ 화면 연결</td></tr><tr><td><b>서버: 판정, 경고, 운행 흐름</b></td><td></td><td>● 판정</td><td>●</td><td></td><td></td></tr><tr><td><b>서버: 계정, DB, 관리자 기능</b></td><td>●</td><td></td><td>○ 구글 로그인</td><td></td><td></td></tr><tr><td><b>AI: 눈 판정 모델 (CNN)</b></td><td></td><td>○ 방식 비교</td><td></td><td>●</td><td></td></tr><tr><td><b>AI: LLM, RAG, Agent</b></td><td></td><td></td><td>● Agent</td><td>● LLM, RAG</td><td></td></tr><tr><td><b>데이터: 공개 데이터, 법령 자료</b></td><td></td><td></td><td></td><td>●</td><td></td></tr><tr><td><b>데이터: 팀원 측정용 사진과 영상</b></td><td>○</td><td>●</td><td>○</td><td>○</td><td>○</td></tr><tr><td><b>데이터: 문제 정의 근거 (통계, 논문, 보도)</b></td><td></td><td></td><td>●</td><td></td><td></td></tr><tr><td><b>테스트: KPI</b></td><td></td><td>● KPI 1 판정 정확도</td><td>● KPI 3 단계 전환<br/>● KPI 5 음성 인식</td><td>● KPI 4 RAG 효과</td><td>● KPI 2 경고 지연<br/>● KPI 6 전송량</td></tr><tr><td><b>운영: 배포, 개인정보</b></td><td>●</td><td></td><td>○ AI 모델 반영</td><td></td><td></td></tr><tr><td><b>문서: 기획, 요구사항, 일정, 역할</b></td><td></td><td></td><td>●</td><td></td><td></td></tr><tr><td><b>문서: 발표 자료, 시연</b></td><td>● 6장, 관리자 웹 시연</td><td>● 3장</td><td>● 1장, 2장, 7장</td><td>● 4장, 자료 틀</td><td>● 5장, 시연 영상</td></tr></tbody></table></div>
 <hr/>
-<h2>4⃣ 팀원별 책임과 성과</h2>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>팀원</b></th><th><b>책임 성과 지표</b></th><th><b>대표 결과물</b></th></tr></thead><tbody><tr><td><b>권덕윤</b></td><td>모두 달성<br/>  • 관리자 3단계 알림 10초 이내<br/>  • 개인정보 보호 (계정, 얼굴 사진)<br/>  • 3단계 경고가 끊기지 않는 안정적 운영</td><td>  • 관리자 웹 전체<br/>  • DB 설계<br/>  • 사번 가입과 이메일 인증<br/>  • 배포 서버 운영</td></tr><tr><td><b>김세호</b></td><td>KPI 1 판정 방식별 정확도 비교</td><td>  • 폰 실시간 감지 규칙 (1.5초, 15%, 고개 숙임)<br/>  • 오경보 보정 (얼굴 없음, 웃음)<br/>  • CNN + EAR 판정 규칙</td></tr><tr><td><b>박은비</b></td><td>  • KPI 3 단계 전환 12/12<br/>  • KPI 5 음성 인식 (조용한 곳 95%, 주행 소음 67%, 목표 90% 미달)</td><td>  • 0.1초 안에 경고하는 서버 흐름<br/>  • 규칙 경고와 AI 보고 분리 구조<br/>  • 음성 퀴즈 및 휴식 흐름<br/>  • Agent 관리자 보고서</td></tr><tr><td><b>장수연</b></td><td>KPI 4 RAG 효과 (지어낸 조항 26 → 0)</td><td>  • 최종 CNN 모델<br/>  • 법령 검색 (RAG)<br/>  • 음성 퀴즈 문장과 채점<br/>  • 규정 도우미<br/>  • 졸음쉼터 도로 거리 안내</td></tr><tr><td><b>전지혜</b></td><td>  • KPI 2 경고 지연 0.21초<br/>  • KPI 6 전송량 90% 감소</td><td>  • 기사 앱 전체 화면과 디자인<br/>  • 운행 리포트 및 경고 상세 화면</td></tr></tbody></table></div>
+<h2>4️⃣ 팀원별 책임과 성과</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>팀원</b></th><th><b>책임 성과 지표</b></th><th><b>대표 결과물</b></th></tr></thead><tbody><tr><td><b>권덕윤</b></td><td>모두 달성<br/>  • 관리자 3단계 알림 10초 이내<br/>  • 개인정보 보호 (계정, 얼굴 사진)<br/>  • 3단계 경고가 끊기지 않는 안정적 운영</td><td>  • 관리자 웹 전체<br/>  • DB 설계<br/>  • 사번 가입과 이메일 인증<br/>  • 배포 서버 운영</td></tr><tr><td><b>김세호</b></td><td>KPI 1 판정 방식별 정확도 비교</td><td>  • 폰 실시간 감지 규칙 (1.5초, 15%, 고개 숙임)<br/>  • 오경보 보정 (얼굴 없음, 웃음)<br/>  • CNN + EAR 판정 규칙</td></tr><tr><td><b>박은비</b></td><td>  • KPI 3 단계 전환 12/12<br/>  • KPI 5 음성 인식 (조용한 곳 95%, 주행 소음 67%, 목표 90% 미달)</td><td>  • 0.1초 안에 경고하는 서버 흐름<br/>  • 규칙 경고와 AI 보고 분리 구조<br/>  • 음성 퀴즈 및 휴식 흐름<br/>  • Agent 관리자 보고서</td></tr><tr><td><b>장수연</b></td><td>KPI 4 RAG 효과 (지어낸 조항 26 ⇒ 0)</td><td>  • 최종 CNN 모델<br/>  • 법령 검색 (RAG)<br/>  • 음성 퀴즈 문장과 채점<br/>  • 규정 도우미<br/>  • 졸음쉼터 도로 거리 안내</td></tr><tr><td><b>전지혜</b></td><td>  • KPI 2 경고 지연 0.21초<br/>  • KPI 6 전송량 90% 감소</td><td>  • 기사 앱 전체 화면과 디자인<br/>  • 운행 리포트 및 경고 상세 화면</td></tr></tbody></table></div>
 <hr/>
-<h2>5⃣ 협업 방식</h2>
+<h2>5️⃣ 협업 방식</h2>
 <ul>
 <li>두 갈래의 협업: <b>할 일, 시험 결과, 근거 자료는 Notion</b>, <b>코드는 GitHub</b>에 정리</li>
-<li>두 곳 모두 "팀원 업로드 → 팀장 재검토 → 확인된 것만 병합 또는 활용" 순서</li>
+<li>두 곳 모두 "팀원 업로드 ⇒ 박은비 재검토 ⇒ 확인된 것만 병합 또는 활용" 순서</li>
 </ul>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_d71710f1ca3f.png"/><figcaption class="n-cap">그림 5-1. 협업 과정과 서버 배포 — Notion 협업 공간(왼쪽)과 GitHub 브랜치 → main → Railway 배포 흐름(오른쪽)</figcaption></figure>
-<p>그림 5-1. 협업 과정과 서버 배포 — Notion 협업 공간(왼쪽)과 GitHub 브랜치 → main → Railway 배포 흐름(오른쪽)</p></div></div>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_d71710f1ca3f.png"/><figcaption class="n-cap">그림 5-1. 협업 과정과 서버 배포 — Notion 협업 공간(왼쪽)과 GitHub 브랜치 ⇒ main ⇒ Railway 배포 흐름(오른쪽)</figcaption></figure>
+<p>그림 5-1. 협업 과정과 서버 배포 — Notion 협업 공간(왼쪽)과 GitHub 브랜치 ⇒ main ⇒ Railway 배포 흐름(오른쪽)</p></div></div>
 <p>그림 5-1 오른쪽(배포 파이프라인)을 머메이드로 옮긴 흐름도 (왼쪽 Notion 화면은 캡처라 그대로 유지)</p>
 <pre class="mermaid">flowchart LR
-    subgraph GH["GitHub 담당별 개발 ⇒ 팀장 병합"]
+    subgraph GH["GitHub 담당별 개발 ⇒ 박은비 병합"]
         direction LR
         A["a-face (김세호)"] --&gt; M["main (박은비)"]
         B["b-llm (장수연)"] --&gt; M
@@ -38,26 +38,26 @@
         R1["Railway&lt;br/&gt;자동 빌드"] --&gt; R2["FastAPI&lt;br/&gt;서버 실행"] --&gt; R3["MySQL&lt;br/&gt;데이터 저장"] --&gt; R4["배포 URL&lt;br/&gt;https://sleepdetector-production-aecd7971.up.railway.app"]
     end
     M --&gt; R1</pre>
-<h3>5-1. Notion: 할 일, 결과 기록, 검토</h3>
+<h3>1️⃣ Notion: 할 일, 결과 기록, 검토</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>공간</b></th><th><b>활용 방법</b></th></tr></thead><tbody><tr><td><b>TO DO (프로젝트 캘린더 및 목록)</b></td><td>날짜별 할 일 카드. 카드 이름 앞에 담당 표시(팀장, A ~ D, EVERYBODY)를 붙이고 팀원별 색으로 구분해, 누가 언제 무엇을 하는지 한 화면에서 확인</td></tr><tr><td><b>개발 일지, W&amp;B 실험 관리 기록</b></td><td>각자 한 일과 시험 결과 기록. 시험은 결과 파일 이름, 수치, "이 시험 전에 바꾼 것과 이유"를 함께 기록 (예: STT 시험 기록)</td></tr><tr><td><b>데이터 보관소, 참고(근거) 자료 모음</b></td><td>데이터, 논문, 보도 수집. 항목마다 <b>[출처 - 설명] 필수</b> 기재</td></tr><tr><td><b>중간 점검 (EVERYBODY 카드)</b></td><td>CNN 중간 점검, UX/UI 중간 점검처럼 전원이 모여 결과를 함께 확인하는 날</td></tr><tr><td><b>발표 자료실, 최종 산출물 보관소</b></td><td>발표 근거 정리와 산출물 초안</td></tr></tbody></table></div>
 <h4>검토 흐름</h4>
 <pre class="mermaid">flowchart LR
-    R1["1⃣ 팀원이 작업 및 시험 결과를 Notion에 기록"] --&gt; R2["2⃣ 팀장이 코드 및 실제 실행 결과와 대조해 재검토"]
-    R2 -- "수정 필요" --&gt; R3["3⃣ 카드 댓글, Slack으로 피드백 후 재기록"]
+    R1["1️⃣ 팀원이 작업 및 시험 결과를 Notion에 기록"] --&gt; R2["2️⃣ 박은비가 코드 및 실제 실행 결과와 대조해 재검토"]
+    R2 -- "수정 필요" --&gt; R3["3️⃣ 카드 댓글, Slack으로 피드백 후 재기록"]
     R3 --&gt; R2
-    R2 -- "확인 완료" --&gt; R4["4⃣ 확인된 결과만 발표 자료와 산출물에 사용"]</pre>
-<h3>5-2. GitHub: 코드 병합과 배포</h3>
+    R2 -- "확인 완료" --&gt; R4["4️⃣ 확인된 결과만 발표 자료와 산출물에 사용"]</pre>
+<h3>2️⃣ GitHub: 코드 병합과 배포</h3>
 <pre class="mermaid">flowchart LR
-    G1["팀원별 브랜치에서 개발"] --&gt; G2["병합 전 확인"] --&gt; G3["팀장이 main으로 병합"] --&gt; G4["Railway 자동 빌드 및 서버 재실행"]</pre>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>단계</b></th><th><b>방식</b></th></tr></thead><tbody><tr><td><b>개발</b></td><td>팀원별 GitHub 개인 작업 공간(브랜치) 운영</td></tr><tr><td><b>병합 전 확인</b></td><td>  • 얼굴 사진, 원본 데이터, 비밀 키 혼입 여부<br/>  • 앱 코드 자동 검사 오류 여부</td></tr><tr><td><b>병합</b></td><td>팀장 확인 후 최종 코드(<code>main</code>)로 병합</td></tr><tr><td><b>배포</b></td><td><code>main</code> 변경 시 Railway가 자동으로 빌드해 서버(FastAPI) 재실행, DB는 Railway의 MySQL</td></tr><tr><td><b>충돌 방지</b></td><td>각자 맡은 파일만 수정, 기능이 만나는 지점은 주고받는 데이터 이름을 미리 약속 (예: 폰 눈 감시 기능 ↔ 운행 화면)</td></tr></tbody></table></div>
-<h3>5-3. 결정 권한과 공유 도구</h3>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>방식</b></th></tr></thead><tbody><tr><td><b>방향 결정</b></td><td>  • 기능과 방식은 팀원이 각자 아이디어를 내고 그중 가장 나은 안을 다수결로 선택<br/>  • 판정 방식이나 기준값처럼 시험으로 가릴 수 있는 것은 시험 규칙을 먼저 정해 두고 결과로 결정</td></tr><tr><td><b>화면 결정</b></td><td>  • 앱 디자인: 전지혜<br/>  • 관리자 웹 디자인: 권덕윤<br/>  • 화면 문구와 순서: 팀장</td></tr><tr><td><b>공유 도구</b></td><td>  • Notion (할 일, 기록, 근거 자료, 발표 자료)<br/>  • Slack (메신저)<br/>  • 구글 드라이브 (사진, 영상, 측정 파일, 모델)<br/>  • Weights &amp; Biases (시험 기록)</td></tr></tbody></table></div>
+    G1["팀원별 브랜치에서 개발"] --&gt; G2["병합 전 확인"] --&gt; G3["박은비가 main으로 병합"] --&gt; G4["Railway 자동 빌드 및 서버 재실행"]</pre>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>단계</b></th><th><b>방식</b></th></tr></thead><tbody><tr><td><b>개발</b></td><td>팀원별 GitHub 개인 작업 공간(브랜치) 운영</td></tr><tr><td><b>병합 전 확인</b></td><td>  • 얼굴 사진, 원본 데이터, 비밀 키 혼입 여부<br/>  • 앱 코드 자동 검사 오류 여부</td></tr><tr><td><b>병합</b></td><td>박은비 확인 후 최종 코드(<code>main</code>)로 병합</td></tr><tr><td><b>배포</b></td><td><code>main</code> 변경 시 Railway가 자동으로 빌드해 서버(FastAPI) 재실행, DB는 Railway의 MySQL</td></tr><tr><td><b>충돌 방지</b></td><td>각자 맡은 파일만 수정, 기능이 만나는 지점은 주고받는 데이터 이름을 미리 약속 (예: 폰 눈 감시 기능 ↔ 운행 화면)</td></tr></tbody></table></div>
+<h3>3️⃣ 결정 권한과 공유 도구</h3>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>방식</b></th></tr></thead><tbody><tr><td><b>방향 결정</b></td><td>  • 기능과 방식은 팀원이 각자 아이디어를 내고 그중 가장 나은 안을 다수결로 선택<br/>  • 판정 방식이나 기준값처럼 시험으로 가릴 수 있는 것은 시험 규칙을 먼저 정해 두고 결과로 결정</td></tr><tr><td><b>화면 결정</b></td><td>  • 앱 디자인: 전지혜<br/>  • 관리자 웹 디자인: 권덕윤<br/>  • 화면 문구와 순서: 박은비</td></tr><tr><td><b>공유 도구</b></td><td>  • Notion (할 일, 기록, 근거 자료, 발표 자료)<br/>  • Slack (메신저)<br/>  • 구글 드라이브 (사진, 영상, 측정 파일, 모델)<br/>  • Weights &amp; Biases (시험 기록)</td></tr></tbody></table></div>
 <hr/>
 <h2>부록 | 담당 코드 위치</h2>
 <ul>
 <li>GitHub 저장소에서 각자 맡은 코드를 찾기 위한 참고 자료 (git 기록으로 확인: 2026.12.16)</li>
 <li>서버 칸은 <code>sleep_detector_api/</code>, 앱 칸은 <code>sleep_detector_app/lib/</code> 아래 경로, 기타 칸은 저장소 최상위부터의 경로, 팀원별 작업 공간(브랜치) 이름 병기</li>
-<li>모든 파일의 첫 틀(파일 구조, 설명 주석)은 팀장이 10/14에 만들고 각 담당자가 내용 작성, 팀장은 병합 시 연결 부분을 함께 수정</li>
+<li>모든 파일의 첫 틀(파일 구조, 설명 주석)은 박은비가 10/14에 만들고 각 담당자가 내용 작성, 박은비는 병합 시 연결 부분을 함께 수정</li>
 <li>앱 화면 디자인은 11/17 ~ 11/25 전면 개편 때 전지혜가 모든 화면에 적용, 따라서 측정, 휴식, 내 정보, 지도, 챗봇 화면처럼 다른 사람이 기능을 맡은 화면에도 전지혜의 수정 기록 다수</li>
 <li>아래 '담당'은 해당 파일의 <b>기능을 책임진 사람</b></li>
 </ul>

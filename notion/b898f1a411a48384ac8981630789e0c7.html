@@ -1,5 +1,5 @@
 
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>결과 요약</h3>
 <ul>
 <li>데이터 7종 점검 ⇒ 성능을 결정한 요인 = 모델 X, <b>데이터 차이</b> O</li>
@@ -21,10 +21,10 @@
     class E eval</pre></div></div>
 <ul>
 <li><b>그림 파일</b>: <code>D:\scratch\eda_ppt\fig\</code> (PNG, 슬라이드에 바로 사용), 생성 코드 <code>D:\scratch\eda_ppt\eda_charts.py</code> (분포 그래프), <code>eda_examples.py</code> (예시 사진 판)</li>
-<li><b>AI-Hub 예시 사진</b>: 팀장 허락 (11/11), 팀원 얼굴 X, 눈 영역만</li>
+<li><b>AI-Hub 예시 사진</b>: 박은비 허락 (11/11), 팀원 얼굴 X, 눈 영역만</li>
 </ul>
 <hr/>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🗺️</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>사용 데이터 개요: 적외선 / 컬러 × 외국인 / 한국인</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>구분</b></th><th><b>외국인</b></th><th><b>한국인</b></th></tr></thead><tbody><tr><th><b>적외선</b></th><td>MRL Eye Dataset (37명, 눈 영역 흑백 84,898장)</td><td>AI-Hub 173 「졸음운전 예방을 위한 운전자 상태 정보 영상」 (실제 운전자)</td></tr><tr><th><b>컬러</b></th><td>CEW (인터넷 얼굴 사진, 원인 확인용)</td><td>  • AI-Hub 548 「안구 움직임 영상 데이터」 (웹캠)<br/>  • AI-Hub 71421 「디스플레이 중심 안구 움직임」 (화면을 보는 영상)<br/>  • 팀 사진</td></tr></tbody></table></div>
 <ul>
@@ -33,7 +33,7 @@
 <li><b>발견 사항</b>: 앱 = 휴대폰 컬러 카메라 ⇒ 적외선 데이터만으로는 부족 ⇒ AI-Hub 548 추가 학습의 근거</li>
 <li><b>그림 계획</b>: 2 × 2 데이터 지도 (위 표) + 하단에 예시 사진 판을 하나씩 작게 배치</li>
 </ul></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">1️⃣</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>MRL Eye Dataset: 공개 분할의 함정</h3>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/b898f1a411a48384ac8981630789e0c7_1.png"/><figcaption class="n-cap"><code>ex_mrl.png</code> — MRL 예시 (뜸 6, 감음 6)</figcaption></figure>
 <div class="n-file">eda_photos_mrl.zip</div>
@@ -46,7 +46,7 @@
 <li>사람마다 감은 눈 비율 2 ~ 100%, 장수 382 ~ 10,257장 ⇒ 비율까지 맞추는 분할 필수</li>
 <li><b>발견 사항</b>: Kaggle [정확도 99%] 노트북도 같은 분할이면 [처음 보는 사람] 기준 성능이 아님</li>
 </ul></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">2️⃣</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>AI-Hub 173: 한국인 실제 운전자, 감은 눈은 드묾</h3>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/b898f1a411a48384ac8981630789e0c7_3.png"/><figcaption class="n-cap"><code>ex_aihub173.png</code> — 실제도로 및 통제환경 원본 + 자른 눈</figcaption></figure>
 <div class="n-file">eda_photos_aihub173.zip</div>
@@ -61,7 +61,7 @@
 <li><b>문제 ⇒ 해결</b>: AI-Hub 해외 IP 차단 ⇒ Colab 사용 불가 ⇒ 국내 PC에서 수령 후 서버와 같은 방식으로 추출</li>
 <li><b>발견 사항</b>: 마스크 착용 시 MediaPipe 얼굴 미검출 47.6% ⇒ 서버는 앱 판단대로 경고</li>
 </ul></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">3️⃣</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>AI-Hub 548: 휴대폰과 같은 컬러 카메라, 반쯤 감은 눈 라벨</h3>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/b898f1a411a48384ac8981630789e0c7_5.png"/><figcaption class="n-cap"><code>ex_aihub548.png</code> — 웹캠 컬러 원본 + 자른 컬러 눈 (뜸 / 반쯤 / 감음)</figcaption></figure>
 <div class="n-file">eda_photos_aihub548.zip</div>
@@ -78,7 +78,7 @@
 </ul>
 </li>
 </ul></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">4️⃣</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>감은 눈 비율: 데이터별 50% ~ 2%</h3>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/b898f1a411a48384ac8981630789e0c7_6.png"/><figcaption class="n-cap"><code>01_label_ratio.png</code> — 데이터별 뜸 / 반쯤 / 감음 비율</figcaption></figure>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>데이터</b></th><th><b>감음</b></th><th><b>반쯤</b></th></tr></thead><tbody><tr><th><b>MRL Eye Dataset</b></th><td>49.4%</td><td>—</td></tr><tr><th><b>AI-Hub 173 실제도로 (추출한 눈)</b></th><td>17.3%</td><td>—</td></tr><tr><th><b>AI-Hub 548 Validation G1</b></th><td>1.8%</td><td>1.7%</td></tr><tr><th><b>AI-Hub 548 TS_G1_2 255명</b></th><td>1.5%</td><td>1.8%</td></tr><tr><th><b>CEW</b></th><td>49.2%</td><td>—</td></tr><tr><th><b>팀 사진 (기본)</b></th><td>37.1%</td><td>25.5%</td></tr></tbody></table></div>
@@ -87,7 +87,7 @@
 <li><b>해결</b>: 학습 = 감음과 뜸 균등 추출 / 평가 = <b>균형 정확도</b> (감은 눈 적중률과 뜬 눈 적중률의 평균)</li>
 <li><b>발견 사항</b>: 반쯤 감은 눈 라벨 = AI-Hub 548과 팀 사진에만 존재 ⇒ 반쯤 취소율은 두 데이터로만 측정</li>
 </ul></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">5️⃣</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>눈 추출, 정규화, 학습과 서버의 일치</h3>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/b898f1a411a48384ac8981630789e0c7_7.png"/><figcaption class="n-cap"><code>06_normalization.png</code> — 정규화 4가지 × 사람 단위 5-fold</figcaption></figure>
 <ul>
@@ -97,7 +97,7 @@
 <li><b>정규화 4가지 비교</b>: 현재 방식 0.942 (가장 어려운 데이터 기준) 최고, CLAHE 0.940, 평활화 0.938</li>
 <li><b>발견 사항</b>: fold 간 편차 0.7 ~ 1.1%p ⇒ 1%p 이내 차이는 개선으로 보지 않음</li>
 </ul></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">6️⃣</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>눈 크기: CEW 오경보와 앱 카메라 프레임</h3>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/b898f1a411a48384ac8981630789e0c7_8.png"/><figcaption class="n-cap"><code>04_eye_width.png</code> — 데이터별 눈 폭 분포</figcaption></figure>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/b898f1a411a48384ac8981630789e0c7_9.png"/><figcaption class="n-cap"><code>ex_cew.png</code> — CEW 예시 (인터넷 얼굴 사진 100×100)</figcaption></figure>
@@ -117,7 +117,7 @@
 <li>단, 축소한 548 (6.3%)은 CEW (67.9%)의 1/10, EAR도 CEW에서만 32% 오판 ⇒ 인터넷 사진, 압축, 각도 차이까지 복합 원인</li>
 <li><b>발견 사항</b>: 앱이 서버로 보내는 프레임도 눈 약 19px (11/11 확인) ⇒ 작은 눈은 앱에서도 흔함, 그럼에도 팀 프레임은 성능 유지 ⇒ CEW = 크기 + 사진 성격 차이</li>
 </ul></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">7️⃣</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>시선: 화면을 내려다보면 뜬 눈도 EAR 감소</h3>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/b898f1a411a48384ac8981630789e0c7_11.png"/><figcaption class="n-cap"><code>ex_aihub71421.png</code> — AI-Hub 71421 화면 보는 영상</figcaption></figure>
 <div class="n-file">eda_photos_aihub71421.zip</div>
@@ -132,7 +132,7 @@
 <li><b>기기별</b>: 차량 LCD 63.2%, 노트북 49.5%, 태블릿 10.2%, 운전 자세 (팀 사진) 0.6%</li>
 <li><b>발견 사항</b>: EAR을 빼고 CNN만 쓰면 7.0% ⇒ 단, 반쯤 감은 눈에 대한 영향은 미확인 ⇒ 서버 규칙 유지, 발표에서 한계로 제시</li>
 </ul></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">8️⃣</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>데이터 역할 분리: 선정, 측정, 최종 시험</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>데이터</b></th><th><b>역할</b></th><th><b>학습과 중복</b></th></tr></thead><tbody><tr><th><b>AI-Hub 548 Training 선정용 115명</b></th><td>기준값 및 설정 선정</td><td>0명</td></tr><tr><th><b>AI-Hub 548 Validation 151명</b></th><td>측정 1회</td><td>0명 (자동 제외)</td></tr><tr><th><b>AI-Hub 548 TS_G1_2 255명</b></th><td>최종 시험 (컬러)</td><td>0명</td></tr><tr><th><b>AI-Hub 71421 Training 47명</b></th><td>최종 시험 (화면을 보는 영상)</td><td>0명</td></tr><tr><th><b>AI-Hub 173 통제환경 216명</b></th><td>참고 (적외선)</td><td>0명</td></tr><tr><th><b>팀 사진 518장</b></th><td>시연 확인 마지막 1회</td><td>학습 미사용</td></tr></tbody></table></div>
 <pre class="mermaid">flowchart LR

@@ -1,5 +1,5 @@
 
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>결과 요약</h3>
 <ul>
 <li>화면을 보지 않는 음성 방식 ⇒ 도로교통법 제49조 근거</li>
@@ -23,7 +23,7 @@
     class B,C,D,E step
     class F pass
     class G fail</pre></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🎙️</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>운전 중 음성 퀴즈 설계</h3>
 <h4>1️⃣ 설계 근거</h4>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>구분</b></th><th><b>근거</b></th><th><b>설계 반영</b></th></tr></thead><tbody><tr><th><b>법적 근거</b></th><td>도로교통법 제49조 제1항 제10호 + 시행령 제29조 ⇒ 손을 쓰지 않는 장치는 예외</td><td>음성 방식</td></tr><tr><th><b>연구 근거</b></th><td>Takayama &amp; Nass (2008, Human Factors, 79명) ⇒ 졸린 운전자가 소리 내어 따라 말할 때 더 안전하게 운전</td><td>따라 말하기 문제</td></tr><tr><th><b>연구 근거</b></th><td>Oron-Gilad 외 (2008, 트럭 기사 12명) ⇒ 어려운 과제는 피로 증가</td><td>받아올림 없는 덧셈만</td></tr></tbody></table></div>
@@ -45,7 +45,7 @@
 <li><b>문제 ⇒ 해결</b>: [육십팔이요]의 [이]가 2로 인식 ⇒ 두 자리 이상 수 중 마지막 수만 답으로 처리</li>
 <li><b>보안</b>: 정답은 서버에만 보관, 채점한 문제 삭제 (재전송 방지), 같은 문장 연속 출제 없음</li>
 </ul></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🧩</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>유사 문장 정리 (11/09)</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>구분</b></th><th><b>내용</b></th></tr></thead><tbody><tr><th><b>문제</b></th><td>음성 인식 오차에 대비해 채점이 글자 30% 오차를 허용 ⇒ 문장 형식이 같으면 다른 문장을 말해도 통과<br/>  • 예: [눈길에서는 천천히 가겠습니다] ↔ [젖은 길에서는 천천히 가겠습니다] 0.92</td></tr><tr><th><b>원인</b></th><td>[~에서는 천천히 가겠습니다], [~하면 쉬어 가겠습니다]처럼 앞 2 ~ 4글자만 다른 문장들</td></tr><tr><th><b>해결</b></th><td>서버 채점 (repeat_score, 기준 0.7)으로 100문장 × 99 = 9,900쌍 전수 측정 ⇒ 겹치는 문장 22개 재작성</td></tr></tbody></table></div>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>개선 전</b></th><th><b>개선 후</b></th></tr></thead><tbody><tr><th><b>다른 문장을 말해도 통과되는 쌍</b></th><td>36쌍</td><td><b>0쌍</b> (가장 유사한 쌍 0.69)</td></tr><tr><th><b>짧은 답 ([쉬어 가겠습니다])으로 통과</b></th><td>1문장</td><td><b>0</b></td></tr><tr><th><b>의미가 혼동되는 문장</b></th><td>2개 ([졸음을 참지 않겠습니다], [눈길에서는])</td><td><b>0</b></td></tr></tbody></table></div>
@@ -53,12 +53,12 @@
 <li><b>발견 사항</b>: 오차를 허용하는 채점 ⇒ 문제 문장끼리도 서로 달라야 함, [비슷하다]는 감각 X, 모든 쌍의 점수 측정 O</li>
 <li><b>파일</b>: <code>sleep_detector_api/knowledge/voice_quiz/repeat_sentences.txt</code> (안전 다짐 문장 100개), <code>sleep_detector_api/services/voice_quiz_service.py</code> (repeat_score 채점), 커밋 d175caa</li>
 <li><b>2회 실패</b> ⇒ 단계 +1, 관리자 알림 (<code>sleep_detector_api/config.py</code> VOICE_QUIZ_MAX_TRIES)</li>
-<li><b>인식률 시험 (KPI 5️⃣)</b>: 팀장 <code>sleep_detector_api/tools/stt_score.py</code>, <code>sleep_detector_app/lib/tools/stt_test_main.dart</code> ⇒ <span style="color:#d9730d;">(팀장 결과 수치 기입 예정)</span></li>
+<li><b>인식률 시험 (KPI 5️⃣)</b>: 박은비 <code>sleep_detector_api/tools/stt_score.py</code>, <code>sleep_detector_app/lib/tools/stt_test_main.dart</code> ⇒ <span style="color:#d9730d;">(박은비 결과 수치 기입 예정)</span></li>
 <li><b>그림 계획</b>: 개선 전/후 유사 문장 쌍 표, 퀴즈 흐름도 (읽기 ⇒ 듣기 ⇒ 채점 ⇒ 통과 / 실패)</li>
 </ul></div></div>
 <hr/>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🔄</div><div class="n-cb">
-<h3>퀴즈 시점 및 순서 변경 (11/16 ~ 18, main, 팀장 결정)</h3>
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
+<h3>퀴즈 시점 및 순서 변경 (11/16 ~ 18, main, 박은비 결정)</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>이전</b></th><th><b>현재</b></th></tr></thead><tbody><tr><th><b>출제 시점</b></th><td>1, 2단계, 2분 간격</td><td><b>2단계 진입 시마다 필수</b> (2분 간격 삭제 11/18)</td></tr><tr><th><b>쉼터 및 정차 버튼</b></th><td>퀴즈 전 [정차했어요] ⇒ 퀴즈 생략</td><td><b>퀴즈 통과 후에만</b> [가까운 졸음쉼터 안내], [정차했어요]</td></tr><tr><th><b>2단계 중 재졸음</b></th><td>퀴즈 재출제</td><td>퀴즈 없이 바로 3단계</td></tr><tr><th><b>2회 실패</b></th><td>단계 +1, 관리자 알림</td><td>변경 없음 (no_response)</td></tr><tr><th><b>안내 문구</b></th><td>—</td><td>  • 시작 [깨어 있는지 확인할게요.]<br/>  • 통과 [확인했어요. …]</td></tr></tbody></table></div>
 <ul>
 <li><b>원인</b>: 2분 간격이 실제로 적용되는 경우는 시연 (휴식 5초)뿐 ⇒ 다시 2단계가 되어도 퀴즈가 출제되지 않던 문제</li>

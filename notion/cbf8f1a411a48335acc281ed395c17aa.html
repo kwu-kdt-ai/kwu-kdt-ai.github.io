@@ -1,5 +1,5 @@
 
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🗂️</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>폴더 구조</h3>
 <pre><code>D:\src\                         ← 개발 도구
 ├── flutter\                       Flutter SDK 3.44.6
@@ -18,7 +18,7 @@ D:\road_hazard_api\, D:\road_hazard_app\   ← 수업 원본 (참고용, 삭제 
 <li><code>venv\</code>, <code>build\</code>, <code>.dart_tool\</code>은 저장소에 올리지 않고 각자 PC에서 생성 (<code>python -m venv venv</code>, <code>flutter pub get</code>)</li>
 </ul>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>표시</b></th><th><b>의미</b></th><th><b>작업 내용</b></th></tr></thead><tbody><tr><th><b>🟢</b></th><td>변경 없음</td><td>수업 파일 복사 후 이름 및 문구만 변경</td></tr><tr><th><b>🟡</b></th><td>수정</td><td>함수 이름 및 JSON 형식은 유지, 내용만 프로젝트 기능으로 변경</td></tr><tr><th><b>🔴</b></th><td>신규</td><td>새로 작성 (← 표시된 수업 파일 참고)</td></tr><tr><th><b>⭐</b></th><td>핵심</td><td>미완성 시 시연 불가</td></tr><tr><th><b>✅</b></th><td>기본 틀 있음</td><td>기본 틀(모의 버전 및 함수 이름)이 저장소에 이미 존재</td></tr><tr><th><b>🆕</b></th><td>ML Kit판 신규</td><td>10.13 기획안 (휴대폰에서 눈 판정)</td></tr></tbody></table></div></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🔎</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>처리 위치 한눈에 보기</h3>
 <pre class="mermaid">flowchart LR
     subgraph APP["앱"]
@@ -52,29 +52,29 @@ D:\road_hazard_api\, D:\road_hazard_app\   ← 수업 원본 (참고용, 삭제 
     style APP fill:#eff6ff,stroke:#2563eb,stroke-width:2px
     style SERVER fill:#fefce8,stroke:#ca8a04,stroke-width:2px</pre>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>기능</b></th><th><b>위치</b></th><th><b>파일</b></th></tr></thead><tbody><tr><th><b>눈 뜸 / 감김 / 모름 (매 프레임)</b></th><td>앱</td><td><code>lib/services/eye_monitor.dart</code></td></tr><tr><th><b>연속 감김 시간, PERCLOS, 얼굴 없음</b></th><td>앱</td><td><code>lib/services/eye_monitor.dart</code></td></tr><tr><th><b>의심 사진 확인 (EAR / CNN)</b></th><td>서버</td><td><code>services/face_service.py</code></td></tr><tr><th><b>10분 졸음 횟수, 단계, 해제, 휴식, 퀴즈 실패</b></th><td>서버</td><td><code>services/sleep_state.py</code></td></tr><tr><th><b>연속 운전 시간, 휴게 알림, 휴게 미준수</b></th><td>서버</td><td><code>services/drive_timer.py</code> (ping 기준)</td></tr><tr><th><b>상황 요약 / 규정 / 단계, 보고서, 음성 보고</b></th><td>서버</td><td><code>llm_service</code> / <code>rag_service</code> / <code>agent_service</code></td></tr><tr><th><b>음성 퀴즈 출제 및 채점</b></th><td>서버</td><td><code>services/voice_quiz_service.py</code></td></tr><tr><th><b>음성 (TTS 및 STT)</b></th><td>앱</td><td><code>lib/services/voice_service.dart</code> (11/02부터 박은비)</td></tr><tr><th><b>고개 숙임 3초</b></th><td>앱</td><td><code>lib/services/eye_monitor.dart</code> (10/28, 29)</td></tr><tr><th><b>반쯤 감은 눈 확인 (10초마다 1장, 4회 중 3회)</b></th><td>앱 ⇒ 서버</td><td><code>eye_monitor.dart</code> ⇒ <code>face_service.check_half</code>, <code>sleep_state.add_half</code> (11/10)</td></tr><tr><th><b>1단계 = AI 없이 기록만, 2단계부터 AI</b></th><td>서버</td><td><code>routers/detect.py</code> (11/16)</td></tr><tr><th><b>3단계 [깨어 있어요] 응답</b></th><td>앱 ⇒ 서버</td><td><code>warning_screen.dart</code> ⇒ <code>POST /drive/wake</code> (11/15)</td></tr><tr><th><b>운행 종료 AI 리포트</b></th><td>서버 ⇒ 앱</td><td><code>POST /drive/end</code>, <code>agent_service.drive_report</code> ⇒ <code>drive_report_screen.dart</code> (11/16)</td></tr><tr><th><b>단계별 문구 (말풍선 및 음성 공통)</b></th><td>앱</td><td><code>lib/stage_texts.dart</code></td></tr><tr><th><b>가까운 졸음쉼터 (경고 음성 및 지도)</b></th><td>앱 + 서버</td><td><code>rest_area_service.dart</code>, <code>routers/rest_area.py</code> (장수연)</td></tr></tbody></table></div></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🖥️</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>백엔드 서버 (<code>sleep_detector_api/</code>)</h3>
 <h4>1️⃣ 폴더 구조</h4>
 <pre><code>sleep_detector_api/                    ← road_hazard_api 복사
-    ├── main.py                 🟡✅ 라우터 등록 (hazard → event, quiz 추가)
+    ├── main.py                 🟡✅ 라우터 등록 (hazard ⇒ event, quiz 추가)
     ├── config.py               🔴✅ 서버 기준 수치 전체 / 시연 모드(DEMO_MODE) / CNN 스위치 / Gemini 설정 / 음성 퀴즈 · ping 설정
     ├── requirements.txt        🟡✅ + mediapipe==1.1.0, opencv-python-headless==5.0.0.93 (버전 고정)
     │                                  (torch는 tools/requirements-cnn.txt에 별도, 김세호 · 장수연 · 박은비 PC만, 10/28)
     ├── Procfile, railpack.json 🟢  Railway 배포
     ├── .env                    🟡  + GEMINI_API_KEY (GitHub 업로드 금지)
-    ├── .env.example            🔴✅ .env 견본 (값 없이 이름만) → 각자 copy .env.example .env
+    ├── .env.example            🔴✅ .env 견본 (값 없이 이름만) ⇒ 각자 copy .env.example .env
     ├── .gitignore              🔴✅ .env, venv/, uploads/, chroma_db/, __pycache__/
     ├── auth/                   🟢  jwt.py, password.py
     ├── database/               🟢  orm.py, db_connection.py
-    ├── models/models.py        🟡✅ User 변경 없음, Hazard → SleepEvent (필드 추가 없음)
+    ├── models/models.py        🟡✅ User 변경 없음, Hazard ⇒ SleepEvent (필드 추가 없음)
     ├── schema/
     │   ├── request.py          🟡✅ 로그인 · 채팅 · StatusUpdate + VoiceQuizAnswer + 🆕 DrivePing
-    │   └── response.py         🟡✅ HazardResponse → SleepEventResponse
+    │   └── response.py         🟡✅ HazardResponse ⇒ SleepEventResponse
     ├── routers/
     │   ├── user.py             🟢  회원가입 / 로그인 / 구글 / 내 정보
-    │   ├── detect.py           🟡⭐✅ POST /detect (의심 사진 확인 → AI → 저장 → 퀴즈), /drive/start, /drive/calibrate,
+    │   ├── detect.py           🟡⭐✅ POST /detect (의심 사진 확인 ⇒ AI ⇒ 저장 ⇒ 퀴즈), /drive/start, /drive/calibrate,
     │   │                              /drive/rest, /drive/resume, 🆕 /drive/ping
-    │   ├── event.py            🟡  ← hazard.py  내 경고 목록 / 처리 상태 변경(조치완료 → 3단계 해제)
+    │   ├── event.py            🟡  ← hazard.py  내 경고 목록 / 처리 상태 변경(조치완료 ⇒ 3단계 해제)
     │   ├── admin.py            🟡  관리자 경고 목록 / 통계
     │   ├── chat.py             🟢  규정 도우미
     │   └── quiz.py             🔴✅ POST /quiz/answer · 운전 중 음성 퀴즈 채점  ← chat.py 구조 참고
@@ -92,9 +92,9 @@ D:\road_hazard_api\, D:\road_hazard_app\   ← 수업 원본 (참고용, 삭제 
     │                                  (.pt · .task는 GitHub 업로드 금지, Google Drive로만 공유)
     ├── 🆕 tools/               🔴  PC 실행용 시험 · 측정 도구 (서버 코드 아님)
     │   ├── kpi3_scenarios.py          KPI 3️⃣ 단계 전환 시나리오 12개 자동 시험 (박은비)
-    │   ├── kpi_frames.py              촬영 사진 · 영상 → 이름 붙인 프레임 (KPI 1️⃣, 김세호)
+    │   ├── kpi_frames.py              촬영 사진 · 영상 ⇒ 이름 붙인 프레임 (KPI 1️⃣, 김세호)
     │   ├── webcam_eye_cnn.py          웹캠 실시간 CNN 두 모델 + 서버 판정 시연 (장수연)
-    │   ├── phone_drive_wandb.py       시연 휴대폰 실시간 시험 로그 → W&amp;B (김세호)
+    │   ├── phone_drive_wandb.py       시연 휴대폰 실시간 시험 로그 ⇒ W&amp;B (김세호)
     │   ├── stt_score.py               STT 시험 채점, 서버와 같은 채점 코드 (박은비)
     │   └── requirements-cnn.txt       torch · torchvision CPU 버전 (김세호 · 장수연 · 박은비 PC만)
     ├── knowledge/              🔴  규정 PDF 3~5개 (law.go.kr 원문) · README.md
@@ -125,7 +125,7 @@ D:\road_hazard_api\, D:\road_hazard_app\   ← 수업 원본 (참고용, 삭제 
     ├── static/img/                 favicon · logo (관리자 웹)
     └── tools/
         ├── check_cnn.py            CNN의 서버 판정 연결 여부 · 대체 동작 시험
-        ├── eye_replay.py           시연 휴대폰 거치 시험 기록 → 기준값 후보별 경고 횟수
+        ├── eye_replay.py           시연 휴대폰 거치 시험 기록 ⇒ 기준값 후보별 경고 횟수
         ├── kpi4_rag.py · kpi4_questions.csv   KPI 4️⃣ RAG 효과 (LLM 단독 vs LLM + RAG)
         ├── kpi6_voice.py           KPI 6️⃣ 기사 음성 보고 수치 정확도
         └── seed_demo.py            시연용 예시 데이터 (예시 기사 + 일주일치 경고)</code></pre>
@@ -143,18 +143,18 @@ D:\road_hazard_api\, D:\road_hazard_app\   ← 수업 원본 (참고용, 삭제 
 <li><b>현재 값</b></li>
 </ul>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>상수</b></th><th><b>현재 값</b></th></tr></thead><tbody><tr><th><b><code>DEMO_MODE</code></b></th><td>시간 단축: 10분 ⇒ <b>3분</b>(11/10), 15분 ⇒ 1분, 2시간 ⇒ 2분</td></tr><tr><th><b><code>CNN_MODEL_PATH</code></b></th><td><code>ml_models/eye_cnn_548.pt</code> (11/03, 기준 0.4 유지)</td></tr><tr><th><b><code>PRE_WARN_ON</code></b></th><td><code>False</code>, 예비 경고 비활성화 (1단계와 중복, 11/15), <code>.env</code>에 <code>PRE_WARN_ON=true</code>이면 다시 활성화</td></tr><tr><th><b><code>REST_WAIT_SEC</code></b><b>, </b><b><code>REST_WAIT_TEXT</code></b></th><td>기본 <code>REST_MIN × 60</code>(15분), 환경 변수 <code>REST_WAIT_SEC</code>로 <b>휴식 대기 시간만</b> 단축 (시연 5초, 11/12), 안내 문구도 이 값을 따름</td></tr><tr><th><b><code>DRIVER_VOICE_MAX_CHARS</code></b></th><td>90 ⇒ <b>50</b> (11/16, 한 문장 약 4초)</td></tr><tr><th><b><code>LISTEN_SEC</code></b><b>, </b><b><code>REPEAT_MIN_SCORE</code></b></th><td><b>10</b>, <b>0.7</b> (11/02 KPI 5️⃣)</td></tr><tr><th><b><code>TOKEN_EXPIRE_MIN</code></b><b>, </b><b><code>TOKEN_REFRESH_MIN</code></b></th><td>12시간, 6시간 (운행 중 로그인 유지, ping 시 새 토큰 발급)</td></tr><tr><th><b>(서비스 내부) </b><b><code>LLM_TIMEOUT_SEC</code></b><b>, </b><b><code>AGENT_TIMEOUT_SEC</code></b><b>, </b><b><code>AGENT_DEADLINE_SEC</code></b></th><td>5, 6, <b>7</b>초</td></tr></tbody></table></div></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📱</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>Flutter 앱 (<code>sleep_detector_app/</code>)</h3>
 <h4>1️⃣ 폴더 구조</h4>
 <pre><code>sleep_detector_app/                      ← road_hazard_app 복사
 ├── pubspec.yaml                 🟡✅ + camera, wakelock_plus, flutter_tts, speech_to_text (✅)
-│                                      + 🆕 google_mlkit_face_detection, image (감긴 프레임 → jpg)
-├── android/.../AndroidManifest.xml  🟡✅ 카메라 · 위치 권한 + RECORD_AUDIO · 음성인식 &lt;queries&gt; → 재설치
+│                                      + 🆕 google_mlkit_face_detection, image (감긴 프레임 ⇒ jpg)
+├── android/.../AndroidManifest.xml  🟡✅ 카메라 · 위치 권한 + RECORD_AUDIO · 음성인식 &lt;queries&gt; ⇒ 재설치
 ├── android/app/build.gradle      🟡  minSdk 21 이상 확인 (ML Kit)
 ├── android/app/google-services.json 🟢  구글 로그인 (GitHub 업로드 금지)
 │
 lib/
-├── main.dart                    🟢  앱 이름만 변경 ("도로 위험 감지" → "졸음 가드")
+├── main.dart                    🟢  앱 이름만 변경 ("도로 위험 감지" ⇒ "졸음 가드")
 ├── theme.dart                   🟢  단계 색 (success / warning / danger + 2단계 주황 추가)
 ├── config.dart                  🔴🆕 앱 기준 수치 (눈 판정 · ping 간격)
 │
@@ -170,12 +170,12 @@ lib/
 │   └── voice_service.dart      🔴✅ TTS speak() · alarm() + STT listen() (인식 글자 실시간 전달)
 │
 ├── utils/
-│   └── camera_image_utils.dart 🔴🆕 CameraImage → InputImage (google_mlkit_commons 예제) · CameraImage → jpg
+│   └── camera_image_utils.dart 🔴🆕 CameraImage ⇒ InputImage (google_mlkit_commons 예제) · CameraImage ⇒ jpg
 │
 ├── 🆕 tools/                    측정 · 시험용 (앱과 별도 실행: flutter run -t lib/tools/파일)
-│   ├── eye_measure_main.dart       사진 여러 장 ML Kit 측정 → CSV (KPI 1️⃣, 김세호)
+│   ├── eye_measure_main.dart       사진 여러 장 ML Kit 측정 ⇒ CSV (KPI 1️⃣, 김세호)
 │   ├── eye_live_main.dart          시연 휴대폰 실시간 눈 · 고개 시험 화면 (김세호)
-│   ├── stt_test_main.dart          STT 시험 · 문제 읽기 → 10초 청취 → 기록 (KPI 5️⃣, 박은비)
+│   ├── stt_test_main.dart          STT 시험 · 문제 읽기 ⇒ 10초 청취 ⇒ 기록 (KPI 5️⃣, 박은비)
 │   └── map_preview_main.dart       지도 화면 미리보기 (장수연)
 │
 └── screens/
@@ -184,12 +184,12 @@ lib/
     ├── main_screen.dart         🟡  하단 탭: 홈 / 운행 기록 / 규정 도우미
     ├── home_screen.dart         🟡  [운행 시작] [사진 1장 테스트] 최근 경고
     ├── calibration_screen.dart  🔴✅ 출발 시 "정면 5초" 개인 기준 측정 (ML Kit + 사진 5장 서버 전송)
-    ├── drive_screen.dart        🔴⭐✅ 카메라 영상 → eye_monitor, 의심 시 /detect, 30초 ping, 단계 색, 휴게 배너
+    ├── drive_screen.dart        🔴⭐✅ 카메라 영상 ⇒ eye_monitor, 의심 시 /detect, 30초 ping, 단계 색, 휴게 배너
     ├── warning_screen.dart      🟡✅ ← detect_result_screen.dart   경고 + 알람 · 고정 문구 · 음성 보고 + 운전 중 음성 퀴즈 + [정차했어요]
     │                                (🔴 운행 화면 위에 오버레이 · 카메라 · 눈 판정 중단 방지)
-    ├── rest_screen.dart         🔴✅ [정차했어요] 후 휴식 15분 타이머 → [운행 재개] → 1단계 (퀴즈 없음)
+    ├── rest_screen.dart         🔴✅ [정차했어요] 후 휴식 15분 타이머 ⇒ [운행 재개] ⇒ 1단계 (퀴즈 없음)
     ├── quiz_screen.dart         🔴  (STT 불가 시에만, 모듈 B) [운행 재개] 시 복귀 화면 퀴즈
-    ├── upload_screen.dart       🟡✅ 사진 1장 → ML Kit 값 표시 + /detect (비상 시연 · KPI 1️⃣ 측정)
+    ├── upload_screen.dart       🟡✅ 사진 1장 ⇒ ML Kit 값 표시 + /detect (비상 시연 · KPI 1️⃣ 측정)
     ├── regulation_screen.dart   🟢✅ RAG 규정 근거
     ├── history_screen.dart      🟡✅ ← my_reports_screen.dart   운행 기록, 단계 필터
     ├── chat_screen.dart         🟡✅ 규정 도우미 채팅 (RAG)
@@ -215,8 +215,8 @@ lib/
     ├── guide_screen.dart            앱 사용 가이드 (≡ 메뉴)
     ├── drive_report_screen.dart     운행 종료 AI 리포트 (11/16)
     ├── event_detail_screen.dart     경고 1건 상세 · 졸음 사진 + AI 분석 (11/15)
-    ├── quiz_screen.dart             🔁 모듈 B 화면 → 운전 중 음성 퀴즈 화면 (모듈 A, 2단계 경고에서 표시)
-    └── main_screen.dart             🔁 로그인 직후 연락처 확인 → 비어 있으면 필수 입력 창</code></pre>
+    ├── quiz_screen.dart             🔁 모듈 B 화면 ⇒ 운전 중 음성 퀴즈 화면 (모듈 A, 2단계 경고에서 표시)
+    └── main_screen.dart             🔁 로그인 직후 연락처 확인 ⇒ 비어 있으면 필수 입력 창</code></pre>
 <hr/>
 <h4>2️⃣ 앱 파일 상세</h4>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>파일</b></th><th><b>표시</b></th><th><b>수업 원본</b></th><th><b>작업 내용</b></th></tr></thead><tbody><tr><th><b><code>lib/services/eye_monitor.dart</code></b></th><td>신규 / 핵심</td><td>(없음), <code>google_mlkit_face_detection</code> 예제</td><td><code>FaceDetector(enableClassification: true, performanceMode: fast, minFaceSize: 0.15)</code><br/>  • <b><code>processFrame(CameraImage)</code></b>: 분석 중이면 폐기(<code>_busy</code>) ⇒ 두 눈 평균 확률 ⇒ <code>감김 / 뜸 / 모름(null · 얼굴 없음)</code> ⇒ 연속 감김 시간 및 PERCLOS(최근 30초, 모름 제외) 갱신 ⇒ 감긴 프레임 보관 ⇒ 의심 시 <code>onSuspect(reason, closedSec, perclos, eyeOpenProb, frame)</code> 호출<br/>  • 재집계 조건: 미세수면은 눈을 다시 떠야, PERCLOS는 기준 아래로 내려간 뒤 다시 초과해야 집계<br/>  • 모름 3초 ⇒ <code>onCheckCamera()</code><br/>  • <b><code>analyzeFile(path)</code></b>: 사진 파일 1장의 눈 뜸 확률 (측정 및 사진 1장 테스트용)<br/>  • <b><code>calibrate(paths)</code></b>: 평소 확률 중앙값 × 0.5 ⇒ 개인 기준 (0.2~0.4, 실패 시 0.3)<br/>  • 고개 각도 및 미소 미사용, <code>close()</code></td></tr><tr><th><b><code>lib/utils/camera_image_utils.dart</code></b></th><td>신규</td><td>(없음), <code>google_mlkit_commons</code> 예제</td><td>  • <code>toInputImage(CameraImage, camera)</code> (Android nv21 우선)<br/>  • <code>toJpg(CameraImage)</code> (<code>image</code> 패키지, 의심 시에만 호출)</td></tr><tr><th><b><code>lib/config.dart</code></b></th><td>신규</td><td>서버 <code>config.py</code> 구조 참고</td><td>  • <code>eyeClosedProb = 0.3</code>, <code>closedSec = 1.5</code>, <code>perclosWindowSec = 30</code>, <code>perclosThreshold = 0.15</code>, <code>unknownSec = 3</code>, <code>minFaceSize = 0.15</code>, <code>calibSec = 5</code>, <code>calibRatio = 0.5</code>, <code>calibMin = 0.2</code>, <code>calibMax = 0.4</code>, <code>pingSec = 30</code> (모두 초기값, KPI 1️⃣로 조정)<br/>  • <code>eyeClosedProb</code> <b>0.25</b> (10/28), <code>useContourEar = false</code>(휴대폰 EAR 미사용)<br/>  • 고개 규칙 <code>headRuleOn</code>, <code>headDownDeg = 6</code>, <b><code>headDownSec = 3</code></b>, <code>headBaseSec = 60</code>, <code>headBaseMinFrames = 20</code><br/>  • <code>baseUrl</code>은 <code>--dart-define=API_BASE_URL</code></td></tr><tr><th><b><code>lib/screens/drive_screen.dart</code></b></th><td>신규 / 핵심 / 기본 틀</td><td><code>upload_screen.dart</code>, <code>report_screen.dart</code>(위치), Flutter 9, 10일차</td><td>  • 전면 카메라 미리보기 + <code>startImageStream</code> ⇒ <code>eye_monitor.processFrame</code><br/>  • <code>onSuspect</code> ⇒ <code>toJpg</code> ⇒ <code>sendDetect</code>(위도 및 경도 포함) ⇒ 응답이 <code>is_sleep</code>이면 <code>warning_screen</code> 오버레이<br/>  • <b>30초마다 </b><b><code>sendPing</code></b> ⇒ <code>stage</code>로 화면 색 변경 (1단계 자동 해제 및 조치완료 반영), <code>rest_due</code>이면 휴게 배너 + 음성 1회<br/>  • <code>onCheckCamera</code> ⇒ 음성 [카메라를 확인하세요]<br/>  • 화면 꺼짐 방지, 0단계 화면에 눈 뜸 확률 표시, 종료 시 스트림 정지 및 <code>close()</code></td></tr><tr><th><b><code>lib/screens/warning_screen.dart</code></b></th><td>수정 / 기본 틀</td><td><code>detect_result_screen.dart</code></td><td>  • 단계별 색 + 요약 + 안내문 + [규정 보기]<br/>  • 알람음 ⇒ 고정 문구 (1단계 [일어나세요] / 2단계 [계속 졸고 있습니다. 가까운 졸음쉼터로 이동하세요]) ⇒ <code>driver_voice</code> ⇒ 운전 중 음성 퀴즈 (<code>speak</code> 출력 + <code>display</code> 크게 ⇒ 7초 청취, 화면 [듣는 중이에요] + 인식 글자 실시간 ⇒ <code>submitAnswer</code> ⇒ <code>message</code> 출력 ⇒ <code>next_quiz</code>이면 1회 더 ⇒ <code>stage</code>로 색 갱신)<br/>  • 3단계는 조치완료 전까지 30초마다 고정 문구<br/>  • 2단계 [정차했어요] ⇒ <code>rest_screen</code><br/>  • <b>Navigator.push 대신 drive_screen 위에 Stack으로 오버레이</b></td></tr><tr><th><b><code>lib/services/voice_service.dart</code></b></th><td>신규 / 기본 틀</td><td>(없음)</td><td>  • TTS(<code>flutter_tts</code>, ko-KR, 출력 종료까지 대기) + STT(<code>speech_to_text</code>, ko_KR, 최대 7초)<br/>  • 중간 결과는 화면 표시용으로 계속 전달, 반환값은 최종 결과만 (무응답 <code>''</code>, 인식기 없음 <code>null</code> = unavailable)<br/>  • 새 음성 수신 시 이전 음성 중단, <b>TTS 종료 후에만 STT</b><br/>  • <b>11/02부터 박은비 담당</b>: 10/29 STT 시험 도구(<code>lib/tools/stt_test_main.dart</code>)의 청취 방식 그대로 적용<br/>  • 청취 <b>10초</b>, 인식기 중단 시 재시작<br/>  • 유형별 종료 조건: 덧셈은 두 자리 수 인식 시 종료, 조각마다 끄고 0.3초 / 따라 말하기는 즉시 이어 청취, 문장과 0.8 이상 유사 시 종료<br/>  • 최종 결과 최대 1.5초 대기, TTS 1초 후 마이크<br/>  • 화면 안내 (첫 알림음 [말씀해 주세요] / 두 번째부터 [다시 한번 말씀해 주세요])<br/>  • <code>listen()</code>에 퀴즈 유형 및 문장 전달 인자 추가</td></tr><tr><th><b><code>lib/services/api_service.dart</code></b></th><td>수정 / 기본 틀</td><td>같은 파일</td><td>  • <code>sendDetect(jpg, reason, closedSec, perclos, eyeOpenProb, lat, lng)</code> (<code>uploadProfilePhoto</code> 방식)<br/>  • <code>sendPing(perclos)</code>, <code>startDrive()</code>, <code>sendCalibration(사진)</code>, <code>startRest()</code>, <code>resumeDrive()</code>, <code>submitAnswer(quizId, text, sec)</code>, <code>fetchMyEvents()</code>, <code>sendChat()</code> (기존)<br/>  • 10/28: <code>sendDetect</code>의 jpg는 <code>Uint8List?</code>, <b>사진 없이도 전송</b> (고개를 떨궈 얼굴이 화면 밖)</td></tr><tr><th><b><code>lib/models/sleep_response.dart</code></b></th><td>수정 / 기본 틀</td><td><code>detection_response.dart</code></td><td>  • <code>isSleep, stage, status, ear, eyeOpenProb, method, summary, guidance, driverVoice, sleepCount10min, regulations, eventId</code><br/>  • <code>VoiceQuiz</code>(quiz_id, type, speak, display, listen_sec, 정답 없음, <code>next_quiz</code>도 같은 클래스)<br/>  • <code>Regulation</code> 변경 없음</td></tr><tr><th><b><code>lib/models/drive_status.dart</code></b></th><td>신규</td><td><code>sleep_response.dart</code> 구조 참고</td><td>ping 응답: <code>stage, status, driveMin, restDue, restMessage</code></td></tr><tr><th><b><code>lib/models/sleep_event.dart</code></b></th><td>수정 / 기본 틀</td><td><code>hazard.dart</code></td><td>경고 1건, stageLabel, reason 명칭 (<code>no_response</code> = 음성 응답 없음, <code>rest_overdue</code> = 휴게 미준수)</td></tr><tr><th><b><code>lib/screens/calibration_screen.dart</code></b></th><td>신규 / 기본 틀</td><td><code>drive_screen.dart</code> 촬영 부분</td><td>[정면을 보세요] ⇒ 1초에 1장씩 <code>takePicture</code> 5장 ⇒ <code>eye_monitor.calibrate</code>(앱 기준) + <code>sendCalibration</code>(서버 기준 EAR) ⇒ 운행 화면, 실패 시 기본값으로 시작</td></tr><tr><th><b><code>lib/screens/rest_screen.dart</code></b></th><td>신규 / 기본 틀</td><td><code>splash_screen.dart</code> (타이머 및 화면 이동)</td><td><code>startRest()</code> ⇒ 15분 카운트다운 (눈 판정 중지, ping 지속, 음성 [15분 쉬고 출발하세요]) ⇒ [운행 재개] ⇒ <code>resumeDrive()</code> ⇒ 1단계로 운행 화면 (음성 [주의 단계로 다시 출발합니다]), 퀴즈 없음</td></tr><tr><th><b><code>lib/screens/quiz_screen.dart</code></b><b> (모듈 B일 때만)</b></th><td>신규</td><td><code>report_draft_screen.dart</code> (폼 형식)</td><td>[운행 재개] 시 덧셈 보기 4개 중 선택 ⇒ <code>submitAnswer()</code> ⇒ 통과해야 1단계, 실패 시 5분 추가 휴식</td></tr><tr><th><b><code>lib/screens/upload_screen.dart</code></b></th><td>수정 / 기본 틀</td><td>같은 파일</td><td>사진 1장 선택 ⇒ <code>eye_monitor.analyzeFile</code>로 <b>ML Kit 눈 뜸 확률 표시</b>  • <code>sendDetect</code>(reason 없이) ⇒ 서버 EAR 결과 표시, 비상 시연용 및 KPI 1️⃣ 측정용 (최우선 완성)</td></tr><tr><th><b><code>pubspec.yaml</code></b><b>, </b><b><code>AndroidManifest.xml</code></b><b>, </b><b><code>build.gradle</code></b></th><td>수정</td><td>같은 파일</td><td><code>google_mlkit_face_detection</code>, <code>image</code> 추가 (버전 고정), minSdk 21 이상 확인, 음성 패키지 및 권한은 기본 틀에 포함</td></tr><tr><th><b><code>home_screen.dart</code></b><b>, </b><b><code>main_screen.dart</code></b></th><td>수정</td><td>같은 파일</td><td>버튼 및 탭 변경</td></tr><tr><th><b><code>history_screen.dart</code></b></th><td>수정 / 기본 틀</td><td><code>my_reports_screen.dart</code></td><td>운행 기록, 단계 필터 (P2)</td></tr><tr><th><b><code>chat_screen.dart</code></b></th><td>수정 / 기본 틀</td><td>같은 파일</td><td>규정 도우미 (인사말 및 예시 질문) (P2)</td></tr><tr><th><b><code>map_screen.dart</code></b></th><td>수정 / 기본 틀</td><td>같은 파일</td><td>졸음쉼터 마커 (공공데이터 전국 졸음쉼터 표준데이터) (P2)</td></tr><tr><th><b><code>main</code></b><b>, </b><b><code>theme</code></b><b>, </b><b><code>auth_service</code></b><b>, </b><b><code>splash</code></b><b>, </b><b><code>login</code></b><b>, </b><b><code>profile</code></b><b>, </b><b><code>regulation_screen</code></b></th><td>변경 없음</td><td>같은 파일</td><td>문구만 변경 (theme는 2단계 주황 추가)</td></tr></tbody></table></div>
@@ -224,7 +224,7 @@ lib/
 <li><b>변경된 역할</b></li>
 </ul>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>파일</b></th><th><b>변경 내용</b></th></tr></thead><tbody><tr><th><b><code>drive_screen.dart</code></b></th><td>  • <b>1단계는 경고 화면 없이</b> 알람 + 고정 문장 ([○○ 기사님, 졸음이 감지됐어요. 정신 차려 주세요.]) + 카메라 테두리 노랑 3초 깜빡임 (11/15), 2단계 이상만 <code>warning_screen</code><br/>  • 경고 화면은 Stack이 아닌 <b><code>MaterialPageRoute</code></b><b>로 운행 화면 위에 push</b> (운행 화면이 유지되어 카메라 및 판정 지속)<br/>  • 2단계 화면이 열린 상태에서 새 경고 수신 시 <b>닫지 않고 </b><b><code>Navigator.replace</code></b><b>로 즉시 교체</b> (화면 깜빡임 없음, 11/16)<br/>  • 응답 대기 중에는 ping이 단계를 변경하지 않음<br/>  • 눈 기준 측정 후 <code>/drive/start</code>, [운행 종료] 확인 창 ⇒ <code>/drive/end</code> ⇒ 리포트 화면, 앱이 백그라운드로 전환되면 안내 음성<br/>  • 기사 화면에는 수치 미표시 (관리자 웹에서 확인)</td></tr><tr><th><b><code>warning_screen.dart</code></b></th><td>  • <code>StageLayout</code> 틀, <b>말풍선 = 음성 문장</b><br/>  • 2단계: 알람 ⇒ Agent 한 문장 ⇒ 가까운 졸음쉼터 ⇒ <code>QuizScreen</code>(2단계만) ⇒ [정차했어요]<br/>  • 3단계: <b>[깨어 있어요] 10초</b> (선택 전까지 알람 반복) ⇒ <code>sendWake</code> ⇒ 30초 반복 [관리자에게 알렸어요. 지금 바로 정차하세요.] (퀴즈 없음)<br/>  • [정차했어요] 확인 창은 시간 미표기 (서버 값)<br/>  • 판정 일시 중지(<code>pauseDetect</code>)는 마지막에 표시된 경고 화면 기준으로만 해제 및 재개</td></tr><tr><th><b><code>eye_monitor.dart</code></b><b>, </b><b><code>config.dart</code></b></th><td><code>openBlipSec = 0.3</code>(짧은 뜸 무시), <code>graceAfterWarningSec = 10</code>, <code>halfCheckOn</code>, <code>halfCheckSec = 10</code>(반쯤 감은 눈 확인 사진), <code>eyeResendOn</code></td></tr><tr><th><b><code>api_service.dart</code></b></th><td>  • <code>sendWake(pressed, sec)</code>, <code>endDrive()</code>(리포트), <code>fetchDriveState()</code>, <code>fetchEventPhoto()</code>, <code>fetchRoadDistances()</code></td></tr><tr><th><b><code>rest_screen.dart</code></b></th><td>카운트다운 및 안내 문구는 서버 <code>rest_sec</code> 및 <code>message</code> (시연 5초이면 [5초 쉬고 출발하세요])</td></tr><tr><th><b><code>home_screen.dart</code></b></th><td>이름 인사, 상태 카드 단계 = 서버 단계, 진행 중 운행은 [이어서 운행] + [새로운 운행 시작], ≡ 오른쪽 슬라이드 메뉴</td></tr><tr><th><b><code>splash_screen.dart</code></b></th><td>사용 동의 창 제거 (개인정보 동의는 가입 시, 권한은 [운행 시작] 시 안내)</td></tr><tr><th><b><code>profile_screen.dart</code></b></th><td>연락처 수정도 <code>ContactDialog</code> 사용 (빈 값 저장 차단)</td></tr><tr><th><b><code>history_screen.dart</code></b></th><td>경고 선택 시 <code>event_detail_screen</code></td></tr><tr><th><b><code>chat_screen.dart</code></b><b>, </b><b><code>map_screen.dart</code></b></th><td>Figma 시안으로 개편 (규정 도우미 및 졸음쉼터, 쉼터 아이콘 = 위치 마커)</td></tr></tbody></table></div></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🗄️</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>DB 테이블</h3>
 <ul>
 <li>테이블 2개 [<code>users</code> / <code>sleep_events</code>], <b>필드 추가 없음</b> (<code>models.py</code> 기본 틀 그대로), ML Kit 적용 후에도 DB 변경 없음</li>
@@ -255,7 +255,7 @@ lib/
 </li>
 <li>서버 재시작 시 <code>sleep_events</code>로 단계 복원 (조치완료, 휴식완료, 1단계 10분 기준), 사진은 30일 후 자동 삭제 (<code>photo_cleanup.py</code>)</li>
 </ul></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📓</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>notebooks/ (Colab)</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>파일</b></th><th><b>내용</b></th><th><b>우선순위</b></th></tr></thead><tbody><tr><th><b><code>eye_cnn.ipynb</code></b></th><td>MRL 기반 눈 뜸/감음 전이학습 ⇒ <code>ml_models/eye_cnn.pt</code> (<b>2일 제한</b>, 딥러닝 14차시), 전처리는 <code>services/eye_preprocess.py</code>의 <code>prep_eye</code>를 업로드해 사용</td><td>P2</td></tr><tr><th><b><code>kpi_eye_accuracy.ipynb</code></b></th><td>KPI 1️⃣: 팀 사진 100장 기준 <b>ML Kit 눈 뜸 확률</b>(<code>upload_screen</code> 측정 CSV) vs 고정 EAR vs 개인 기준 EAR vs CNN ⇒ 기준값 조정 및 서버 확인 방식 결정</td><td>P0</td></tr><tr><th><b><code>kpi_voice_quiz.ipynb</code></b></th><td>KPI 5️⃣: 2유형 × 팀원 5명 × 10회 (조용한 장소 / 주행 소음), 실기기 결과 CSV ⇒ 유형별 통과율, 기준값(0.8, 7초) 확정</td><td>P1</td></tr><tr><th><b>결과 (11/02)</b></th><td>  • <code>eye_cnn.ipynb</code>: 3번 구간 <b>AI-Hub 미세조정</b> ⇒ <code>eye_cnn_aihub.pt</code> <b>채택</b> (P2 ⇒ 채택), 4번 구간 팀 사진 확률 확인, W&amp;B 기록<br/>  • <code>kpi_eye_accuracy.ipynb</code>: 확정 기준값, 서버 규칙(CNN 및 EAR 모두), W&amp;B 기록<br/>  • KPI 5️⃣는 노트북 대신 <code>lib/tools/stt_test_main.dart</code>(휴대폰) + <code>tools/stt_score.py</code>(PC 채점)로 시작 (0.8 유지, 청취 10초)</td><td></td></tr><tr><th><b><code>notebooks/aihub_crop.py</code></b><b>, </b><b><code>rest_areas_json.py</code></b></th><td>  • AI-Hub 수령 및 눈 영역 추출 (해외 IP 차단으로 PC에서 실행)<br/>  • 졸음쉼터 공공데이터 ⇒ <code>assets/rest_areas.json</code> (장수연)</td><td></td></tr><tr><th><b><code>notebooks/aihub548.py</code></b><b> (11/03)</b></th><td>AI-Hub 548 컬러 사진 수령 및 눈 영역 추출 ⇒ <code>eye_cnn.ipynb</code> 7번 구간 ⇒ <b><code>eye_cnn_548.pt</code></b><b> (현재 서버 모델)</b> (장수연)</td><td></td></tr><tr><th><b><code>notebooks/eye_personal.ipynb</code></b><b>, </b><b><code>personal_baseline_sim.py</code></b><b>, </b><b><code>new_test_rules.md</code></b><b> (11/05)</b></th><td>개인 기준(운행 전 측정 사진) 시뮬레이션, 새 시험 규칙 (결과 확인 전 커밋) (장수연)</td><td></td></tr></tbody></table></div>
 <ul>
@@ -268,7 +268,7 @@ lib/
 </ul>
 </li>
 </ul></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🧹</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>정리 대상</h3>
 <h4>1️⃣ 수업에서 가져오지 않는 항목</h4>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>수업 파일</b></th><th><b>처리</b></th><th><b>이유</b></th></tr></thead><tbody><tr><th><b><code>screens/report_screen.dart</code></b> (직접 신고)</th><td>삭제</td><td>직접 신고 기능 없음, 위치(위도 및 경도) 조회 코드만 <code>drive_screen</code>으로 이관</td></tr><tr><th><b><code>screens/report_draft_screen.dart</code></b> (신고서)</th><td>삭제</td><td>보고서는 관리자 웹에서만 확인, STT 불가 시 폼 형식을 <code>quiz_screen</code>(모듈 B)에 참고 (수업 원본 참고)</td></tr><tr><th><b><code>services/yolo_service.py</code></b></th><td>이름 변경</td><td><code>face_service.py</code></td></tr><tr><th><b><code>routers/hazard.py</code></b></th><td>이름 변경</td><td><code>event.py</code>, <code>POST /hazards</code>, <code>POST /reports</code>는 삭제</td></tr><tr><th><b><code>models/hazard.dart</code></b><b>, </b><b><code>detection_response.dart</code></b></th><td>이름 변경</td><td><code>sleep_event.dart</code>, <code>sleep_response.dart</code></td></tr><tr><th><b><code>screens/detect_result_screen.dart</code></b><b>, </b><b><code>my_reports_screen.dart</code></b></th><td>이름 변경</td><td><code>warning_screen.dart</code>, <code>history_screen.dart</code></td></tr><tr><th><b><code>uploads/profiles/</code></b><b> 내 수업 프로필 사진</b></th><td>비우기</td><td>테스트 계정 사진 (폴더는 유지)</td></tr><tr><th><b>roadhazard YOLO 데이터셋 (약 1GB)</b></th><td>미사용</td><td>모델 직접 학습 없음</td></tr></tbody></table></div>

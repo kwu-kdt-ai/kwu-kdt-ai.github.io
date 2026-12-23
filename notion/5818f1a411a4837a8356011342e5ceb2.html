@@ -1,13 +1,12 @@
 
-<div class="n-callout" style="background:rgba(68,131,97,.14);"><div class="n-ci">✅</div><div class="n-cb">
-<h3>작업 내용 요약</h3>
+<h3><span style="background:rgba(68,131,97,.14);">✅ 작업 내용 요약</span></h3>
 <ul>
 <li>Gemini API 키, 채팅, 임베딩 연결 확인 ⇒ 통과 (채팅은 서버 혼잡으로 지연)</li>
 <li>실제 규정 문서 9개 임베딩 검색 ⇒ 정답 문서 3위 이내 <span style="background:rgba(68,131,97,.14);"><b>12 / 12</b></span></li>
 <li>RAG 전체 흐름 9문항 ⇒ 1차 7 / 9, 호 단위 분할 및 지시문 수정 후 실패 2문항 해결, 지어낸 답 <span style="background:rgba(68,131,97,.14);"><b>0건</b></span></li>
 <li>검색 문제 4개 해결 (<code>test_rag_v3.py</code>), 규정 원문 확인 (<a href="http://law.go.kr/">law.go.kr</a>), 따라 말하기 문장 10개</li>
 <li>10.14 결정: 기본 채팅 <code>gemini-3.5-flash-lite</code>, 임베딩 <code>gemini-embedding-001</code> (3072차원)</li>
-</ul></div></div>
+</ul>
 <div class="n-tabs"><div class="n-tabbar"><button class="on">API 연결 테스트</button><button class="">RAG 검색 품질</button><button class="">RAG 전체 흐름</button><button class="">RAG 문제 해결 자료 혼재</button><button class="">RAG 문제 해결 점수 차</button><button class="">RAG 문제 해결 빈 문단</button><button class="">RAG 문제 해결 유사도 분포</button><button class="">자료 규정 원문</button><button class="">퀴즈 따라 말하기</button><button class="">화면 페이지 예시</button><button class="">기타 결정 및 남은 일</button></div><div class="n-tab on"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3><b>결과</b></h3>
 <ul>

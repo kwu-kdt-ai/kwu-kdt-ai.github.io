@@ -1,12 +1,12 @@
 
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>결과 요약</h3>
 <ul>
 <li>휴대폰 ML Kit이 실시간 1차 판정 ⇒ <b>의심 시점 사진만</b> 서버 전송 (1초마다 전송 시 2시간 7,200장)</li>
 <li>의심 4가지: 미세수면 1.5초, PERCLOS 30초 중 15%, 고개 숙임 3초, <b>반쯤 감은 눈 확인 (11/11 기본 활성화)</b></li>
 <li>오탐 보정: 고개 숙임, 웃음, 얼굴 가림, 경고 후 10초 유예 ⇒ 평소 운전 2명 × 10분 반쯤 감은 눈 오경보 <b>0회</b></li>
 </ul></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🔄</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>졸음 판정 순서도 (앱), PPT 19쪽</h3>
 <pre class="mermaid">flowchart LR
     A["카메라 프레임&lt;br/&gt;전면 720×480, 6 ~ 10 fps"] --&gt; B["ML Kit&lt;br/&gt;눈 뜸 확률, 웃음, 고개 각도"]
@@ -27,25 +27,25 @@
 <li>19쪽 순서도 교체용 그림</li>
 </ul>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/cfa8f1a411a4829283ea81b18bafa90e_1.png"/><figcaption class="n-cap">앱 판정 순서도 (11/11)</figcaption></figure></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📏</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>1차 판정 기준: 온디바이스 실시간, PPT 20쪽</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>기준 (</b><b><code>config.dart</code></b><b>)</b></th><th><b>의미</b></th></tr></thead><tbody><tr><th><b>눈 뜸 확률 0.4 미만</b></th><td>감김</td></tr><tr><th><b>연속 감김 1.5초</b></th><td>미세수면 의심 ⇒ 감는 동안 사진 3장 (처음, 중간, 마지막)</td></tr><tr><th><b>30초 중 감김 15% (PERCLOS)</b></th><td>피로 누적 의심 ⇒ 사진 1장</td></tr><tr><th><b>평소 각도 대비 6°, 3초</b></th><td>고개 숙임 의심 ⇒ 사진 1장</td></tr><tr><th><b>눈을 뜬 동안 10초마다 1장</b></th><td>반쯤 감은 눈 확인 (서버가 판정)</td></tr><tr><th><b>얼굴 미검출 3초</b></th><td>카메라 확인 안내</td></tr></tbody></table></div>
 <ul>
 <li><b>발견 사항</b>: ML Kit 확률은 0.99 / 0.01 양 끝으로 분리 ⇒ 앱 개인 기준 효과 없음 ⇒ 0.4 단일 기준</li>
 <li><b>시연 휴대폰</b>: 갤럭시 S10 5G, 전면 medium (720×480), 6.3 ~ 9.7 fps, 사진 3장 변환 114 ~ 440ms</li>
 </ul></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🛠️</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>1차 판정 문제와 해결, PPT 20쪽</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>문제</b></th><th><b>해결</b></th><th><b>결과</b></th></tr></thead><tbody><tr><th><b>얼굴/눈 확률이 없는 프레임</b></th><td>[모름] 처리</td><td>오경보 방지</td></tr><tr><th><b>눈을 뜬 후 사진이 전송됨</b></th><td>감긴 순간 프레임 보관</td><td>—</td></tr><tr><th><b>17초 동안 경고 3회</b></th><td>직전 의심 후 30초 재경고 차단</td><td>12 ⇒ 6회</td></tr><tr><th><b>사진 1장 흔들림</b></th><td>미세수면 사진 3장 전송 (앱 완료)</td><td>—</td></tr><tr><th><b>휴대폰 EAR (ML Kit 눈 윤곽점)</b></th><td>눈 폭 약 17px로 정확도 71.1%</td><td>미사용</td></tr></tbody></table></div>
 <p><span style="background:rgba(212,76,71,.13);">서버 3장 다수결은 박은비 시험 후 결정, 11/11 현재 서버는 마지막 1장만 판정, 발표 전 박은비 확인 후 [다수결] 문구 반영</span></p></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🙇</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>오탐 보정: 고개 숙임, PPT 21쪽</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>구분</b></th><th><b>내용</b></th></tr></thead><tbody><tr><th><b>문제</b></th><td>고개를 숙인 뜬 눈 10장 ⇒ ML Kit 10장 모두 [감음]</td></tr><tr><th><b>해결</b></th><td>평소 각도(최근 60초 중앙값, 사람마다 1 ~ 14°)보다 <b>6°</b> 숙인 상태로 <b>3초</b> ⇒ 고개 숙임 의심</td></tr><tr><th><b>근거</b></th><td>  • 6° = 고개 돌림 최대 4.1° vs 숙임 최소 8.0°<br/>  • 3초 = 계기판 1.0 ~ 2.3초 vs 졸음 3.8 ~ 7.4초</td></tr><tr><th><b>11/11 기록</b></th><td>계기판 보기 ⇒ 각도 약 28° ⇒ 3 ~ 6°, 3초 의심 ⇒ 서버 취소 ⇒ 정면 0.6초에 재전송 해제 ⇒ 경고 없음</td></tr></tbody></table></div>
 <ul>
 <li>21쪽 [숙임 기준 그림]</li>
 </ul>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/cfa8f1a411a4829283ea81b18bafa90e_2.png"/><figcaption class="n-cap">고개 숙임 — 각도, 3초 의심, 취소 뒤 고개 들기 (11/11 시연 폰 기록)</figcaption></figure></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">✋</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>오탐 보정: 얼굴 가림 및 서버 취소 후 재전송, PPT 21쪽</h3>
 <ul>
 <li><b>문제</b>: 손으로 가리기, 휴대폰 돌리기 ⇒ 얼굴 미검출 ⇒ 서버 취소, 그러나 고개를 떨군 실제 졸음도 얼굴이 찍히지 않아 취소됨</li>
@@ -61,10 +61,10 @@
 </ul>
 </li>
 </ul></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">😄</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>오탐 보정: 웃음, PPT 21쪽</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>구분</b></th><th><b>내용</b></th></tr></thead><tbody><tr><th><b>문제</b></th><td>크게 웃으면 볼이 올라가 눈이 가늘어짐 ⇒ 감김으로 오판</td></tr><tr><th><b>해결</b></th><td>웃음 확률 0.8 이상 프레임은 감김 및 숙임 집계에서 제외</td></tr><tr><th><b>결과</b></th><td>  • 웃는 얼굴 오판 24 ⇒ 0건 (96장)<br/>  • 감은 눈 누락 0/159<br/>  • 정면 웃음 14초 ⇒ 숙임 0회</td></tr></tbody></table></div></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">😑</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>반쯤 감은 눈 확인 (11/10 추가, 11/11 기본 활성화), PPT 20 또는 25쪽</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>구분</b></th><th><b>내용</b></th></tr></thead><tbody><tr><th><b>문제</b></th><td>ML Kit은 반쯤 감은 눈을 0.73 ~ 0.99(뜸)로 판단 ⇒ 의심 자체가 서버로 전송되지 않음, CNN 548도 반쯤 감은 눈을 뜸으로 판단</td></tr><tr><th><b>해결</b></th><td>눈을 뜬 동안 10초마다 사진 1장 ⇒ 서버 EAR이 <b>출발 전 측정한 본인의 뜬 눈 EAR × 0.85</b> 미만이면 [반쯤] ⇒ 최근 <b>4회 중 3회</b>이면 PERCLOS로 확정</td></tr><tr><th><b>근거</b></th><td>팀 영상 프레임, 평소 × 0.85 ⇒ 반쯤 50/59, 뜬 눈 오탐 0/60 (고정 0.23은 53/109)</td></tr><tr><th><b>결과 (11/11 시연 휴대폰)</b></th><td>  • 실눈 40초 3회 ⇒ 3회 모두 경고 (반쯤 확정 2, 눈 감김 1)<br/>  • 평소 운전 2명 × 10분 반쯤 확정 <b>0회</b></td></tr><tr><th><b>한계</b></th><td>출발 전 측정값과 평소 눈 차이가 5 ~ 10%로 작음 ⇒ 경고 직후 평소 눈이 반쯤으로 확정된 사례 1회 (EAR 0.234 ~ 0.258 / 기준 0.262)</td></tr></tbody></table></div>
 <ul>
@@ -72,6 +72,6 @@
 <li><b>파일</b>: <code>eye_monitor.dart</code> (<code>_maybeHalfCheck</code>), <code>sleep_detector_api/services/face_service.py</code> (<code>check_half</code>), <code>sleep_detector_api/services/sleep_state.py</code> (<code>add_half</code>)</li>
 </ul>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/cfa8f1a411a4829283ea81b18bafa90e_3.png"/><figcaption class="n-cap">반쯤 감은 눈 확인 — 실눈 2, 3회차 서버 EAR (11/11)</figcaption></figure></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">⏱️</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>경고 후 10초 유예 (11/10), PPT 14쪽(박은비) 및 20쪽</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>구분</b></th><th><b>내용</b></th></tr></thead><tbody><tr><th><b>문제</b></th><td>경고 화면에서 돌아와 눈만 비벼도 곧바로 다음 의심 ⇒ 단계가 몇 초 만에 상승</td></tr><tr><th><b>해결</b></th><td>눈을 뜬 첫 프레임부터 10초간 미세수면 및 숙임 의심 미발생, 계속 감고 있으면 유예 없음</td></tr><tr><th><b>결과 (11/11)</b></th><td>  • 눈 비비기 ⇒ 단계 유지<br/>  • 10초 후 2초 감기 ⇒ 2단계<br/>  • 경고 중 계속 감기 ⇒ 즉시 2단계</td></tr><tr><th><b>발견 사항</b></th><td>유예 중 시작된 감김이 10초를 넘기면 유예 종료 시점에 감지 (14초 비비기 ⇒ 경고)</td></tr></tbody></table></div></div></div>

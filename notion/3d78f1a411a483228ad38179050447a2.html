@@ -1,7 +1,7 @@
 
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">⏱️</div><div class="n-cb">
-<h3>KPI 2️⃣ 경고 지연 시간 · 목표 1.5초 이내 (1.0 ~ 1.5초)</h3>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>구분</b></th><th><b>내용</b></th></tr></thead><tbody><tr><th><b>한계 확인</b></th><td>카메라 ⇒ 사진(JPG) 변환에만 기기에서 최대 0.44초 고정 소요</td></tr><tr><th><b>과정 분석</b></th><td>0.44초 + 서버 전송 ⇒ 서버 AI 2차 판정 ⇒ 화면 전환 신호 왕복 추가</td></tr><tr><th><b>목표 도출</b></th><td>최소 지연 약 1초 ⇒ [늦어도 1.0 ~ 1.5초 이내 경고]</td></tr><tr><th><b>앱 설계</b></th><td>  • 의심 사진 1장만 전송<br/>  • 사진 축소 (640px)<br/>  • 이전 요청 처리 중이면 생략<br/>  • 1, 2단계는 화면 전환 없이 카드만 변경 (더 빠름)</td></tr><tr><th><b>측정 방법</b></th><td>눈 감은 순간 ⇒ 경고까지 20회 ⇒ 평균 및 최대 (팀장 컴퓨터, 메인 서버)</td></tr><tr><th><b>결과</b></th><td>평균 [ ]초, 최대 [ ]초 / 목표 1.5초 이내 ⇒ 달성 [ ] (20회 측정 후 기입)</td></tr></tbody></table></div>
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
+<h3>KPI 2️⃣ 경고 지연 시간, 목표 1.5초 이내 (1.0 ~ 1.5초)</h3>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>구분</b></th><th><b>내용</b></th></tr></thead><tbody><tr><th><b>한계 확인</b></th><td>카메라 ⇒ 사진(JPG) 변환에만 기기에서 최대 0.44초 고정 소요</td></tr><tr><th><b>과정 분석</b></th><td>0.44초 + 서버 전송 ⇒ 서버 AI 2차 판정 ⇒ 화면 전환 신호 왕복 추가</td></tr><tr><th><b>목표 도출</b></th><td>최소 지연 약 1초 ⇒ [늦어도 1.0 ~ 1.5초 이내 경고]</td></tr><tr><th><b>앱 설계</b></th><td>  • 의심 사진 1장만 전송<br/>  • 사진 축소 (640px)<br/>  • 이전 요청 처리 중이면 생략<br/>  • 1, 2단계는 화면 전환 없이 카드만 변경 (더 빠름)</td></tr><tr><th><b>측정 방법</b></th><td>눈 감은 순간 ⇒ 경고까지 20회 ⇒ 평균 및 최대 (박은비 컴퓨터, 메인 서버)</td></tr><tr><th><b>결과</b></th><td>평균 [ ]초, 최대 [ ]초 / 목표 1.5초 이내 ⇒ 달성 [ ] (20회 측정 후 기입)</td></tr></tbody></table></div>
 <pre class="mermaid">flowchart LR
     A["눈 감음"] --&gt; B["카메라 ⇒ JPG 변환&lt;br/&gt;최대 0.44초"]
     B --&gt; C["서버 전송"]
@@ -15,8 +15,8 @@
     class A,B app
     class C,D,E server
     class F out</pre></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📉</div><div class="n-cb">
-<h3>KPI 7️⃣ 서버 전송량 · 90% 절감 (확정)</h3>
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
+<h3>KPI 7️⃣ 서버 전송량, 90% 절감 (확정)</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>구분</b></th><th><b>내용</b></th></tr></thead><tbody><tr><th><b>비교 기준</b></th><td>초당 1장 전송 ⇒ 30분 1,800장</td></tr><tr><th><b>해결</b></th><td>휴대폰 내부 AI (ML Kit) 1차 판정 ⇒ 의심 순간 사진만 전송, ping은 사진 미포함</td></tr><tr><th><b>검증</b></th><td>1시간 테스트 약 360장 ⇒ 30분 환산 180장</td></tr><tr><th><b>결과</b></th><td>1,800장 ⇒ 180장, <b>90% 감소</b></td></tr></tbody></table></div>
 <ul>
 <li><b>번호 통일</b>: Slack에는 6️⃣, PPT 표에는 7️⃣ ⇒ PPT 기준 7️⃣로 통일 (장수연 확인)</li>

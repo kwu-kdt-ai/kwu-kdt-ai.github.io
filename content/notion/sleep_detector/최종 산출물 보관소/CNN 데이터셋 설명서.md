@@ -7,9 +7,9 @@ id: 2808f1a411a4824bbe1901d1ff8b70c9
 형식: html
 ---
 
-<h2>1⃣ 전체 데이터셋</h2>
+<h2>1️⃣ 전체 데이터셋</h2>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>데이터</b></th><th><b>출처</b></th><th><b>라이선스 및 이용 조건</b></th><th><b>규모</b></th><th><b>역할</b></th></tr></thead><tbody><tr><td><a href="https://www.kaggle.com/datasets/akashshingha850/mrl-eye-dataset"><b>MRL Eye Dataset</b></a></td><td>체코 VŠB 오스트라바 공과대 MRL 연구실</td><td>공식 공개(별도 문구 없음), Kaggle 판 MIT 표기 (논문 인용)</td><td>37명, 84,898장</td><td>학습 1단계</td></tr><tr><td><a href="https://www.aihub.or.kr/aihubdata/data/view.do?currMenu=115&amp;topMenu=100&amp;searchKeyword=%EC%A1%B8%EC%9D%8C%EC%9A%B4%EC%A0%84%20%EC%98%88%EB%B0%A9%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%9A%B4%EC%A0%84%EC%9E%90%20%EC%83%81%ED%83%9C%20%EC%A0%95%EB%B3%B4%20%EC%98%81%EC%83%81&amp;aihubDataSe=data&amp;dataSetSn=173"><b>AI-Hub 173 (졸음운전 예방을 위한 운전자 상태 정보 영상)</b></a></td><td>AI-Hub (한국지능정보사회진흥원)</td><td>AI-Hub 이용약관 (연구 및 개발용, 재배포 금지, 출처 표기)</td><td>운전자 599명, 눈 223,872개</td><td>학습 2단계</td></tr><tr><td><a href="https://aihub.or.kr/aihubdata/data/view.do?dataSetSn=548"><b>AI-Hub 548 (안구 움직임 영상 데이터)</b></a></td><td>AI-Hub</td><td>AI-Hub 이용약관 (재배포 금지)</td><td>한국인 1,510명, 1280×720</td><td>학습 3단계, 고르기, 최종 시험</td></tr><tr><td><a href="https://www.aihub.or.kr/aihubdata/data/view.do?currMenu=115&amp;topMenu=100&amp;aihubDataSe=data&amp;dataSetSn=71421"><b>AI-Hub 71421 (디스플레이 중심 안구 움직임)</b></a></td><td>AI-Hub</td><td>AI-Hub 이용약관 (재배포 금지)</td><td>전체 485GB 중 일부 (6명, 1,056장 / 47명)</td><td>처음 보는 데이터 시험</td></tr><tr><td><a href="https://parnec.nuaa.edu.cn/_upload/tpl/02/db/731/template731/pages/xtan/ClosedEyeDatabases.html"><b>CEW (Closed Eyes in the Wild)</b></a></td><td>Song 외 (2014, Pattern Recognition), 난징 항공우주대</td><td>연구용 공개 (논문 인용)</td><td>얼굴 2,423장 (<code>뜸</code> 1,252, <code>감음</code> 1,171)</td><td>원인 확인 전용</td></tr><tr><td><b>팀 사진</b></td><td>팀원 5명 직접 촬영 (갤럭시 S10 5G)</td><td>팀원 동의, 내부용 (얼굴 비공개, 눈 영역만 사용)</td><td>458~518장</td><td>시연 조건 확인</td></tr></tbody></table></div>
-<h2>2⃣ 데이터별 설명</h2>
+<h2>2️⃣ 데이터별 설명</h2>
 <h3><a href="https://www.kaggle.com/datasets/akashshingha850/mrl-eye-dataset"><b>MRL Eye Dataset</b></a></h3>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_0c6351bed40e.png"/><figcaption class="n-cap">image.png</figcaption></figure>
@@ -196,7 +196,7 @@ xychart-beta horizontal
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_d1921df2b9c3.png"/><figcaption class="n-cap">image.png</figcaption></figure>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_46e21c90b985.png"/><figcaption class="n-cap">image.png</figcaption></figure></div></div>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>내용</b></th></tr></thead><tbody><tr><td><b>규모 및 구성</b></td><td>기본 458장 + 조건별 사진(마스크, 선글라스, 고개 숙임, 고개 돌림), 영상 프레임</td></tr><tr><td><b>라벨 구성</b></td><td><code>뜸</code>, <code>반쯤 감음</code>, <code>감음</code> 3종 (<code>감음</code> 37.1%, <code>반쯤 감음</code> 25.5%)</td></tr><tr><td><b>역할</b></td><td>모델 학습 미사용, 시연 조건 최종 확인, 노트북 계산 결과와 서버 간 458/458 일치 검증</td></tr><tr><td><b>개인정보 보호</b></td><td>얼굴 원본 비공개, 서버와 동일한 방식의 눈 영역 크롭 이미지만 사용</td></tr></tbody></table></div>
-<h2>3⃣ 라벨 구성</h2>
+<h2>3️⃣ 라벨 구성</h2>
 <pre class="mermaid">%%{init: {
   'theme': 'base',
   'themeVariables': {
@@ -217,7 +217,7 @@ xychart-beta horizontal
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>데이터</b></th><th><b>구성 및 규모</b></th><th><b>뜸</b></th><th><b>반쯤 감음</b></th><th><b>감음</b></th></tr></thead><tbody><tr><td><a href="https://www.kaggle.com/datasets/akashshingha850/mrl-eye-dataset"><b>MRL Eye Dataset</b></a></td><td>외국인 37명, 적외선, 눈 사진, 84,898장</td><td>50.6%</td><td>—</td><td>49.4%</td></tr><tr><td><a href="https://www.aihub.or.kr/aihubdata/data/view.do?currMenu=115&amp;topMenu=100&amp;searchKeyword=%EC%A1%B8%EC%9D%8C%EC%9A%B4%EC%A0%84%20%EC%98%88%EB%B0%A9%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%9A%B4%EC%A0%84%EC%9E%90%20%EC%83%81%ED%83%9C%20%EC%A0%95%EB%B3%B4%20%EC%98%81%EC%83%81&amp;aihubDataSe=data&amp;dataSetSn=173"><b>AI-Hub 173 (졸음운전 예방을 위한 운전자 상태 정보 영상)</b></a></td><td>한국인 운전자, 적외선, Training 자른 눈 단위, 223,872개</td><td>82.7%</td><td>—</td><td>17.3%</td></tr><tr><td><a href="https://aihub.or.kr/aihubdata/data/view.do?dataSetSn=548"><b>AI-Hub 548 (안구 움직임 영상 데이터) Validation</b></a></td><td>한국인 65명, 웹캠 컬러, 원본 라벨, 28,080장</td><td>96.5%</td><td>1.7%</td><td>1.8%</td></tr><tr><td><a href="https://aihub.or.kr/aihubdata/data/view.do?dataSetSn=548"><b>AI-Hub 548 (안구 움직임 영상 데이터) TS_G1_2</b></a></td><td>한국인 255명, 웹캠 컬러, 원본 라벨, 110,159장</td><td>96.7%</td><td>1.8%</td><td>1.5%</td></tr><tr><td><a href="https://parnec.nuaa.edu.cn/_upload/tpl/02/db/731/template731/pages/xtan/ClosedEyeDatabases.html"><b>CEW (Closed Eyes in the Wild)</b></a></td><td>인터넷 얼굴 사진, 외국인, 2,423장</td><td>50.8%</td><td>—</td><td>49.2%</td></tr><tr><td><b>팀 사진 (기본)</b></td><td>팀원 5명, 시연 폰, 일부러 연기, 428장</td><td>37.4%</td><td>25.5%</td><td>37.1%</td></tr></tbody></table></div>
 <p>⇒ MRL과 CEW는 절반이 감은 눈인 반면 AI-Hub 548은 2% 이하로 극단적 불균형</p>
 <p>⇒ 학습 <code>감음</code>, <code>뜸</code> 1:1 샘플링, 평가 균형 정확도 적용</p>
-<h2>4⃣ 분할 비율 및 역할</h2>
+<h2>4️⃣ 분할 비율 및 역할</h2>
 <ul>
 <li>공개 분할의 동일 인물 혼재 ⇒ 사람 단위 재분할</li>
 </ul>
@@ -268,7 +268,7 @@ pie showData
 <li>시험 전 <code>notebooks/new_test_rules.md</code> 선행 커밋 ⇒ 최종 시험 규칙 및 인물 미중복 수치 사전 확정</li>
 <li>동일 인물 및 동일 사진 중복 0건 확인 및 라벨 셔플링 학습 정확도 49.2%(무작위 수준) 검증 ⇒ 데이터 누수 없음</li>
 </ul>
-<h2>5⃣ RAG 문서 데이터</h2>
+<h2>5️⃣ RAG 문서 데이터</h2>
 <pre class="mermaid">%%{init: {
   'theme': 'base',
   'themeVariables': {

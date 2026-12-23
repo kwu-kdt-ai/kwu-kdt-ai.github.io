@@ -19,7 +19,7 @@ id: cd38f1a411a482e597a101f6487025ac
 <li><code>notebooks/eye_cnn.ipynb</code>의 MRL 데이터 확인 (10.14 Colab 실행 결과)</li>
 </ul>
 <hr/>
-<h2>1⃣ 인용 문구</h2>
+<h2>1️⃣ 인용 문구</h2>
 <h3>논문</h3>
 <p>데이터 페이지가 상세 설명의 출처로 안내하는 논문</p>
 <blockquote class="n-quote"><p>Fusek, R. (2018). Pupil localization using geodesic distance. In <i>Advances in Visual Computing (ISVC 2018)</i>, Lecture Notes in Computer Science, vol. 11241, pp. 433–444. Springer. <a href="https://doi.org/10.1007/978-3-030-03801-4_38">https://doi.org/10.1007/978-3-030-03801-4_38</a></p></blockquote>
@@ -45,9 +45,9 @@ document_type={Conference Paper},
 <ul>
 <li>공식 페이지에는 "The dataset is publically available" 표기만 있고 별도 라이선스 문구 없음 ⇒ 논문 인용으로 출처 표기</li>
 </ul>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">⚠️</div><div class="n-cb"><p><b>팀 규칙</b> | MRL 원본과 학습된 <code>.pt</code> 파일은 GitHub 및 zip에 올리지 않고 구글 드라이브로만 공유</p></div></div>
+<p><span style="background:rgba(120,120,120,.12);">⚠️ </span><span style="background:rgba(120,120,120,.12);"><b>팀 규칙</b></span><span style="background:rgba(120,120,120,.12);"> | MRL 원본과 학습된 </span><span style="background:rgba(120,120,120,.12);"><code>.pt</code></span><span style="background:rgba(120,120,120,.12);"> 파일은 GitHub 및 zip에 올리지 않고 구글 드라이브로만 공유</span></p>
 <hr/>
-<h2>2⃣ 공식 데이터 설명</h2>
+<h2>2️⃣ 공식 데이터 설명</h2>
 <ul>
 <li><b>제작</b>: 체코 VŠB – 오스트라바 공과대학교 MRL 연구실 (문의: Radovan Fusek), 운전자 행동 연구를 위해 실제 환경에서 수집</li>
 <li><b>촬영</b>: <b>적외선 사진</b>, 저해상도와 고해상도, 여러 조명과 여러 장비로 촬영</li>
@@ -61,7 +61,7 @@ document_type={Conference Paper},
 </ul>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>값</b></th></tr></thead><tbody><tr><th><b>성별</b></th><td>0 남 / 1 여</td></tr><tr><th><b>안경</b></th><td>0 없음 / 1 있음</td></tr><tr><th><b>눈 상태</b></th><td><b>0 감음 / 1 뜸</b></td></tr><tr><th><b>반사</b></th><td>0 없음 / 1 작음 / 2 큼</td></tr><tr><th><b>조명</b></th><td>0 나쁨 / 1 좋음</td></tr><tr><th><b>센서</b></th><td>  • 01 Intel RealSense RS 300 (640×480)<br/>  • 02 IDS Imaging (1280×1024)<br/>  • 03 Aptina (752×480)</td></tr></tbody></table></div>
 <hr/>
-<h2>3⃣ 확인 결과 대조</h2>
+<h2>3️⃣ 확인 결과 대조</h2>
 <ul>
 <li><b>파일 이름 규칙</b>: 노트북에서 통상 규칙으로 추정한 항목 의미가 공식 설명과 <b>일치</b> (폴더 라벨로 확인한 눈 상태도 일치: sleepy = 0, awake = 1, 불일치 0장)</li>
 <li><b>센서 02 사진 크기</b>: 센서 02 사진이 가장 컸던 이유 (중간값 126px) ⇒ 1280×1024 고해상도 장비</li>
@@ -71,8 +71,8 @@ document_type={Conference Paper},
 <pre class="mermaid">flowchart LR
     A["폰 컬러 사진"] --&gt; B["서버 흑백 변환"]
     B --&gt; C["사진별 정규화 (prep_eye)"]</pre>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">⚠️</div><div class="n-cb"><p><b>성별 수 불일치</b></p>
+<p><span style="background:rgba(120,120,120,.12);">⚠️ </span><span style="background:rgba(120,120,120,.12);"><b>성별 수 불일치</b></span></p>
 <ul>
 <li>공식 설명은 <b>남 33, 여 4</b>, 파일 이름으로 센 피험자별 성별은 <b>남 32, 여 5</b> ⇒ 한 명이 다르게 기재됨</li>
 <li>성별 수를 말할 때는 공식 값 사용, 학습에는 성별을 쓰지 않으므로 영향 없음</li>
-</ul></div></div>
+</ul>

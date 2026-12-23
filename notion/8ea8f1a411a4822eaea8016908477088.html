@@ -2,8 +2,8 @@
 <div class="n-tabs"><div class="n-tabbar"><button class="on">서버 반쯤 감은 눈 확인</button><button class="">앱 경고 뒤 10초 봐주기</button><button class="">앱 눈 감김 취소 뒤 재전송</button><button class="">기록 W&amp;B, 노션, 메시지</button><button class="">팀 커밋 및 남은 일</button></div><div class="n-tab on"><p><b>문제 (박은비 지적)</b></p>
 <ul>
 <li>사진 3장으로 늘려도 반쯤 감은 눈이 전혀 안 잡힘</li>
-<li>원인: 앱 ML Kit 이 반쯤 감은 눈을 0.73 ~ 0.99 (뜸) 로 봄 → 0.4 미만이 안 나와 서버로 사진 자체가 안 감</li>
-<li>폰 EAR (ML Kit 윤곽 점) 도 못 씀: 팀 영상에서 박은비 반쯤 0 ~ 1/8, 감은 눈도 0.25 → 뜸 및 감음 안 갈림</li>
+<li>원인: 앱 ML Kit 이 반쯤 감은 눈을 0.73 ~ 0.99 (뜸) 로 봄 ⇒ 0.4 미만이 안 나와 서버로 사진 자체가 안 감</li>
+<li>폰 EAR (ML Kit 윤곽 점) 도 못 씀: 팀 영상에서 박은비 반쯤 0 ~ 1/8, 감은 눈도 0.25 ⇒ 뜸 및 감음 안 갈림</li>
 </ul>
 <p><b>되는 신호 찾기 (팀 사진 기록 다시 계산)</b></p>
 <ul>
@@ -14,13 +14,13 @@
 <ul>
 <li>× 0.85: 반쯤 50/59 (85%), 뜬 눈 0/60. 고정 0.23 은 반쯤 53/109</li>
 <li>전지혜는 EAR 로 덜 잡히지만 ML Kit 이 이미 잡음 (11/09 실눈 0.4 미만 95.5%)</li>
-<li>CNN 548 은 반쯤 감은 눈을 뜸으로 봄 (박은비 감음 확률 중간 0.04) → 판정에 안 씀</li>
-<li>주의: 사람당 12장, 일부러 지은 표정 → 시연 확인용</li>
+<li>CNN 548 은 반쯤 감은 눈을 뜸으로 봄 (박은비 감음 확률 중간 0.04) ⇒ 판정에 안 씀</li>
+<li>주의: 사람당 12장, 일부러 지은 표정 ⇒ 시연 확인용</li>
 </ul>
 <p><b>구조 (박은비 결정)</b></p>
 <ul>
-<li>앱: 눈 뜬 상태 (감김, 숙임, 웃음 아님) 면 10초마다 사진 1장 → <code>onHalfCheck</code> → 전지혜가 <code>reason=half</code> 로 전송, 확정 아니면 아무것도 안 띄움</li>
-<li>서버: <code>face_service.check_half(path, user_id)</code> → <code>{ear, baseline, is_half}</code> (EAR &lt; 출발 전 뜬 눈 × 0.85) / <code>sleep_state.add_half(user_id, is_half)</code> → 최근 4번 중 3번이면 True, 기록 비움</li>
+<li>앱: 눈 뜬 상태 (감김, 숙임, 웃음 아님) 면 10초마다 사진 1장 ⇒ <code>onHalfCheck</code> ⇒ 전지혜가 <code>reason=half</code> 로 전송, 확정 아니면 아무것도 안 띄움</li>
+<li>서버: <code>face_service.check_half(path, user_id)</code> ⇒ <code>{ear, baseline, is_half}</code> (EAR &lt; 출발 전 뜬 눈 × 0.85) / <code>sleep_state.add_half(user_id, is_half)</code> ⇒ 최근 4번 중 3번이면 True, 기록 비움</li>
 <li>평소 뜬 눈 EAR = 출발 전 5초 측정 중간값 (기준 0.15 ~ 0.25 로 자르기 전 원래 값). <code>calibrate(photos, user_id)</code> 가 저장, <code>calibrate_detail</code> 은 중간값도 돌려줌</li>
 <li>측정 실패 (얼굴 3장 미만) 면 반쯤 판정 끔, 운행 첫 1분 값으로 평소 값 만들기는 이번엔 안 씀</li>
 <li>확정 이름은 perclos (박은비가 report 에 trigger half). 확정 안 된 사진은 판정 뒤 바로 삭제 (박은비 <code>detect.py</code>)</li>
@@ -33,32 +33,32 @@
 </ul>
 <p><b>켜는 기준 (11/11 시험)</b></p>
 <ul>
-<li>박은비 실눈 40초 → 3번 중 2번 이상 판정</li>
-<li>평소 운전 자세 2명 × 10분 (계기판과 내비 섞어서) → 0번</li>
+<li>박은비 실눈 40초 ⇒ 3번 중 2번 이상 판정</li>
+<li>평소 운전 자세 2명 × 10분 (계기판과 내비 섞어서) ⇒ 0번</li>
 <li>하나라도 못 미치면 끄고 발표에서 개선 방향 + 50/59, 0/60</li>
 </ul>
 <p><b>대가</b></p>
 <ul>
-<li>1시간 약 360장 (1장 약 40KB, 약 14MB) 서버로 감 → '7,200장 대신 폰 판정' 의 약 20분의 1</li>
-<li>시선만 내려도 EAR 이 작아질 수 있음 → 4번 중 3번 (약 40초) 이어질 때만 확정</li>
+<li>1시간 약 360장 (1장 약 40KB, 약 14MB) 서버로 감 ⇒ '7,200장 대신 폰 판정' 의 약 20분의 1</li>
+<li>시선만 내려도 EAR 이 작아질 수 있음 ⇒ 4번 중 3번 (약 40초) 이어질 때만 확정</li>
 </ul></div><div class="n-tab"><p><b>문제 (박은비)</b></p>
 <ul>
-<li>단계가 너무 가파르게 오름 → 재측정 간격을 늘려 달라</li>
+<li>단계가 너무 가파르게 오름 ⇒ 재측정 간격을 늘려 달라</li>
 </ul>
 <p><b>지금까지 간격</b></p>
 <div class="n-tw"><table class="n-table"><thead><tr><th>경로</th><th>간격</th></tr></thead><tbody><tr><td>눈 감김 미세수면</td><td>0초 (눈 한 번 뜨면 다음 1.5초 감김에서 바로)</td></tr><tr><td>경고 화면 닫은 뒤</td><td>0초 (<code>reset()</code> 이 기록을 비움)</td></tr><tr><td>PERCLOS</td><td>직전 의심 뒤 30초</td></tr><tr><td>고개 숙임</td><td>숙일 때 1번, 서버 취소면 6초 재전송</td></tr><tr><td>서버 단계</td><td>10분 (시연 1분) 안 확정 1, 2, 3번 = 1, 2, 3단계</td></tr></tbody></table></div>
-<p><b>처음 제안 → 박은비 결정</b></p>
+<p><b>처음 제안 ⇒ 박은비 결정</b></p>
 <ul>
-<li>처음: 의심 뒤 및 경고 화면 뒤 20초 간격 (<code>suspectGapSec</code>) → 박은비가 아래로 바꿈</li>
+<li>처음: 의심 뒤 및 경고 화면 뒤 20초 간격 (<code>suspectGapSec</code>) ⇒ 박은비가 아래로 바꿈</li>
 <li>결정: <code>reset()</code> 뒤 처음 '뜸' 프레임이 나오면 그때부터 10초는 미세수면 및 고개 숙임 의심 안 냄</li>
 <li>한 번도 안 뜨고 계속 감고 있으면 봐주지 않음 (1.5초 뒤 바로 의심), PERCLOS 는 30초 창을 다시 채우니 그대로</li>
 <li><code>config.dart</code> <code>graceAfterWarningSec = 10</code></li>
-<li>10초 안에 시작된 감김 및 숙임은 계속 셈 → 10초가 끝날 때 아직 감고 있으면 그때 의심. 길어진 감김 동안 사진은 마지막 2초 것만 들고 있음 (메모리)</li>
-<li>박은비: 시연 모드 단계 창 1분 → 3분 (1단계 자동 해제도 3분)</li>
+<li>10초 안에 시작된 감김 및 숙임은 계속 셈 ⇒ 10초가 끝날 때 아직 감고 있으면 그때 의심. 길어진 감김 동안 사진은 마지막 2초 것만 들고 있음 (메모리)</li>
+<li>박은비: 시연 모드 단계 창 1분 ⇒ 3분 (1단계 자동 해제도 3분)</li>
 </ul>
 <p><b>11/11 확인</b></p>
 <ul>
-<li>경고 끝나고 눈 비비기 → 단계 안 오름 / 경고 끝나도 계속 감기 → 바로 오름</li>
+<li>경고 끝나고 눈 비비기 ⇒ 단계 안 오름 / 경고 끝나도 계속 감기 ⇒ 바로 오름</li>
 </ul></div><div class="n-tab"><p><b>문제 (11/05 빈틈, 박은비)</b></p>
 <ul>
 <li>눈 감김 의심을 서버가 취소한 뒤 계속 감고 있으면 눈을 뜨기 전까지 다시 안 보냄. <code>serverCancelled()</code> 가 고개 숙임일 때만 동작</li>
@@ -69,30 +69,30 @@
 </ul>
 <div class="n-tw"><table class="n-table"><thead><tr><th>기록</th><th>길이</th><th>후보</th></tr></thead><tbody><tr><td>11/04 거치 (<code>mount1</code>)</td><td>9.4분</td><td>0</td></tr><tr><td>11/04 재시험 (2개)</td><td>43.2분</td><td>0</td></tr><tr><td>11/05 박은비 실눈</td><td>12.0분</td><td>0</td></tr><tr><td>11/09 평소 자세 및 사진 3장 시험</td><td>11.0분</td><td>0</td></tr><tr><td>11/05 전지혜 실눈 유지</td><td>3.8분</td><td>6 (7 ~ 78초 계속 감김)</td></tr><tr><td>11/05 떨구기, 11/09 상태별 측정</td><td>-</td><td>모두 일부러 감기, 실눈, 숙이기 구간</td></tr></tbody></table></div>
 <ul>
-<li>전지혜 실눈은 서버가 취소했을 때만 실제로 나감 (전지혜 반쯤 CNN 중간 0.58 → 대부분 이미 확정)</li>
+<li>전지혜 실눈은 서버가 취소했을 때만 실제로 나감 (전지혜 반쯤 CNN 중간 0.58 ⇒ 대부분 이미 확정)</li>
 <li>도구: <code>eye_resend_check.py</code> (개인 임시, <code>tools/eye_replay.py</code> 의 replay 사용)</li>
 </ul>
 <p><b>넣음</b></p>
 <ul>
 <li><code>config.dart</code> <code>eyeResendOn = true</code></li>
-<li>원인이 눈 감김이고 취소 때 아직 감고 있으면 → 취소 뒤 4.5초 (감기 시작부터 약 6초 + 서버 응답) 에 사진 없이 한 번 → 서버가 앱 판단대로 확정</li>
+<li>원인이 눈 감김이고 취소 때 아직 감고 있으면 ⇒ 취소 뒤 4.5초 (감기 시작부터 약 6초 + 서버 응답) 에 사진 없이 한 번 ⇒ 서버가 앱 판단대로 확정</li>
 <li>원인 이름 <code>eye_resend</code> (숙임은 <code>head_resend</code>)</li>
 <li>0.5초 넘게 눈을 뜨면 재전송 취소</li>
 </ul>
 <p><b>그대로 둔 것 (박은비)</b></p>
 <ul>
-<li>13: 경고 뒤 얼굴이 화면 밖으로 나가는 경우 → 발표 한계</li>
+<li>13: 경고 뒤 얼굴이 화면 밖으로 나가는 경우 ⇒ 발표 한계</li>
 </ul></div><div class="n-tab"><p><b>W&amp;B</b></p>
 <ul>
 <li><code>eye-kpi1</code> / <code>a_states_1109</code> (그룹 phone): 11/09 측정 1 상태별 ML Kit 표 (사람 3 × 상태 5), 0.4 미만 막대그래프, 측정 2 평소 자세 5분, fps. 사진 없음</li>
 <li>요약: 실눈 0.4 미만 김세호 100, 전지혜 95.5, 박은비 2.4, 평소 자세 본 앱 0, 시험 앱 숙임 1, fps 6.4 ~ 9.7</li>
-<li>주의: PowerShell <code>wandb login</code> 은 한글 사용자 폴더 때문에 cp949 오류 → 이미 로그인돼 있었음. 한글 경로에서 돌리면 멈춤 → <code>D:\kpi_raw\wandb_run</code> 에서 실행</li>
-<li>측정 2 숙임 2번 중 1번 (291초) 은 5분 끝난 뒤 폰 만진 것 → 뺌 (어제 판단 다시 확인)</li>
+<li>주의: PowerShell <code>wandb login</code> 은 한글 사용자 폴더 때문에 cp949 오류 ⇒ 이미 로그인돼 있었음. 한글 경로에서 돌리면 멈춤 ⇒ <code>D:\kpi_raw\wandb_run</code> 에서 실행</li>
+<li>측정 2 숙임 2번 중 1번 (291초) 은 5분 끝난 뒤 폰 만진 것 ⇒ 뺌 (어제 판단 다시 확인)</li>
 </ul>
 <p><b>노션</b></p>
 <ul>
 <li>PPT 페이지 7개 팀 「발표 자료 모음」 으로 옮김 (사용자)</li>
-<li>예상 질문: 면접관 질문 24개판 (평가, 기준값, 배제한 이유, 구조 위험) 만듦 → 팀 예상 질문 페이지 바꾸기 남음</li>
+<li>예상 질문: 면접관 질문 24개판 (평가, 기준값, 배제한 이유, 구조 위험) 만듦 ⇒ 팀 예상 질문 페이지 바꾸기 남음</li>
 </ul>
 <p><b>메시지</b></p>
 <ul>
@@ -114,13 +114,13 @@
 </ul>
 <p><b>전지혜가 할 것</b></p>
 <ul>
-<li><code>onHalfCheck</code> → <code>sendDetect(jpg, reason: 'half')</code>, 경고, 퀴즈, 휴식 화면 동안은 안 보냄</li>
+<li><code>onHalfCheck</code> ⇒ <code>sendDetect(jpg, reason: 'half')</code>, 경고, 퀴즈, 휴식 화면 동안은 안 보냄</li>
 </ul>
 <p><b>11/11 재시험 (목요일 기능 동결 전날)</b></p>
 <ol>
 <li>반쯤 감은 눈 (<code>HALF_CHECK=true</code>): 박은비 실눈 40초 3번 중 2번 이상, 평소 운전 2명 × 10분 0번</li>
-<li>경고 뒤 눈 비비기 → 단계 안 오름, 계속 감기 → 바로 오름</li>
-<li>서버 취소 뒤 계속 감기 → 약 6초 재전송</li>
+<li>경고 뒤 눈 비비기 ⇒ 단계 안 오름, 계속 감기 ⇒ 바로 오름</li>
+<li>서버 취소 뒤 계속 감기 ⇒ 약 6초 재전송</li>
 <li>박은비 3장 시험</li>
 </ol>
 <p><b>남은 일</b></p>

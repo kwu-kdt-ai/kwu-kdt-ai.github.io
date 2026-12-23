@@ -2,12 +2,12 @@
 <div class="n-tabs"><div class="n-tabbar"><button class="on">기사 등록 앱 가입 일원화</button><button class="">사진 로그인 필요로 전환</button><button class="">상태 확인 필요 기준</button><button class="">권한 관리자 차단 및 403 안내</button><button class="">검토 전체 재검토 및 보류</button></div><div class="n-tab on"><p><b>무엇</b></p>
 <ul>
 <li>관리자 웹 [기사 추가] 기능 제거 (11/09 커밋 <code>650e936</code> 에 넣었던 부분만 취소, 같은 커밋의 11/09 피드백 반영분은 유지)</li>
-<li>기사 계정 = 기사가 앱에서 직접 회원가입 (차량번호, 전화번호, 이메일, 비밀번호) → 같은 DB → 관리자 웹 기사 관리 목록에 자동 표시</li>
+<li>기사 계정 = 기사가 앱에서 직접 회원가입 (차량번호, 전화번호, 이메일, 비밀번호) ⇒ 같은 DB ⇒ 관리자 웹 기사 관리 목록에 자동 표시</li>
 </ul>
 <p><b>왜</b></p>
 <ul>
 <li>사용자 결정: 앱 회원가입 방식 채택</li>
-<li>관리자가 임시 비밀번호를 만들어 전달할 필요 없음 → 비밀번호를 아는 사람은 기사 본인뿐</li>
+<li>관리자가 임시 비밀번호를 만들어 전달할 필요 없음 ⇒ 비밀번호를 아는 사람은 기사 본인뿐</li>
 <li>기사 계정을 만드는 길이 하나로 줄어 규칙과 시험 대상도 줄어듦</li>
 </ul>
 <p><b>어떻게</b></p>
@@ -15,12 +15,12 @@
 <li>서버: <code>POST /admin/users</code> 삭제, <code>AdminDriverCreate</code>, <code>AdminDriverCreated</code>, <code>make_temp_password</code>, 관련 import 삭제</li>
 <li>화면: 버튼, 입력 창, 열기, 제출, 결과 보기 함수, 스타일, 아이콘 삭제, <code>api.js</code> 의 <code>createDriver</code> 삭제</li>
 <li>모의 서버 <code>mock_server.py</code> 도 같은 엔드포인트 삭제</li>
-<li>기존 기사 목록 <code>GET /admin/users</code> 는 그대로 → 앱 가입자가 바로 보임</li>
-<li>앱 쪽은 수정 없음: <code>signup_screen.dart</code> → <code>AuthService.signup</code> → <code>POST /users/signup</code> (email, password, name, phone, vehicle_no, privacy_agreed 전송) 이미 구현돼 있음</li>
+<li>기존 기사 목록 <code>GET /admin/users</code> 는 그대로 ⇒ 앱 가입자가 바로 보임</li>
+<li>앱 쪽은 수정 없음: <code>signup_screen.dart</code> ⇒ <code>AuthService.signup</code> ⇒ <code>POST /users/signup</code> (email, password, name, phone, vehicle_no, privacy_agreed 전송) 이미 구현돼 있음</li>
 </ul>
 <p><b>숫자 및 결과</b></p>
 <ul>
-<li>모의 서버로 가입 → 관리자 기사 목록 반영 확인</li>
+<li>모의 서버로 가입 ⇒ 관리자 기사 목록 반영 확인</li>
 <li>커밋 <code>a83467b</code> 푸시 완료</li>
 </ul>
 <p><b>결정과 이유</b></p>
@@ -34,16 +34,16 @@
 </ul>
 <p><b>남은 일 및 미결정</b></p>
 <ul>
-<li>진짜 서버(MySQL) + 앱 실기로 가입 → 관리자 목록 확인 (미시험, 모의 서버만 확인)</li>
+<li>진짜 서버(MySQL) + 앱 실기로 가입 ⇒ 관리자 목록 확인 (미시험, 모의 서버만 확인)</li>
 <li>서버 쪽 전화번호, 차량번호, 동의 필수 여부 미결정 (지금은 앱 화면에서만 입력 요구)</li>
 <li>구글 로그인 가입자의 전화번호 입력 안내 미결정</li>
 </ul></div><div class="n-tab"><p><b>무엇</b></p>
 <ul>
-<li>졸음 확정 사진을 주소만 알면 누구나 열던 방식 → 로그인한 본인 또는 관리자만 열리게 변경</li>
+<li>졸음 확정 사진을 주소만 알면 누구나 열던 방식 ⇒ 로그인한 본인 또는 관리자만 열리게 변경</li>
 </ul>
 <p><b>왜</b></p>
 <ul>
-<li>얼굴 사진이라 개인정보 → <code>/uploads/events/…</code> 폴더 공개는 위험 (재검토에서 가장 큰 문제로 지적)</li>
+<li>얼굴 사진이라 개인정보 ⇒ <code>/uploads/events/…</code> 폴더 공개는 위험 (재검토에서 가장 큰 문제로 지적)</li>
 </ul>
 <p><b>어떻게</b></p>
 <ul>
@@ -51,14 +51,14 @@
 <li>파일 이름은 <code>os.path.basename</code> 으로 한 번 걸러 폴더 밖으로 못 나감</li>
 <li><code>main.py</code> 의 <code>/uploads/events</code> 정적 공개 삭제</li>
 <li>응답의 <code>photo_url</code> = <code>/events/{id}/photo</code> (사진이 있을 때만)</li>
-<li>관리자 웹: <code>&lt;img src&gt;</code> 는 토큰을 못 붙임 → <code>fetchPhotoUrl</code> 이 토큰을 붙여 받아 <code>blob:</code> 임시 주소로 표시, <code>photoBox</code> 가 '사진 불러오는 중…' 및 '사진을 불러올 수 없어요' 표시</li>
+<li>관리자 웹: <code>&lt;img src&gt;</code> 는 토큰을 못 붙임 ⇒ <code>fetchPhotoUrl</code> 이 토큰을 붙여 받아 <code>blob:</code> 임시 주소로 표시, <code>photoBox</code> 가 '사진 불러오는 중…' 및 '사진을 불러올 수 없어요' 표시</li>
 <li>같은 사진은 한 번만 받음(10초 자동 갱신 때 깜빡임 방지), 최대 30장 보관, 오래된 것부터 해제</li>
 </ul>
 <p><b>숫자 및 결과</b></p>
 <ul>
 <li>임시 SQLite 로 진짜 라우터 시험: 주인 O, 다른 기사 X, 관리자 O, 토큰 없음 X</li>
 <li>브라우저 화면에서 사진 표시 및 오류 문구 확인</li>
-<li>앱(Flutter)은 경고 사진 <code>photo_url</code> 을 쓰지 않음 (코드 검색으로 확인) → 앱 영향 없음</li>
+<li>앱(Flutter)은 경고 사진 <code>photo_url</code> 을 쓰지 않음 (코드 검색으로 확인) ⇒ 앱 영향 없음</li>
 </ul>
 <p><b>결정과 이유</b></p>
 <ul>
@@ -72,7 +72,7 @@
 </ul>
 <p><b>남은 일 및 미결정</b></p>
 <ul>
-<li>주의: <code>이어하기/시험스크립트/real_test.py</code> 89, 92번째 줄이 옛 주소 <code>/uploads/events/…</code> 를 기대함 → 지금 돌리면 실패 (보존 지시라 수정 안 함)</li>
+<li>주의: <code>이어하기/시험스크립트/real_test.py</code> 89, 92번째 줄이 옛 주소 <code>/uploads/events/…</code> 를 기대함 ⇒ 지금 돌리면 실패 (보존 지시라 수정 안 함)</li>
 <li>배포 서버(Railway)에는 다음 병합 및 배포 때 반영됨 (현재 반영 여부 미확인)</li>
 </ul></div><div class="n-tab"><p><b>무엇</b></p>
 <ul>
@@ -81,20 +81,20 @@
 </ul>
 <p><b>왜</b></p>
 <ul>
-<li>상세를 열면 미확인 → 확인으로 자동 변경(11/09 개편) 되는데, 이전 기준은 '확인'된 경고도 계속 확인 필요로 남겨 상태가 안 풀림</li>
+<li>상세를 열면 미확인 ⇒ 확인으로 자동 변경(11/09 개편) 되는데, 이전 기준은 '확인'된 경고도 계속 확인 필요로 남겨 상태가 안 풀림</li>
 </ul>
 <p><b>어떻게</b></p>
 <ul>
-<li><code>admin.html</code> <code>driverState</code>: <code>mine.some((e) =&gt; e.status === '미확인')</code> → <code>['st-wait','eye','확인 필요']</code></li>
+<li><code>admin.html</code> <code>driverState</code>: <code>mine.some((e) =&gt; e.status === '미확인')</code> ⇒ <code>['st-wait','eye','확인 필요']</code></li>
 <li>쓰지 않게 된 <code>isDone</code> 도우미 삭제, 파일 머리 설명에 기준 3줄 갱신</li>
 </ul>
 <p><b>숫자 및 결과</b></p>
 <ul>
-<li>기준 3단계 우선순위 확인: 긴급 미처리 → 조치 필요, 미확인 → 확인 필요, 나머지 → 이상 없음</li>
+<li>기준 3단계 우선순위 확인: 긴급 미처리 ⇒ 조치 필요, 미확인 ⇒ 확인 필요, 나머지 ⇒ 이상 없음</li>
 </ul>
 <p><b>결정과 이유</b></p>
 <ul>
-<li>'확인' 은 보았다는 표시일 뿐 조치 필요한 상태가 아님 → 화면의 숫자와 의미를 맞춤</li>
+<li>'확인' 은 보았다는 표시일 뿐 조치 필요한 상태가 아님 ⇒ 화면의 숫자와 의미를 맞춤</li>
 <li>안전 장치 유지: '확인' 은 미확인일 때만 적용되므로 조치완료와 휴식완료를 되돌리지 않음 (<code>PATCH /events/{id}/status</code>)</li>
 </ul>
 <p><b>관련 파일 및 함수</b></p>
@@ -103,7 +103,7 @@
 </ul>
 <p><b>남은 일 및 미결정</b></p>
 <ul>
-<li>없음 (발표 시연 순서 문서 <code>발표/관리자웹_시연순서.md</code> 의 상태 설명 문구가 옛 기준이면 수정 필요 → 확인 안 함)</li>
+<li>없음 (발표 시연 순서 문서 <code>발표/관리자웹_시연순서.md</code> 의 상태 설명 문구가 옛 기준이면 수정 필요 ⇒ 확인 안 함)</li>
 </ul></div><div class="n-tab"><p><b>무엇</b></p>
 <ul>
 <li>관리자 계정이 기사 상세 화면으로 열리던 문제 차단</li>
@@ -116,14 +116,14 @@
 </ul>
 <p><b>어떻게</b></p>
 <ul>
-<li><code>admin.html</code>: 상세 화면과 경고 상세의 기사 링크 모두 <code>drivers().find(...)</code> 로 기사 목록에서만 찾음 → 없으면 '없는 기사'</li>
-<li><code>api.js</code> <code>apiFetch</code>: 403 이면 토큰 삭제 → <code>admin_login.html?denied=1</code> 이동 (로그인 요청 <code>/users/login</code> 은 제외)</li>
+<li><code>admin.html</code>: 상세 화면과 경고 상세의 기사 링크 모두 <code>drivers().find(...)</code> 로 기사 목록에서만 찾음 ⇒ 없으면 '없는 기사'</li>
+<li><code>api.js</code> <code>apiFetch</code>: 403 이면 토큰 삭제 ⇒ <code>admin_login.html?denied=1</code> 이동 (로그인 요청 <code>/users/login</code> 은 제외)</li>
 <li><code>admin_login.html</code>: <code>?denied</code> 있으면 '관리자 권한이 없는 계정이에요. 관리자 계정으로 다시 로그인해 주세요.' 표시</li>
 <li>스크립트 버전 <code>js/api.js?v=20261110</code> 로 올려 옛 캐시 방지</li>
 </ul>
 <p><b>숫자 및 결과</b></p>
 <ul>
-<li>기사 토큰으로 접속 → 로그인 화면 + 안내 문구 확인</li>
+<li>기사 토큰으로 접속 ⇒ 로그인 화면 + 안내 문구 확인</li>
 <li>주의: 브라우저 콘솔의 403 및 연결 거부 오류는 위 시험과 서버를 꺼 둔 상태에서 생긴 것 (버그 아님)</li>
 </ul>
 <p><b>결정과 이유</b></p>
@@ -139,7 +139,7 @@
 <li>없음</li>
 </ul></div><div class="n-tab"><p><b>무엇</b></p>
 <ul>
-<li>관리자 웹 전체 재검토 → 문제 5가지 발견 → 4가지 개선, 1가지 보류</li>
+<li>관리자 웹 전체 재검토 ⇒ 문제 5가지 발견 ⇒ 4가지 개선, 1가지 보류</li>
 </ul>
 <p><b>왜</b></p>
 <ul>
@@ -154,7 +154,7 @@
 <p><b>숫자 및 결과</b></p>
 <div class="n-tw"><table class="n-table"><thead><tr><th>번호</th><th>문제</th><th>처리</th></tr></thead><tbody><tr><td>1</td><td>'확인 필요' 기준이 넓음</td><td>수정</td></tr><tr><td>2</td><td>졸음 사진 폴더 공개</td><td>수정 (로그인 필요 API)</td></tr><tr><td>3</td><td><code>/admin/events</code> 전체 목록 10초마다 + 주소 조회</td><td><b>보류</b></td></tr><tr><td>4</td><td>관리자 번호로 기사 상세 열림</td><td>수정</td></tr><tr><td>5</td><td>403 안내 부족</td><td>수정</td></tr></tbody></table></div>
 <ul>
-<li>커밋: <code>a83467b</code> (17:54, 기사 추가 제거), <code>4a9852b</code> (18:32, 재검토 반영) → <code>origin/d-admin</code> 푸시 완료</li>
+<li>커밋: <code>a83467b</code> (17:54, 기사 추가 제거), <code>4a9852b</code> (18:32, 재검토 반영) ⇒ <code>origin/d-admin</code> 푸시 완료</li>
 </ul>
 <p><b>결정과 이유</b></p>
 <ul>

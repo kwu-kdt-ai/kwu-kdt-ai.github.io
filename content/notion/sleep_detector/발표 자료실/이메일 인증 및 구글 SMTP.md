@@ -11,10 +11,10 @@ id: 81e8f1a411a4828081ea818cf0b6e284
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/81e8f1a411a4828081ea818cf0b6e284_6.png"/><figcaption class="n-cap">API 문서 — POST /users/email/send (이메일 인증번호 받기, .env 에 SMTP 값이 있으면 진짜 메일만, 새 화면)</figcaption></figure>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/81e8f1a411a4828081ea818cf0b6e284_5.png"/><figcaption class="n-cap">API 문서 — POST /admin/signup (관리자 가입 2단계, 새 화면)</figcaption></figure>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/81e8f1a411a4828081ea818cf0b6e284_4.png"/><figcaption class="n-cap">이메일 변경 — '인증번호를 보냈어요' (진짜 메일, 인증번호 칸, 남은 시간, 모의 서버 문구 없음, 새 화면)</figcaption></figure>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/81e8f1a411a4828081ea818cf0b6e284_3.png"/><figcaption class="n-cap">내 정보 → 이메일 변경 — 새 이메일과 지금 비밀번호 입력, 아직 인증번호 받기 전 (새 화면)</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/81e8f1a411a4828081ea818cf0b6e284_3.png"/><figcaption class="n-cap">내 정보 ⇒ 이메일 변경 — 새 이메일과 지금 비밀번호 입력, 아직 인증번호 받기 전 (새 화면)</figcaption></figure>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/81e8f1a411a4828081ea818cf0b6e284_2.png"/><figcaption class="n-cap">가입 완료 — 로그인 화면의 '가입이 완료됐어요' 안내 (새 화면)</figcaption></figure>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/81e8f1a411a4828081ea818cf0b6e284_1.png"/><figcaption class="n-cap">관리자 가입 — 사번 확인 통과, 이름, 이메일, 비밀번호 입력 (새 화면)</figcaption></figure>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>이메일 인증 및 구글 SMTP 보안 구조 요약</h3>
 <ul>
 <li><b>슬라이드 제목</b>: 이메일 인증 및 구글 SMTP 보안 구조</li>
@@ -37,20 +37,20 @@ id: 81e8f1a411a4828081ea818cf0b6e284
     class B,C server
     class D,F ok
     class E,G stop</pre></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🔧</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>문제 ⇒ 해결</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>문제</b></th><th><b>해결</b></th></tr></thead><tbody><tr><th><b>SES, SendGrid는 유료 및 한도 존재</b></th><td>무료 구글 SMTP 사용, 단독 사용 시 취약한 보안 및 안정성을 자체 서버가 중간에서 보강</td></tr><tr><th><b>인증번호를 화면에 그대로 표시 (시연용)</b></th><td>서버가 구글 SMTP로 실제 메일 발송</td></tr><tr><th><b>앱에 구글 계정 포함 시 앱 파일 분해로 계정 유출 ⇒ 스팸 악용 ⇒ 구글 계정 정지</b></th><td>앱 ⇒ 서버 ⇒ 구글 구조 (계정과 앱 비밀번호는 서버 <code>.env</code>에만 보관)</td></tr><tr><th><b>로그인 없이 호출하는 API가 스팸 발송 경로로 악용될 위험</b></th><td>같은 주소 1분 간격, 1시간 5회, 서버 하루 100통 (개인 구글 계정 한도 500통 이전에 중단)</td></tr><tr><th><b>안정성</b></th><td>  • 구글 정지를 막는 횟수 제한<br/>  • 메일 서버 오류 시 503 + 횟수 환불 + 미수신 번호 폐기<br/>  • 동시 200명 요청에도 한도에서 정확히 중단<br/>  • 시험 158개 통과</td></tr><tr><th><b>관리자 웹 가입과 이메일 변경이 모의 서버에만 존재</b></th><td>실제 서버에 구현 (화면은 변경 없음)</td></tr></tbody></table></div></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🧪</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>원인 ⇒ 결과 (시험으로 발견 및 수정)</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>증상</b></th><th><b>원인</b></th><th><b>해결</b></th></tr></thead><tbody><tr><th><b>잘못된 앱 비밀번호일 때 로그에 원인 안내 누락</b> (<code>SMTPServerDisconnected</code>)</th><td>구글이 첫 로그인 실패 후 연결을 끊어 두 번째 로그인 방식 시도가 다른 오류로 변환 (모의 SMTP 시험은 통과했었음)</td><td>로그인 방식을 PLAIN 하나로 고정 ⇒ [구글 로그인 거절 (535)] 안내</td></tr><tr><th><b>하루 한도 초과 후 반복 요청 시 요청마다 경고 로그 출력</b> (5000회 ⇒ 4900줄)</th><td>한도 경고를 요청마다 출력</td><td>10분에 1회만 출력 ⇒ 5000회에 1줄</td></tr><tr><th><b>예측 가능한 인증번호 난수</b></th><td>시연용 코드 그대로 사용</td><td><code>secrets</code>로 교체</td></tr></tbody></table></div>
 <h4>발견 사항</h4>
 <ul>
 <li>모의 SMTP 시험만으로는 찾을 수 없는 문제 존재, 구글의 실제 동작 (잘못된 비밀번호 후 연결 끊기)은 실제 연결로만 확인 가능</li>
 <li>보안은 [비밀을 두지 않는 것]이 우선, [남용 방지]가 그다음 (앱에 계정 없음 ⇒ 서버 <code>.env</code> ⇒ 횟수 제한)</li>
-<li><b>팀장 지적 (11/19)</b>: Railway에서는 모든 접속이 같은 주소로 표시되어 관리자 가입 사번 잠금이 한 명 때문에 전원에게 적용 ⇒ <code>X-Real-IP</code>로 구분 (Railway에서만 활성화)</li>
+<li><b>박은비 지적 (11/19)</b>: Railway에서는 모든 접속이 같은 주소로 표시되어 관리자 가입 사번 잠금이 한 명 때문에 전원에게 적용 ⇒ <code>X-Real-IP</code>로 구분 (Railway에서만 활성화)</li>
 <li><b>주의</b>: Railway 요금제가 Trial이라 (11/23 대시보드 확인, 11/19 Hobby로 기재한 것은 오류) SMTP 포트 (465, 587) 차단 가능성 (커뮤니티 보고, 공식 문서 미확인, 배포 서버 직접 시험 불가) ⇒ 시연은 PC 서버, 배포 시 메일 끄기, Gmail API, Pro 중 결정</li>
 </ul></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📊</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>수치 및 파일</h3>
 <h4>1️⃣ 수치</h4>
 <ul>
@@ -65,7 +65,7 @@ id: 81e8f1a411a4828081ea818cf0b6e284
 <li><code>sleep_detector_api/routers/user.py</code> (<code>/users/email/send</code>, 이메일 변경), <code>routers/admin.py</code> (관리자 가입)</li>
 <li><code>sleep_detector_api/config.py</code> (<code>SMTP_*</code>, <code>MAIL_*</code>, <code>ADMIN_EMPLOYEE_NOS</code>, <code>TRUST_X_REAL_IP</code>), <code>tools/send_test_mail.py</code></li>
 </ul></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📸</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>캡처 (완료, 저장 위치 <code>발표/캡처/</code>)</h3>
 <h4>1️⃣ 현재 화면 7장 (11/23 촬영, 현재 디자인, 16:9 3840×2160, 하단 [캡처 이미지]에 수록)</h4>
 <ul>
@@ -92,17 +92,17 @@ id: 81e8f1a411a4828081ea818cf0b6e284
 </ul>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/81e8f1a411a4828081ea818cf0b6e284_8.png"/><figcaption class="n-cap">받은 인증 메일 (시험 도구가 보낸 예시 번호)</figcaption></figure>
 <hr/>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📚</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>근거 및 시험 자료</h3>
 <ul>
-<li>시험 7종, 결과, 발견한 문제 상세 ⇒ 작업 정리 페이지 <a class="n-link" href="#sleep_detector/n/41d2b2db6c8781ad99abd68de75e6040">Untitled</a>의 탭 [SMTP] 시험 및 결과 (시험 결과 txt 및 스크립트 zip 첨부)</li>
-<li>예상 질문: 「발표 예상 질문 - D파트」의 6️⃣ 이메일 인증 및 SMTP 예상 질문</li>
+<li>시험 7종, 결과, 발견한 문제 상세 ⇒ 작업 정리 페이지 <a class="n-link" href="#sleep_detector/n/41d2b2db6c8781ad99abd68de75e6040">Untitled</a>의 탭 SMTP 시험 및 결과 (시험 결과 txt 및 스크립트 zip 첨부)</li>
+<li>예상 질문: 「발표 예상 질문 - 권덕윤 파트」의 6️⃣ 이메일 인증 및 SMTP 예상 질문</li>
 <li>발표 메모: <code>발표/발표메모_2026-11-19.md</code></li>
 </ul></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🔄</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>보강 (2026-11-23): main 병합, 시험 수치 정리, 요금제 정정</h3>
 <ul>
-<li><b>병합 상태</b>: 11/19 커밋 3개 모두 origin/main에 반영: <code>18946e4</code> (메일, 가입, 이메일 변경), <code>da3c315</code> (X-Real-IP 사번 잠금), <code>f668d2c</code> (로그인 PLAIN 고정 및 한도 로그) ⇒ 팀장 <code>828b700</code> (11/22), 기존 [<code>da3c315</code>, <code>f668d2c</code>는 병합 전] 상태 해소</li>
+<li><b>병합 상태</b>: 11/19 커밋 3개 모두 origin/main에 반영: <code>18946e4</code> (메일, 가입, 이메일 변경), <code>da3c315</code> (X-Real-IP 사번 잠금), <code>f668d2c</code> (로그인 PLAIN 고정 및 한도 로그) ⇒ 박은비 <code>828b700</code> (11/22), 기존 [<code>da3c315</code>, <code>f668d2c</code>는 병합 전] 상태 해소</li>
 <li><b>시험 수치 정리</b>: 위 [실제 구글 메일 5통, 평균 2.57초]는 발송 시험 (G4)만의 수치, 종단 흐름 (앱 가입 1통 + 관리자 이메일 변경 1통)까지 합치면 실제 메일 7통 모두 구글 수락 (250), 잘못된 앱 비밀번호 로그인 1회는 별도, 원본 <code>발표/SMTP_시험자료/시험결과_2026-11-19.txt</code></li>
 <li><b>요금제 정정</b>: Railway는 Hobby가 아닌 Trial (11/23 대시보드 확인) ⇒ SMTP 포트 (587, 465) 차단 가능성은 유지 (공식 문서 최종 확인 미실시, 배포 서버 직접 시험 불가)</li>
 <li><b>배포 서버</b>: 아직 11/04판 ⇒ <code>/users/email/*</code>, <code>/admin/signup</code> 404 (11/20 확인), <code>SMTP_USER</code>, <code>SMTP_PASSWORD</code>, <code>ADMIN_EMPLOYEE_NOS</code> 변수 없음 ⇒ 현재 배포 서버에서는 메일 및 관리자 가입 미동작, 시연은 PC 서버 (점검 상세: [개인정보 보호 및 서버 배포]의 [보강, 2026-11-23])</li>

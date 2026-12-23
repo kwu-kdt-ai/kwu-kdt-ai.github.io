@@ -7,57 +7,57 @@ id: 97d8f1a411a482abb3a281d3c5ecf334
 형식: html
 ---
 
-<h2>1⃣ 개인 기준이 필요한 이유</h2>
+<h2>1️⃣ 개인 기준이 필요한 이유</h2>
 <ul>
 <li>사람마다 다른 눈 크기: 눈이 작은 사람은 눈을 떠도 EAR이 낮게, 눈이 큰 사람은 반쯤 감아도 기준보다 높게 나올 가능성</li>
 <li>모두에게 같은 기준을 쓰면 눈이 작은 사람은 헛경고, 눈이 큰 사람은 놓침이 더 많을 것으로 예상</li>
-<li>처음에는 감김 판정 자체를 사람마다 맞추려 했으나, 측정 결과 완전히 감은 눈은 고정 기준으로도 이미 모두 감지되고 개인 기준으로 바꿔도 개선 없음 (4-2)</li>
-<li>개인 기준이 실제로 필요했던 곳은 반쯤 감은 눈. 반쯤 감은 눈은 "평소보다 얼마나 작아졌나"로만 구분 가능 (4-3)</li>
+<li>처음에는 감김 판정 자체를 사람마다 맞추려 했으나, 측정 결과 완전히 감은 눈은 고정 기준으로도 이미 모두 감지되고 개인 기준으로 바꿔도 개선 없음 (4️⃣의 고정 기준 vs 개인 기준)</li>
+<li>개인 기준이 실제로 필요했던 곳은 반쯤 감은 눈. 반쯤 감은 눈은 "평소보다 얼마나 작아졌나"로만 구분 가능 (4️⃣의 반쯤 감은 눈, 개인 비율 기준)</li>
 </ul>
 <p>⇒ 개인 기준은 감김 판정보다 <b>반쯤 감은 눈 확인</b>에서 효과 확인</p>
 <hr/>
-<h2>2⃣ EAR과 용어</h2>
+<h2>2️⃣ EAR과 용어</h2>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>용어</b></th><th><b>뜻</b></th></tr></thead><tbody><tr><td><b>EAR</b> (Eye Aspect Ratio)</td><td>눈 세로 길이 ÷ 가로 길이. 눈을 감으면 0에 가까워짐. 서버가 MediaPipe 얼굴 점 (눈마다 6점)으로 계산하고 두 눈 평균 사용</td></tr><tr><td><b>평소 뜬 눈 EAR</b></td><td>출발 전 5초 동안 잰 그 사람의 뜬 눈 EAR (사진 5장의 중간값)</td></tr><tr><td><b>감김 기준</b></td><td>이 값보다 EAR이 작으면 서버가 '감은 눈'으로 판단. 고정 기준은 0.23</td></tr><tr><td><b>반쯤 기준</b></td><td>이 값보다 EAR이 작은 상태가 이어지면 '반쯤 감은 눈'(피로)으로 판단</td></tr><tr><td><b>폰 EAR</b></td><td>서버가 아닌 폰에서 ML Kit 눈 윤곽 점으로 계산한 EAR. 비교용으로만 측정, 판정에는 미사용</td></tr><tr><td><b>사람 표기</b></td><td>a 김세호 팀원, b 장수연 팀원, c 전지혜 팀원, d 권덕윤 팀원, t 박은비 팀장</td></tr></tbody></table></div>
 <ul>
 <li>팀 사진 기준 중간값: 뜬 눈 0.336, 반쯤 감은 눈 0.231, 완전히 감은 눈 0.053</li>
 </ul>
 <hr/>
-<h2>3⃣ 측정 방법</h2>
+<h2>3️⃣ 측정 방법</h2>
 <pre class="mermaid">flowchart LR
   A["출발 전 안내&lt;br/&gt;정면, 평소 눈 5초"] --&gt; B["사진 5장 전송"]
   B --&gt; C{"얼굴 3장 이상?"}
-  C -- "예" --&gt; D["사진마다 EAR → 중간값&lt;br/&gt;= 평소 뜬 눈 EAR"]
+  C -- "예" --&gt; D["사진마다 EAR ⇒ 중간값&lt;br/&gt;= 평소 뜬 눈 EAR"]
   C -- "아니오" --&gt; F["기본 0.23 사용&lt;br/&gt;반쯤 확인 끔"]
   D --&gt; E1["감김 기준&lt;br/&gt;평소 × 0.7 (0.15~0.25)"]
   D --&gt; E2["반쯤 기준&lt;br/&gt;평소 × 0.85"]
   D --&gt; G["사진 5장 바로 삭제"]</pre>
 <p>그림 3-1. 출발 전 개인 기준 측정 흐름</p>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>단계</b></th><th><b>내용</b></th><th><b>코드</b></th></tr></thead><tbody><tr><td><b>1⃣ 출발 전 안내</b></td><td>"정면을 보고 평소처럼 눈을 떠 주세요", 5초</td><td>앱 운행 시작 화면</td></tr><tr><td><b>2⃣ 사진 5장</b></td><td>1장씩 <code>POST /drive/calibrate</code>로 전송 (<code>CALIB_FRAMES = 5</code>)</td><td><code>routers/detect.py</code></td></tr><tr><td><b>3⃣ EAR 계산</b></td><td>사진마다 MediaPipe EAR. 얼굴이 3장 이상 잡혀야 인정 (<code>CALIB_MIN_FACES = 3</code>)</td><td><code>face_service.calibrate_detail</code></td></tr><tr><td><b>4⃣ 평소 뜬 눈 EAR</b></td><td>잡힌 사진들의 <b>중간값</b> (한두 장 깜빡여도 흔들리지 않도록)</td><td>〃</td></tr><tr><td><b>5⃣ 감김 기준</b></td><td>평소 값 × <b>0.7</b>을 0.15~0.25 사이로 제한</td><td><code>config.py</code> CALIB_RATIO, CALIB_MIN, CALIB_MAX</td></tr><tr><td><b>6⃣ 반쯤 기준</b></td><td>평소 값 × <b>0.85</b> (제한하지 않은 원래 값으로 계산)</td><td><code>face_service.check_half</code>, HALF_RATIO</td></tr><tr><td><b>7⃣ 실패</b></td><td>얼굴 3장 미만이면 기본 0.23, 반쯤 판정은 끔</td><td>〃</td></tr><tr><td><b>8⃣ 사진 삭제</b></td><td>계산이 끝나면 사진 5장을 바로 삭제 (개인정보)</td><td><code>routers/detect.py</code></td></tr></tbody></table></div>
-<p>⇒ 예: 평소 뜬 눈 EAR 0.31 (4-4 시연 폰 측정의 중간값) ⇒ 감김 기준 0.217, 반쯤 기준 0.264</p>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>단계</b></th><th><b>내용</b></th><th><b>코드</b></th></tr></thead><tbody><tr><td><b>1️⃣ 출발 전 안내</b></td><td>"정면을 보고 평소처럼 눈을 떠 주세요", 5초</td><td>앱 운행 시작 화면</td></tr><tr><td><b>2️⃣ 사진 5장</b></td><td>1장씩 <code>POST /drive/calibrate</code>로 전송 (<code>CALIB_FRAMES = 5</code>)</td><td><code>routers/detect.py</code></td></tr><tr><td><b>3️⃣ EAR 계산</b></td><td>사진마다 MediaPipe EAR. 얼굴이 3장 이상 잡혀야 인정 (<code>CALIB_MIN_FACES = 3</code>)</td><td><code>face_service.calibrate_detail</code></td></tr><tr><td><b>4️⃣ 평소 뜬 눈 EAR</b></td><td>잡힌 사진들의 <b>중간값</b> (한두 장 깜빡여도 흔들리지 않도록)</td><td>〃</td></tr><tr><td><b>5️⃣ 감김 기준</b></td><td>평소 값 × <b>0.7</b>을 0.15~0.25 사이로 제한</td><td><code>config.py</code> CALIB_RATIO, CALIB_MIN, CALIB_MAX</td></tr><tr><td><b>6️⃣ 반쯤 기준</b></td><td>평소 값 × <b>0.85</b> (제한하지 않은 원래 값으로 계산)</td><td><code>face_service.check_half</code>, HALF_RATIO</td></tr><tr><td><b>7️⃣ 실패</b></td><td>얼굴 3장 미만이면 기본 0.23, 반쯤 판정은 끔</td><td>〃</td></tr><tr><td><b>8️⃣ 사진 삭제</b></td><td>계산이 끝나면 사진 5장을 바로 삭제 (개인정보)</td><td><code>routers/detect.py</code></td></tr></tbody></table></div>
+<p>⇒ 예: 평소 뜬 눈 EAR 0.31 (4️⃣의 시연 폰 실제 측정 중간값) ⇒ 감김 기준 0.217, 반쯤 기준 0.264</p>
 <ul>
 <li><b>평균 대신 중간값을 쓴 이유</b>: 5초 동안 한두 번은 깜빡이게 되는데, 평균은 깜빡인 사진 한 장에 기준이 낮아지지만 중간값은 그대로 유지</li>
 <li><b>감김 기준 범위 제한</b>: 평소 값이 너무 낮거나 높아도 감김 기준이 0.15~0.25를 벗어나지 않도록 제한. 측정이 잘못돼도 완전히 감은 눈을 놓치거나 뜬 눈에 경고가 나는 일을 막기 위함</li>
 <li><b>앱 (ML Kit) 개인 기준</b>: 같은 방식으로 시도 (평소 확률 중간값 × 0.5, 0.2~0.4). 5명 모두 상한 0.4가 나와 기준을 0.4 하나로 통일. ML Kit 확률은 뜬 눈이면 0.99 근처에 몰리기 때문 (뜬 눈 범위 0.947~0.999)</li>
 </ul>
 <hr/>
-<h2>4⃣ 결과</h2>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>적용 위치</b></th><th><b>결과</b></th><th><b>효과</b></th></tr></thead><tbody><tr><td><b>감김 기준</b> (평소 × 0.7)</td><td>반쯤 포함 균형 정확도 고정 89.6% → 개인 88.8% (4-2)</td><td>없음</td></tr><tr><td><b>반쯤 기준</b> (평소 × 0.85)</td><td>반쯤 감은 눈 50/59, 뜬 눈 오탐 0/60 (4-3)</td><td>있음</td></tr><tr><td><b>시연 폰 측정</b></td><td>8번 모두 얼굴 5/5장, 측정 실패 0 (4-4)</td><td>정상 동작</td></tr></tbody></table></div>
-<h3>4-1. 사람별 개인 기준 (팀 사진, 사람당 정면 뜬 눈 5장)</h3>
+<h2>4️⃣ 결과</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>적용 위치</b></th><th><b>결과</b></th><th><b>효과</b></th></tr></thead><tbody><tr><td><b>감김 기준</b> (평소 × 0.7)</td><td>반쯤 포함 균형 정확도 고정 89.6% ⇒ 개인 88.8% (4️⃣의 고정 기준 vs 개인 기준)</td><td>없음</td></tr><tr><td><b>반쯤 기준</b> (평소 × 0.85)</td><td>반쯤 감은 눈 50/59, 뜬 눈 오탐 0/60 (4️⃣의 반쯤 감은 눈, 개인 비율 기준)</td><td>있음</td></tr><tr><td><b>시연 폰 측정</b></td><td>8번 모두 얼굴 5/5장, 측정 실패 0 (4️⃣의 시연 폰 실제 측정)</td><td>정상 동작</td></tr></tbody></table></div>
+<h3>1️⃣ 사람별 개인 기준 (팀 사진, 사람당 정면 뜬 눈 5장)</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>사람</b></th><th><b>앱 ML Kit</b></th><th><b>서버 EAR 감김 기준</b></th><th><b>폰 EAR 감김 기준 (참고, 안 씀)</b></th></tr></thead><tbody><tr><td><b>a</b></td><td>0.4</td><td>0.230</td><td>0.215</td></tr><tr><td><b>b</b></td><td>0.4</td><td>0.206</td><td>0.210</td></tr><tr><td><b>c</b></td><td>0.4</td><td>0.227</td><td>0.224</td></tr><tr><td><b>d</b></td><td>0.4</td><td>0.230</td><td>0.192</td></tr><tr><td><b>t</b></td><td>0.4</td><td>0.232</td><td>0.204</td></tr><tr><td><b>고정값</b></td><td>0.4</td><td>0.23</td><td>-</td></tr></tbody></table></div>
 <ul>
 <li>서버 EAR 개인 기준은 5명 모두 0.206~0.232로 고정값 0.23 근처에 분포, b만 조금 낮음</li>
 <li>폰 EAR은 눈이 작게 찍혀 값이 불안정해 미사용, 비교를 위해 함께 기재</li>
 </ul>
-<h3>4-2. 고정 기준 vs 개인 기준 (같은 평가 사진 403장, 기준용 25장 제외)</h3>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>방법</b></th><th><b>완전히 감음 균형 정확도</b></th><th><b>반쯤 포함 균형 정확도</b></th><th><b>반쯤 포함 놓친 비율</b></th></tr></thead><tbody><tr><td><b>서버 EAR 고정 0.23</b></td><td>100%</td><td><b>89.6%</b></td><td>20.9%</td></tr><tr><td><b>서버 EAR 개인 기준</b></td><td>100%</td><td>88.8%</td><td>22.4%</td></tr><tr><td><b>앱 ML Kit 고정 0.25</b></td><td>100%</td><td>87.5%</td><td>25.0%</td></tr><tr><td><b>앱 ML Kit 개인 기준 (→ 0.4)</b></td><td>100%</td><td>88.8%</td><td>22.4%</td></tr></tbody></table></div>
+<h3>2️⃣ 고정 기준 vs 개인 기준 (같은 평가 사진 403장, 기준용 25장 제외)</h3>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>방법</b></th><th><b>완전히 감음 균형 정확도</b></th><th><b>반쯤 포함 균형 정확도</b></th><th><b>반쯤 포함 놓친 비율</b></th></tr></thead><tbody><tr><td><b>서버 EAR 고정 0.23</b></td><td>100%</td><td><b>89.6%</b></td><td>20.9%</td></tr><tr><td><b>서버 EAR 개인 기준</b></td><td>100%</td><td>88.8%</td><td>22.4%</td></tr><tr><td><b>앱 ML Kit 고정 0.25</b></td><td>100%</td><td>87.5%</td><td>25.0%</td></tr><tr><td><b>앱 ML Kit 개인 기준 (⇒ 0.4)</b></td><td>100%</td><td>88.8%</td><td>22.4%</td></tr></tbody></table></div>
 <p>⇒ 서버 감김 기준은 개인 기준으로 바꿔도 개선 없음 (5명 값이 고정값 근처에 모였기 때문)</p>
 <ul>
-<li>앱 ML Kit 개인 기준은 5명 모두 0.4가 나와 사실상 고정 0.4와 동일. 87.5% → 88.8% 상승은 개인 기준 효과가 아닌 기준값을 0.25에서 0.4로 바꾼 효과</li>
+<li>앱 ML Kit 개인 기준은 5명 모두 0.4가 나와 사실상 고정 0.4와 동일. 87.5% ⇒ 88.8% 상승은 개인 기준 효과가 아닌 기준값을 0.25에서 0.4로 바꾼 효과</li>
 <li>감김 판정에는 개인 기준을 쓰되 (0.15~0.25 범위 안에서) 효과는 크지 않다고 보고. 좋은 결과는 아니나 측정값 그대로 기재</li>
 <li>균형 정확도 = (감은 눈을 맞힌 비율 + 뜬 눈을 맞힌 비율) ÷ 2</li>
-<li>고정값 0.23을 정한 근거 (값 분포와 기준값 곡선): <a href="03_AI_%EC%84%B1%EB%8A%A5_%ED%8F%89%EA%B0%80_%EB%B3%B4%EA%B3%A0%EC%84%9C_1.md">AI 성능 평가 보고서(1)</a> 2-2 참고</li>
+<li>고정값 0.23을 정한 근거 (값 분포와 기준값 곡선): <a href="03_AI_%EC%84%B1%EB%8A%A5_%ED%8F%89%EA%B0%80_%EB%B3%B4%EA%B3%A0%EC%84%9C_1.md">AI 성능 평가 보고서(1)</a> 2️⃣의 값 분포 참고</li>
 </ul>
-<h3>4-3. 반쯤 감은 눈, 개인 비율 기준 (팀 영상 프레임, 눈 폭 약 19px = 시연 폰 크기)</h3>
+<h3>3️⃣ 반쯤 감은 눈, 개인 비율 기준 (팀 영상 프레임, 눈 폭 약 19px = 시연 폰 크기)</h3>
 <ul>
 <li>반쯤 감은 눈이 잡히지 않던 실제 원인: 앱이 반쯤 감은 눈을 0.73~0.99(뜸)로 판단해 서버로 사진을 보내지 않았기 때문</li>
 <li>폰 쪽 값(ML Kit, 폰 EAR)으로는 반쯤 감은 눈 구분 불가, 남은 신호는 서버 EAR을 그 사람의 평소 값과 비교하는 방법뿐</li>
@@ -70,7 +70,7 @@ id: 97d8f1a411a482abb3a281d3c5ecf334
 <li>c는 EAR로 덜 잡히지만, 앱 ML Kit이 이미 c의 실눈을 95.5% 감김으로 판단. 두 신호가 서로의 빈 곳을 보완</li>
 <li>한 장으로 바로 판정하지 않음. 눈 뜬 동안 10초마다 1장씩 보고, 최근 4번 중 3번 (약 30초)이면 피로로 확정. 확정되지 않은 사진은 바로 삭제</li>
 </ul>
-<h3>4-4. 시연 폰 실제 측정 (11/11, 실제 서버)</h3>
+<h3>4️⃣ 시연 폰 실제 측정 (11/11, 실제 서버)</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>측정</b></th><th><b>얼굴 잡힘</b></th><th><b>평소 뜬 눈 EAR</b></th><th><b>감김 기준</b></th></tr></thead><tbody><tr><td><b>8번</b></td><td>모두 5/5장</td><td>0.280~0.434 (중간 약 0.31)</td><td>0.196~0.25 (2번은 상한 0.25)</td></tr></tbody></table></div>
 <ul>
 <li>시연 계정 1개로 팀원이 번갈아 측정, 측정자는 기록하지 않음</li>
@@ -78,7 +78,7 @@ id: 97d8f1a411a482abb3a281d3c5ecf334
 <li>평소 값이 0.434처럼 높게 나온 경우 × 0.7이 0.30이 되지만, 상한 0.25로 제한되어 뜬 눈에 경고가 나지 않음</li>
 </ul>
 <hr/>
-<h2>5⃣ 반쯤 감은 눈 확인 적용 과정</h2>
+<h2>5️⃣ 반쯤 감은 눈 확인 적용 과정</h2>
 <ul>
 <li>처음부터 켜 두지 않은 이유: 눈을 뜨고 있어도 사진을 보내는 기능이라, 평소 운전 중 헛경고가 늘면 오히려 쓰지 않느니만 못하다고 판단</li>
 </ul>
@@ -88,7 +88,7 @@ id: 97d8f1a411a482abb3a281d3c5ecf334
 <li>출발 전 측정에 실패한 사람(얼굴 3장 미만)은 반쯤 확인을 끔. 기준 없이 비교하면 헛경고가 나기 때문</li>
 </ul>
 <hr/>
-<h2>6⃣ 한계</h2>
+<h2>6️⃣ 한계</h2>
 <ul>
 <li>출발 전 측정값과 평소 눈의 차이가 5~10%로 작음. 경고 직후 평소 눈이 반쯤으로 확정된 사례 1번 (EAR 0.234~0.258, 기준 0.262) ⇒ 측정할 때 정면, 평소 눈을 안내</li>
 <li>측정 때 크게 뜨면 기준이 높아지고, 졸린 상태로 재면 낮아짐. 운행 중 값으로 다시 맞추는 기능은 미구현</li>

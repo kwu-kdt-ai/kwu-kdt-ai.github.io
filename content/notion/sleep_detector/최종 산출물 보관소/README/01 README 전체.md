@@ -17,7 +17,7 @@ id: 43c8f1a411a4810fbfc3f8fbb50cd523
 </ul>
 <hr/>
 <h1>프로젝트 개요</h1>
-<h2>1⃣ 기획 배경</h2>
+<h2>1️⃣ 기획 배경</h2>
 <h3>주제 선정 배경</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th>문제</th><th>근거</th></tr></thead><tbody><tr><td>졸음운전은 가장 치명적인 사고 원인</td><td>사고 100건당 사망자 13.4명 ⇒ 과속의 <b>1.9배</b></td></tr><tr><td>사업용 화물차의 높은 위험</td><td>1만 대당 사망자 3.64명 ⇒ 자가용의 <b>2.8배</b></td></tr><tr><td>휴게 규정 확인 수단 부재</td><td>2시간 운전 후 15분 휴식 규정 존재, 15분 미만 휴게 응답 <b>52.3%</b>, DTG 제출률 50% 미만</td></tr></tbody></table></div>
 <p>⇒ 졸음을 <b>감지하는 데서 끝나지 않고</b> 경고, 각성 확인, 휴게 안내 및 관리자 대응까지 이어지는 서비스 필요</p>
@@ -62,7 +62,7 @@ xychart-beta
     bar [43.1, 46.8, 49.1, 47.9]</pre>
 <h3>기존 서비스와의 차이</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th>구분</th><th>졸음 발생 전</th><th>졸음 발생 시</th><th>졸음 발생 후</th></tr></thead><tbody><tr><td>현재 국내 화물차</td><td>운행기록장치 (DTG)</td><td>차로이탈 경고</td><td>대응 없음</td></tr><tr><td><b>졸음 가드</b></td><td>개인 눈 기준 측정, 2시간 휴게 알림, 휴게 현황 관리자 공유</td><td>폰 ML Kit 1차, 서버 CNN + EAR 2차, 규칙 단계 즉시 경고</td><td>음성 퀴즈, 졸음쉼터 안내, 15분 휴식, Agent 보고서, 관리자 조치완료</td></tr></tbody></table></div>
-<h2>2⃣ 주요 기능</h2>
+<h2>2️⃣ 주요 기능</h2>
 <p>폰 ML Kit가 1차로 졸음을 감지하고 서버 EAR + CNN이 2차로 확인한 뒤, 규칙으로 경고 단계를 즉시 결정. 이를 기반으로 <b>기사 앱, 서버, 관리자 웹</b> 세 부분의 기능 제공</p>
 <h3>기사 앱</h3>
 <blockquote class="n-quote"><p><b>1차 졸음 감지</b></p></blockquote>
@@ -116,9 +116,9 @@ xychart-beta
 <li>누적 경고</li>
 <li>시간대별 및 주간 추이</li>
 </ul>
-<h2>3⃣ 팀원 및 역할</h2>
+<h2>3️⃣ 팀원 및 역할</h2>
 <div class="n-tw"><table class="n-table"><thead><tr><th>이름</th><th>역할</th><th>브랜치</th><th>담당 업무</th></tr></thead><tbody><tr><td><a href="https://github.com/eunbipark0223-max"><b>박은비</b></a></td><td>팀장</td><td><code>main</code></td><td>  • 서버 전체 흐름 (/detect ⇒ AI ⇒ Agent)<br/>  • 운행 및 퀴즈 API<br/>  • TTS / STT<br/>  • 배포 및 병합</td></tr><tr><td><a href="https://github.com/ccanna95168-hash"><b>김세호</b></a></td><td>팀원</td><td><code>a-face</code></td><td>  • 앱 ML Kit 판정<br/>  • 서버 EAR / CNN 확인 및 정확도 측정<br/>  • 졸음 단계 규칙</td></tr><tr><td><a href="https://github.com/syeonris72"><b>장수연</b></a></td><td>팀원</td><td><code>b-llm</code></td><td>  • EDA<br/>  • CNN 학습 및 실험<br/>  • LLM 및 RAG<br/>  • 규정 안내 챗봇<br/>  • 음성 퀴즈 출제 및 채점<br/>  • 졸음쉼터 지도</td></tr><tr><td><a href="https://github.com/jihye-jeon2"><b>전지혜</b></a></td><td>팀원</td><td><code>c-app</code></td><td>  • 앱 UI/UX 및 디자인 시스템<br/>  • 운행, 경고, 로그인 화면<br/>  • 서버 통신</td></tr><tr><td><a href="https://github.com/dukyoon13"><b>권덕윤</b></a></td><td>팀원</td><td><code>d-admin</code></td><td>  • DB API<br/>  • 관리자 웹<br/>  • 메일 인증 및 개인정보 보호<br/>  • 앱 개발용 모의 서버</td></tr></tbody></table></div>
-<h2>4⃣ 기술 스택</h2>
+<h2>4️⃣ 기술 스택</h2>
 <h3><b>기사 앱(Mobile)</b></h3>
 <ul>
 <li><code>Flutter</code> <code>Dart</code> — 운전자 앱</li>
@@ -170,7 +170,7 @@ xychart-beta
 </ul>
 <hr/>
 <h1>API 설계 및 데이터베이스</h1>
-<h2>1⃣ 시스템 아키텍처</h2>
+<h2>1️⃣ 시스템 아키텍처</h2>
 <pre class="mermaid">%%{init: {
   'theme': 'base',
   'themeVariables': {
@@ -184,18 +184,18 @@ xychart-beta
 }}%%
 flowchart LR
     subgraph APP["운전자 앱 (Flutter)"]
-        A1["&lt;b&gt;1⃣ 졸음 감지&lt;/b&gt;&lt;br/&gt;&lt;small&gt;카메라, ML Kit 1차 판정, 개인 기준&lt;/small&gt;"]
-        A2["&lt;b&gt;2⃣ 운행 관리&lt;/b&gt;&lt;br/&gt;&lt;small&gt;운행 시작, 종료, 연속 운전 시간&lt;/small&gt;"]
-        A3["&lt;b&gt;3⃣ 음성 응답&lt;/b&gt;&lt;br/&gt;&lt;small&gt;STT 퀴즈 정답 및 기사 음성 보고&lt;/small&gt;"]
-        A4["&lt;b&gt;4⃣ 단계별 경고&lt;/b&gt;&lt;br/&gt;&lt;small&gt;경고 단계별 화면 및 TTS 안내&lt;/small&gt;"]
-        A5["&lt;b&gt;5⃣ 부가 기능&lt;/b&gt;&lt;br/&gt;&lt;small&gt;졸음쉼터 지도 및 규정 도우미 채팅&lt;/small&gt;"]
+        A1["&lt;b&gt;1️⃣ 졸음 감지&lt;/b&gt;&lt;br/&gt;&lt;small&gt;카메라, ML Kit 1차 판정, 개인 기준&lt;/small&gt;"]
+        A2["&lt;b&gt;2️⃣ 운행 관리&lt;/b&gt;&lt;br/&gt;&lt;small&gt;운행 시작, 종료, 연속 운전 시간&lt;/small&gt;"]
+        A3["&lt;b&gt;3️⃣ 음성 응답&lt;/b&gt;&lt;br/&gt;&lt;small&gt;STT 퀴즈 정답 및 기사 음성 보고&lt;/small&gt;"]
+        A4["&lt;b&gt;4️⃣ 단계별 경고&lt;/b&gt;&lt;br/&gt;&lt;small&gt;경고 단계별 화면 및 TTS 안내&lt;/small&gt;"]
+        A5["&lt;b&gt;5️⃣ 부가 기능&lt;/b&gt;&lt;br/&gt;&lt;small&gt;졸음쉼터 지도 및 규정 도우미 채팅&lt;/small&gt;"]
     end
     subgraph API["API 서버 (FastAPI, Railway)"]
         R["&lt;b&gt;라우터&lt;/b&gt;&lt;br/&gt;&lt;small&gt;/detect, /drive, /quiz, /chat, /admin&lt;br/&gt;/events, /users, /rest-areas&lt;/small&gt;"]
-        S1["&lt;b&gt;1⃣ 판정&lt;/b&gt;&lt;br/&gt;&lt;small&gt;face_service&lt;br/&gt;EAR + CNN, 눈 자르기&lt;/small&gt;"]
-        S2["&lt;b&gt;2⃣ 단계 관리&lt;/b&gt;&lt;br/&gt;&lt;small&gt;sleep_state&lt;br/&gt;단계 및 운전 시간&lt;/small&gt;"]
-        S3["&lt;b&gt;3⃣ AI 판단&lt;/b&gt;&lt;br/&gt;&lt;small&gt;llm, rag, agent&lt;br/&gt;요약, 규정, 결정&lt;/small&gt;"]
-        S4["&lt;b&gt;4⃣ 부가 기능&lt;/b&gt;&lt;br/&gt;&lt;small&gt;voice_quiz, chat&lt;br/&gt;퀴즈 채점 및 규정 안내&lt;/small&gt;"]
+        S1["&lt;b&gt;1️⃣ 판정&lt;/b&gt;&lt;br/&gt;&lt;small&gt;face_service&lt;br/&gt;EAR + CNN, 눈 자르기&lt;/small&gt;"]
+        S2["&lt;b&gt;2️⃣ 단계 관리&lt;/b&gt;&lt;br/&gt;&lt;small&gt;sleep_state&lt;br/&gt;단계 및 운전 시간&lt;/small&gt;"]
+        S3["&lt;b&gt;3️⃣ AI 판단&lt;/b&gt;&lt;br/&gt;&lt;small&gt;llm, rag, agent&lt;br/&gt;요약, 규정, 결정&lt;/small&gt;"]
+        S4["&lt;b&gt;4️⃣ 부가 기능&lt;/b&gt;&lt;br/&gt;&lt;small&gt;voice_quiz, chat&lt;br/&gt;퀴즈 채점 및 규정 안내&lt;/small&gt;"]
         R --&gt; S1 &amp; S2 &amp; S3 &amp; S4
     end
     A1 --&gt;|의심 사진| R
@@ -229,12 +229,12 @@ flowchart LR
   'flowchart': { 'wrappingWidth': 500 }
 }}%%
 flowchart LR
-    A["&lt;b&gt;1⃣ 앱 1차 판정&lt;/b&gt;&lt;br/&gt;&lt;small&gt;ML Kit 실시간&lt;br/&gt;감김 1.5초, PERCLOS 15%, 숙임 3초&lt;/small&gt;"]
-    B["&lt;b&gt;2⃣ 서버 2차 판정&lt;/b&gt;&lt;br/&gt;&lt;small&gt;EAR + CNN&lt;br/&gt;둘 다 확실히 뜸 ⇒ 취소&lt;/small&gt;"]
-    C["&lt;b&gt;3⃣ 규칙 단계 결정&lt;/b&gt;&lt;br/&gt;&lt;small&gt;10분 안 졸음 횟수&lt;br/&gt;⇒ 1 ~ 3단계 (0.1초 미만 응답)&lt;/small&gt;"]
-    D["&lt;b&gt;4⃣ 앱 경고&lt;/b&gt;&lt;br/&gt;&lt;small&gt;화면 및 음성&lt;br/&gt;2단계 퀴즈, 3단계 잠금&lt;/small&gt;"]
-    E["&lt;b&gt;5⃣ AI 보고서&lt;/b&gt;&lt;br/&gt;&lt;small&gt;2단계부터 백그라운드&lt;br/&gt;LLM, RAG, Agent&lt;/small&gt;"]
-    F["&lt;b&gt;6⃣ 관리자 웹&lt;/b&gt;&lt;br/&gt;&lt;small&gt;긴급 알림 및 보고서&lt;br/&gt;[조치완료] ⇒ 0단계&lt;/small&gt;"]
+    A["&lt;b&gt;1️⃣ 앱 1차 판정&lt;/b&gt;&lt;br/&gt;&lt;small&gt;ML Kit 실시간&lt;br/&gt;감김 1.5초, PERCLOS 15%, 숙임 3초&lt;/small&gt;"]
+    B["&lt;b&gt;2️⃣ 서버 2차 판정&lt;/b&gt;&lt;br/&gt;&lt;small&gt;EAR + CNN&lt;br/&gt;둘 다 확실히 뜸 ⇒ 취소&lt;/small&gt;"]
+    C["&lt;b&gt;3️⃣ 규칙 단계 결정&lt;/b&gt;&lt;br/&gt;&lt;small&gt;10분 안 졸음 횟수&lt;br/&gt;⇒ 1 ~ 3단계 (0.1초 미만 응답)&lt;/small&gt;"]
+    D["&lt;b&gt;4️⃣ 앱 경고&lt;/b&gt;&lt;br/&gt;&lt;small&gt;화면 및 음성&lt;br/&gt;2단계 퀴즈, 3단계 잠금&lt;/small&gt;"]
+    E["&lt;b&gt;5️⃣ AI 보고서&lt;/b&gt;&lt;br/&gt;&lt;small&gt;2단계부터 백그라운드&lt;br/&gt;LLM, RAG, Agent&lt;/small&gt;"]
+    F["&lt;b&gt;6️⃣ 관리자 웹&lt;/b&gt;&lt;br/&gt;&lt;small&gt;긴급 알림 및 보고서&lt;br/&gt;[조치완료] ⇒ 0단계&lt;/small&gt;"]
     A --&gt;|의심 사진 1장| B --&gt;|졸음 확정| C --&gt; D
     C --&gt; E --&gt; F
     classDef gray fill:#f5f7fb,stroke:#cbd5e1,stroke-width:1.5px,color:#1e293b
@@ -277,7 +277,7 @@ flowchart LR
     class S1 yellow
     class S2 orange
     class S3 red</pre>
-<h2>2⃣ ERD(Entity-Relationship Diagram)</h2>
+<h2>2️⃣ ERD(Entity-Relationship Diagram)</h2>
 <pre class="mermaid">%%{init: {
   'theme': 'base',
   'themeVariables': {
@@ -337,7 +337,7 @@ erDiagram
 <li><code>employees</code> <b>1 : 0..1</b> <code>users</code> (사번 확인 후 가입)</li>
 <li>운행 중 상태 (단계, 10분 졸음 기록, 개인 기준 EAR, 휴식 시각, 퀴즈 실패 횟수) = 서버 메모리, 서버 재시작 시 DB 경고 기록으로 복원</li>
 </ul>
-<h2>3⃣ API 문서</h2>
+<h2>3️⃣ API 문서</h2>
 <p><b><code>/docs</code></b>에서 전체 확인 가능, (JWT 필요) = JWT 토큰 필요, 응답 형식 및 오류 코드는 <a href="02_README_%EC%84%9C%EB%B2%84.md">서버 README</a></p>
 <h3>주요 엔드포인트</h3>
 <blockquote class="n-quote"><p><b>기본, 회원 가입, 로그인 (</b><b><code>routers/user.py</code></b><b>, 토큰 불필요)</b></p></blockquote>
@@ -352,9 +352,9 @@ erDiagram
 <div class="n-tw"><table class="n-table"><thead><tr><th>메서드</th><th>경로</th><th>설명</th></tr></thead><tbody><tr><td>POST</td><td><code>/admin/signup/check</code></td><td>관리자 가입 1단계: 등록 사번 (<code>ADMIN_EMPLOYEE_NOS</code>) 및 미가입 확인</td></tr><tr><td>POST</td><td><code>/admin/signup</code></td><td>관리자 가입 2단계: <code>role=admin</code> 계정 생성 (같은 접속 주소 5번 틀리면 10분 잠금)</td></tr><tr><td>GET</td><td><code>/admin/events</code></td><td>전체 경고 목록</td></tr><tr><td>GET</td><td><code>/admin/users</code></td><td>기사 목록</td></tr><tr><td>GET</td><td><code>/admin/stats/stage</code></td><td>단계별 통계</td></tr><tr><td>GET</td><td><code>/admin/stats/hourly</code></td><td>시간대별 통계</td></tr></tbody></table></div>
 <hr/>
 <h1>AI 모델 및 성능 평가</h1>
-<h2>1⃣ 성능 평가 (KPI)</h2>
-<div class="n-tw"><table class="n-table"><thead><tr><th>KPI</th><th>목표</th><th>결과</th><th>판정</th></tr></thead><tbody><tr><td>1⃣ 눈 판정 정확도</td><td>판정 방식 비교 후 채택, 진짜 졸음 오취소 0건</td><td>CNN (AI-Hub 안구 움직임 영상 데이터) 반쯤 감은 눈 포함 <b>94.2%</b>, 오취소 0/159</td><td>달성</td></tr><tr><td>2⃣ 경고 지연 시간</td><td>졸음 의심 ⇒ 경고 0.5초 이내</td><td>평균 <b>0.21초</b>, 최대 0.26초 (20/20)</td><td>달성</td></tr><tr><td>3⃣ 단계 전환 정확도</td><td>필수 시나리오 12개 전부 통과</td><td><b>12/12</b> (+ 추가 16개 통과)</td><td>달성</td></tr><tr><td>4⃣ RAG 도입 효과</td><td>지어낸 조문 0건, 정답률 향상</td><td>정답률 16% ⇒ <b>94%</b>, 지어낸 조항 26 ⇒ <b>0</b></td><td>달성</td></tr><tr><td>5⃣ 음성 인식</td><td>주행 소음 속 90% 이상</td><td>조용한 곳 <b>95%</b>, 주행 소음 <b>67%</b></td><td>일부 미달</td></tr><tr><td>6⃣ 서버 전송량</td><td>1초마다 전송 대비 90% 감소</td><td>1,800장 ⇒ 180장, 81.4MB ⇒ 8.1MB (<b>90% ↓</b>)</td><td>달성</td></tr></tbody></table></div>
-<h2>2⃣ 눈 판정 정확도</h2>
+<h2>1️⃣ 성능 평가 (KPI)</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>KPI</th><th>목표</th><th>결과</th><th>판정</th></tr></thead><tbody><tr><td>1️⃣ 눈 판정 정확도</td><td>판정 방식 비교 후 채택, 진짜 졸음 오취소 0건</td><td>CNN (AI-Hub 안구 움직임 영상 데이터) 반쯤 감은 눈 포함 <b>94.2%</b>, 오취소 0/159</td><td>달성</td></tr><tr><td>2️⃣ 경고 지연 시간</td><td>졸음 의심 ⇒ 경고 0.5초 이내</td><td>평균 <b>0.21초</b>, 최대 0.26초 (20/20)</td><td>달성</td></tr><tr><td>3️⃣ 단계 전환 정확도</td><td>필수 시나리오 12개 전부 통과</td><td><b>12/12</b> (+ 추가 16개 통과)</td><td>달성</td></tr><tr><td>4️⃣ RAG 도입 효과</td><td>지어낸 조문 0건, 정답률 향상</td><td>정답률 16% ⇒ <b>94%</b>, 지어낸 조항 26 ⇒ <b>0</b></td><td>달성</td></tr><tr><td>5️⃣ 음성 인식</td><td>주행 소음 속 90% 이상</td><td>조용한 곳 <b>95%</b>, 주행 소음 <b>67%</b></td><td>일부 미달</td></tr><tr><td>6️⃣ 서버 전송량</td><td>1초마다 전송 대비 90% 감소</td><td>1,800장 ⇒ 180장, 81.4MB ⇒ 8.1MB (<b>90% ↓</b>)</td><td>달성</td></tr></tbody></table></div>
+<h2>2️⃣ 눈 판정 정확도</h2>
 <h3>판정 방식 비교</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th>판정 방식</th><th>완전히 감음</th><th>반쯤 감은 눈 포함</th></tr></thead><tbody><tr><td>앱 EAR (0.2 미만)</td><td>71.1%</td><td>64.9%</td></tr><tr><td>앱 ML Kit (0.4 미만)</td><td>100%</td><td>88.8%</td></tr><tr><td>서버 EAR (0.23 미만)</td><td>100%</td><td>89.6%</td></tr><tr><td>CNN (MRL Eye Dataset)</td><td>100%</td><td>90.1%</td></tr><tr><td><b>CNN (AI-Hub 안구 움직임 영상 데이터), 채택</b></td><td><b>100%</b></td><td><b>94.2%</b></td></tr></tbody></table></div>
 <pre class="mermaid">%%{init: {
@@ -378,7 +378,7 @@ xychart-beta horizontal
 </ul>
 <h3>조건별 결과</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th>조건</th><th>결과</th><th>대응</th></tr></thead><tbody><tr><td>고개 숙임</td><td>뜬 눈 10장 감음 오판</td><td>앱 고개 숙임 규칙 (평소보다 6°, 3초)</td></tr><tr><td>고개 돌림</td><td>20장 중 1장 오판</td><td>서버 2차 판정에서 취소</td></tr><tr><td>선글라스 + 감은 눈</td><td>10장 중 2장만 의심</td><td>남은 한계</td></tr><tr><td>마스크</td><td>40장 중 8장 판정 불가</td><td>3초 카메라 안내, 6초 재전송</td></tr></tbody></table></div>
-<h2>3⃣ 경고 지연 시간</h2>
+<h2>3️⃣ 경고 지연 시간</h2>
 <pre class="mermaid">%%{init: {
   'theme': 'base',
   'themeVariables': {
@@ -397,7 +397,7 @@ xychart-beta horizontal
 <li>결과: 평균 0.21초, 최대 0.26초, 20/20 통과</li>
 <li>가장 긴 구간: 사진 변환 (카메라 프레임 ⇒ jpg)</li>
 </ul>
-<h2>4⃣ 단계 전환 정확도</h2>
+<h2>4️⃣ 단계 전환 정확도</h2>
 <div class="n-tw"><table class="n-table"><thead><tr><th>구분</th><th>필수 시나리오 (12개)</th></tr></thead><tbody><tr><td>단계 올라가기</td><td>졸음 1번 ⇒ 1단계, 10분 내 2번 ⇒ 2단계, 10분 안 3번 ⇒ 3단계</td></tr><tr><td>단계 내려가기</td><td>10분 졸음 없음 1단계 ⇒ 0단계, 15분 휴식 2단계 ⇒ 1단계, 15분 전 출발 ⇒ 거절, 관리자 조치 3단계 ⇒ 0단계</td></tr><tr><td>운전 시간 및 퀴즈</td><td>2시간 운전 ⇒ 휴식 알림, 퀴즈 통과 ⇒ 단계 유지, 퀴즈 2번 실패 ⇒ 한 단계 상승</td></tr><tr><td>잘못된 경고 막기</td><td>짧은 깜빡임 ⇒ 취소, 얼굴 없는 사진 ⇒ 취소</td></tr></tbody></table></div>
 <pre class="mermaid">%%{init: {
   'theme': 'base',
@@ -408,13 +408,13 @@ xychart-beta horizontal
   'flowchart': { 'wrappingWidth': 500 }
 }}%%
 flowchart LR
-    A["&lt;b&gt;1⃣ 채점 기준 정의&lt;/b&gt;&lt;br/&gt;&lt;small&gt;시나리오별 정답 단계&lt;/small&gt;"] --&gt; B["&lt;b&gt;2⃣ 가상 기사 생성&lt;/b&gt;&lt;br/&gt;&lt;small&gt;독립 테스트 계정&lt;/small&gt;"] --&gt; C["&lt;b&gt;3⃣ 시나리오 전송&lt;/b&gt;&lt;br/&gt;&lt;small&gt;졸음, 정차, 퀴즈 요청&lt;/small&gt;"] --&gt; D["&lt;b&gt;4⃣ 응답 수신&lt;/b&gt;&lt;br/&gt;&lt;small&gt;단계, 출발 거절, 로그 건수&lt;/small&gt;"] --&gt; E["&lt;b&gt;5⃣ 자동 대조&lt;/b&gt;&lt;br/&gt;&lt;small&gt;정답과 100% 일치 시 통과&lt;/small&gt;"]
+    A["&lt;b&gt;1️⃣ 채점 기준 정의&lt;/b&gt;&lt;br/&gt;&lt;small&gt;시나리오별 정답 단계&lt;/small&gt;"] --&gt; B["&lt;b&gt;2️⃣ 가상 기사 생성&lt;/b&gt;&lt;br/&gt;&lt;small&gt;독립 테스트 계정&lt;/small&gt;"] --&gt; C["&lt;b&gt;3️⃣ 시나리오 전송&lt;/b&gt;&lt;br/&gt;&lt;small&gt;졸음, 정차, 퀴즈 요청&lt;/small&gt;"] --&gt; D["&lt;b&gt;4️⃣ 응답 수신&lt;/b&gt;&lt;br/&gt;&lt;small&gt;단계, 출발 거절, 로그 건수&lt;/small&gt;"] --&gt; E["&lt;b&gt;5️⃣ 자동 대조&lt;/b&gt;&lt;br/&gt;&lt;small&gt;정답과 100% 일치 시 통과&lt;/small&gt;"]
     classDef gray fill:#f5f7fb,stroke:#cbd5e1,stroke-width:1.5px,color:#1e293b
     class A,B,C,D,E gray</pre>
 <ul>
 <li>시험 도구: <code>tools/kpi3_scenarios.py</code> (임시 SQLite, 가짜 AI), 결과 12/12 통과</li>
 </ul>
-<h2>5⃣ RAG 도입 효과</h2>
+<h2>5️⃣ RAG 도입 효과</h2>
 <div class="n-tw"><table class="n-table"><thead><tr><th>비교</th><th>LLM만</th><th>LLM + RAG</th></tr></thead><tbody><tr><td>지어낸 조항 (답 159개 중)</td><td>26개</td><td><b>0개</b></td></tr><tr><td>자료로 답할 질문 정답률</td><td>16%</td><td><b>94%</b></td></tr><tr><td>범위 외 질문 [모름] 응답</td><td>38%</td><td>74%</td></tr><tr><td>자료 밖 질문 오답</td><td>12개</td><td>2개</td></tr><tr><td>근거 표시</td><td>출처 없음</td><td>근거 번호 [n], 규정 카드, 출처 배지</td></tr></tbody></table></div>
 <pre class="mermaid">%%{init: {
   'theme': 'base',
@@ -433,7 +433,7 @@ xychart-beta
 <li>시험: 53문항 (자료 안 21, 밖 32) × 2조건 × 3번, 조건 가린 채 채점 후 직접 검토</li>
 <li>LLM만 사용 시 예: 삭제된 「시행규칙 제21조의3」 인용, 택시 [4시간마다 30분] 같은 없는 규정 생성</li>
 </ul>
-<h2>6⃣ 음성 인식</h2>
+<h2>6️⃣ 음성 인식</h2>
 <pre class="mermaid">%%{init: {
   'theme': 'base',
   'themeVariables': {
@@ -450,7 +450,7 @@ xychart-beta
 <ul>
 <li>미달 영향: 깨어 있어도 인식 실패 시 퀴즈 실패 ⇒ 단계 상승 가능, 소음 환경 추가 시험 필요</li>
 </ul>
-<h2>7⃣ 서버 전송량</h2>
+<h2>7️⃣ 서버 전송량</h2>
 <pre class="mermaid">%%{init: {
   'theme': 'base',
   'themeVariables': {
@@ -527,7 +527,7 @@ flutter run</code></pre>
 <div class="n-tw"><table class="n-table"><thead><tr><th>ID</th><th>영역</th><th>기능 요구사항</th><th>우선</th></tr></thead><tbody><tr><td>FR-01</td><td>인증</td><td>사번 회원가입 및 로그인</td><td>P0</td></tr><tr><td>FR-02</td><td>개인화</td><td>출발 전 개인 눈 기준 측정 (5초)</td><td>P1</td></tr><tr><td>FR-03</td><td>1차 판정</td><td>연속 감김 1.5초, PERCLOS 15%, 고개 숙임 3초</td><td>P0</td></tr><tr><td>FR-04</td><td>2차 판정</td><td>CNN + EAR 재판정, 확실히 뜬 눈은 취소</td><td>P0</td></tr><tr><td>FR-05</td><td>단계 경고</td><td>10분 내 졸음 횟수 ⇒ 0 ~ 3단계 화면 및 음성</td><td>P0</td></tr><tr><td>FR-06</td><td>각성 확인</td><td>2단계 음성 퀴즈, 2회 실패 시 단계 상승</td><td>P1</td></tr><tr><td>FR-07</td><td>해제</td><td>정차 ⇒ 15분 휴식 ⇒ 1단계 / 조치완료 ⇒ 0단계</td><td>P0</td></tr><tr><td>FR-08</td><td>예방</td><td>2시간 연속 운전 휴게 알림 및 미준수 기록</td><td>P1</td></tr><tr><td>FR-09</td><td>관제</td><td>실시간 경고, 긴급 알림, AI 보고서</td><td>P0</td></tr><tr><td>FR-10</td><td>부가</td><td>졸음쉼터 안내, 규정 도우미, 운행 기록, 통계</td><td>P2</td></tr></tbody></table></div>
 <ul>
 <li>P0 필수, P1 차별점, P2 부가 ⇒ <b>전부 구현</b></li>
-<li>비기능 요구사항: 정확성, 성능, 신뢰성, 사용성, 효율성 ⇒ KPI 1⃣ ~ 6⃣으로 검증, 보안 (사진 즉시 삭제, JWT, 해시) 및 가용성 (AI 장애 시 템플릿 대체) ⇒ 설계 반영</li>
+<li>비기능 요구사항: 정확성, 성능, 신뢰성, 사용성, 효율성 ⇒ KPI 1️⃣ ~ 6️⃣으로 검증, 보안 (사진 즉시 삭제, JWT, 해시) 및 가용성 (AI 장애 시 템플릿 대체) ⇒ 설계 반영</li>
 </ul>
 <h3>주요 결정</h3>
 <pre class="mermaid">%%{init: {
