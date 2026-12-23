@@ -940,19 +940,24 @@ def main():
     referenced_before = refs() | set(state.get('그림', {}).values())
 
     gone = [rel for rel in old if rel not in files]
-    if len(gone) > MAX_DELETE and os.environ.get('ALLOW_BIG_DELETE') != '1':
-        # 어떤 글이 왜 빠지는지 보여 주기: 같은 노션 id 가 새 이름으로 있으면 '이름 바뀜', 없으면 '노션에서 없어짐'
-        new_by_id = {}
-        for rel, text in files.items():
-            m = re.search(r'^id: (\S+)', text, re.M)
-            if m:
-                new_by_id[m.group(1).strip("'\"")] = rel
-        for rel in gone:
-            with open(old[rel], encoding='utf-8') as f:
-                m = re.search(r'^id: (\S+)', f.read(), re.M)
-            pid = m.group(1).strip("'\"") if m else ''
-            print(f'  - {rel}  →  ' + (f'이름 바뀜: {new_by_id[pid]}' if pid in new_by_id else f'노션에서 없어짐 ({pid})'))
-        sys.exit(f'멈춤 (아무것도 바꾸지 않음): 한 번에 글 {len(gone)}개가 지워질 뻔했어요 (한도 {MAX_DELETE}개). '
+    # 같은 노션 id 가 새 이름으로 있으면 '이름 바뀜' (내용은 그대로라 지우는 게 아님), 없으면 '노션에서 없어짐'
+    new_by_id = {}
+    for rel, text in files.items():
+        m = re.search(r'^id: (\S+)', text, re.M)
+        if m:
+            new_by_id[m.group(1).strip("'\"")] = rel
+    really_gone = []
+    for rel in gone:
+        with open(old[rel], encoding='utf-8') as f:
+            m = re.search(r'^id: (\S+)', f.read(), re.M)
+        pid = m.group(1).strip("'\"") if m else ''
+        if pid not in new_by_id:
+            really_gone.append((rel, pid))
+    print(f'이름 바뀐 글 {len(gone) - len(really_gone)}개 · 노션에서 없어진 글 {len(really_gone)}개')
+    if len(really_gone) > MAX_DELETE and os.environ.get('ALLOW_BIG_DELETE') != '1':
+        for rel, pid in really_gone:
+            print(f'  - {rel}  →  노션에서 없어짐 ({pid})')
+        sys.exit(f'멈춤 (아무것도 바꾸지 않음): 노션에서 없어진 글 {len(really_gone)}개가 한 번에 지워질 뻔했어요 (한도 {MAX_DELETE}개). '
                  '노션에서 정말 지운 게 맞으면 Actions 에서 [노션 백업] 을 직접 실행하고 "많이 지워도 됨" 을 켜 주세요.')
 
     # 쓰기
