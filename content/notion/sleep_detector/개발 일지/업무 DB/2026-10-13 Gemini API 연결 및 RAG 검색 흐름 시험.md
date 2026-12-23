@@ -11,7 +11,7 @@ id: 5818f1a411a4837a8356011342e5ceb2
 형식: html
 ---
 
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">✅</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(68,131,97,.14);"><div class="n-ci">✅</div><div class="n-cb">
 <h3>작업 내용 요약</h3>
 <ul>
 <li>Gemini API 키, 채팅, 임베딩 연결 확인 ⇒ 통과 (채팅은 서버 혼잡으로 지연)</li>
@@ -20,7 +20,7 @@ id: 5818f1a411a4837a8356011342e5ceb2
 <li>검색 문제 4개 해결 (<code>test_rag_v3.py</code>), 규정 원문 확인 (<a href="http://law.go.kr/">law.go.kr</a>), 따라 말하기 문장 10개</li>
 <li>10.14 결정: 기본 채팅 <code>gemini-3.5-flash-lite</code>, 임베딩 <code>gemini-embedding-001</code> (3072차원)</li>
 </ul></div></div>
-<div class="n-tabs"><div class="n-tabbar"><button class="on">API 연결 테스트</button><button class="">RAG 검색 품질</button><button class="">RAG 전체 흐름</button><button class="">RAG 문제 해결 자료 혼재</button><button class="">RAG 문제 해결 점수 차</button><button class="">RAG 문제 해결 빈 문단</button><button class="">RAG 문제 해결 유사도 분포</button><button class="">자료 규정 원문</button><button class="">퀴즈 따라 말하기</button><button class="">화면 페이지 예시</button><button class="">기타 결정 및 남은 일</button></div><div class="n-tab on"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb">
+<div class="n-tabs"><div class="n-tabbar"><button class="on">API 연결 테스트</button><button class="">RAG 검색 품질</button><button class="">RAG 전체 흐름</button><button class="">RAG 문제 해결 자료 혼재</button><button class="">RAG 문제 해결 점수 차</button><button class="">RAG 문제 해결 빈 문단</button><button class="">RAG 문제 해결 유사도 분포</button><button class="">자료 규정 원문</button><button class="">퀴즈 따라 말하기</button><button class="">화면 페이지 예시</button><button class="">기타 결정 및 남은 일</button></div><div class="n-tab on"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3><b>결과</b></h3>
 <ul>
 <li>API 키 정상</li>
@@ -69,16 +69,16 @@ id: 5818f1a411a4837a8356011342e5ceb2
 <p>스크립트 1회 실행 3분 이상 = Google 서버 일시 혼잡, SDK 자동 재시도 끝에 성공</p>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>모델</b></th><th><b>재시도 끄고 호출했을 때</b></th></tr></thead><tbody><tr><td><code>gemini-3.8-flash</code>, <code>gemini-3.5-flash</code>, <code>gemini-flash-latest</code></td><td><span style="background:rgba(212,76,71,.13);"><b>503 UNAVAILABLE</b></span> (높은 수요)</td></tr><tr><td><code>gemini-3.8-flash</code>, <code>gemini-3.7-flash</code></td><td><span style="background:rgba(212,76,71,.13);"><b>요청 시간 초과</b></span> (45 ~ 60초 제한)</td></tr><tr><td><code>gemini-2.5-flash</code></td><td><span style="background:rgba(212,76,71,.13);"><b>404 NOT_FOUND</b></span> (신규 사용자 사용 불가)</td></tr></tbody></table></div>
 <ul>
-<li>이 시점 429 미발생 → 이후 RAG 테스트 중 <code>gemini-3.8-flash</code> 하루 20회 한도 소진</li>
+<li>이 시점 429 미발생 ⇒ 이후 RAG 테스트 중 <code>gemini-3.8-flash</code> 하루 20회 한도 소진</li>
 <li>응답 코드 ⇒ 503 = 서버 과부하로 지금 처리 불가, 404 = 요청한 모델을 찾을 수 없음, 429 = 허용된 요청 횟수(한도) 초과</li>
 </ul>
 </li>
-</ul></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb">
+</ul></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3><b>결과</b></h3>
 <ul>
 <li>실제 규정 문서 9개 대상 검색 (<code>test_embed_kb.py</code>), 오류 및 지연 없음</li>
 <li>정답 파일 3위 이내: 파일 단위 <b>12 / 12</b>, 문단 단위 <b>12 / 12</b></li>
-<li>발견된 문제 4개 → 「RAG 문제 1 ~ 4」 탭에서 해결</li>
+<li>발견된 문제 4개 ⇒ 「RAG 문제 1 ~ 4」 탭에서 해결</li>
 </ul></div></div>
 <h3>설정</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>값</b></th></tr></thead><tbody><tr><td>대상</td><td><code>knowledge_draft</code> 의 .txt 9개 (법령 원문 6, 예방 자료 요약본 3)</td></tr><tr><td>모델</td><td><code>gemini-embedding-001</code> (3072차원), 코사인 유사도</td></tr><tr><td>검색 단위</td><td>파일 전체를 문서 1개로 (9개)</td></tr><tr><td></td><td>빈 줄 기준 분할 + 문단 앞 <code>[법령명 조항]</code> 표지 (53개)</td></tr><tr><td>질의</td><td>사용자가 물어볼 법한 자연어 질문 12개</td></tr><tr><td>판정 기준</td><td>질의별 미리 정한 정답 파일의 3위 이내 여부</td></tr></tbody></table></div>
@@ -95,12 +95,12 @@ id: 5818f1a411a4837a8356011342e5ceb2
 <ul>
 <li><b>원문에 없는 일상 표현의 의미 연결</b>
 <ul>
-<li>[핸즈프리] → 시행령 제29조 [손으로 잡지 아니하고도 … 장치]</li>
-<li>[내비게이션] → 제49조 제11호 [지리안내 영상]</li>
-<li>[피곤하거나 약을 먹은] → 제45조 [과로, 질병 또는 약물]</li>
+<li>[핸즈프리] ⇒ 시행령 제29조 [손으로 잡지 아니하고도 … 장치]</li>
+<li>[내비게이션] ⇒ 제49조 제11호 [지리안내 영상]</li>
+<li>[피곤하거나 약을 먹은] ⇒ 제45조 [과로, 질병 또는 약물]</li>
 </ul>
 </li>
-<li><b>화물과 여객 구분 정확</b> ⇒ [화물차] → 화물, [시외 / 시내버스] → 여객</li>
+<li><b>화물과 여객 구분 정확</b> ⇒ [화물차] ⇒ 화물, [시외 / 시내버스] ⇒ 여객</li>
 <li><b>문단 단위 검색</b> ⇒ 호 및 목 단위까지 도달</li>
 </ul></div><div class="n-col"><h3><span style="background:rgba(212,76,71,.13);">문제점</span></h3>
 <ul>
@@ -118,12 +118,12 @@ id: 5818f1a411a4837a8356011342e5ceb2
 </ul>
 <details class="n-toggle"><summary><span style="background:rgba(212,76,71,.13);"><b>한계</b></span></summary><div class="n-tb"><ul>
 <li>문서 9개, 질의 12개 소규모, 통계적 의미 부족</li>
-<li>질의 및 정답 기준 직접 작성, 일부 질의는 정답 파일 2개 이상 인정 → 후한 평가 가능성</li>
+<li>질의 및 정답 기준 직접 작성, 일부 질의는 정답 파일 2개 이상 인정 ⇒ 후한 평가 가능성</li>
 <li>예방 자료 3개 = 원문 X, 요약본</li>
-</ul></div></details></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb">
+</ul></div></details></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3><b>결과</b></h3>
 <ul>
-<li>검색 → 근거 전달 → 답변 흐름 정상</li>
+<li>검색 ⇒ 근거 전달 ⇒ 답변 흐름 정상</li>
 <li>테스트 9문항 중 <span style="background:rgba(68,131,97,.14);"><b>적절 7</b></span> / <span style="background:rgba(212,76,71,.13);"><b>부적절 2</b></span> ⇒ 근거가 있는데 답변 거부</li>
 <li>자료에 없는 질문(택시, 음주운전) 올바른 거부</li>
 <li>문단 분할 방식과 지시문 수정 후 실패 2문항 <span style="background:rgba(68,131,97,.14);"><b>모두 해결</b></span></li>
@@ -142,10 +142,10 @@ id: 5818f1a411a4837a8356011342e5ceb2
 <h3><b>핵심 경로와 차이점</b></h3>
 <ul>
 <li>기획안 P2(4주차) [규정 도우미 채팅] 흐름에 해당</li>
-<li>핵심 경로 형태(고정 질의 및 요약 → 규정 2~3개 → Agent) 테스트 ⇒ 미실시</li>
+<li>핵심 경로 형태(고정 질의 및 요약 ⇒ 규정 2~3개 ⇒ Agent) 테스트 ⇒ 미실시</li>
 <li>핵심 경로에도 그대로 적용되는 결과 ⇒ 호 단위 분할 필요성, 정리용 메모 및 연혁 제외, 일일 한도 제약</li>
 </ul>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>핵심 경로</b></th><th><b>이 테스트</b></th></tr></thead><tbody><tr><td>질의</td><td>고정 질의 [졸음운전 휴게시간 휴식 규정 + LLM 요약]</td><td>사용자 자연어 질문 9개</td></tr><tr><td>검색 결과 쓰임</td><td>규정 2~3개 → Agent, 보고서 <code>regulation</code> 칸</td><td>채팅 모델이 근거로 직접 답변</td></tr><tr><td>전달 개수</td><td>2~3개</td><td>4개</td></tr><tr><td>벡터 저장소</td><td>Chroma</td><td>메모리 계산(<code>numpy</code>)</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>핵심 경로</b></th><th><b>이 테스트</b></th></tr></thead><tbody><tr><td>질의</td><td>고정 질의 [졸음운전 휴게시간 휴식 규정 + LLM 요약]</td><td>사용자 자연어 질문 9개</td></tr><tr><td>검색 결과 쓰임</td><td>규정 2~3개 ⇒ Agent, 보고서 <code>regulation</code> 칸</td><td>채팅 모델이 근거로 직접 답변</td></tr><tr><td>전달 개수</td><td>2~3개</td><td>4개</td></tr><tr><td>벡터 저장소</td><td>Chroma</td><td>메모리 계산(<code>numpy</code>)</td></tr></tbody></table></div>
 <h3>채팅 모델 변경 이유</h3>
 <div class="n-cols"><div class="n-col"><ul>
 <li>최초 <code>gemini-3.8-flash</code> ⇒ 503 상태 반복 후 429 상태, 답변 0건
@@ -198,7 +198,7 @@ id: 5818f1a411a4837a8356011342e5ceb2
 <h3>개선판 테스트 결과</h3>
 <ul>
 <li>실패 2문항 한정 실행</li>
-<li>목 및 세목을 앞의 호에 합쳐 호 단위 유지 → 49개 → 31개 분할</li>
+<li>목 및 세목을 앞의 호에 합쳐 호 단위 유지 ⇒ 49개 ⇒ 31개 분할</li>
 <li>[이 자료에 없는 내용], [다른 자료와의 수치 비교 메모] 등 정리용 메모 근거 제외</li>
 <li>질문의 운전자 상태 수치는 그대로 인용, 규정은 [근거]에서 찾기, 거부는 [근거에 전혀 없을 때에만]</li>
 </ul>
@@ -226,17 +226,17 @@ id: 5818f1a411a4837a8356011342e5ceb2
 <li>질문 9개 소규모, 근거 대조 수작업 판정</li>
 <li>문항당 1회, 반복 시 답변 편차 미확인</li>
 <li>예방 자료 3개 = 요약본</li>
-</ul></div></details></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb">
+</ul></div></details></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3><b>결과</b></h3>
 <ul>
-<li>규정을 묻는 질의 6개에서 검색 1위가 법령인 질의 ⇒ 기존 4 / 6 → <span style="background:rgba(68,131,97,.14);"><b>6 / 6</b></span></li>
+<li>규정을 묻는 질의 6개에서 검색 1위가 법령인 질의 ⇒ 기존 4 / 6 ⇒ <span style="background:rgba(68,131,97,.14);"><b>6 / 6</b></span></li>
 <li>채팅 답변에서 법령(의무)과 일반 자료(권고) 구분 ⇒ <span style="background:rgba(68,131,97,.14);"><b>2 / 2 적절</b></span></li>
 <li>유형별 할당만 쓰면 일반 자료 질의의 정답이 4위로 밀림 ⇒ 키워드 라우팅 우선 + 할당 보조로 채택</li>
 </ul></div></div>
 <div class="n-cols"><div class="n-col"><h3>문제점</h3>
 <ul>
 <li>규정 질의인데 법령이 아닌 보도자료 및 정책 자료가 검색 1위</li>
-<li><span style="background:rgba(120,120,120,.12);"><b>예</b></span> [졸음운전 휴게시간 규정] 1위 = 도로교통공단 보도자료 예방수칙 (0.797), 법령은 2위</li>
+<li><b>예</b> [졸음운전 휴게시간 규정] 1위 = 도로교통공단 보도자료 예방수칙 (0.797), 법령은 2위</li>
 </ul></div><div class="n-col"><h3>원인</h3>
 <ul>
 <li>일반 자료 = 일상 표현(졸음운전, 휴식), 법령 = 법률 용어(운수종사자, 연속운전)</li>
@@ -270,7 +270,7 @@ id: 5818f1a411a4837a8356011342e5ceb2
 </ul>
 <div class="n-tw"><table class="n-table"><thead><tr><th></th><th><b>질의</b></th><th><b>문단 단위 혼합</b></th><th><b>호 단위 혼합</b></th><th><b>유형별 할당</b></th></tr></thead><tbody><tr><th><b>1</b></th><td>졸음운전 휴게시간 규정</td><td><span style="background:rgba(212,76,71,.13);"><b>일반 자료</b></span></td><td><span style="background:rgba(212,76,71,.13);"><b>일반 자료</b></span></td><td>법령</td></tr><tr><th><b>2</b></th><td>장거리 운전 휴식 규정</td><td>법령</td><td>법령</td><td>법령</td></tr><tr><th><b>3</b></th><td>졸음운전 관련 법 조항</td><td>법령</td><td><span style="background:rgba(212,76,71,.13);"><b>일반 자료</b></span></td><td>법령</td></tr><tr><th><b>4</b></th><td>운전 중 휴식 의무</td><td>법령</td><td>법령</td><td>법령</td></tr><tr><th><b>5</b></th><td>졸리면 쉬어야 한다는 법적 근거</td><td><span style="background:rgba(212,76,71,.13);"><b>일반 자료</b></span></td><td><span style="background:rgba(212,76,71,.13);"><b>일반 자료</b></span></td><td>법령</td></tr><tr><th><b>6</b></th><td>2시간 운전 후 휴식 규정</td><td>법령</td><td>법령</td><td>법령</td></tr><tr><th></th><td><b>1위가 법령인 질의</b></td><td><b>4 / 6</b></td><td><b>3 / 6</b></td><td><span style="background:rgba(68,131,97,.14);"><b>6 / 6</b></span></td></tr><tr><th></th><td><b>상위 4개 중 법령 평균</b></td><td>2.17개</td><td>2.17개</td><td><b>3.00개</b></td></tr></tbody></table></div>
 <ul>
-<li>분할 방식 개선(호 단위)만으로는 해결 X ⇒ 오히려 4 / 6 → 3 / 6</li>
+<li>분할 방식 개선(호 단위)만으로는 해결 X ⇒ 오히려 4 / 6 ⇒ 3 / 6</li>
 <li>[졸리면 쉬어야 한다는 법적 근거] ⇒ 혼합 검색 상위 4개에 법령 0개</li>
 <li><span style="background:rgba(212,76,71,.13);"><b>주의</b></span> 할당 6 / 6 = 법령을 먼저 3개 배치하므로 당연함 ⇒ 실제 의미 있는 확인은 결과 4의 답변 품질</li>
 </ul>
@@ -320,7 +320,7 @@ id: 5818f1a411a4837a8356011342e5ceb2
 <li>라우팅 키워드 = 이 질의들을 보고 정한 것 ⇒ 새 표현에도 맞는지 미확인</li>
 <li>채팅 2문항, 문항당 1회, <code>gemini-3.5-flash-lite</code> 기준</li>
 <li>일반 자료 3개 = 원문 X, 요약본</li>
-</ul></div></details></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb">
+</ul></div></details></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3><b>결과</b></h3>
 <ul>
 <li>검색 1위와 2위의 유사도 차이 0.02 미만 ⇒ 질의 12개 중 <span style="background:rgba(212,76,71,.13);"><b>7개</b></span></li>
@@ -364,7 +364,7 @@ id: 5818f1a411a4837a8356011342e5ceb2
 </ul></div><div class="n-col"><h3>(3) 검색 생략</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>값</b></th></tr></thead><tbody><tr><td>법령 문단 수</td><td>16개 (호 단위)</td></tr><tr><td>법령 본문 분량</td><td>약 3,300자</td></tr><tr><td>일반 자료 포함 전체</td><td>약 5,000자</td></tr></tbody></table></div>
 <ul>
-<li>검증 질문 ⇒ 1, 2위 차이가 가장 작은(0.002) "연장운행이 허용되는 사유" → <span style="background:rgba(68,131,97,.14);"><b>적절</b></span> (1.3초)</li>
+<li>검증 질문 ⇒ 1, 2위 차이가 가장 작은(0.002) "연장운행이 허용되는 사유" ⇒ <span style="background:rgba(68,131,97,.14);"><b>적절</b></span> (1.3초)</li>
 </ul></div></div>
 <details class="n-toggle"><summary><b>[연장운행이 허용되는 사유는 무엇인가요?] 답변 원문</b></summary><div class="n-tb"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb"><p>연장운행이 허용되는 사유는 시외버스운송사업 및 전세버스운송사업의 경우 천재지변, 교통사고, 차량고장 또는 극심한 교통정체 등의 사유로 휴게소 진입이 불가능한 경우 등이다 [12]. 화물자동차 운송사업 및 화물자동차 운수종사자의 경우 운송사업자 소유의 다른 화물자동차가 교통사고나 차량고장 등으로 운행이 불가능하여 일시적으로 대체 수송이 필요한 경우, 천재지변이나 비상사태로 수송력을 긴급히 증가할 필요가 있는 경우, 또는 교통사고, 차량고장, 교통정체 등 불가피한 사유로 2시간 연속운전 후 휴게시간 확보가 불가능한 경우에 연장운행이 허용된다 [14, 15].</p>
 <ul>
@@ -384,10 +384,10 @@ id: 5818f1a411a4837a8356011342e5ceb2
 <li>법령 전체 전달 = 호출당 입력 증가, 문서 수십 개 이상이면 부적합</li>
 <li>키워드 검색 병행(조항 번호 및 고유 용어 일치) 미구현</li>
 <li><code>gemini-3.5-flash-lite</code> 기준</li>
-</ul></div></details></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb">
+</ul></div></details></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3><b>결과</b></h3>
 <ul>
-<li>호 단위 분할 + 연혁 및 정리용 메모 제외 ⇒ 검색 상위 3위 안 빈 문단 <span style="background:rgba(212,76,71,.13);"><b>5건</b></span> → <span style="background:rgba(68,131,97,.14);"><b>0건</b></span></li>
+<li>호 단위 분할 + 연혁 및 정리용 메모 제외 ⇒ 검색 상위 3위 안 빈 문단 <span style="background:rgba(212,76,71,.13);"><b>5건</b></span> ⇒ <span style="background:rgba(68,131,97,.14);"><b>0건</b></span></li>
 <li>정답 문단이 1위인 질의 11 / 12, 3위 안인 질의 12 / 12 ⇒ 분할을 바꿔도 <span style="background:rgba(68,131,97,.14);"><b>그대로</b></span></li>
 <li>임베딩(<code>gemini-embedding-001</code>)만 사용, 채팅 호출 없음</li>
 </ul></div></div>
@@ -398,9 +398,9 @@ id: 5818f1a411a4837a8356011342e5ceb2
 <li>근거 4칸 중 일부가 쓸모없는 문단으로 낭비</li>
 </ul></div><div class="n-col"><h3>원인</h3>
 <ul>
-<li>빈 줄 기준 기계적 분할 → 연혁도 독립 문단</li>
+<li>빈 줄 기준 기계적 분할 ⇒ 연혁도 독립 문단</li>
 <li><code>[법령명 조항]</code> 표지가 연혁 문단에도 붙어 표지만으로 높은 유사도</li>
-<li>목 및 세목 개별 분리 → 조문 조각화 (내비게이션 질문 실패 원인)</li>
+<li>목 및 세목 개별 분리 ⇒ 조문 조각화 (내비게이션 질문 실패 원인)</li>
 </ul></div></div>
 <h3>구현</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>방법</b></th><th><b>내용</b></th></tr></thead><tbody><tr><td>호 단위 분할</td><td>목(가. 나.) 및 세목(1) 2))을 앞의 호에 병합</td></tr><tr><td>연혁 제외</td><td>"[본조신설 …]", "[전문개정 …]" 문단 제외, 본문 안 <code>&lt;개정 …&gt;</code> 및 <code>&lt;신설 …&gt;</code> 도 지우고 <code>history</code> 메타데이터로 보관</td></tr><tr><td>정리용 메모 제외</td><td>요약본의 "[이 자료에 없는 내용]", "[다른 자료와의 수치 비교 메모]"</td></tr><tr><td>조문 머리 분리</td><td>"…다음 각 호와 같다" 머리 문장은 검색 대상 X, 각 호의 <code>parent</code> 로 보관 ⇒ 채팅 모델에 넘길 때만 호 앞에 붙임</td></tr><tr><td>표지 길이 비교</td><td>긴 표지(법령명 + 조항) / 짧은 표지(법령명) / 표지 없음</td></tr></tbody></table></div>
@@ -411,7 +411,7 @@ id: 5818f1a411a4837a8356011342e5ceb2
 </ul>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>구성</b></th><th><b>문단 수</b></th><th><b>정답 1위</b></th><th><b>정답 3위 이내</b></th><th><b>상위 3위 안 빈 문단</b></th></tr></thead><tbody><tr><th><b>문단 단위 + 긴 표지 </b><span style="background:rgba(120,120,120,.12);"><b>기존</b></span></th><td>53</td><td>11 / 12</td><td>12 / 12</td><td><span style="background:rgba(212,76,71,.13);"><b>5건</b></span></td></tr><tr><th><b>호 단위 + 긴 표지</b></th><td>27</td><td>11 / 12</td><td>12 / 12</td><td><span style="background:rgba(68,131,97,.14);"><b>0건</b></span></td></tr><tr><th><b>호 단위 + 짧은 표지</b></th><td>27</td><td>11 / 12</td><td>12 / 12</td><td><span style="background:rgba(68,131,97,.14);"><b>0건</b></span></td></tr><tr><th><b>호 단위 + 표지 없음</b></th><td>27</td><td>11 / 12</td><td>12 / 12</td><td><span style="background:rgba(68,131,97,.14);"><b>0건</b></span></td></tr></tbody></table></div>
 <ul>
-<li>문단 수 53개 → 27개 (기존 53개 중 빈 문단 8개)</li>
+<li>문단 수 53개 ⇒ 27개 (기존 53개 중 빈 문단 8개)</li>
 <li>정답 순위 변화 없음 ⇒ <span style="background:rgba(68,131,97,.14);"><b>정확도 손실 없이 잡음만 제거</b></span></li>
 </ul>
 <h3>(2) <b>기존 방식에서 노출됐던 빈 문단</b></h3>
@@ -439,7 +439,7 @@ id: 5818f1a411a4837a8356011342e5ceb2
 <li>분할 규칙 = 현재 9개 파일 형식(빈 줄 구분, "가." "1)" 표기)에 맞춤, 다른 형식의 법령, 별표, 표 미검증</li>
 <li>1위 적중 11 / 12 의 남은 1건("졸음운전 휴게시간 규정") = 분할 문제 X, 문제 1</li>
 <li>긴 호(여러 목 포함)의 문단 길이 증가 영향 미확인</li>
-</ul></div></details></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb">
+</ul></div></details></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3><b>결과</b></h3>
 <ul>
 <li>점수 기준선(1위 유사도 0.715)만으로 자료 있음 / 없음 구분 ⇒ 질의 24개 중 <span style="background:rgba(212,76,71,.13);"><b>22개</b></span> (약 92%, 없는 질의 2개 통과)</li>
@@ -452,7 +452,7 @@ id: 5818f1a411a4837a8356011342e5ceb2
 <li>유사도 값만으로 [관련 자료 없음] 판정 곤란</li>
 </ul></div><div class="n-col"><h3>원인</h3>
 <ul>
-<li>모든 문서와 질의가 같은 분야(운전 및 교통) 한국어 → 기본 점수 높음</li>
+<li>모든 문서와 질의가 같은 분야(운전 및 교통) 한국어 ⇒ 기본 점수 높음</li>
 <li>없는 질의도 같은 낱말(휴식시간, 버스, 운전) 공유 시 높은 점수</li>
 </ul></div></div>
 <h3>구현</h3>
@@ -486,7 +486,7 @@ id: 5818f1a411a4837a8356011342e5ceb2
 </ul>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>지정 없음</b></th><th><b>지정 (질의용 / 문서용)</b></th></tr></thead><tbody><tr><th>있는 질의 1위 (최저 / 평균)</th><td>0.715 / 0.784</td><td>0.737 / 0.783</td></tr><tr><th>없는 질의 1위 (평균 / 최고)</th><td>0.662 / 0.797</td><td>0.671 / 0.775</td></tr><tr><th>겹치는 질의 수</th><td>2개</td><td>2개</td></tr><tr><th>최적 기준선 정확도</th><td>22 / 24</td><td>22 / 24</td></tr><tr><th>정답 1위</th><td>11 / 12</td><td><span style="background:rgba(68,131,97,.14);"><b>12 / 12</b></span></td></tr><tr><th>정답 3위 이내</th><td>12 / 12</td><td>12 / 12</td></tr></tbody></table></div>
 <ul>
-<li>자료 있음 / 없음 분리 효과 ⇒ 거의 없음, 대신 정답 1위 11 → 12</li>
+<li>자료 있음 / 없음 분리 효과 ⇒ 거의 없음, 대신 정답 1위 11 ⇒ 12</li>
 <li>구현 조건 ⇒ OpenAI 호환 엔드포인트 X, Gemini 고유 API(<code>batchEmbedContents</code>) 필요 (정상 동작 확인)</li>
 </ul>
 <h3>(5) 채팅 모델 거부 판단</h3>
@@ -504,11 +504,11 @@ id: 5818f1a411a4837a8356011342e5ceb2
 <li>임베딩 유형 지정 = 분포 분리 X, 정답 1위 향상 가능성 ⇒ 다음 날 재확인 후 채택 여부 결정</li>
 </ul>
 <details class="n-toggle"><summary><span style="background:rgba(212,76,71,.13);"><b>한계</b></span></summary><div class="n-tb"><ul>
-<li>있는 질의 12개, 없는 질의 12개 소규모, 기준선 0.715 = 같은 자료로 찾은 값 → 실제보다 좋게 나왔을 가능성</li>
+<li>있는 질의 12개, 없는 질의 12개 소규모, 기준선 0.715 = 같은 자료로 찾은 값 ⇒ 실제보다 좋게 나왔을 가능성</li>
 <li>채팅 거부 검증 4문항, 문항당 1회, <code>gemini-3.5-flash-lite</code> 기준</li>
 <li>반대 방향 오류(답할 수 있는데 거부)는 미측정, 이전 RAG 테스트에서 2건 발생 후 지시문 및 분할 수정으로 해결</li>
-<li>임베딩 유형 지정 적중률 향상(11 → 12) = 1건 차이, 우연 가능</li>
-</ul></div></details></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb">
+<li>임베딩 유형 지정 적중률 향상(11 ⇒ 12) = 1건 차이, 우연 가능</li>
+</ul></div></details></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3><b>결과</b></h3>
 <ul>
 <li>RAG 지식베이스에 넣을 규정 문구의 원문, 시행일, 조문 위치 확정</li>
@@ -548,8 +548,8 @@ id: 5818f1a411a4837a8356011342e5ceb2
 </ul>
 <p><b>(3) 제11호 영상 표시 금지 및 제11호의2 조작 금지</b></p>
 <ul>
-<li>제11호: 운전자가 볼 수 있는 위치에 영상 표시 금지 → 예외: 정지 중, 장착 / 거치 장치의 지리안내 / 교통정보 영상, 긴급상황 안내 영상, 좌우 / 전후방 확인용 영상</li>
-<li>제11호의2: 운전 중 영상표시장치 조작 금지 → 예외: 정지 중, 노면전차 운전자의 운전에 필요한 조작</li>
+<li>제11호: 운전자가 볼 수 있는 위치에 영상 표시 금지 ⇒ 예외: 정지 중, 장착 / 거치 장치의 지리안내 / 교통정보 영상, 긴급상황 안내 영상, 좌우 / 전후방 확인용 영상</li>
+<li>제11호의2: 운전 중 영상표시장치 조작 금지 ⇒ 예외: 정지 중, 노면전차 운전자의 운전에 필요한 조작</li>
 </ul>
 <hr/>
 <h4>화물자동차 운수사업법 시행규칙 제21조 및 제22조</h4>
@@ -578,7 +578,7 @@ id: 5818f1a411a4837a8356011342e5ceb2
 </ul>
 <h3>졸음운전 예방 자료</h3>
 <ul>
-<li>치사율 자료별 차이 = 집계 기간 차이 → 인용 시 기간 병기</li>
+<li>치사율 자료별 차이 = 집계 기간 차이 ⇒ 인용 시 기간 병기</li>
 <li>도로교통공단 자료: "15분" 수치 없음, "2시간마다 휴식" 까지만</li>
 <li>미확보: 한국도로공사 및 한국교통안전공단 자체 자료</li>
 </ul>
@@ -591,20 +591,20 @@ id: 5818f1a411a4837a8356011342e5ceb2
 <li>정책브리핑 (소방청): <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148928003">korea.kr 148928003</a></li>
 <li>정책브리핑 (국토교통부): <a href="https://www.korea.kr/multi/visualNewsView.do?newsId=148969850">korea.kr 148969850</a></li>
 </ul></div></details>
-<div class="n-tw"><table class="n-table"><thead><tr><th>자료</th><th>발행</th><th>주요 내용</th><th>이용 조건</th></tr></thead><tbody><tr><td>한국도로교통공단 보도자료</td><td>2025. 4. 11.</td><td>2021 ~ 2023 사고 5,688건, 하루 약 5.2건, 치사율 2.7 (전체 1.4), 7 ~ 8시간 수면, 30 ~ 40분마다 환기, 2시간마다 휴식</td><td>공공누리 표시 없음, 원문 사용 시 공단 확인 필요</td></tr><tr><td>정책브리핑 (소방청)</td><td>2024. 4. 9.</td><td>2019 ~ 2023 사고 10,765건, 100건당 약 2.9명 (다른 대목 2.6명), 2시간에 한 번 15분 휴식, 30 ~ 40분마다 환기</td><td>공공누리 제4유형 (출처표시, 상업적 이용금지, 변경금지)</td></tr><tr><td>정책브리핑 (국토교통부)</td><td>2026. 8. 11.</td><td>졸음쉼터 정의, 시설, 찾는 방법, 이용 요령</td><td>공공누리 제4유형</td></tr></tbody></table></div></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb">
+<div class="n-tw"><table class="n-table"><thead><tr><th>자료</th><th>발행</th><th>주요 내용</th><th>이용 조건</th></tr></thead><tbody><tr><td>한국도로교통공단 보도자료</td><td>2025. 4. 11.</td><td>2021 ~ 2023 사고 5,688건, 하루 약 5.2건, 치사율 2.7 (전체 1.4), 7 ~ 8시간 수면, 30 ~ 40분마다 환기, 2시간마다 휴식</td><td>공공누리 표시 없음, 원문 사용 시 공단 확인 필요</td></tr><tr><td>정책브리핑 (소방청)</td><td>2024. 4. 9.</td><td>2019 ~ 2023 사고 10,765건, 100건당 약 2.9명 (다른 대목 2.6명), 2시간에 한 번 15분 휴식, 30 ~ 40분마다 환기</td><td>공공누리 제4유형 (출처표시, 상업적 이용금지, 변경금지)</td></tr><tr><td>정책브리핑 (국토교통부)</td><td>2026. 8. 11.</td><td>졸음쉼터 정의, 시설, 찾는 방법, 이용 요령</td><td>공공누리 제4유형</td></tr></tbody></table></div></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3><b>결과</b></h3>
 <ul>
 <li>음성 퀴즈용 문장 작성</li>
 <li>기준 ⇒ 짧은 한 문장, 존댓말 서술형, 졸음 예방 행동(휴식, 졸음쉼터, 환기, 차간 거리, 속도) 내용</li>
 </ul></div></div>
 <h3>문장 목록</h3>
-<div class="n-tw"><table class="n-table"><thead><tr><th></th><th><b>문장</b></th><th><b>주제</b></th></tr></thead><tbody><tr><th><b>1</b></th><td>졸리면 쉬어 가겠습니다.</td><td>휴식</td></tr><tr><th><b>2</b></th><td>안전 운전이 최우선입니다.</td><td>안전 운전</td></tr><tr><th><b>3</b></th><td>졸음쉼터에서 쉬어 가겠습니다.</td><td>졸음쉼터</td></tr><tr><th><b>4</b></th><td>앞을 보고 천천히 갑니다.</td><td>전방 주시 및 속도</td></tr><tr><th><b>5</b></th><td>창문을 열고 환기하겠습니다.</td><td>환기</td></tr><tr><th><b>6</b></th><td>차간 거리를 충분히 둡니다.</td><td>차간 거리</td></tr><tr><th><b>7</b></th><td>잠깐 쉬고 다시 출발합니다.</td><td>휴식</td></tr><tr><th><b>8</b></th><td>제한 속도를 꼭 지킵니다.</td><td>속도</td></tr><tr><th><b>9</b></th><td>졸음운전은 절대 안 합니다.</td><td>졸음운전 금지</td></tr><tr><th><b>10</b></th><td>깨어 있는 상태로 운전합니다.</td><td>각성 유지</td></tr></tbody></table></div></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb">
+<div class="n-tw"><table class="n-table"><thead><tr><th></th><th><b>문장</b></th><th><b>주제</b></th></tr></thead><tbody><tr><th><b>1</b></th><td>졸리면 쉬어 가겠습니다.</td><td>휴식</td></tr><tr><th><b>2</b></th><td>안전 운전이 최우선입니다.</td><td>안전 운전</td></tr><tr><th><b>3</b></th><td>졸음쉼터에서 쉬어 가겠습니다.</td><td>졸음쉼터</td></tr><tr><th><b>4</b></th><td>앞을 보고 천천히 갑니다.</td><td>전방 주시 및 속도</td></tr><tr><th><b>5</b></th><td>창문을 열고 환기하겠습니다.</td><td>환기</td></tr><tr><th><b>6</b></th><td>차간 거리를 충분히 둡니다.</td><td>차간 거리</td></tr><tr><th><b>7</b></th><td>잠깐 쉬고 다시 출발합니다.</td><td>휴식</td></tr><tr><th><b>8</b></th><td>제한 속도를 꼭 지킵니다.</td><td>속도</td></tr><tr><th><b>9</b></th><td>졸음운전은 절대 안 합니다.</td><td>졸음운전 금지</td></tr><tr><th><b>10</b></th><td>깨어 있는 상태로 운전합니다.</td><td>각성 유지</td></tr></tbody></table></div></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3><b>결과</b></h3>
 <ul>
 <li>기사 앱 및 관리자 웹 화면 구성 예시 HTML 작성</li>
 <li>이 페이지에는 파일 이름만 기록, HTML 파일 자체는 미첨부 ⇒ Slack 확인</li>
 </ul></div></div>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>파일</b></th><th><b>용도</b></th></tr></thead><tbody><tr><td><code>기사 페이지 예시.html</code></td><td>기사 앱 화면 구성 예시</td></tr><tr><td><code>관리자 페이지 예시.html</code></td><td>관리자 웹 화면 구성 예시</td></tr></tbody></table></div></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb">
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>파일</b></th><th><b>용도</b></th></tr></thead><tbody><tr><td><code>기사 페이지 예시.html</code></td><td>기사 앱 화면 구성 예시</td></tr><tr><td><code>관리자 페이지 예시.html</code></td><td>관리자 웹 화면 구성 예시</td></tr></tbody></table></div></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3><b>결정</b> (2026. 10. 14. 확정, 10.13 ~ 14 테스트 근거)</h3>
 <ul>
 <li>기본 채팅 모델 ⇒ <span style="background:rgba(203,145,47,.15);"><b><code>gemini-3.5-flash-lite</code></b></span></li>
@@ -626,7 +626,7 @@ id: 5818f1a411a4837a8356011342e5ceb2
 <h3>sleep_detector 적용 시 고려사항</h3>
 <div class="n-cols"><div class="n-col"><p><span style="background:rgba(203,145,47,.15);"><b>지연 및 실패 대비</b></span></p>
 <ul>
-<li>채팅 호출 수 분 단위 지연 가능 → 실시간 경보 경로 직접 연결 위험</li>
+<li>채팅 호출 수 분 단위 지연 가능 ⇒ 실시간 경보 경로 직접 연결 위험</li>
 <li>클라이언트에 <code>timeout</code>(10 ~ 15초) 및 <code>max_retries</code> 명시</li>
 <li>실패나 지연 시 LLM 요약 없이 숫자만 전달하는 대체 경로</li>
 <li>재시도 최소화: 실패한 호출도 한도에 포함되는 것으로 보임</li>
@@ -646,7 +646,7 @@ id: 5818f1a411a4837a8356011342e5ceb2
 </ul></div></div>
 <h3>남은 일 (10.13 당시 기준)</h3>
 <ul class="n-todo">
-<li>⬜ 핵심 경로 형태 (고정 질의 + LLM 요약 → 규정 2 ~ 3개 → Agent) 테스트</li>
+<li>⬜ 핵심 경로 형태 (고정 질의 + LLM 요약 ⇒ 규정 2 ~ 3개 ⇒ Agent) 테스트</li>
 <li>⬜ 개선판으로 나머지 7문항 재실행 및 반복 실행 편차 확인</li>
 <li>⬜ 더 많은 문서와 질의로 검색 품질 평가</li>
 <li>⬜ <code>gemini-3.5-flash-lite</code> 하루 한도 및 유료 등급 요금 확인</li>

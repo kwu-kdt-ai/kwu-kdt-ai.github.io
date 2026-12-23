@@ -1,7 +1,4 @@
 
-<p>기준 코드: <code>sleep_detector_api/services/agent_service.py</code>, <code>routers/detect.py</code> (GitHub <code>main</code>)</p>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><p><b>경고는 규칙이 즉시 발령, Agent는 그 뒤 관리자 보고서만 작성</b> / 단계 변경 없음 / 서버가 집계한 숫자만 사용 / 실패 시 템플릿 보고서 유지</p></div></div>
-<hr/>
 <h2>1️⃣ Agent의 역할</h2>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>구분</b></th><th><b>내용</b></th></tr></thead><tbody><tr><td><b>역할</b></td><td>졸음 경고 1건마다 관리자 웹에 표시할 <b>관리자 보고서</b> 작성</td></tr><tr><td><b>실행 시점</b></td><td>  • <b>2단계 이상</b> 경고가 앱에 전달된 <b>뒤</b> 서버 백그라운드에서 실행 (<code>BackgroundTasks</code>)<br/>  • 1단계는 AI 호출 없음</td></tr><tr><td><b>실행 순서</b></td><td>LLM 상황 요약 ⇒ RAG 규정 검색 ⇒ <b>Agent 보고서</b> ⇒ 같은 경고 기록(<code>sleep_events.report</code>)에 덮어쓰기</td></tr><tr><td><b>모델</b></td><td>  • <code>gemini-3.5-flash-lite</code><br/>  • temperature 0.2<br/>  • Function Calling</td></tr><tr><td><b>보내는 것</b></td><td>  • 판정 수치 (<code>eye</code>)<br/>  • 서버가 집계한 숫자 (<code>facts</code>)<br/>  • 상황 요약<br/>  • 규정 본문 일부<br/><b>얼굴 사진은 전송하지 않음</b></td></tr><tr><td><b>하지 않는 일</b></td><td>  • 경고 단계 결정<br/>  • 기사 음성 안내<br/>  • 퀴즈 출제와 채점</td></tr></tbody></table></div>
 <p>⇒ 경고 단계는 AI가 아닌 규칙으로 즉시 결정, AI는 응답 뒤 보고서만 작성 ⇒ 경고 지연 없음</p>

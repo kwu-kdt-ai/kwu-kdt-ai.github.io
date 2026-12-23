@@ -210,7 +210,7 @@ flowchart LR
     class R,S1,S2,S3,S4 blue
     class ADM yellow</pre>
 <h3><b>시스템 전체 흐름</b></h3>
-<blockquote class="n-quote"><p><b>앱 1차 판정 → 서버 2차 판정 → 규칙 단계 결정 → 앱 경고 → AI 보고서 → 관리자 웹</b></p></blockquote>
+<blockquote class="n-quote"><p><b>앱 1차 판정 ⇒ 서버 2차 판정 ⇒ 규칙 단계 결정 ⇒ 앱 경고 ⇒ AI 보고서 ⇒ 관리자 웹</b></p></blockquote>
 <pre class="mermaid">%%{init: {
   'theme': 'base',
   'themeVariables': {
@@ -564,7 +564,7 @@ flowchart LR
     class M pink
     class RW blue</pre>
 <h3>협업 규칙</h3>
-<div class="n-tw"><table class="n-table"><thead><tr><th>항목</th><th>규칙</th></tr></thead><tbody><tr><td>파일 머리 주석</td><td>모든 파일 맨 위 = 담당, 우선순위 (P0 필수, P1 차별점, P2 부가), 하는 일, 이름 약속</td></tr><tr><td>이름 약속</td><td>다른 파일이 부르는 함수 이름 및 JSON 칸 이름 변경 금지 (서버 schema ⇔ 앱 models ⇔ 모의 서버)</td></tr><tr><td>담당 표기</td><td>주석의 A = 김세호, B = 장수연, C = 전지혜, D = 권덕윤, 팀장 = 박은비</td></tr><tr><td>패키지 버전</td><td>서버 <code>requirements.txt</code> = 실제 설치 및 실행 버전 <code>==</code> 고정, 새 패키지는 팀장과 정한 뒤 추가</td></tr><tr><td>모의 서버</td><td><code>mock_server.py</code> = 진짜 서버와 같은 주소 및 응답 모양 ⇒ 앱은 주소만 바꿔 전환</td></tr><tr><td>실험</td><td>합격선 및 판정 규칙을 결과 보기 전 커밋 ⇒ 결과 보고 기준 변경 X</td></tr><tr><td>기록</td><td>일정, 회의, 결정 = Notion, 실험 숫자 = W&amp;B (사진 X), 소통 = Slack</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th>항목</th><th>규칙</th></tr></thead><tbody><tr><td>파일 머리 주석</td><td>모든 파일 맨 위 = 담당, 우선순위 (P0 필수, P1 차별점, P2 부가), 하는 일, 이름 약속</td></tr><tr><td>이름 약속</td><td>다른 파일이 부르는 함수 이름 및 JSON 칸 이름 변경 금지 (서버 schema ⇔ 앱 models ⇔ 모의 서버)</td></tr><tr><td>담당 표기</td><td>주석의 A = 김세호, B = 장수연, C = 전지혜, D = 권덕윤, 팀장 = 박은비</td></tr><tr><td>패키지 버전</td><td>서버 <code>requirements.txt</code> = 실제 설치 및 실행 버전 <code>==</code> 고정, 새 패키지는 박은비와 정한 뒤 추가</td></tr><tr><td>모의 서버</td><td><code>mock_server.py</code> = 진짜 서버와 같은 주소 및 응답 모양 ⇒ 앱은 주소만 바꿔 전환</td></tr><tr><td>실험</td><td>합격선 및 판정 규칙을 결과 보기 전 커밋 ⇒ 결과 보고 기준 변경 X</td></tr><tr><td>기록</td><td>일정, 회의, 결정 = Notion, 실험 숫자 = W&amp;B (사진 X), 소통 = Slack</td></tr></tbody></table></div>
 <h2>프로젝트 정리</h2>
 <h3>개선사항</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th>영역</th><th>한계</th><th>현재 대응</th><th>향후 개선</th></tr></thead><tbody><tr><td>감지</td><td>시선만 아래, 선글라스</td><td>고개 숙임 규칙 일부 보완, 선글라스 미해결</td><td>외장 IR 카메라 선택 사양 연동</td></tr><tr><td></td><td>야간 및 역광 (적외선 없음)</td><td>야간 미검증</td><td>야간 및 저조도 컬러 영상 수집 후 재학습</td></tr><tr><td></td><td>정면 위주 감지</td><td>카메라 확인 음성 안내</td><td>실제 차량 거치 각도 반영</td></tr><tr><td></td><td>반쯤 감은 눈</td><td>10초마다 1장 서버 판정</td><td>뜸, 반쯤, 감음 3분류 학습</td></tr><tr><td>검증</td><td>실제 차량 촬영 및 시험 불가</td><td>팀원 실제 사진 및 영상 활용</td><td>실차 촬영 ⇒ 학습 ⇒ 시연</td></tr><tr><td>운영</td><td>정차 GPS 미확인</td><td>기사 확인 + 서버 시각 검사</td><td>GPS 속도 0 확인 뒤 휴식 인정</td></tr><tr><td>음성</td><td>주행 소음 인식 67%</td><td>기준 70%, 다시 듣기, 따라 말하기만</td><td>소음 환경 추가 시험 및 기준 재설계</td></tr></tbody></table></div>

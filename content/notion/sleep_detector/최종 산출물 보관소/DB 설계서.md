@@ -7,7 +7,6 @@ id: 7fc8f1a411a48360808d815a8c422ba5
 형식: html
 ---
 
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><p><b>표 3개</b>(users, sleep_events, employees) / <b>ERD</b> / <b>테이블 정의</b> / <b>코드값</b> / <b>report JSON</b> / <b>설계 원칙</b></p></div></div>
 <h2>1⃣ 개요</h2>
 <ul>
 <li>MySQL(<code>sleep_detector</code>, utf8mb4) 사용</li>
@@ -16,9 +15,49 @@ id: 7fc8f1a411a48360808d815a8c422ba5
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>표</b></th><th><b>역할</b></th><th><b>한 줄 단위</b></th></tr></thead><tbody><tr><td><b>users</b></td><td>기사 및 관리자 계정</td><td>사람 1명</td></tr><tr><td><b>sleep_events</b></td><td>졸음, 휴식, 퀴즈 경고 기록</td><td>경고 1건</td></tr><tr><td><b>employees</b></td><td>회사 사번 명단 (앱 회원가입 시 확인)</td><td>사번 1개</td></tr></tbody></table></div>
 <hr/>
 <h2>2⃣ ERD</h2>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_5b52fc7f31a5.png"/><figcaption class="n-cap">그림 2-1. ERD</figcaption></figure>
-<p>그림 2-1. ERD</p></div></div>
+<pre class="mermaid">erDiagram
+    employees |o..o| users : "사번 일치 (FK 없음)"
+    users ||--o{ sleep_events : "1 : N"
+
+    employees {
+        VARCHAR(20) emp_no PK
+        VARCHAR(50) name
+        DATETIME created_at
+    }
+
+    users {
+        INT id PK
+        VARCHAR(255) email UK
+        VARCHAR(255) hashed_password
+        VARCHAR(50) name
+        VARCHAR(10) role
+        VARCHAR(20) provider
+        VARCHAR(128) firebase_uid UK
+        VARCHAR(255) photo_url
+        VARCHAR(20) phone
+        VARCHAR(20) vehicle_no
+        VARCHAR(20) emp_no UK
+        DATETIME created_at
+    }
+
+    sleep_events {
+        INT id PK
+        INT user_id FK
+        INT stage
+        FLOAT ear
+        FLOAT eye_closed_prob
+        VARCHAR(10) method
+        VARCHAR(20) reason
+        FLOAT perclos
+        VARCHAR(255) summary
+        VARCHAR(255) guidance
+        TEXT report
+        VARCHAR(255) photo_path
+        NUMERIC latitude "NUMERIC(10,7)"
+        NUMERIC longitude "NUMERIC(10,7)"
+        VARCHAR(20) status
+        DATETIME created_at
+    }</pre>
 <ul>
 <li>기사(users) 1명당 졸음 경고(sleep_events) 여러 건 (1 : N)</li>
 <li>employees의 사번과 users.emp_no는 같은 값으로 연결될 뿐 외래키 없음</li>

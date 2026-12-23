@@ -7,15 +7,6 @@ id: 97d8f1a411a482abb3a281d3c5ecf334
 형식: html
 ---
 
-<p>기준 코드: 서버 <code>face_service.py</code>, <code>routers/detect.py</code>, <code>config.py</code> / 앱 운행 시작 화면 (GitHub <code>main</code>)</p>
-<div class="n-callout" style="background:rgba(68,131,97,.14);"><div class="n-ci">✅</div><div class="n-cb"><p><b>핵심 요약</b></p>
-<ul>
-<li>출발 전 정면 5초 동안 사진 5장으로 '내 평소 뜬 눈 EAR' 측정</li>
-<li>이 값의 두 가지 용도: 1⃣ 서버 감김 기준 = 평소 값 × 0.7 (0.15~0.25), 2⃣ 반쯤 감은 눈 기준 = 평소 값 × 0.85</li>
-<li>감김 기준을 사람마다 바꿔도 정확도 향상 없음 (89.6% → 88.8%)</li>
-<li>반쯤 감은 눈은 개인 기준이 있어야 감지 (50/59, 뜬 눈 오탐 0/60)</li>
-</ul></div></div>
-<hr/>
 <h2>1⃣ 개인 기준이 필요한 이유</h2>
 <ul>
 <li>사람마다 다른 눈 크기: 눈이 작은 사람은 눈을 떠도 EAR이 낮게, 눈이 큰 사람은 반쯤 감아도 기준보다 높게 나올 가능성</li>

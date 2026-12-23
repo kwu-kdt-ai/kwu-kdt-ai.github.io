@@ -7,32 +7,31 @@ id: f6b8f1a411a48207a2c0814719cc6989
 형식: html
 ---
 
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><p><b>공통 규칙</b> / <b>전체 목록</b>(46개) / <b>계정 및 로그인</b> / <b>운행 및 감지</b> / <b>경고</b> / <b>관리자</b> / <b>규정 도우미, 졸음쉼터, 서버 상태</b></p></div></div>
 <h2>1⃣ 공통 규칙</h2>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>내용</b></th></tr></thead><tbody><tr><td><b>서버</b></td><td>FastAPI, 배포 주소 <code>https://sleepdetector-production.up.railway.app</code></td></tr><tr><td><b>자동 문서</b></td><td>서버 주소 뒤 <code>/docs</code> (Swagger UI)에서 직접 호출 가능</td></tr><tr><td><b>인증</b></td><td>  • <code>Authorization: Bearer {access_token}</code> (로그인 응답의 JWT)<br/>  • 유효 기간 12시간<br/>  • <code>/drive/ping</code> 호출 시 남은 시간이 6시간 미만이면 새 토큰 함께 전달</td></tr><tr><td><b>요청 형식</b></td><td>  • JSON<br/>  • 사진을 올리는 <code>/detect</code>, <code>/drive/calibrate</code>, <code>/quiz/no-response-photo</code>, <code>/users/me/photo</code>는 <code>multipart/form-data</code></td></tr><tr><td><b>시각</b></td><td>ISO 8601 문자열 (예: <code>2026-11-24T08:43:17</code>), 서버 시각 기준</td></tr><tr><td><b>오류 형식</b></td><td><code>{"detail": "오류 문구"}</code>, 앱 화면에 그대로 표시할 수 있도록 한국어 문구 사용</td></tr></tbody></table></div>
 <h3>1-1. 공통 오류 코드</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>코드</b></th><th><b>상황</b></th></tr></thead><tbody><tr><td><b>401</b></td><td>토큰 없음, 잘못된 토큰 또는 만료된 토큰</td></tr><tr><td><b>403</b></td><td>관리자가 아닌 사용자의 관리자 전용 API 호출</td></tr><tr><td><b>404</b></td><td>토큰의 사용자가 DB에 없음 (재로그인 필요)</td></tr><tr><td><b>422</b></td><td>요청 칸 누락 또는 형식 오류 (detail은 목록 형태)</td></tr></tbody></table></div>
 <hr/>
-<h2>2⃣ 전체 목록 (46개)</h2>
+<h2>2⃣ 전체 목록</h2>
 <p>인증 칸의 의미</p>
 <ul>
 <li><b>없음</b>: 로그인 없이 호출 가능</li>
 <li><b>필수</b>: 로그인한 사용자만 호출 가능</li>
 <li><b>관리자</b>: role이 admin인 사용자만 호출 가능</li>
 </ul>
-<h3>2-1. 계정 및 로그인 (19개)</h3>
+<h3>2-1. 계정 및 로그인</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>메서드</b></th><th><b>경로</b></th><th><b>설명</b></th><th><b>인증</b></th></tr></thead><tbody><tr><td><b>POST</b></td><td>/users/employee/check</td><td>사번 확인 (앱 가입 1단계)</td><td>없음</td></tr><tr><td><b>POST</b></td><td>/users/phone/send</td><td>전화번호 인증번호 발송 (시연용: 문자 대신 응답에 번호 포함)</td><td>없음</td></tr><tr><td><b>POST</b></td><td>/users/phone/verify</td><td>전화번호 인증번호 확인 → phone_token</td><td>없음</td></tr><tr><td><b>POST</b></td><td>/users/email/send</td><td>이메일 인증번호 발송</td><td>없음</td></tr><tr><td><b>POST</b></td><td>/users/email/verify</td><td>이메일 인증번호 확인 → email_token</td><td>없음</td></tr><tr><td><b>POST</b></td><td>/users/signup</td><td>회원가입</td><td>없음</td></tr><tr><td><b>POST</b></td><td>/users/login</td><td>이메일 로그인 → JWT</td><td>없음</td></tr><tr><td><b>POST</b></td><td>/users/google</td><td>구글 로그인 → JWT</td><td>없음</td></tr><tr><td><b>GET</b></td><td>/users/google/config</td><td>관리자 웹 구글 로그인용 Firebase 웹 설정</td><td>없음</td></tr><tr><td><b>POST</b></td><td>/users/find-email</td><td>이메일 찾기 (전화번호 인증 후)</td><td>없음</td></tr><tr><td><b>POST</b></td><td>/users/password/reset</td><td>비밀번호 찾기 (이메일 인증 후 새 비밀번호 설정)</td><td>없음</td></tr><tr><td><b>GET</b></td><td>/users/me</td><td>내 정보 조회</td><td>필수</td></tr><tr><td><b>PATCH</b></td><td>/users/me</td><td>이름, 전화번호, 차량번호, 사번 수정</td><td>필수</td></tr><tr><td><b>PUT</b></td><td>/users/me/password</td><td>비밀번호 변경</td><td>필수</td></tr><tr><td><b>POST</b></td><td>/users/me/email/request</td><td>이메일 변경 인증번호 발송</td><td>필수</td></tr><tr><td><b>POST</b></td><td>/users/me/email/confirm</td><td>이메일 변경 확인</td><td>필수</td></tr><tr><td><b>POST</b></td><td>/users/me/photo</td><td>프로필 사진 업로드</td><td>필수</td></tr><tr><td><b>GET</b></td><td>/users/me/photo</td><td>프로필 사진 조회</td><td>필수</td></tr><tr><td><b>DELETE</b></td><td>/users/me/photo</td><td>프로필 사진 삭제</td><td>필수</td></tr></tbody></table></div>
-<h3>2-2. 운행 및 감지 (12개)</h3>
+<h3>2-2. 운행 및 감지</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>메서드</b></th><th><b>경로</b></th><th><b>설명</b></th><th><b>인증</b></th></tr></thead><tbody><tr><td><b>POST</b></td><td>/drive/start</td><td>운행 시작</td><td>필수</td></tr><tr><td><b>POST</b></td><td>/drive/calibrate</td><td>출발 전 눈 기준 측정 (사진 1장씩 전송, 5장이 모이면 완성)</td><td>필수</td></tr><tr><td><b>POST</b></td><td>/detect</td><td>졸음 의심 사진 확인 → 단계, 안내 음성, 경고 저장</td><td>필수</td></tr><tr><td><b>POST</b></td><td>/quiz/answer</td><td>운전 중 음성 퀴즈 채점</td><td>필수</td></tr><tr><td><b>POST</b></td><td>/quiz/no-response-photo</td><td>퀴즈 2번 실패 순간의 사진을 '퀴즈 응답 없음' 경고에 첨부</td><td>필수</td></tr><tr><td><b>POST</b></td><td>/drive/ping</td><td>30초마다 호출 (단계, 연속 운전 시간, 휴게 알림)</td><td>필수</td></tr><tr><td><b>GET</b></td><td>/drive/state</td><td>앱 재실행 시 이어 갈 운행 상태</td><td>필수</td></tr><tr><td><b>POST</b></td><td>/drive/rest</td><td>[정차했어요] 휴식 시작</td><td>필수</td></tr><tr><td><b>POST</b></td><td>/drive/resume</td><td>[운행 재개] 휴식 시간 확인 후 단계 조정</td><td>필수</td></tr><tr><td><b>POST</b></td><td>/drive/wake</td><td>3단계 [깨어 있어요] 응답 기록</td><td>필수</td></tr><tr><td><b>POST</b></td><td>/drive/end</td><td>[운행 종료] 운행 리포트</td><td>필수</td></tr><tr><td><b>GET</b></td><td>/drive/report/{report_id}</td><td>운행 리포트의 AI 문장 (응답 이후 작성)</td><td>필수</td></tr></tbody></table></div>
-<h3>2-3. 경고 (3개)</h3>
+<h3>2-3. 경고</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>메서드</b></th><th><b>경로</b></th><th><b>설명</b></th><th><b>인증</b></th></tr></thead><tbody><tr><td><b>GET</b></td><td>/events/my</td><td>내 경고 목록 (최신순)</td><td>필수</td></tr><tr><td><b>GET</b></td><td>/events/{event_id}/photo</td><td>졸음 확정 사진 (해당 경고의 기사 본인 또는 관리자)</td><td>필수</td></tr><tr><td><b>PATCH</b></td><td>/events/{event_id}/status</td><td>경고 처리 상태 변경</td><td>관리자</td></tr></tbody></table></div>
-<h3>2-4. 관리자 (6개)</h3>
+<h3>2-4. 관리자</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>메서드</b></th><th><b>경로</b></th><th><b>설명</b></th><th><b>인증</b></th></tr></thead><tbody><tr><td><b>GET</b></td><td>/admin/events</td><td>경고 목록 (단계 및 상태로 필터링) + 기사 연락처, 도로명 주소</td><td>관리자</td></tr><tr><td><b>GET</b></td><td>/admin/users</td><td>기사 목록 (연락처, 경고 수, 주행 중 여부)</td><td>관리자</td></tr><tr><td><b>GET</b></td><td>/admin/stats/stage</td><td>단계별 경고 수</td><td>관리자</td></tr><tr><td><b>GET</b></td><td>/admin/stats/hourly</td><td>시간대별 경고 수 (0 ~ 23시)</td><td>관리자</td></tr><tr><td><b>POST</b></td><td>/admin/signup/check</td><td>관리자 가입 1단계: 사번 확인</td><td>없음</td></tr><tr><td><b>POST</b></td><td>/admin/signup</td><td>관리자 가입 2단계: 계정 생성</td><td>없음</td></tr></tbody></table></div>
-<h3>2-5. 규정 도우미, 졸음쉼터, 서버 (6개)</h3>
+<h3>2-5. 규정 도우미, 졸음쉼터, 서버</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>메서드</b></th><th><b>경로</b></th><th><b>설명</b></th><th><b>인증</b></th></tr></thead><tbody><tr><td><b>GET</b></td><td>/chat/hello</td><td>규정 도우미 첫 인사말</td><td>없음</td></tr><tr><td><b>POST</b></td><td>/chat</td><td>규정 도우미 질문 → 규정 근거 안에서만 답변</td><td>필수</td></tr><tr><td><b>POST</b></td><td>/rest-areas/road-distance</td><td>졸음쉼터까지 실제 도로 거리와 시간</td><td>필수</td></tr><tr><td><b>GET</b></td><td>/health</td><td>서버 상태와 눈 판정 모델 상태</td><td>없음</td></tr><tr><td><b>GET</b></td><td>/</td><td>서버 안내</td><td>없음</td></tr><tr><td><b>GET</b></td><td>/admin</td><td>관리자 웹 로그인 화면으로 이동</td><td>없음</td></tr></tbody></table></div>
 <hr/>
 <h2>3⃣ 계정 및 로그인</h2>
-<h3>3-1. 가입 인증 흐름 (사번, 전화번호, 이메일)</h3>
+<h3>3-1. 가입 인증 흐름</h3>
 <pre class="mermaid">flowchart LR
     A["1⃣ 사번 확인"] --&gt; B["2⃣ 전화번호&lt;br/&gt;인증번호 발송"] --&gt; C["3⃣ 전화번호&lt;br/&gt;인증번호 확인"] --&gt; D["4⃣ 이메일&lt;br/&gt;인증번호 발송"] --&gt; E["5⃣ 이메일&lt;br/&gt;인증번호 확인"] --&gt; F["6⃣ 회원가입"]</pre>
 <ul>

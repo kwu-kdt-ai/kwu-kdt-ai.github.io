@@ -3,14 +3,14 @@ id: 9438f1a411a4825fbd75810b4b4cbfd9
 제목: 6️⃣ UI/UX 설계 원칙 + 디자인 시스템 (1)
 아이콘: 💜
 상위_페이지_id: 6478f1a411a482f886e1810f40271780
-순서: 1500
+순서: 1480
 형식: html
 ---
 
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🎯</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>UI/UX 설계 원칙</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>원칙</b></th><th><b>구현</b></th></tr></thead><tbody><tr><th><b>손을 쓰지 않는 조작</b></th><td>  • 음성으로만 응답<br/>  • 스크롤 없음<br/>  • 3단계 (긴급) 뒤로 가기 차단</td></tr><tr><th><b>한눈에 인지</b></th><td>  • 단계 색 4가지 (초록, 노랑, 주황, 빨강)<br/>  • 단계별 표정 캐릭터<br/>  • 큰 글씨 한 줄</td></tr><tr><th><b>문구 일치</b></th><td>단계 문구를 한 곳에서 관리 (<code>lib/stage_texts.dart</code>) ⇒ 화면 문구 = 음성 문장</td></tr><tr><th><b>필요한 정보만</b></th><td>수치 및 기술 설명은 관리자 웹으로, 기사 화면은 할 일만 표시</td></tr></tbody></table></div></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🎨</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>디자인 시스템</h3>
 <ul>
 <li><b>토큰 추출</b>: 레퍼런스 Headspace ⇒ Dembrandt로 실제 값 추출 ⇒ <code>lib/design_tokens.dart</code> (디자인 기준값) + <code>sleep_detector_app/design/DESIGN_SYSTEM.md</code> (정리 표)</li>
@@ -18,7 +18,7 @@ id: 9438f1a411a4825fbd75810b4b4cbfd9
 <li><b>캐릭터</b>: <code>lib/widgets/buddy.dart</code> (단계별 원형 캐릭터, 이미지 파일 없이 코드로 구현)</li>
 </ul>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>단계</b></th><th><b>캐릭터 표정</b></th></tr></thead><tbody><tr><th><b>0단계 (정상)</b></th><td>웃음</td></tr><tr><th><b>1단계 (주의)</b></th><td>걱정</td></tr><tr><th><b>2단계 (휴식 권고)</b></th><td>졸림 / 경고</td></tr><tr><th><b>3단계 (긴급)</b></th><td>놀람</td></tr></tbody></table></div></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">💡</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>시행착오 ⇒ 발견 사항</h3>
 <pre class="mermaid">flowchart LR
     A["부엉이&lt;br/&gt;PPT 색상"] --&gt; B["readdy&lt;br/&gt;애플 스타일"] --&gt; C["관리자 웹&lt;br/&gt;디자인 기조"] --&gt; D["애플 스타일"] --&gt; E["Headspace 전면 적용&lt;br/&gt;(파랑 및 타일)"]

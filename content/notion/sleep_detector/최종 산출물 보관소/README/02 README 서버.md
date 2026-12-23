@@ -48,7 +48,7 @@ python main.py</code></pre>
 <h3>주요 패키지 (<code>requirements.txt</code>)</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th>구분</th><th>패키지</th></tr></thead><tbody><tr><td>웹 프레임워크</td><td><code>fastapi==0.115.12</code>, <code>uvicorn[standard]==0.34.3</code>, <code>gunicorn==26.2.0</code></td></tr><tr><td>DB</td><td><code>sqlalchemy==2.0.41</code>, <code>pymysql==1.1.1</code>, <code>cryptography==44.0.2</code> (MySQL 8 로그인 방식)</td></tr><tr><td>인증</td><td><code>pwdlib[argon2]==0.3.0</code>, <code>PyJWT==2.13.0</code>, <code>email-validator==2.2.0</code></td></tr><tr><td>얼굴 및 눈 판정</td><td><code>mediapipe==1.1.0</code> (Face Landmarker 방식), <code>opencv-python-headless==5.0.0.93</code>, <code>numpy==2.4.6</code></td></tr><tr><td>CNN</td><td><code>torch==2.14.1+cpu</code>, <code>torchvision==0.29.1+cpu</code> (CPU 판, 배포 용량 절약)</td></tr><tr><td>LLM 및 RAG</td><td><code>openai==3.29.0</code>, <code>langchain-core</code>, <code>langchain-openai</code>, <code>langchain-chroma</code>, <code>langchain-text-splitters</code></td></tr><tr><td>기타</td><td><code>python-dotenv</code>, <code>requests</code> (카카오), <code>python-multipart</code>, <code>itsdangerous</code></td></tr></tbody></table></div>
 <ul>
-<li>버전 = 팀장 PC 실제 설치 및 실행 버전 고정, 새 패키지는 <code>==</code>로 고정 추가</li>
+<li>버전 = 박은비 PC 실제 설치 및 실행 버전 고정, 새 패키지는 <code>==</code>로 고정 추가</li>
 <li>음성 퀴즈 채점 = 파이썬 기본 <code>difflib</code> (추가 설치 없음)</li>
 <li>torch 미설치 ⇒ 오류 없이 EAR만 사용 (<code>/health</code>의 <code>eye.loaded: false</code>)</li>
 </ul>

@@ -1,8 +1,7 @@
 
-<blockquote class="n-quote"><p><b>문제</b> (왜 만들었나) / <b>차별점</b> (기존 장치와의 차이) / <b>해법, 목표, 범위</b> (해결 방식)</p></blockquote>
-<h2>0⃣ 한눈에 보기</h2>
+<h2>0️⃣ 한눈에 보기</h2>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb"><p>화물차 기사의 <b>스마트폰 하나로</b> 졸음을 감지하고, 경고에 그치지 않고 <b>각성 확인 → 휴식 유도 → 위험 시 관리자 연결</b>까지 이어 주는 서비스</p></div></div>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>서비스 대상</b></th><th>사업용 화물차 기사, 기사를 관리하는 운수회사 관리자</th></tr></thead><tbody><tr><td><b>구성</b></td><td>  • 기사용 안드로이드 앱<br/>  • 관리자 웹<br/>  • 두 곳을 잇는 서버</td></tr><tr><td><b>핵심 아이디어</b></td><td>폰의 실시간 <b>1차 의심</b>, 서버 AI의 <b>재확인</b>, 정해진 <b>규칙</b>에 따른 즉시 경고 (AI는 경고 뒤 관리자 보고서 작성)</td></tr><tr><td><b>주요 성과</b></td><td>  • 경고까지 평균 <b>0.21초</b><br/>  • 단계 규칙 시험 <b>12/12</b><br/>  • 사진 전송량 <b>90% 감소</b><br/>  • AI가 지어낸 법 조항 <b>0개</b></td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><tbody><tr><th><b>서비스 대상</b></th><td>사업용 화물차 기사, 기사를 관리하는 운수회사 관리자</td></tr><tr><th><b>구성</b></th><td>  • 기사용 안드로이드 앱<br/>  • 관리자 웹<br/>  • 두 곳을 잇는 서버</td></tr><tr><th><b>핵심 아이디어</b></th><td>폰의 실시간 <b>1차 의심</b>, 서버 AI의 <b>재확인</b>, 정해진 <b>규칙</b>에 따른 즉시 경고 (AI는 경고 뒤 관리자 보고서 작성)</td></tr><tr><th><b>주요 성과</b></th><td>  • 경고까지 평균 <b>0.21초</b><br/>  • 단계 규칙 시험 <b>12/12</b><br/>  • 사진 전송량 <b>90% 감소</b><br/>  • AI가 지어낸 법 조항 <b>0개</b></td></tr></tbody></table></div>
 <hr/>
 <h2>1⃣ 프로젝트 정보</h2>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>내용</b></th></tr></thead><tbody><tr><td><b>서비스명</b></td><td>졸음 가드 (sleep_detector)</td></tr><tr><td><b>팀</b></td><td>인공지능팀 5명: 박은비 (팀장), 김세호, 장수연, 전지혜, 권덕윤</td></tr><tr><td><b>기간</b></td><td>  • 개발: 2026.10.12 ~ 2026.11.30 (7주, 10/20 ~ 10/26 중간고사 1주를 제외하면 실제 개발 약 6주)<br/>  • 최종 발표: 2026.12.01</td></tr><tr><td><b>결과물</b></td><td>  • 기사 앱 APK (Android 설치 파일)<br/>  • 관리자 웹<br/>  • 배포 서버</td></tr><tr><td><b>서버 주소</b></td><td><code>https://sleepdetector-production-aecd7971.up.railway.app</code> (관리자 웹은 뒤에 <code>/admin</code>)</td></tr><tr><td><b>소스 코드</b></td><td><a href="https://github.com/eunbipark0223-max/sleep_detector">https://github.com/eunbipark0223-max/sleep_detector</a></td></tr><tr><td><b>주요 기술</b></td><td>  • 앱: Flutter, Google ML Kit, TTS/STT, 카카오맵<br/>  • 서버: Python FastAPI, MySQL<br/>  • AI: PyTorch CNN, MediaPipe, Gemini, RAG (LangChain, ChromaDB), Agent<br/>  • 인증: Firebase, JWT<br/>  • 배포: Railway</td></tr></tbody></table></div>
@@ -28,6 +27,11 @@
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_9b663044593e.png"/><figcaption class="n-cap">그림 2-1. 주요 원인별 고속도로 사고 100건당 사망자 (2023 ~ 2025, 최종 발표 자료 5쪽)</figcaption></figure>
 <p>그림 2-1. 주요 원인별 고속도로 사고 100건당 사망자 (2023 ~ 2025, 최종 발표 자료 5쪽)</p></div></div>
+<pre class="mermaid">xychart-beta
+    title "사고 치사율: 사고 100건당 사망자 (명), 2023 ~ 2025"
+    x-axis ["졸음운전", "주시태만", "과속", "안전거리"]
+    y-axis "사망자 (명)" 0 --&gt; 15
+    bar [13.4, 11.4, 7.1, 6.3]</pre>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>원인</b></th><th><b>사고</b></th><th><b>사망</b></th><th><b>100건당 사망</b></th></tr></thead><tbody><tr><td><b>졸음</b></td><td>694</td><td>93</td><td><b>13.4</b></td></tr><tr><td><b>주시태만</b></td><td>2,046</td><td>233</td><td>11.4</td></tr><tr><td><b>과속</b></td><td>524</td><td>37</td><td>7.1</td></tr><tr><td><b>안전거리 미확보</b></td><td>190</td><td>12</td><td>6.3</td></tr><tr><td><b>전체 평균</b></td><td>4,458</td><td>457</td><td>10.3</td></tr></tbody></table></div>
 <ul>
 <li>3년간 190건 이상인 원인만 비교 (건수가 적으면 사망 1명에도 값이 크게 변동), 원인 불명인 '기타'는 제외</li>
@@ -40,6 +44,11 @@
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_f5195fb7fdee.png"/><figcaption class="n-cap">그림 2-2. 화물차 1만 대당 사망자, 사업용 vs 비사업용 (2023 ~ 2025, 최종 발표 자료 5쪽 · 그래프의 '자가용'은 비사업용 전체)</figcaption></figure>
 <p>그림 2-2. 화물차 1만 대당 사망자, 사업용 vs 비사업용 (2023 ~ 2025, 최종 발표 자료 5쪽 · 그래프의 '자가용'은 비사업용 전체)</p></div></div>
+<pre class="mermaid">xychart-beta
+    title "화물차 1만 대당 사망자 (명), 사업용 2.8배"
+    x-axis ["자가용 (비사업용)", "사업용"]
+    y-axis "사망자 (명)" 0 --&gt; 4
+    bar [1.3, 3.64]</pre>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>화물차 구분 (2023 ~ 2025)</b></th><th><b>사망</b></th><th><b>등록 대수 (3년 연말 대수의 합)</b></th><th><b>1만 대당 사망</b></th></tr></thead><tbody><tr><td><b>사업용 (영업용)</b></td><td>512</td><td>1,407,387</td><td><b>3.64</b></td></tr><tr><td><b>비사업용 (자가용, 관용)</b></td><td>1,262</td><td>9,730,988</td><td>1.30</td></tr></tbody></table></div>
 <ul>
 <li>계산: 1만 대당 사망 = 3년 사망자 합 ÷ 3년 연말 등록 대수 합 × 10,000 (연도별 사업용 3.13, 4.03, 3.75 / 비사업용 1.38, 1.25, 1.27로 매년 같은 경향)</li>
@@ -59,6 +68,16 @@
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_8e6bcdd33efe.png"/><figcaption class="n-cap">그림 2-3. 휴게 미준수 비율과 화물차 DTG 제출률 (최종 발표 자료 5쪽)</figcaption></figure>
 <p>그림 2-3. 휴게 미준수 비율과 화물차 DTG 제출률 (최종 발표 자료 5쪽)</p></div></div>
+<p>사업용 차량 휴게 규정: 연속 2시간 운전 후 15분 휴식</p>
+<pre class="mermaid">pie
+    title 2시간 이상 운전한 화물차 기사 중 15분 미만 휴게 응답 비율 (%)
+    "15분 미만 휴게" : 52.3
+    "15분 이상 휴게" : 47.7</pre>
+<pre class="mermaid">xychart-beta
+    title "화물차 DTG(운행기록장치) 제출률 (%)"
+    x-axis ["2023", "2024", "2025", "2026.8"]
+    y-axis "제출률 (%)" 0 --&gt; 100
+    bar [43.1, 46.8, 49.1, 47.9]</pre>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_d8bddd599182.png"/><figcaption class="n-cap">그림 2-4. 화물차 DTG 제출률 47.9% 보도 — 경기중앙신문 2026.10.06 (E7, 2026.12.16 캡처)</figcaption></figure>
 <p>그림 2-4. 화물차 DTG 제출률 47.9% 보도 — 경기중앙신문 2026.10.06 (E7, 2026.12.16 캡처)</p></div></div>
@@ -75,6 +94,20 @@
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/v11/v11_664841de0c15.png"/><figcaption class="n-cap">그림 3-1. 졸음 세 시점별 현재 국내 화물차와 졸음 가드 비교 (최종 발표 자료 6쪽)</figcaption></figure>
 <p>그림 3-1. 졸음 세 시점별 현재 국내 화물차와 졸음 가드 비교 (최종 발표 자료 6쪽)</p></div></div>
+<pre class="mermaid">flowchart TB
+    subgraph T["시점"]
+        direction LR
+        T1["졸음 발생 전"] --&gt; T2["졸음 발생 시"] --&gt; T3["졸음 발생 후"]
+    end
+    subgraph N["현재 국내 화물차"]
+        direction LR
+        N1["운행기록장치 (DTG)"] ~~~ N2["차로이탈 경고"] ~~~ N3["대응 없음"]
+    end
+    subgraph G["졸음 가드"]
+        direction LR
+        G1["개인 기준 측정&lt;br/&gt;2시간 연속 운전 휴게 알림&lt;br/&gt;휴게 현황 관리자 공유"] --&gt; G2["앱 ML Kit 1차 판정&lt;br/&gt;서버 CNN + EAR 2차 판정&lt;br/&gt;규칙 단계 즉시 경고"] --&gt; G3["음성 퀴즈로 깨우기&lt;br/&gt;졸음쉼터 안내, 휴식 15분&lt;br/&gt;Agent 보고서, 조치완료"]
+    end
+    T ~~~ N ~~~ G</pre>
 <p>⇒ DMS의 대체가 아닌 <b>DMS가 없는 지금의 화물차를 위한 서비스</b>, DMS가 있더라도 비어 있는 "졸고 난 뒤"를 담당</p>
 <hr/>
 <h2>4⃣ 해법</h2>

@@ -3,11 +3,11 @@ id: 5168f1a411a483e6b5f001c1b4371585
 제목: CNN 눈 판정 학습 및 검증(11.18)
 아이콘: 💙
 상위_페이지_id: 6478f1a411a482f886e1810f40271780
-순서: 1390
+순서: 1370
 형식: html
 ---
 
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>결과 요약</h3>
 <ul>
 <li>서버 모델 = <b><code>eye_cnn_548.pt</code></b> (ResNet18, MRL ⇒ AI-Hub 173 ⇒ AI-Hub 548 컬러 순서로 학습, 기준 0.4)</li>
@@ -25,7 +25,7 @@ id: 5168f1a411a483e6b5f001c1b4371585
     class A base
     class B mid
     class C final</pre></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🧠</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>서버 눈 확인용 CNN 및 ResNet18 선정 이유</h3>
 <ul>
 <li><b>역할 분담</b>: 휴대폰 1차 판정 = Google ML Kit Face Detection (휴대폰 내부 눈 뜸 확률) / 서버 확인 = CNN + EAR</li>
@@ -36,7 +36,7 @@ id: 5168f1a411a483e6b5f001c1b4371585
 <li><b>파일</b>: <code>notebooks/eye_cnn.ipynb</code> (CNN 학습 노트북, Colab T4), <code>sleep_detector_api/services/eye_preprocess.py</code> (<code>crop_eye</code> 눈 영역 추출 및 <code>prep_eye</code> 정규화, 학습과 서버가 같은 함수 사용)</li>
 <li><b>그림 계획</b>: CNN 종류 연표 (LeNet ⇒ ResNet ⇒ EfficientNet), 앱 ⇒ 서버 판정 흐름도</li>
 </ul></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🗺️</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>학습 및 시험 데이터: 적외선/컬러 × 외국인/한국인</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>구분</b></th><th><b>외국인</b></th><th><b>한국인</b></th></tr></thead><tbody><tr><th><b>적외선</b></th><td>MRL Eye Dataset (37명, 84,898장, 눈 영역 흑백)</td><td>AI-Hub 173 [졸음운전 예방을 위한 운전자 상태 정보 영상] (실제 운전자 599명, 눈 223,872개, 버스, 승용, 택시, 트럭)</td></tr><tr><th><b>컬러</b></th><td>CEW (인터넷 얼굴 사진, 눈 폭 약 15px, 학습 미사용)</td><td>AI-Hub 548 [안구 움직임 영상 데이터] (웹캠 컬러)</td></tr></tbody></table></div>
 <ul>
@@ -71,7 +71,7 @@ id: 5168f1a411a483e6b5f001c1b4371585
 <li><b>팀 사진</b> (팀원 5명, 갤럭시 S10 5G 컬러, 눈 영역만) ⇒ 실제 앱 조건 확인용</li>
 </ul>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/5168f1a411a483e6b5f001c1b4371585_6.png"/></figure></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">1️⃣</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>공개 데이터 점수 ≠ 실제 앱 점수</h3>
 <ul>
 <li><b>원인</b>: MRL = 외국인, 적외선, 실험실 ⇒ 한국인 운전자와 눈 모양 및 카메라가 다름 (강사님 지적)</li>
@@ -87,7 +87,7 @@ id: 5168f1a411a483e6b5f001c1b4371585
 <li><b>기록</b>: W&amp;B 프로젝트 <code>eye-cnn</code> (run 6개, 설정, 학습 곡선, 시험 결과)</li>
 <li><b>그림 계획</b>: 시드별 MRL 점수 vs 한국인 재현율 막대, W&amp;B val_loss 곡선 3개</li>
 </ul></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">2️⃣</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>한국인 운전자 데이터로 미세조정</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>구분</b></th><th><b>내용</b></th></tr></thead><tbody><tr><th><b>해결</b></th><td>MRL 모델에서 시작 ⇒ AI-Hub 173으로 미세조정 (학습률 1/10) ⇒ <code>eye_cnn_aihub.pt</code> (적외선용, 현재 보관)</td></tr><tr><th><b>결과</b></th><td>  • 균형 정확도 82.5% ⇒ <span style="background:rgba(68,131,97,.14);"><b>93.8%</b></span><br/>  • 뜬 눈 재현율 73.2 ⇒ 95.9%<br/>  • 감음 정밀도 40 ⇒ 81.2%<br/>  • MRL 96.2% 유지</td></tr><tr><th><b>세부 결과</b></th><td>  • 트럭(서비스 대상) 86.0 ⇒ <b>96.5%</b><br/>  • 마스크 착용 시에도 차이 1%p (93.2 vs 94.1%)<br/>  • AI-Hub 173만으로 처음부터 학습 ⇒ MRL 92.9%로 하락 ⇒ MRL에서 시작한 미세조정이 우수</td></tr></tbody></table></div>
 <ul>
@@ -97,7 +97,7 @@ id: 5168f1a411a483e6b5f001c1b4371585
 <li><b>파일</b>: <code>notebooks/aihub_crop.py</code> (AI-Hub 사진 ⇒ 서버와 같은 방식으로 눈 영역 추출)</li>
 <li><b>그림 계획</b>: 세 모델 비교 표 (MRL만, 미세조정, AI-Hub만), 차종 / 마스크 / 안경별 막대</li>
 </ul></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">3️⃣</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>휴대폰 컬러 카메라 대응: AI-Hub 548 추가 학습</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>구분</b></th><th><b>내용</b></th></tr></thead><tbody><tr><th><b>문제</b></th><td><code>eye_cnn_aihub.pt</code> (적외선 학습) ⇒ AI-Hub 548 Validation 151명 (한국인, 웹캠 컬러) 감은 눈 <span style="background:rgba(212,76,71,.13);"><b>66.3%</b></span>만 감지, 균형 83.1%</td></tr><tr><th><b>원인</b></th><td>적외선 ↔ 컬러 카메라 차이</td></tr><tr><th><b>해결</b></th><td>AI-Hub 548 학습 묶음 TS_G1_1 (Validation 인물 자동 제외, 324명, 눈 44,707개)로 추가 학습 ⇒ <b><code>eye_cnn_548.pt</code></b> (11/03 서버 교체, 기준 0.4)</td></tr><tr><th><b>결과</b></th><td>  • 균형 83.1 ⇒ <span style="background:rgba(68,131,97,.14);"><b>99.4%</b></span><br/>  • 서버의 감은 눈 경고 취소 9.2 ⇒ <b>0%</b><br/>  • 팀 사진 반쯤 감은 눈 ⇒ 감음 50 ⇒ 78/109</td></tr><tr><th><b>대가</b></th><td>적외선 (AI-Hub 173) 94.1 ⇒ 83.0% ⇒ 카메라에 맞는 모델 선택</td></tr></tbody></table></div>
 <ul>
@@ -105,14 +105,14 @@ id: 5168f1a411a483e6b5f001c1b4371585
 <li><b>파일</b>: <code>notebooks/aihub548.py</code> (AI-Hub 548 평가 도구, 서버 판정 그대로 재현)</li>
 <li><b>그림 계획</b>: 이전 vs 548 모델 비교 표, 기준값별 곡선</li>
 </ul></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">4️⃣</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>99%의 신뢰성 및 데이터 누수 점검</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>점검 항목</b></th><th><b>결과</b></th></tr></thead><tbody><tr><th><b>같은 사람 / 같은 사진이 학습 및 시험에 포함</b></th><td><b>0명 / 0장</b></td></tr><tr><th><b>라벨 무작위 섞기 학습</b></th><td><b>49.2%</b> (동전 던지기 수준) ⇒ 정답 누출 경로 없음</td></tr><tr><th><b>인물 단위 부트스트랩</b></th><td>99.2 ~ 99.7%</td></tr><tr><th><b>오판 사진 60장 분석</b></th><td>57장이 실제로 감았거나 가늘게 뜬 눈 (라벨 잡음)</td></tr><tr><th><b>노트북 계산 vs 실제 서버</b> (<code>sleep_detector_api/services/face_service.py</code>)</th><td>팀 사진 <b>458/458 일치</b></td></tr><tr><th><b>Kaggle MRL 기존 분할</b></th><td>37명 전원이 학습 및 시험에 혼재 ⇒ 인물 단위로 재분할</td></tr></tbody></table></div>
 <ul>
 <li><b>발견 사항</b>: 99% = 학습과 같은 촬영 환경의 수치 ⇒ 처음 보는 데이터로 별도 시험</li>
 <li><b>그림 계획</b>: 누수 점검 체크리스트 표</li>
 </ul></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">5️⃣</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>처음 보는 한국인 데이터로 최종 시험</h3>
 <ul>
 <li><b>데이터</b>: AI-Hub 71421 Validation 6명 (감은 눈 261, 뜬 눈 795장)</li>
@@ -127,7 +127,7 @@ id: 5168f1a411a483e6b5f001c1b4371585
 </li>
 <li><b>그림 계획</b>: 현재 모델 vs 도전 모델 표</li>
 </ul></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">6️⃣</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>시도했으나 효과가 없었던 방법</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>시도</b></th><th><b>결과</b></th></tr></thead><tbody><tr><th><b>상황별 증강</b> (색온도, 야간, 역광, 그림자, 안경 반사, 흔들림, JPEG)</th><td>합성 야간 사진 92.7 ⇒ 96.4% / 처음 보는 데이터에서 뜬 눈 오판 증가 ⇒ X</td></tr><tr><th><b>EfficientNet-B0, MobileNetV3, 3개 앙상블</b></th><td>한국인 데이터에서 같은 수준, 적외선 77 ~ 79%, 앙상블 CPU 3배 (65ms) ⇒ X</td></tr><tr><th><b>정규화 비교</b> (CLAHE 및 히스토그램 평활화) × 인물 단위 5-fold</th><td>현재 정규화(사진별 평균 0, 표준편차 1) 0.942 최고 ⇒ 유지</td></tr><tr><th><b>세로 압축 증강</b> (vscale, 강사님 제안)</th><td>선정 데이터 −3.1%p ⇒ 151명에서 재현 X</td></tr><tr><th><b>개인 기준</b> (운행 전 본인 눈 사진), <code>notebooks/eye_personal.ipynb</code> (본인 사진과 비교하는 모델)</th><td>같은 오경보 수준에서 효과 없음</td></tr><tr><th><b>좌우 반전 평균 (TTA)</b></th><td>±0.3%p, 계산량 2배 ⇒ X</td></tr></tbody></table></div>
 <ul>
@@ -140,7 +140,7 @@ id: 5168f1a411a483e6b5f001c1b4371585
 <li><b>효과가 있었던 방법</b>: 반쯤 감은 눈을 [감음 쪽]으로 학습 ⇒ 같은 오경보 수준에서 반쯤 취소 5 ~ 7%p 감소 (선정 데이터)</li>
 <li><b>그림 계획</b>: 시도별 결과 표, 같은 오경보 곡선</li>
 </ul></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">7️⃣</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>최종 시험: 규칙 우선, 결과는 그대로 보고</h3>
 <ul>
 <li><b>규칙 사전 커밋</b>: <code>notebooks/new_test_rules.md</code> (최종 시험 규칙, 인물 중복 0 수치 확인)</li>
@@ -152,7 +152,7 @@ id: 5168f1a411a483e6b5f001c1b4371585
 <li><b>발견 사항</b>: 규칙을 먼저 정했기 때문에 개선이 재현되지 않았음을 객관적으로 확인</li>
 <li><b>그림 계획</b>: 최종 시험 표 (현재 vs 후보)</li>
 </ul></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">8️⃣</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>서버 확인 규칙: CNN + EAR 이중 확인</h3>
 <ul>
 <li><b>규칙</b>: CNN(감음 확률 0.4)과 EAR(0.23) <b>모두 [명확히 뜸]일 때만</b> 경고 취소</li>
@@ -170,15 +170,15 @@ id: 5168f1a411a483e6b5f001c1b4371585
 <ul>
 <li><b>그림 계획</b>: 조건별 표 (밝은 곳, 어두운 곳, 마스크, 선글라스, 고개)</li>
 </ul></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📈</div><div class="n-cb">
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>베이스라인 ⇒ 실험 ⇒ 최종값 (11/18 추가, 틀 45쪽, 테마본 44쪽)</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>단계</b></th><th><b>모델 (특징)</b></th><th><b>변경 사항</b></th><th><b>시험지</b></th><th><b>결과</b></th></tr></thead><tbody><tr><th><b>베이스라인</b></th><td><code>eye_cnn.pt</code> (MRL만, ResNet18)</td><td>—</td><td>AI-Hub 173 실제 도로 (눈 33,190개)</td><td>균형 82.5%, 감음 정밀도 40.0%</td></tr><tr><th><b>실험 1</b></th><td><code>eye_cnn_aihub.pt</code> (MRL ⇒ AI-Hub 173)</td><td>한국인 운전자 미세조정 (학습률 1/10)</td><td>같은 시험지</td><td>균형 93.8%, 감음 정밀도 81.2%</td></tr><tr><th><b>실험 2 (최종)</b></th><td><code>eye_cnn_548.pt</code> (+ AI-Hub 548 컬러, 기준 0.4)</td><td>휴대폰과 같은 컬러 사진 추가 학습</td><td>AI-Hub 548 Validation 151명</td><td>83.1% ⇒ <b>99.4%</b>, 감은 눈 취소 9.2% ⇒ 0%</td></tr><tr><th><b>실험 3 (탈락)</b></th><td><code>eye_cnn13_half1_s0</code> (반쯤 감은 눈 = 감음 학습)</td><td>반쯤 라벨 학습</td><td>AI-Hub 548 TS_G1_2 255명 (처음 쓰는 인물)</td><td>반쯤 취소 47.6 ⇒ 33.2%, 오경보 +2.9%p ⇒ 탈락</td></tr></tbody></table></div>
 <ul>
 <li><b>실험 기준 (결과 확인 전)</b>: 균형 정확도 (감은 눈 비중 2 ~ 17%), 감은 눈 취소 증가 시 X, 오경보 +1%p 초과 시 X, 시드 2개, 시험지 1회만, 규칙 사전 커밋 (<code>notebooks/new_test_rules.md</code>)</li>
 <li><b>발견 사항</b>: 정확도를 결정한 요인 = 모델 종류 X, 데이터 O (EfficientNet-B0, MobileNetV3, 앙상블도 유사)</li>
 </ul>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/5168f1a411a483e6b5f001c1b4371585_7.png"/><figcaption class="n-cap">베이스라인 → 실험 → 최종값 | CNN 눈 판정 (테마본)</figcaption></figure></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🧪</div><div class="n-cb">
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/5168f1a411a483e6b5f001c1b4371585_7.png"/><figcaption class="n-cap">베이스라인 ⇒ 실험 ⇒ 최종값 | CNN 눈 판정 (테마본)</figcaption></figure></div></div>
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>실험 진행 및 관리: W&amp;B (11/18 추가, 틀 46쪽, 테마본 45쪽)</h3>
 <pre class="mermaid">flowchart LR
     A["1️⃣ 가설 및 합격선&lt;br/&gt;사전 커밋"] --&gt; B["2️⃣ Colab T4 학습&lt;br/&gt;(시드 0, 1)"]

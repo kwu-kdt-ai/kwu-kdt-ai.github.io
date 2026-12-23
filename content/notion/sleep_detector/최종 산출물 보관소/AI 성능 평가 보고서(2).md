@@ -7,13 +7,6 @@ id: 3698f1a411a4830fbf2581efe16635ae
 형식: html
 ---
 
-<p>기준 코드: 서버 <code>chat_service.py</code>, <code>agent_service.py</code>, <code>llm_service.py</code>, <code>rag_service.py</code> / 시험 도구 <code>tools/kpi4_rag.py</code> (GitHub <code>main</code>)</p>
-<div class="n-callout" style="background:rgba(68,131,97,.14);"><div class="n-ci">✅</div><div class="n-cb"><p><b>핵심 요약</b></p>
-<ul>
-<li><b>평가 대상</b>: LLM 규정 챗봇, Agent 관리자 보고서, Agent 기사 보고서, RAG 규정 검색</li>
-<li><b>결과</b>: 지어낸 조항 26 → 0, 정답률 16% → 94%, 검색 3위 이내 16/16</li>
-<li><b>KPI 4 (요구사항 NFR-04) 달성</b></li>
-</ul></div></div>
 <h2>1⃣ 평가 대상과 방법</h2>
 <h3>1-1. 평가 대상</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>구분</b></th><th><b>AI</b></th><th><b>하는 일</b></th><th><b>측정 방법</b></th><th><b>결과</b></th></tr></thead><tbody><tr><td><b>LLM</b></td><td>규정 챗봇</td><td>기사 질문에 찾은 규정 안에서만 답</td><td>팀원 질문 53개 × 2조건 × 3번 (KPI 4)</td><td>정답률 16% → 94%, 지어낸 조항 26 → 0</td></tr><tr><td><b>Agent</b></td><td>관리자 보고서</td><td>경고 뒤 상황 요약 → 졸음 기록과 규정을 스스로 찾아 보고서 4칸 작성 (2단계부터)</td><td>정답률 미측정, 숫자 대조, 시간 제한</td><td>미측정 (안전장치 3-1)</td></tr><tr><td></td><td>기사 보고서</td><td>운행 종료 때 오늘 운행 요약 및 다음 운행 조언</td><td>정답률 미측정, 숫자 대조</td><td>미측정 (안전장치 3-2)</td></tr><tr><td><b>RAG</b></td><td>규정 검색</td><td>법령 8개와 공식 자료 3건에서 맞는 조문 찾기</td><td>검색 시험 질문 16개</td><td>정답 3위 이내 16/16, MRR 0.948</td></tr></tbody></table></div>

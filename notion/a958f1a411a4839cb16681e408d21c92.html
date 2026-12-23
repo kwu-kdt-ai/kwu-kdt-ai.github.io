@@ -1,23 +1,23 @@
 
-<h1>PERCLOS 연속 경고 수정 · 거치 시험 준비 (11.03)</h1>
-<blockquote class="n-quote"><p>담당: A · 커밋 <code>624b6c3b</code> (PERCLOS) · <code>007ec368</code> (도구)</p></blockquote>
+<h1>PERCLOS 연속 경고 수정 및 거치 시험 준비 (11.03)</h1>
+<blockquote class="n-quote"><p>담당: 김세호, 커밋 <code>624b6c3b</code> (PERCLOS), <code>007ec368</code> (도구)</p></blockquote>
 <h2>1. 발견한 문제</h2>
 <ul>
-<li>폰을 손에 든 채 잠깐 시도 → <b>PERCLOS 경고 17초에 3번</b> (15.3 · 15.0 · 15.2%) → 0단계에서 3단계까지 올라감</li>
+<li>폰을 손에 든 채 잠깐 시도 → <b>PERCLOS 경고 17초에 3번</b> (15.3, 15.0, 15.2%) → 0단계에서 3단계까지 올라감</li>
 <li>원인: 15% 근처를 오가면 내려갔다 다시 넘을 때마다 새 경고로 셈</li>
 <li>손에 든 시도라 <b>괜한 경고 횟수의 근거로는 쓰지 않음</b></li>
 </ul>
 <h2>2. 수정</h2>
 <ul>
-<li>직전 의심 (미세수면 · PERCLOS · 고개 숙임) 뒤 <b>30초 안에는 PERCLOS 를 내지 않음</b> — 창에 같은 눈 감김이 남아 있으므로</li>
-<li><code>eye_monitor.dart</code> · <code>inCooldown</code></li>
+<li>직전 의심 (미세수면, PERCLOS, 고개 숙임) 뒤 <b>30초 안에는 PERCLOS 를 내지 않음</b> — 창에 같은 눈 감김이 남아 있으므로</li>
+<li><code>eye_monitor.dart</code>, <code>inCooldown</code></li>
 </ul>
 <h2>3. 거치 시험 도구</h2>
-<div class="n-tw"><table class="n-table"><thead><tr><th>파일</th><th>내용</th></tr></thead><tbody><tr><td><code>lib/tools/eye_live_main.dart</code></td><td>프레임마다 눈 뜸 확률 · 숙임 기록, 동작 버튼 (계기판 · 고개 돌림 · 하품 · 기타)</td></tr><tr><td><code>tools/eye_replay.py</code> (새 파일)</td><td>기록으로 연속 감김 1.0 ~ 2.5초 × PERCLOS 10 ~ 25% 조합별 경고 횟수 표</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th>파일</th><th>내용</th></tr></thead><tbody><tr><td><code>lib/tools/eye_live_main.dart</code></td><td>프레임마다 눈 뜸 확률 및 숙임 기록, 동작 버튼 (계기판, 고개 돌림, 하품, 기타)</td></tr><tr><td><code>tools/eye_replay.py</code> (새 파일)</td><td>기록으로 연속 감김 1.0 ~ 2.5초 × PERCLOS 10 ~ 25% 조합별 경고 횟수 표</td></tr></tbody></table></div>
 <p>→ 한 번 찍으면 기준값만 바꿔 비교 가능. 계산이 앱의 실제 경고와 맞는지 먼저 검증하는 줄을 출력</p>
 <h2>4. 확인한 것 / 못 한 것</h2>
-<div class="n-tw"><table class="n-table"><thead><tr><th>항목</th><th>상태</th></tr></thead><tbody><tr><td>가짜 기록 시험 15개</td><td>✅ 통과</td></tr><tr><td>15% 근처 재현 기록: 막기 전 17번 → 후 5번, 30초 이상 간격</td><td>✅ 파이썬 계산</td></tr><tr><td><code>flutter analyze</code></td><td>✅ 문제 없음</td></tr><tr><td><b>폰에서 실제로 경고가 줄어드는지</b></td><td>❌ 내일</td></tr><tr><td><b>새 로그가 실제로 찍히는지 · 계산이 앱과 맞는지</b></td><td>❌ 내일</td></tr></tbody></table></div>
-<h2>5. 상태 · 다음</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>항목</th><th>상태</th></tr></thead><tbody><tr><td>가짜 기록 시험 15개</td><td>통과</td></tr><tr><td>15% 근처 재현 기록: 막기 전 17번 → 후 5번, 30초 이상 간격</td><td>파이썬 계산</td></tr><tr><td><code>flutter analyze</code></td><td>문제 없음</td></tr><tr><td><b>폰에서 실제로 경고가 줄어드는지</b></td><td>내일</td></tr><tr><td><b>새 로그가 실제로 찍히는지, 계산이 앱과 맞는지</b></td><td>내일</td></tr></tbody></table></div>
+<h2>5. 상태 및 다음</h2>
 <ul>
 <li><code>a-face</code> 푸시 완료. PERCLOS 수정은 <b>폰 확인 전</b> → 내일 시험 뒤 합치는 것이 안전</li>
 <li>서버 끔. 시연 폰 본 앱은 <code>127.0.0.1:8000</code> 빌드, 시험 도구는 <code>.eyetest</code> 로 따로 설치됨</li>
@@ -25,6 +25,6 @@
 <p><b>내일</b></p>
 <ol>
 <li>거치대 + USB 연결, 5 ~ 10분 평소 자세로 시험 (동작할 때 버튼)</li>
-<li>검증 줄이 “일치” 인지 확인 → 표로 <b>1.5초 · 15% 결정</b></li>
+<li>검증 줄이 “일치” 인지 확인 → 표로 <b>1.5초, 15% 결정</b></li>
 <li>본 앱으로 짧게 서버까지 확인</li>
 </ol>

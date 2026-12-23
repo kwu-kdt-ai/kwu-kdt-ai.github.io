@@ -1,58 +1,58 @@
 
-<div class="n-tabs"><div class="n-tabbar"><button class="on">[피드백] 숫자 · 아래 탭</button><button class="">[연결] 인터넷 끊김</button><button class="">[경고] 정차 확인 창</button><button class="">[A] 반쯤 확인 연결</button><button class="">[경고] 졸음쉼터 안내</button><button class="">[디자인] 아이콘 · 시작 화면</button><button class="">[협업] 메시지 · 깃</button><button class="">[남은 일] 내일</button></div><div class="n-tab on"><p><b>무엇을</b></p>
+<div class="n-tabs"><div class="n-tabbar"><button class="on">피드백 숫자 및 아래 탭</button><button class="">연결 인터넷 끊김</button><button class="">경고 정차 확인 창</button><button class="">김세호 반쯤 확인 연결</button><button class="">경고 졸음쉼터 안내</button><button class="">디자인 아이콘 및 시작 화면</button><button class="">협업 메시지 및 깃</button><button class="">남은 일 내일</button></div><div class="n-tab on"><p><b>무엇을</b></p>
 <ul>
 <li>사진 1장 테스트 화면(<code>upload_screen.dart</code>)에서 숫자 빼기</li>
 <li>아래 탭에 [가까운 졸음쉼터] 추가 (<code>main_screen.dart</code>)</li>
 </ul>
 <p><b>왜</b></p>
 <ul>
-<li>팀장 답 (11/10 오후 5:50): "2번은 네 숫자 다 빼주세요 (기획안은 눈 측정용이라 숫자값들은 따로 저장되고 서버로 넘어감)"</li>
-<li>팀장 의견 (오후 6:06): "가까운 졸음 쉼터" 아래 탭 [홈 / 운행기록 / 가까운 졸음쉼터 / 규정 도우미]로</li>
+<li>박은비 답 (11/10 오후 5:50): "2번은 네 숫자 다 빼주세요 (기획안은 눈 측정용이라 숫자값들은 따로 저장되고 서버로 넘어감)"</li>
+<li>박은비 의견 (오후 6:06): "가까운 졸음 쉼터" 아래 탭 [홈 / 운행기록 / 가까운 졸음쉼터 / 규정 도우미]로</li>
 </ul>
 <p><b>어떻게</b></p>
 <ul>
-<li><code>upload_screen.dart</code>: ML Kit 눈 뜬 확률 칸 삭제, 결과 카드에서 EAR · 판정 방식 · 최근 10분 졸음 줄 삭제 → "졸음 판정: 졸음 / 정상" 한 줄만</li>
+<li><code>upload_screen.dart</code>: ML Kit 눈 뜬 확률 칸 삭제, 결과 카드에서 EAR, 판정 방식, 최근 10분 졸음 줄 삭제 → "졸음 판정: 졸음 / 정상" 한 줄만</li>
 <li>ML Kit 확률은 계속 재서 <code>sendDetect(eyeOpenProb:)</code>로 서버에 보냄 (화면에만 안 보임)</li>
-<li><code>main_screen.dart</code> (D 파일, 팀장 의견이라 C 가 고침): 탭 4개, 지도 탭은 <code>MapScreen</code>(B) 자체 제목줄이 있어 앱 제목줄 숨김 (두 줄 겹침 방지, 이 탭에서는 ≡ 메뉴 없음)</li>
+<li><code>main_screen.dart</code> (권덕윤 파일, 박은비 의견이라 전지혜가 고침): 탭 4개, 지도 탭은 <code>MapScreen</code>(장수연) 자체 제목줄이 있어 앱 제목줄 숨김 (두 줄 겹침 방지, 이 탭에서는 ≡ 메뉴 없음)</li>
 <li>홈 화면 [가까운 졸음쉼터] 버튼은 그대로 둠 (처음엔 뺐다가 팀 상의 없이 뺀 것이라 되돌림 → 홈 버튼 + 탭 둘 다)</li>
 </ul>
 <p><b>결과</b></p>
 <ul>
-<li>에뮬레이터: 숫자 없는 결과 카드 · 탭 4개 화면 확인 O (원래/지금 비교 사진 만듦)</li>
+<li>에뮬레이터: 숫자 없는 결과 카드 및 탭 4개 화면 확인 O (원래/지금 비교 사진 만듦)</li>
 </ul>
 <p><b>남은 일</b></p>
 <ul>
-<li>D님께 <code>main_screen.dart</code> 고친 것 알리기 (충돌 방지)</li>
-<li>홈 "최근 경고"의 "눈 감김 비율(PERCLOS) 33%" 글 → 연습 서버(<code>mock_server.py</code>, D)의 가짜 글. 진짜 서버(<code>llm_service.py</code>)는 "눈 감은 비율"로 바꾸지만 % 숫자는 남음 → 빼야 하는지 팀장께 여쭤볼 것</li>
+<li>권덕윤 님께 <code>main_screen.dart</code> 고친 것 알리기 (충돌 방지)</li>
+<li>홈 "최근 경고"의 "눈 감김 비율(PERCLOS) 33%" 글 → 연습 서버(<code>mock_server.py</code>, 권덕윤)의 가짜 글. 진짜 서버(<code>llm_service.py</code>)는 "눈 감은 비율"로 바꾸지만 % 숫자는 남음 → 빼야 하는지 박은비 님께 여쭤볼 것</li>
 </ul></div><div class="n-tab"><p><b>무엇을</b></p>
 <ul>
 <li>운행 중 서버와 연결이 안 되면 "인터넷 연결이 끊겼어요" 창 [닫기] [다시 시도] + 음성 한 번</li>
 </ul>
 <p><b>왜</b></p>
 <ul>
-<li>팀장 답: "3번 넹 간단히 넣어주세요" (11/09 에는 "발표용"이었는데 11/10 에 결정 바뀜)</li>
-<li>터널 · 데이터 꺼짐 때 기사가 무엇을 해야 하는지 모름</li>
+<li>박은비 답: "3번 넹 간단히 넣어주세요" (11/09 에는 "발표용"이었는데 11/10 에 결정 바뀜)</li>
+<li>터널 및 데이터 꺼짐 때 기사가 무엇을 해야 하는지 모름</li>
 </ul>
 <p><b>어떻게</b> (<code>drive_screen.dart</code>)</p>
 <ul>
-<li>ping · 졸음 전송 실패 → <code>_markOffline()</code> → <code>_showOfflineDialog()</code></li>
+<li>ping 및 졸음 전송 실패 → <code>_markOffline()</code> → <code>_showOfflineDialog()</code></li>
 <li>11/09 보관 사본(<code>D:\document\C_차별점_연결끊김_보관_1109.patch</code>)을 다시 씀 → 처음엔 배너였으나 지혜 의견으로 "정차하셨나요?" 같은 창 모양으로 바꿈</li>
 <li>글은 "서버" 대신 "인터넷" (기사 = 일반 사용자)</li>
 <li>음성은 끊긴 순간 한 번만, 반복 없음 / [닫기] 누르면 다시 안 띄움</li>
 <li>10초 자동 재확인은 뺌 (무거워질까 봐 — 지혜 결정) → 원래 있던 30초 ping 이 성공하면 <code>_markOnline()</code> 이 창을 저절로 닫음</li>
-<li>경고 음성 · 퀴즈 · 휴식 중(<code>_pauseDetect</code>)이면 창 · 음성 없이 넘어감</li>
+<li>경고 음성, 퀴즈, 휴식 중(<code>_pauseDetect</code>)이면 창과 음성 없이 넘어감</li>
 <li>위에 경고 화면이 떠 있어도 창만 빼내도록 <code>removeRoute</code> 사용</li>
 </ul>
 <p><b>남은 일</b></p>
 <ul>
-<li>폰에서 연습 서버를 끄고 창 · 음성 확인 (아직 안 해 봄)</li>
+<li>폰에서 연습 서버를 끄고 창 및 음성 확인 (아직 안 해 봄)</li>
 </ul></div><div class="n-tab"><p><b>무엇을</b></p>
 <ul>
 <li>[정차했어요] → "정차하셨나요?" 창이 1분 뒤 저절로 닫히고([취소]와 같음) + 창이 뜨면 음성으로 한 번 읽음</li>
 </ul>
 <p><b>왜</b></p>
 <ul>
-<li>지혜 제안 + 팀장 답 "4번 네 그렇게 바꾸는게 좋을거 같습니다"</li>
+<li>지혜 제안 + 박은비 답 "4번 네 그렇게 바꾸는게 좋을거 같습니다"</li>
 <li>창을 띄워 둔 채 경고를 피하는 꼼수 막기 / 운전 중엔 화면을 못 볼 수 있어 음성</li>
 </ul>
 <p><b>어떻게</b> (<code>warning_screen.dart</code> 의 <code>confirmRest()</code>)</p>
@@ -64,32 +64,32 @@
 </ul>
 <p><b>남은 일</b></p>
 <ul>
-<li>폰에서 1분 자동 닫힘 · 음성 확인 (에뮬레이터는 TTS 연결 안 될 때가 있음)</li>
+<li>폰에서 1분 자동 닫힘 및 음성 확인 (에뮬레이터는 TTS 연결 안 될 때가 있음)</li>
 </ul></div><div class="n-tab"><p><b>무엇을</b></p>
 <ul>
-<li>부팀장(A) 요청: 반쯤 감은 눈 확인 <code>onHalfCheck</code> 연결</li>
+<li>부팀장(김세호) 요청: 반쯤 감은 눈 확인 <code>onHalfCheck</code> 연결</li>
 </ul>
 <p><b>왜</b></p>
 <ul>
-<li>A 가 눈을 뜬 상태에서 10초마다 사진 1장 → 서버 EAR 을 출발 전 측정과 비교(× 0.85 미만 = 반쯤, 최근 4번 중 3번이면 피로 확정)하는 기능을 만듦, 화면 쪽 연결은 C</li>
-<li>팀장 결정으로 기본 꺼짐(<code>AppConfig.halfCheckOn</code>, <code>--dart-define=HALF_CHECK=true</code>), 11/11 시험 때 켬</li>
+<li>김세호가 눈을 뜬 상태에서 10초마다 사진 1장 → 서버 EAR 을 출발 전 측정과 비교(× 0.85 미만 = 반쯤, 최근 4번 중 3번이면 피로 확정)하는 기능을 만듦, 화면 쪽 연결은 전지혜</li>
+<li>박은비 결정으로 기본 꺼짐(<code>AppConfig.halfCheckOn</code>, <code>--dart-define=HALF_CHECK=true</code>), 11/11 시험 때 켬</li>
 </ul>
 <p><b>어떻게</b> (<code>drive_screen.dart</code> 의 <code>_onHalfCheck</code>)</p>
 <ul>
 <li><code>EyeMonitor(onHalfCheck: _onHalfCheck)</code></li>
 <li><code>ApiService.sendDetect(jpg, reason: 'half', lat:, lng:)</code> → <code>isSleep</code> 일 때만 지금 졸음 확정과 같게 경고 (stageBefore 비교 포함)</li>
 <li>확정 아니면 아무것도 안 함: "서버 확인: 취소" X, <code>_eye.serverCancelled()</code> X, 실패해도 알람 X</li>
-<li>팀장이 main 에서 조건을 고침 (<code>0a528bb</code>): 경고 화면이 떠 있어도 음성 · 퀴즈가 끝났으면 계속 보냄(반쯤으로 1단계 된 뒤 2 · 3단계로 오르게), 다른 의심 전송 중(<code>_sending</code>)이면 건너뜀</li>
+<li>박은비가 main 에서 조건을 고침 (<code>0a528bb</code>): 경고 화면이 떠 있어도 음성과 퀴즈가 끝났으면 계속 보냄(반쯤으로 1단계 된 뒤 2, 3단계로 오르게), 다른 의심 전송 중(<code>_sending</code>)이면 건너뜀</li>
 </ul>
 <p><b>과정</b></p>
 <ul>
-<li>처음 메시지를 받았을 때 GitHub 5개 브랜치 어디에도 <code>19642b8</code> · <code>onHalfCheck</code> 가 없었음 (부팀장 push 전) → main 에 합쳐진 뒤 연결</li>
-<li>커밋 <code>33632d0</code>, 팀장 main 합침 후 c-app 에 main 받음 (<code>0a528bb</code>)</li>
+<li>처음 메시지를 받았을 때 GitHub 5개 브랜치 어디에도 <code>19642b8</code> 및 <code>onHalfCheck</code> 가 없었음 (부팀장 push 전) → main 에 합쳐진 뒤 연결</li>
+<li>커밋 <code>33632d0</code>, 박은비 main 합침 후 c-app 에 main 받음 (<code>0a528bb</code>)</li>
 </ul>
 <p><b>남은 일</b></p>
 <ul>
 <li>11/11 시험에서 켜 보기</li>
-<li>사진 3장 (<code>lastSuspectJpgs</code>) · 칸 이름 <code>files</code> 는 팀장이 11/11 시험 보고 결정</li>
+<li>사진 3장 (<code>lastSuspectJpgs</code>) 및 칸 이름 <code>files</code> 는 박은비가 11/11 시험 보고 결정</li>
 </ul></div><div class="n-tab"><p><b>무엇을</b></p>
 <ul>
 <li>2단계 경고 때 가까운 졸음쉼터를 음성으로 알려 주고, 경고 화면에 [가까운 졸음쉼터] 버튼</li>
@@ -97,87 +97,87 @@
 <p><b>왜</b></p>
 <ul>
 <li>"가까운 졸음쉼터로 이동하세요"만 나와서 기사가 어디에 세울지 모름</li>
-<li>B 가 <code>rest_area_service.dart</code> 에 "2단계 경고 음성 안내 (C 의 warning_screen)"으로 부품을 만들어 둠 = C 몫</li>
+<li>장수연이 <code>rest_area_service.dart</code> 에 "2단계 경고 음성 안내 (C 의 warning_screen)"으로 부품을 만들어 둠 = 전지혜 몫</li>
 </ul>
 <p><b>어떻게</b> (<code>warning_screen.dart</code>, <code>drive_screen.dart</code>)</p>
 <ul>
 <li>순서: 경고음 → "계속 졸고 있습니다. 가까운 졸음쉼터로 이동하세요" → <code>near.first.voice</code> ("가까운 ○○ 졸음쉼터, ○○방향, 약 ○킬로미터, 약 ○분") → 기사 음성 보고 → (퀴즈)</li>
 <li><code>nearestRestAreasByRoad(lat, lng, n: 1)</code> 를 알람이 울리는 동안 미리 부름(<code>_findNearRest</code>), 5초 안에 못 찾으면 건너뜀(<code>_speakNearRest</code>)</li>
-<li>위치는 운행 화면이 미리 받아 둔 <code>_lat</code> · <code>_lng</code> 를 <code>WarningScreen(lat:, lng:)</code> 로 넘김</li>
-<li>[가까운 졸음쉼터] → <code>MapScreen</code>(B) → 목록 · [길찾기] (카카오맵 앱 자동차 길안내, 출발 = 내 위치). [규정 듣기]처럼 음성 끝난 뒤 누를 수 있음</li>
+<li>위치는 운행 화면이 미리 받아 둔 <code>_lat</code> 및 <code>_lng</code> 를 <code>WarningScreen(lat:, lng:)</code> 로 넘김</li>
+<li>[가까운 졸음쉼터] → <code>MapScreen</code>(장수연) → 목록 및 [길찾기] (카카오맵 앱 자동차 길안내, 출발 = 내 위치). [규정 듣기]처럼 음성 끝난 뒤 누를 수 있음</li>
 <li>에뮬레이터 위치를 천안 근처로 맞춤 (원래 미국이라 "약 9천 킬로미터"가 나올 뻔함)</li>
 <li>연습 서버에는 도로 거리 기능이 없어 직선 거리만 ("약 ○분" 빠짐)</li>
 </ul>
-<p><b>팀장께 보낸 확장안 (답 대기)</b></p>
+<p><b>박은비 님께 보낸 확장안 (답 대기)</b></p>
 <div class="n-tw"><table class="n-table"><thead><tr><th></th><th>음성 (경고음 뒤 한 번)</th><th>버튼</th><th>해제</th></tr></thead><tbody><tr><td>2단계</td><td>고정 문구 → 쉼터 안내 → 음성 보고</td><td>[규정 듣기] [가까운 졸음쉼터 듣기] [정차했어요]</td><td>쉬면 해제 (그대로)</td></tr><tr><td>3단계</td><td>음성 보고 → 쉼터 안내 / 30초 반복은 짧게 그대로</td><td>[규정 듣기] [가까운 졸음쉼터 듣기]</td><td>관리자 조치완료 (그대로)</td></tr><tr><td>2시간 연속 운전</td><td>휴게 안내 → 쉼터 안내</td><td>[닫기] [가까운 졸음쉼터 듣기] [정차했어요]</td><td>쉬면 인정</td></tr></tbody></table></div>
 <ul>
 <li>[가까운 졸음쉼터 듣기] → 다시 들려주고 "길안내를 시작할까요?" [다른 쉼터 보기] [아니요] [네, 길안내]</li>
-<li>[다른 쉼터 보기]: 가장 가까운 곳이 반대편 차로일 수 있어서 (B 주석)</li>
+<li>[다른 쉼터 보기]: 가장 가까운 곳이 반대편 차로일 수 있어서 (장수연 주석)</li>
 <li>도착 후 "정차하셨나요?": 카카오맵에서 돌아오면 저절로 + 아는 쉼터로 갔으면 [정차했어요] (둘 다)</li>
 </ul>
-<p><b>결정 · 근거</b></p>
+<p><b>결정 및 근거</b></p>
 <ul>
-<li>해제 규칙은 기획안 그대로 ("2단계는 쉬어야만 해제 / 3단계는 관리자만 해제") — 3단계를 쉬면 풀리게 바꾸는 건 서버 · 관리자 웹까지 바뀌어서 안 함</li>
+<li>해제 규칙은 기획안 그대로 ("2단계는 쉬어야만 해제 / 3단계는 관리자만 해제") — 3단계를 쉬면 풀리게 바꾸는 건 서버 및 관리자 웹까지 바뀌어서 안 함</li>
 <li>길안내는 기사가 누를 때만 (자동으로 카카오맵을 켜지 않음)</li>
 <li>3단계 30초 반복에 쉼터 문장을 넣지 않음 (너무 길고 시끄러움)</li>
 </ul>
-<p><b>한계 (팀장께 여쭤봄)</b></p>
+<p><b>한계 (박은비 님께 여쭤봄)</b></p>
 <ul>
-<li>GPS 속도 · 방향을 안 쓰기로 해서(기획안 5-3) 운전 중 [정차했어요]를 눌러 15분을 채워도 모름</li>
+<li>GPS 속도 및 방향을 안 쓰기로 해서(기획안 5-3) 운전 중 [정차했어요]를 눌러 15분을 채워도 모름</li>
 <li>카카오맵 길안내 중에는 우리 앱이 뒤로 가서 졸음 감지가 멈출 수 있음 (폰 확인 전)</li>
 </ul>
 <p><b>남은 일</b></p>
 <ul>
-<li>팀장 답 받고 3단계 · 2시간 연속 운전 · [듣기] 창 · 돌아오면 자동 창 만들기</li>
-<li>지도 화면(B)의 "카카오 JavaScript 키가 필요해요 (flutter run --dart-define=...)" 글은 개발자용 말 → B님께 알리기</li>
+<li>박은비 답 받고 3단계, 2시간 연속 운전, [듣기] 창, 돌아오면 자동 창 만들기</li>
+<li>지도 화면(장수연)의 "카카오 JavaScript 키가 필요해요 (flutter run --dart-define=...)" 글은 개발자용 말 → 장수연 님께 알리기</li>
 </ul></div><div class="n-tab"><p><b>무엇을</b></p>
 <ul>
-<li>앱 아이콘 · 시작 화면 2차 시험 (커밋 안 함, 내 컴퓨터 · 에뮬레이터에서만)</li>
+<li>앱 아이콘 및 시작 화면 2차 시험 (커밋 안 함, 내 컴퓨터와 에뮬레이터에서만)</li>
 </ul>
 <p><b>어떻게</b></p>
 <ul>
-<li>노션 "메인 로고 아이디어"(10/29, 팀 공간)는 노션 연결로 안 열려 앱 안 브라우저로 확인: 최종 로고 4개(글씨 O/X · 둥근/꽉 찬), 단계별 캐릭터 2세트(파란 부엉이 · 색깔 부엉이), 스플래시용 트럭 부엉이</li>
-<li>선생님 아이콘 안내(1024 PNG · <code>flutter_launcher_icons</code> · <code>android:label</code> · <code>dart run flutter_launcher_icons</code>)는 11/09 에 이미 되어 있었음, <code>flutter build apk --release</code> 만 아직</li>
-<li>시작 화면(<code>splash_screen.dart</code>): 세로 남색 트럭 부엉이(<code>assets/owl/splash.png</code>)를 화면 폭에 꽉 차게, 바탕색 <code>#010972</code>(그림 바탕과 같게), "졸기 전 · 졸 때 · 졸고 나서"(10/15 기획안 문구) · 로딩 · 팀 이름은 아래쪽에 그대로</li>
+<li>노션 "메인 로고 아이디어"(10/29, 팀 공간)는 노션 연결로 안 열려 앱 안 브라우저로 확인: 최종 로고 4개(글씨 O/X · 둥근/꽉 찬), 단계별 캐릭터 2세트(파란 부엉이, 색깔 부엉이), 스플래시용 트럭 부엉이</li>
+<li>선생님 아이콘 안내(1024 PNG, <code>flutter_launcher_icons</code>, <code>android:label</code>, <code>dart run flutter_launcher_icons</code>)는 11/09 에 이미 되어 있었음, <code>flutter build apk --release</code> 만 아직</li>
+<li>시작 화면(<code>splash_screen.dart</code>): 세로 남색 트럭 부엉이(<code>assets/owl/splash.png</code>)를 화면 폭에 꽉 차게, 바탕색 <code>#010972</code>(그림 바탕과 같게), "졸기 전 · 졸 때 · 졸고 나서"(10/15 기획안 문구), 로딩, 팀 이름은 아래쪽에 그대로</li>
 <li>앱 아이콘: 지혜 2안("졸음가드" 글씨 로고) → 바깥 흰 테두리 투명하게, 배경 <code>#010772</code></li>
 </ul>
 <p><b>경계선 문제 · 해결</b></p>
 <ul>
 <li>원인: 안드로이드 아이콘 = 뒤 장(배경색) + 앞 장(그림). 로고를 74% 로 작게 넣었는데 삼성 폰은 뒤 장을 거의 다 보여 줘서 남색 판이 액자처럼 드러남</li>
 <li>해결: 로고를 칸 전체(100%)에 → 에뮬레이터 앱 목록에서 경계선 없음 확인 O (동그라미 모양이라 왼쪽 위 눈 그림만 살짝 잘림)</li>
-<li>주의: 앱을 다시 깔아도 폰이 예전 아이콘을 기억할 수 있음 → 홈 화면 앱 다시 켜기 · 폰 재부팅</li>
+<li>주의: 앱을 다시 깔아도 폰이 예전 아이콘을 기억할 수 있음 → 홈 화면 앱 다시 켜기 및 폰 재부팅</li>
 </ul>
 <p><b>미결정: 아이콘을 무엇으로</b></p>
 <ul>
-<li>팀 확정: 부엉이 + "졸음가드" 글씨 로고 (팀장 · 팀원이 부엉이를 좋아함)</li>
-<li>지혜 의견: 폰은 아이콘 아래 앱 이름이 따로 나와 글씨가 두 번 + 부엉이가 시작 · 운행 · 경고 화면에 이미 많음 → 아이콘은 글씨 로고로 단순하게, 부엉이는 앱 안에서</li>
-<li>C제안한 로고 </li>
+<li>팀 확정: 부엉이 + "졸음가드" 글씨 로고 (박은비 및 팀원이 부엉이를 좋아함)</li>
+<li>지혜 의견: 폰은 아이콘 아래 앱 이름이 따로 나와 글씨가 두 번 + 부엉이가 시작, 운행, 경고 화면에 이미 많음 → 아이콘은 글씨 로고로 단순하게, 부엉이는 앱 안에서</li>
+<li>전지혜가 제안한 로고 </li>
 </ul>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/a148f1a411a482ab8e3d81379f04f5a8_1.png"/></figure>
 <ul>
-<li>비교 기준: 작게 봐도 알아봄 · 눈 가는 곳 하나 · 뜻 · 다른 앱과 구분 · 앱과 한 가족</li>
+<li>비교 기준: 작게 봐도 알아봄, 눈 가는 곳 하나, 뜻, 다른 앱과 구분, 앱과 한 가족</li>
 <li>제안 방법: 폰 바탕화면 실제 크기 비교 화면 + 처음 보는 사람 2~3명에게 2초 보여 주고 "무슨 앱 같아? 이름 기억나?"</li>
-<li>안 되면 타협: 부엉이 아이콘에서 글씨만 빼기(노션에 이미 있음), 글씨 로고는 발표 첫 장 · 관리자 웹 로고로</li>
+<li>안 되면 타협: 부엉이 아이콘에서 글씨만 빼기(노션에 이미 있음), 글씨 로고는 발표 첫 장 및 관리자 웹 로고로</li>
 </ul>
 <p><b>남은 일</b></p>
 <ul>
-<li>팀 의견 듣고 아이콘 확정 → 그때 커밋 · 푸시</li>
+<li>팀 의견 듣고 아이콘 확정 → 그때 커밋 및 푸시</li>
 <li>시작 화면 폰 확인</li>
 </ul></div><div class="n-tab"><p><b>팀 메시지</b></p>
 <ul>
 <li>부팀장: 사진 3장 연결 결과 공유 (<code>files</code> 칸은 임시 이름), 반쯤 확인 push 여부 확인</li>
-<li>팀장 컨펌 4가지 → 답: 1번 부엉이 마음대로 / 2번 숫자 빼기 / 3번 다시 시도 간단히 / 4번 정차 창 자동 닫힘 OK</li>
-<li>팀장 추가 제안: 졸음쉼터 안내 흐름(2 · 3단계 · 2시간 연속 운전 따로) + 한계 여쭤봄 → 답 대기</li>
-<li>stage_before: 어제 올린 뒤 팀장 다른 말 없음 → 맞게 한 것으로 봄</li>
+<li>박은비 컨펌 4가지 → 답: 1번 부엉이 마음대로 / 2번 숫자 빼기 / 3번 다시 시도 간단히 / 4번 정차 창 자동 닫힘 OK</li>
+<li>박은비 추가 제안: 졸음쉼터 안내 흐름(2, 3단계, 2시간 연속 운전 따로) + 한계 여쭤봄 → 답 대기</li>
+<li>stage_before: 어제 올린 뒤 박은비 다른 말 없음 → 맞게 한 것으로 봄</li>
 </ul>
 <p><b>깃</b></p>
 <ul>
-<li>작업 전 항상 <code>git pull origin main</code> (팀장 요청 "git pull 한 번"도 main 받기)</li>
-<li>오늘 main 에서 받은 것: A 반쯤 확인(<code>19642b8</code>), 팀장 반쯤 서버 연결 · 관리자 웹 수정(<code>0a528bb</code>)</li>
-<li>아이콘 · 시작 화면은 일부러 커밋 안 함 (팀 의견 전)</li>
+<li>작업 전 항상 <code>git pull origin main</code> (박은비 요청 "git pull 한 번"도 main 받기)</li>
+<li>오늘 main 에서 받은 것: 김세호 반쯤 확인(<code>19642b8</code>), 박은비 반쯤 서버 연결 및 관리자 웹 수정(<code>0a528bb</code>)</li>
+<li>아이콘 및 시작 화면은 일부러 커밋 안 함 (팀 의견 전)</li>
 </ul>
 <p><b>알아 둔 것</b></p>
 <ul>
 <li>연습 서버 기록에 바깥 인터넷 주소(<code>(내부 주소)</code>)가 들어옴 → 자동 검사 프로그램으로 보임, 404 로 끝남. 이 PC 의 8000 번이 바깥에서 보일 수 있음 → 진짜 서버(.env) 켤 때 주의</li>
 <li>에뮬레이터가 메모리 부족으로 설치 중 멈춤 → 재부팅 후 설치, 빌드 뒤 Gradle 끄기</li>
-</ul></div><div class="n-tab"><div class="n-tw"><table class="n-table"><thead><tr><th>일</th><th>기다리는 것</th></tr></thead><tbody><tr><td>반쯤 확인 켜서 시험</td><td>11/11 팀 시험</td></tr><tr><td>사진 3장 main 반영 · <code>files</code> 칸 이름</td><td>팀장 결정</td></tr><tr><td>졸음쉼터 안내 3단계 · 2시간 연속 운전 · [듣기] 창</td><td>팀장 답</td></tr><tr><td>아이콘 확정 → 커밋</td><td>팀 의견</td></tr><tr><td>폰 시험: 인터넷 끊김 창 · 정차 창 1분 · 음성 · 졸음쉼터 음성 · 시작 화면</td><td>폰</td></tr><tr><td>D님께 <code>main_screen.dart</code> 알리기, B님께 지도 화면 개발자 글 알리기</td><td>-</td></tr><tr><td>발표용 마지막: KPI ②⑦ · 비상 시연 영상</td><td>맨 끝 순서</td></tr></tbody></table></div></div></div>
+</ul></div><div class="n-tab"><div class="n-tw"><table class="n-table"><thead><tr><th>일</th><th>기다리는 것</th></tr></thead><tbody><tr><td>반쯤 확인 켜서 시험</td><td>11/11 팀 시험</td></tr><tr><td>사진 3장 main 반영 및 <code>files</code> 칸 이름</td><td>박은비 결정</td></tr><tr><td>졸음쉼터 안내 3단계, 2시간 연속 운전, [듣기] 창</td><td>박은비 답</td></tr><tr><td>아이콘 확정 → 커밋</td><td>팀 의견</td></tr><tr><td>폰 시험: 인터넷 끊김 창, 정차 창 1분, 음성, 졸음쉼터 음성, 시작 화면</td><td>폰</td></tr><tr><td>권덕윤 님께 <code>main_screen.dart</code> 알리기, 장수연 님께 지도 화면 개발자 글 알리기</td><td>-</td></tr><tr><td>발표용 마지막: KPI ②⑦ 및 비상 시연 영상</td><td>맨 끝 순서</td></tr></tbody></table></div></div></div>

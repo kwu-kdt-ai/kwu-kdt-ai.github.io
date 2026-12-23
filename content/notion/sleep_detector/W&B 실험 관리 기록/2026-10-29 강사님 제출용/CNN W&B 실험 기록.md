@@ -10,7 +10,7 @@ id: 0b28f1a411a4821bbedc815731f0e6cd
 <hr/>
 <h2>그래프 및 표에 나오는 이름 정리</h2>
 <h3> 데이터 이름</h3>
-<div class="n-tw"><table class="n-table"><thead><tr><th>이름</th><th>링크 /  내용</th></tr></thead><tbody><tr><td>MRL</td><td><a href="https://www.kaggle.com/datasets/akashshingha850/mrl-eye-dataset">MRL Eye Dataset</a> <b>  외</b><b>국인 37명 / 눈만 잘린 / 적외선   /  </b><span style="background:rgba(203,145,47,.15);"><b>⭐ 첫 학습 baseline </b></span></td></tr><tr><td>AI-Hub 173</td><td> <a href="https://www.aihub.or.kr/aihubdata/data/view.do?currMenu=115&amp;topMenu=100&amp;searchKeyword=%EC%A1%B8%EC%9D%8C%EC%9A%B4%EC%A0%84%20%EC%98%88%EB%B0%A9%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%9A%B4%EC%A0%84%EC%9E%90%20%EC%83%81%ED%83%9C%20%EC%A0%95%EB%B3%B4%20%EC%98%81%EC%83%81&amp;aihubDataSe=data&amp;dataSetSn=173">졸음운전 예방을 위한 운전자 상태 정보 영상</a>   <b>한국인 실제 운전자 / 적외선  </b><span style="background:rgba(203,145,47,.15);"><b>⭐ 미세조정 </b></span></td></tr><tr><td>AI-Hub 548</td><td><a href="https://aihub.or.kr/aihubdata/data/view.do?dataSetSn=548">안구 움직임 영상 데이터</a> <b>  한국인 웹캠 컬러 얼굴 사진, [라벨 뜸 / 반쯤 / 감음] </b><b><code>G1</code></b><b> = 데이터 그룹 1<br/>  </b><span style="background:rgba(203,145,47,.15);"><b>⭐ 컬러 시험 </b></span></td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th>이름</th><th>링크 /  내용</th></tr></thead><tbody><tr><td>MRL</td><td><a href="https://www.kaggle.com/datasets/akashshingha850/mrl-eye-dataset">MRL Eye Dataset</a> <b>  외</b><b>국인 37명 / 눈만 잘린 / 적외선   /  </b><span style="background:rgba(203,145,47,.15);"><b>첫 학습 baseline </b></span></td></tr><tr><td>AI-Hub 173</td><td> <a href="https://www.aihub.or.kr/aihubdata/data/view.do?currMenu=115&amp;topMenu=100&amp;searchKeyword=%EC%A1%B8%EC%9D%8C%EC%9A%B4%EC%A0%84%20%EC%98%88%EB%B0%A9%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%9A%B4%EC%A0%84%EC%9E%90%20%EC%83%81%ED%83%9C%20%EC%A0%95%EB%B3%B4%20%EC%98%81%EC%83%81&amp;aihubDataSe=data&amp;dataSetSn=173">졸음운전 예방을 위한 운전자 상태 정보 영상</a>   <b>한국인 실제 운전자 / 적외선  </b><span style="background:rgba(203,145,47,.15);"><b>미세조정 </b></span></td></tr><tr><td>AI-Hub 548</td><td><a href="https://aihub.or.kr/aihubdata/data/view.do?dataSetSn=548">안구 움직임 영상 데이터</a> <b>  한국인 웹캠 컬러 얼굴 사진, [라벨 뜸 / 반쯤 / 감음] </b><b><code>G1</code></b><b> = 데이터 그룹 1<br/>  </b><span style="background:rgba(203,145,47,.15);"><b>컬러 시험 </b></span></td></tr></tbody></table></div>
 <h3>1. 분류 정의</h3>
 <ul>
 <li>이진 분류: <b>양성(1) = 감음(closed)</b>, 음성(0) = 뜸(open)</li>
@@ -18,7 +18,7 @@ id: 0b28f1a411a4821bbedc815731f0e6cd
 <li>따로 표시가 없으면 판정 기준 <b>0.5</b> (서버 채택값은 0.4, 4번)</li>
 </ul>
 <h3>2. run 이름 (그래프 범례)</h3>
-<p>규칙: <code>b_&lt;모델&gt;_lr&lt;학습률&gt;_s&lt;시드&gt;</code> (<code>b_</code> = 담당자 B(수연) )</p>
+<p>규칙: <code>b_&lt;모델&gt;_lr&lt;학습률&gt;_s&lt;시드&gt;</code> (<code>b_</code> = 담당자 장수연)</p>
 <div class="n-tw"><table class="n-table"><thead><tr><th>run 이름</th><th>뜻</th></tr></thead><tbody><tr><td><code>b_mrl_lr3e-4_s0</code></td><td><b>MRL만</b>: ImageNet → MRL 학습, 학습률 3e-4, 시드 0 (<code>eye_cnn.pt</code>)</td></tr><tr><td><code>b_ft_lr3e-5_s0</code></td><td><b>미세조정(채택)</b>: MRL만 모델 → AI-Hub 173 추가 학습, 학습률 3e-5 (<code>eye_cnn_aihub.pt</code>)</td></tr><tr><td><code>b_aihub-only_lr3e-4_s0</code></td><td><b>AI-Hub만</b>: ImageNet → AI-Hub 173 학습 (비교용)</td></tr><tr><td><code>b_mrl_lr3e-4_s1</code> /<code>_s2</code></td><td>시드 비교: MRL만을 시드만 1, 2로 바꿔 다시 학습</td></tr><tr><td><code>b_ft_tables</code></td><td>학습 없는 run. 비교 표 3개(세 모델, 기준값별, 나눠 보기)만 올림</td></tr><tr><td><code>b_eval548_g1</code></td><td>학습 없는 run. AI-Hub 548 컬러 사진 시험 결과 (6번)</td></tr></tbody></table></div>
 <h3>3. 학습 곡선 그래프 (에포크마다 기록)</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th>그래프 제목</th><th>뜻</th></tr></thead><tbody><tr><td><b><code>Step</code></b> (x축)</td><td><b>에포크</b> (1 = 첫 에포크)</td></tr><tr><td><code>train_loss</code></td><td>train 평균 손실 (증강 적용)</td></tr><tr><td><code>val_loss</code></td><td>val 손실. 조기 종료 및 저장 가중치 선택 기준</td></tr><tr><td><code>val_acc</code></td><td>val 정확도</td></tr><tr><td><code>val_closed_recall</code></td><td>val <b>감음 재현율</b> = 감은 눈 중 감음으로 맞힌 비율 (졸음을 놓치지 않는가)</td></tr><tr><td><code>val_open_recall</code></td><td>val <b>뜸 재현율</b> = 뜬 눈 중 뜸으로 맞힌 비율 (괜한 경고를 하지 않는가)</td></tr><tr><td><code>sec</code></td><td>에포크 하나에 걸린 시간 (초, Colab T4)</td></tr></tbody></table></div>
@@ -35,7 +35,7 @@ id: 0b28f1a411a4821bbedc815731f0e6cd
 <hr/>
 <h2>1. 요약</h2>
 <ul>
-<li>MRL(공개 데이터)만 학습 → MRL test 95.9% ✅ / 한국인 실제 운전자 균형 정확도 82.5% ⚠️</li>
+<li>MRL(공개 데이터)만 학습 → MRL test 95.9% / 한국인 실제 운전자 균형 정확도 82.5%</li>
 <li>문제: 뜬 눈을 ’감음’으로 오판 多 → 감음 정밀도 40% (경고 10번 중 6번은 괜한 경고)</li>
 <li>시드만 바꿔 다시 학습 → MRL test 는 늘 96~97%, 한국인 운전자에서 틀리는 방향은 매번 다름</li>
 <li>해결: AI-Hub 173 한국인 운전자로 미세조정 → 균형 정확도 <b>82.5% → 93.8%</b>, 트럭 96.5%</li>
@@ -78,7 +78,7 @@ id: 0b28f1a411a4821bbedc815731f0e6cd
 </ul>
 <hr/>
 <h2>4. 에포크별 학습 곡선</h2>
-<blockquote class="n-quote"><p>⚠️ 0-3 참고: 파란 선(MRL만)은 MRL val, 빨강(미세조정) 및 초록(AI-Hub만)은 AI-Hub val 기준</p></blockquote>
+<blockquote class="n-quote"><p>0-3 참고: 파란 선(MRL만)은 MRL val, 빨강(미세조정) 및 초록(AI-Hub만)은 AI-Hub val 기준</p></blockquote>
 <p>세 모델 학습 곡선</p>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/0b28f1a411a4821bbedc815731f0e6cd_2.png"/><figcaption class="n-cap">세 모델 학습 곡선</figcaption></figure>
 <div class="n-tw"><table class="n-table"><thead><tr><th>에포크</th><th>val 손실 (MRL만 / 미세조정 / AI-Hub만)</th><th>train 손실 (MRL만 / 미세조정 / AI-Hub만)</th></tr></thead><tbody><tr><td>1</td><td><b>0.0986</b> / 0.1661 / <b>0.1440</b></td><td>0.0598 / 0.1796 / 0.1573</td></tr><tr><td>2</td><td>0.1129 / 0.1639 / 0.1629</td><td>0.0295 / 0.1325 / 0.1253</td></tr><tr><td>3</td><td>0.1407 / 0.1525 / 0.1766</td><td>0.0242 / 0.1189 / 0.1158</td></tr><tr><td>4</td><td>0.1305 / <b>0.1475</b> / 0.1779</td><td>0.0227 / 0.1103 / 0.1081</td></tr><tr><td>5</td><td>– / 0.1545 / –</td><td>– / 0.1065 / –</td></tr></tbody></table></div>
@@ -97,7 +97,7 @@ id: 0b28f1a411a4821bbedc815731f0e6cd
 <div class="n-tw"><table class="n-table"><thead><tr><th>기준</th><th>감음 재현율</th><th>뜸 재현율</th><th>균형 정확도</th><th>감음 정밀도</th></tr></thead><tbody><tr><td>0.3</td><td>94.1%</td><td>93.9%</td><td>94.0%</td><td>75.0%</td></tr><tr><td><b>0.4 (채택)</b></td><td>93.2%</td><td>95.1%</td><td><b>94.1%</b></td><td>78.6%</td></tr><tr><td>0.5</td><td>91.7%</td><td>95.9%</td><td>93.8%</td><td>81.2%</td></tr><tr><td>0.6</td><td>89.9%</td><td>96.6%</td><td>93.2%</td><td>83.6%</td></tr><tr><td>0.7</td><td>87.9%</td><td>97.2%</td><td>92.5%</td><td>85.9%</td></tr></tbody></table></div>
 <ul>
 <li>졸음 놓침이 괜한 경고보다 위험 + 균형 정확도 최고 → <b>0.4</b> (팀 사진 KPI ① 함께 확인 후 10/28 확정)</li>
-<li>⚠️ test 세트로 고른 값 → 다소 낙관적일 수 있음 (다음 548 학습부터는 val 로 고름, 7번)</li>
+<li>test 세트로 고른 값 → 다소 낙관적일 수 있음 (다음 548 학습부터는 val 로 고름, 7번)</li>
 </ul>
 <hr/>
 <h2>6. 나눠 보기 (AI-Hub test 균형 정확도)</h2>
@@ -122,8 +122,8 @@ id: 0b28f1a411a4821bbedc815731f0e6cd
 <li>한국인 운전자에서는 감음 재현율 66.5~91.7%, 뜸 재현율 73.2~94.0% → <b>졸음 놓침 ↔︎ 괜한 경고, 틀리는 방향이 매번 다름</b></li>
 <li>MRL test 최고(s2, 97.1%)가 감은 눈을 거의 가장 많이 놓침 → <b>공개 데이터 test 점수로 모델을 고르면 안 됨</b></li>
 <li>시드를 골라도 균형 정확도 80~84% → 미세조정 93.8% 에 못 미침 → 원인은 운이 아니라 <b>데이터 차이</b></li>
-<li>⚠️ s0 은 증강 난수를 시드에 고정하기 전 코드, s1, s2 는 고정 후 → ’재학습마다 흔들리는 정도’로 해석</li>
-<li>⚠️ 미세조정은 시드 0 하나만 학습 → 미세조정의 시드별 흔들림은 아직 안 잼</li>
+<li>s0 은 증강 난수를 시드에 고정하기 전 코드, s1, s2 는 고정 후 → ’재학습마다 흔들리는 정도’로 해석</li>
+<li>미세조정은 시드 0 하나만 학습 → 미세조정의 시드별 흔들림은 아직 안 잼</li>
 </ul>
 <hr/>
 <h2>8. AI-Hub 548 컬러 사진 시험 — <code>b_eval548_g1</code> (11/02)</h2>
@@ -138,7 +138,7 @@ id: 0b28f1a411a4821bbedc815731f0e6cd
 <li>거리, 안경, 보는 방향별 차이 작음 → 컬러 사진 전반에서 감은 눈을 덜 확신</li>
 <li>기준값을 0.1 로 낮추면 90.9% (뜬 눈 오판 0.8%) → 순서는 맞게 매기는데 확신이 낮음</li>
 <li>실제 앱에서는: 진짜 감은 눈을 서버가 취소하는 건 10.6% (CNN과 EAR 둘 다 확인하는 규칙 덕분)</li>
-<li>⚠️ 548 은 사진 단위로 나뉘어 Validation 65명이 Training 에 전원 있음 → 추가 학습 때는 이 사람들을 빼고, 기준값은 val 로 고름</li>
+<li>548 은 사진 단위로 나뉘어 Validation 65명이 Training 에 전원 있음 → 추가 학습 때는 이 사람들을 빼고, 기준값은 val 로 고름</li>
 </ul>
 <hr/>
 <h2>9. 서버 적용 (10/28)</h2>

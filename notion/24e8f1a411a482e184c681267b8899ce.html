@@ -1,17 +1,17 @@
 
 <h2><b>1. 한 일</b></h2>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>구분</b></th><th><b>내용</b></th><th><b>상태</b></th></tr></thead><tbody><tr><td>main 병합</td><td><code>origin/main</code> → <code>d-admin</code> fast-forward, 충돌 없음, <code>flutter analyze</code> 통과</td><td>완료</td></tr><tr><td>관리자 웹 기사 상세</td><td>기사 표 [상세 보기] → 모달 (기본 정보 · 경고 현황 8칸 · 최근 경고 10건)</td><td>푸시 <code>8fd8fbf</code></td></tr><tr><td>모달 겹침 정리</td><td>기사 → 경고 → 연락 3겹 일반화 (<code>openStacked</code> / <code>closeStacked</code>), Esc · 바깥 클릭 · 포커스 복귀 통일</td><td>푸시 <code>8fd8fbf</code></td></tr><tr><td>운행 기록 화면</td><td>맨 위 요약(오늘 · 누적 · 1~3단계) + 날짜 구분 줄(오늘 · 어제 · 월일 · 연도 · 날짜 없음)</td><td>푸시 <code>8f835cc</code></td></tr><tr><td>홈 상태 카드</td><td>서버 규칙 변경에 맞춰 <code>driveEndedAt</code> 제거 (운행 종료 후에도 단계 유지)</td><td>푸시 <code>139eeb2</code></td></tr><tr><td>시연 데이터</td><td><code>seed_demo.py</code> 로컬 MySQL 투입 (허락 받음, 기사 4명 · 경고 35건)</td><td>완료</td></tr><tr><td>시연 순서 문서</td><td>관리자 웹 1분 대본 · 사전 점검 · 비상 대응 → 발표/관리자웹_시연순서.md</td><td>미커밋</td></tr><tr><td>슬라이드 틀</td><td>13번 시간(1분) · 14번 설명 3칸 · 발표자 메모 2개</td><td>미커밋</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>구분</b></th><th><b>내용</b></th><th><b>상태</b></th></tr></thead><tbody><tr><td>main 병합</td><td><code>origin/main</code> → <code>d-admin</code> fast-forward, 충돌 없음, <code>flutter analyze</code> 통과</td><td>완료</td></tr><tr><td>관리자 웹 기사 상세</td><td>기사 표 [상세 보기] → 모달 (기본 정보, 경고 현황 8칸, 최근 경고 10건)</td><td>푸시 <code>8fd8fbf</code></td></tr><tr><td>모달 겹침 정리</td><td>기사 → 경고 → 연락 3겹 일반화 (<code>openStacked</code> / <code>closeStacked</code>), Esc, 바깥 클릭, 포커스 복귀 통일</td><td>푸시 <code>8fd8fbf</code></td></tr><tr><td>운행 기록 화면</td><td>맨 위 요약(오늘, 누적, 1~3단계) + 날짜 구분 줄(오늘, 어제, 월일, 연도, 날짜 없음)</td><td>푸시 <code>8f835cc</code></td></tr><tr><td>홈 상태 카드</td><td>서버 규칙 변경에 맞춰 <code>driveEndedAt</code> 제거 (운행 종료 후에도 단계 유지)</td><td>푸시 <code>139eeb2</code></td></tr><tr><td>시연 데이터</td><td><code>seed_demo.py</code> 로컬 MySQL 투입 (허락 받음, 기사 4명, 경고 35건)</td><td>완료</td></tr><tr><td>시연 순서 문서</td><td>관리자 웹 1분 대본, 사전 점검, 비상 대응 → <code>발표/관리자웹_시연순서.md</code></td><td>미커밋</td></tr><tr><td>슬라이드 틀</td><td>13번 시간(1분), 14번 설명 3칸, 발표자 메모 2개</td><td>미커밋</td></tr></tbody></table></div>
 <hr/>
 <h2><b>. 확인 내용</b></h2>
 <h3><b>앱 (에뮬레이터 Pixel 7 + mock)</b></h3>
 <ul>
 <li>경고 화면 → <code>QuizScreen</code> 연결 정상, <code>pop(int)</code> 로 단계 반환</li>
 <li>마이크 인식기 없는 에뮬레이터에서 <code>listen()</code> = <code>null</code> → 서버 전송 없이 닫힘 (설계된 동작)</li>
-<li>운행 기록 임시 미리보기: 가짜 7건(오늘 · 어제 · 3일 전 · 작년 · 날짜 없음), 긴급 필터</li>
+<li>운행 기록 임시 미리보기: 가짜 7건(오늘, 어제, 3일 전, 작년, 날짜 없음), 긴급 필터</li>
 </ul>
 <h3><b>관리자 웹 (브라우저 + mock)</b></h3>
 <ul>
-<li>800px · 1440×900 두 폭 모두 표 가로 스크롤 없음</li>
+<li>800px, 1440×900 두 폭 모두 표 가로 스크롤 없음</li>
 <li>단계별 합 = 누적 건수</li>
 <li>모달 겹침: 기사 → 경고 → Esc → 기사 버튼 복귀 / 기사 → 연락 → Esc 2회 → 기사 목록 버튼 복귀</li>
 </ul>
@@ -23,25 +23,25 @@
 </ul>
 <h3><b>키 없이 동작 (파이썬 직접 호출)</b></h3>
 <ul>
-<li>LLM · RAG · Agent 모두 가짜 모드 / 진짜 모드 + 키 비움 두 경우 다 대체 경로로 정상</li>
-<li>단계 · 음성 보고 문장 정상, <code>.env</code> 불변</li>
+<li>LLM, RAG, Agent 모두 가짜 모드 / 진짜 모드 + 키 비움 두 경우 다 대체 경로로 정상</li>
+<li>단계 및 음성 보고 문장 정상, <code>.env</code> 불변</li>
 </ul>
 <hr/>
 <h2><b>3. 서버 규칙 변경 대응 (홈 카드)</b></h2>
 <ul>
-<li>변경 배경: 앱이 <code>/drive/start</code> 호출 안 함 + 서버도 <code>/drive/start</code> 시 2 · 3단계 유지 (기사의 앱 재시작으로 경고 해제 방지)</li>
-<li>문제: 홈 카드가 앱 내 운행 종료 시각 기준으로 1 · 2단계를 제외 → 서버 2단계인데 홈 '정상' 표시</li>
+<li>변경 배경: 앱이 <code>/drive/start</code> 호출 안 함 + 서버도 <code>/drive/start</code> 시 2, 3단계 유지 (기사의 앱 재시작으로 경고 해제 방지)</li>
+<li>문제: 홈 카드가 앱 내 운행 종료 시각 기준으로 1, 2단계를 제외 → 서버 2단계인데 홈 '정상' 표시</li>
 <li>조치: <code>home_screen.dart</code> 에서 <code>driveEndedAt</code> 6곳 삭제, 주석에 서버와 맞는 이유 추가</li>
-<li>결과: 홈 단계 = 기록 기반 계산(3단계 조치완료까지 · 2단계 휴식완료까지 · 1단계 10분)으로 서버와 동일</li>
-<li>검증: <code>flutter analyze</code> 이상 없음, <code>driveEndedAt</code> 검색 0건 / <b>폰 실기 확인 미실시</b> (팀장이 시연 폰에서 확인 예정)</li>
+<li>결과: 홈 단계 = 기록 기반 계산(3단계 조치완료까지, 2단계 휴식완료까지, 1단계 10분)으로 서버와 동일</li>
+<li>검증: <code>flutter analyze</code> 이상 없음, <code>driveEndedAt</code> 검색 0건 / <b>폰 실기 확인 미실시</b> (박은비가 시연 폰에서 확인 예정)</li>
 </ul>
 <hr/>
 <h2><b>4. 판단 기록</b></h2>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>질문</b></th><th><b>결론</b></th><th><b>이유</b></th></tr></thead><tbody><tr><td>기사별 화면 범위</td><td>상세 창만, <code>admin.html</code> 한 파일</td><td>팀장 전언 모호, 서버 수정 시 범위 확대</td></tr><tr><td>겹침 처리</td><td>일반화</td><td>연락 모달 전용 코드를 3겹으로 늘리면 중복 증가</td></tr><tr><td>기록 요약 기준</td><td>단계 필터와 무관한 전체 기록</td><td>필터 전환 시 숫자가 바뀌면 혼동</td></tr><tr><td>홈 카드</td><td>기록 기반 유지, 앱 상태 의존 제거</td><td>서버 규칙과 한 곳으로 일치</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>질문</b></th><th><b>결론</b></th><th><b>이유</b></th></tr></thead><tbody><tr><td>기사별 화면 범위</td><td>상세 창만, <code>admin.html</code> 한 파일</td><td>박은비 전언 모호, 서버 수정 시 범위 확대</td></tr><tr><td>겹침 처리</td><td>일반화</td><td>연락 모달 전용 코드를 3겹으로 늘리면 중복 증가</td></tr><tr><td>기록 요약 기준</td><td>단계 필터와 무관한 전체 기록</td><td>필터 전환 시 숫자가 바뀌면 혼동</td></tr><tr><td>홈 카드</td><td>기록 기반 유지, 앱 상태 의존 제거</td><td>서버 규칙과 한 곳으로 일치</td></tr></tbody></table></div>
 <hr/>
-<h2><b>5. 한계 · 미확인</b></h2>
+<h2><b>5. 한계 및 미확인</b></h2>
 <ul>
-<li>폰 음성: 화면 · 로그로만 확인, 청취 미확인. "일부 소리 안 들림" 보고 있으나 어느 소리인지 미특정 (TTS 15회 시작 · 14회 완료 · 1회 설계된 끊김)</li>
+<li>폰 음성: 화면 및 로그로만 확인, 청취 미확인. "일부 소리 안 들림" 보고 있으나 어느 소리인지 미특정 (TTS 15회 시작, 14회 완료, 1회 설계된 끊김)</li>
 <li>경고 "알람음" = 진동 3회 + TTS "삐삐" (<code>voice_service.alarm()</code>) → 작게 들릴 수 있음</li>
 <li>3단계 퀴즈 중 STT <code>error_busy</code> → <code>error_speech_timeout</code> 1회, 이후 '음성 응답 없음' 경고 생성 (원인 확정 못 함)</li>
 <li>운행 화면 유지 상태에서 ping 으로 3단계 해제되는 경로 미확인 (폰이 홈 화면이었음)</li>
@@ -54,22 +54,22 @@
 <hr/>
 <h2><b>6. 팀 전달</b></h2>
 <ul>
-<li>팀장: <code>voice_service.dart</code> 알람음 한계 · STT <code>error_busy</code> 1회 · 청취 불명 보고 / 슬라이드 틀 커밋 여부 · 18장 유지 여부 / 팀장 PC MySQL 시연 데이터 투입 여부</li>
-<li>C: 경고 → 퀴즈 연결 에뮬레이터 확인 완료 (음성 채점은 폰 필요)</li>
-<li>전체: <code>d-admin</code> 푸시 3건 (기사 상세 · 기록 요약 · 홈 카드 정렬), 병합 요청</li>
+<li>박은비: <code>voice_service.dart</code> 알람음 한계, STT <code>error_busy</code> 1회, 청취 불명 보고 / 슬라이드 틀 커밋 여부, 18장 유지 여부 / 박은비 PC MySQL 시연 데이터 투입 여부</li>
+<li>전지혜: 경고 → 퀴즈 연결 에뮬레이터 확인 완료 (음성 채점은 폰 필요)</li>
+<li>전체: <code>d-admin</code> 푸시 3건 (기사 상세, 기록 요약, 홈 카드 정렬), 병합 요청</li>
 </ul>
 <hr/>
 <h2><b>7. 남은 일</b></h2>
 <ul class="n-todo">
 <li>⬜ 폰: 2단계 → 운행 종료 → 홈 카드 2단계 확인</li>
-<li>⬜ 폰: 음성 청취 확인 (알람 · 안내 · 퀴즈 읽기 · 재개 문구) + 관리자 알림음</li>
+<li>⬜ 폰: 음성 청취 확인 (알람, 안내, 퀴즈 읽기, 재개 문구) + 관리자 알림음</li>
 <li>⬜ 폰: 운행 화면 유지한 채 ping 으로 3단계 해제 경로</li>
-<li>⬜ 팀장 PC 진짜 서버로 1회 재확인</li>
+<li>⬜ 박은비 PC 진짜 서버로 1회 재확인</li>
 <li>⬜ 관리자 웹 시연 초시계 리허설</li>
-<li>⬜ 슬라이드: 14번 캡처 · 표지 이름 · 날짜 · 17번 한계 표 · 장수 결정</li>
-<li>⬜ 전체 <code>/detect</code> · 규정 도우미 키 없이 시험</li>
+<li>⬜ 슬라이드: 14번 캡처, 표지 이름, 날짜, 17번 한계 표, 장수 결정</li>
+<li>⬜ 전체 <code>/detect</code> 및 규정 도우미 키 없이 시험</li>
 <li>⬜ 발표 전 시연 데이터 <code>-clear</code> 여부 결정</li>
-<li>⬜ 개발일지 · <code>발표/</code> 문서 커밋 여부 결정</li>
+<li>⬜ 개발일지 및 <code>발표/</code> 문서 커밋 여부 결정</li>
 </ul>
 <hr/>
 <h2><b>8. 배운 점</b></h2>

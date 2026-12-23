@@ -21,7 +21,7 @@
 <li>설정: 폰, 카메라, fps, 기준값 (0.25, 1.5초, 6°, 3초, 0.5초, 60초), 시험 단계</li>
 <li>표: 차례별 결과, 선 그래프: 차례별 계기판 괜한 경고 및 떨구기 → 경고 시간</li>
 </ul>
-<h2>3. 🔴 올리지 않은 것</h2>
+<h2>3. 올리지 않은 것</h2>
 <ul>
 <li>사진 (<code>wandb.Image</code> 안 씀), 사진마다 한 줄인 표 (<code>df</code>), 파일 이름, API 키</li>
 <li>확인: 오프라인 시험 기록에서 <code>.jpg</code>, <code>_s0</code>, <code>_v0</code> 문자열 없음</li>
@@ -34,7 +34,7 @@ set PYTHONUTF8=1
 python -m wandb login</code></pre>
 <ul>
 <li>KPI 노트북은 pandas 가 있는 <b>PC 기본 Python</b> 으로 돌림 (서버 venv 에는 pandas 없음) → <code>pip install wandb==0.31.0</code> 도 기본 Python 에</li>
-<li>⚠️ 한글 사용자 폴더(<code>C:\Users\연02</code>) 때문에 <code>'cp949' codec can't decode</code> → <b><code>PYTHONUTF8=1</code></b> 로 해결</li>
+<li>한글 사용자 폴더(<code>C:\Users\연02</code>) 때문에 <code>'cp949' codec can't decode</code> → <b><code>PYTHONUTF8=1</code></b> 로 해결</li>
 <li>키 입력은 화면에 안 보임 (정상), 로그인 주소는 <code>forge.coreweave.com</code> (W&amp;B 가 CoreWeave 로 바뀜)</li>
 <li>키는 PC 의 <code>_netrc</code> 에만 저장 (노트북, 코드, GitHub, 단톡에 안 씀)</li>
 </ul>

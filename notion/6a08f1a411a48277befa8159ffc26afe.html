@@ -1,16 +1,4 @@
 
-<p>기준 코드: 앱 <code>eye_monitor.dart</code>, <code>config.dart</code> / 서버 <code>face_service.py</code>, <code>sleep_state.py</code> (GitHub <code>main</code>)</p>
-<div class="n-callout" style="background:rgba(68,131,97,.14);"><div class="n-ci">✅</div><div class="n-cb"><p><b>핵심 결과</b></p>
-<ul>
-<li><b>완전히 감은 눈</b> 판정 성공률 100% (159/159), 뜬 눈 오탐 0/160</li>
-<li><b>반쯤 감은 눈 포함</b> 성공률은 채택한 CNN 548 기준 88.4% (237/268), 균형 정확도 94.2%</li>
-<li>서버 2차 확인이 진짜 졸음을 잘못 취소한 경우 0/159</li>
-<li><b>기능 테스트</b>: 시연 폰 테스트 23건 중 통과 18건, 한계 2건, 미측정 1건, 시험 후 미채택 2건</li>
-<li>처음 실패한 9건 중 8건은 원인 수정 후 재시험 통과, T15는 수정했으나 시연 폰 재시험 미실시</li>
-<li><b>KPI 1 (요구사항 NFR-01)</b> "판정 방식별 정확도를 비교하고, 진짜 졸음을 잘못 취소하지 않는다" ⇒ <b>충족</b> (판정 방식 6가지 비교, 진짜 졸음 잘못 취소 0/159)</li>
-</ul></div></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">⚠️</div><div class="n-cb"><p>팀원 5명의 사진 및 영상 프레임, 시연 폰 1대, 실내 환경에서 팀원 1~3명이 직접 진행한 시험 결과로, 성능 보장이 아닌 시연 확인용 수치</p></div></div>
-<hr/>
 <h2>1⃣ 측정 지표와 용어</h2>
 <h3>지표</h3>
 <ul>

@@ -36,12 +36,12 @@
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🌊</div><div class="n-cb">
 <h3>전체 흐름</h3>
 <pre class="mermaid">flowchart LR
-    subgraph BEFORE["🟢 졸음 전 예방"]
+    subgraph BEFORE["졸음 전 예방"]
         direction TB
         B1["개인 기준 측정&lt;br/&gt;(운행 시작 5초, MediaPipe + EAR)"]
         B2["휴게 알림&lt;br/&gt;(연속 운전 2시간, RAG 규정)"]
     end
-    subgraph DURING["🟡 졸음 중 감지"]
+    subgraph DURING["졸음 중 감지"]
         direction TB
         D1["MediaPipe&lt;br/&gt;눈 위치 탐지"] --&gt; D2["EAR 또는 CNN&lt;br/&gt;눈 감김 판정"]
         D2 --&gt; D3{"2초 연속 감김&lt;br/&gt;또는 PERCLOS"}
@@ -50,7 +50,7 @@
         D5 --&gt; D6["Agent&lt;br/&gt;단계, 안내문, 보고서"]
         D6 --&gt; D7["MySQL 저장&lt;br/&gt;⇒ 관리자 웹 전송"]
     end
-    subgraph AFTER["🔵 졸음 후 확인"]
+    subgraph AFTER["졸음 후 확인"]
         direction TB
         A1["확인 퀴즈&lt;br/&gt;(정차 후, 반응 문제 + 안전 지식 문제)"]
         A2["통과 시 2단계 ⇒ 1단계&lt;br/&gt;(3단계는 관리자 해제)"]

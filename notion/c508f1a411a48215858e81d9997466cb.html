@@ -1,8 +1,8 @@
 
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <ul>
-<li>기획안과 앱 코드 대조 → 기획안 내용 반영 (<code>f592135</code>, main 합침 완료)</li>
-<li>부팀장 피드백 반영 (<code>901f97f</code>, <code>0bad947</code>, main 합침 완료)</li>
+<li>기획안과 앱 코드 대조 ⇒ 기획안 내용 반영 (<code>f592135</code>, main 합침 완료)</li>
+<li>김세호 피드백 반영 (<code>901f97f</code>, <code>0bad947</code>, main 합침 완료)</li>
 <li>서버 답 없을 때 알람, 경고음, 화면 배치, 확인 창은 <b>커밋 전</b> (내 PC 에만 있음)</li>
 <li>시연 폰 + 진짜 서버로 박은비 확인 5가지 시험</li>
 </ul></div></div>
@@ -16,7 +16,7 @@
 <li>시연 전에 기획안과 다르게 동작하는 부분과 시연에서 터질 수 있는 부분을 먼저 찾기 위함</li>
 </ul>
 <p><b>찾은 것</b></p>
-<div class="n-tw"><table class="n-table"><thead><tr><th>구분</th><th>내용</th><th>처리</th></tr></thead><tbody><tr><td>기획안에 있는데 없음</td><td>첫 실행 동의 화면</td><td>추가</td></tr><tr><td>기획안에 있는데 없음</td><td>[운행 재개] 후 운행 화면 복귀</td><td>추가</td></tr><tr><td>기획안에 있는데 없음</td><td>휴게 알림의 [정차했어요]</td><td>추가</td></tr><tr><td>기획안과 다름</td><td>같은 단계에서 또 졸면 알람 및 음성 보고 반복</td><td>기획안 6-6 대로 변경</td></tr><tr><td>기획안에 있는데 없음</td><td>3단계 반복 및 퀴즈 2번 실패 때 알람음</td><td>추가</td></tr><tr><td>기획안과 다름 (의도)</td><td>알람, 음성, 퀴즈 중 눈 판정 쉼</td><td>유지, 박은비 확인 완료</td></tr><tr><td>기획안과 다름 (의도)</td><td>[규정 보기] → [규정 듣기]</td><td>유지</td></tr><tr><td>기획안 P2</td><td>2단계 쉼터 안내</td><td>미구현</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th>구분</th><th>내용</th><th>처리</th></tr></thead><tbody><tr><td>기획안에 있는데 없음</td><td>첫 실행 동의 화면</td><td>추가</td></tr><tr><td>기획안에 있는데 없음</td><td>[운행 재개] 후 운행 화면 복귀</td><td>추가</td></tr><tr><td>기획안에 있는데 없음</td><td>휴게 알림의 [정차했어요]</td><td>추가</td></tr><tr><td>기획안과 다름</td><td>같은 단계에서 또 졸면 알람 및 음성 보고 반복</td><td>기획안 6-6 대로 변경</td></tr><tr><td>기획안에 있는데 없음</td><td>3단계 반복 및 퀴즈 2번 실패 때 알람음</td><td>추가</td></tr><tr><td>기획안과 다름 (의도)</td><td>알람, 음성, 퀴즈 중 눈 판정 쉼</td><td>유지, 박은비 확인 완료</td></tr><tr><td>기획안과 다름 (의도)</td><td>[규정 보기] ⇒ [규정 듣기]</td><td>유지</td></tr><tr><td>기획안 P2</td><td>2단계 쉼터 안내</td><td>미구현</td></tr></tbody></table></div>
 <p><b>기획안이 코드보다 옛날인 값 (발표 주의)</b></p>
 <div class="n-tw"><table class="n-table"><thead><tr><th>항목</th><th>기획안</th><th>코드</th></tr></thead><tbody><tr><td>앱 눈 감김 기준</td><td>0.25</td><td>0.4</td></tr><tr><td>CNN 모델</td><td><code>eye_cnn_aihub.pt</code></td><td><code>eye_cnn_548.pt</code></td></tr><tr><td>따라 말하기 통과 기준</td><td>0.8</td><td>0.7</td></tr><tr><td>퀴즈 중 눈 판정</td><td>계속</td><td>쉼</td></tr></tbody></table></div>
 <p><b>관련 파일</b>: <code>drive_screen.dart</code>, <code>warning_screen.dart</code>, <code>login_screen.dart</code>, <code>splash_screen.dart</code>, <code>config.dart</code>, <code>detect.py</code></p></div><div class="n-tab"><p><b>동의 화면</b></p>
@@ -39,7 +39,7 @@
 </ul>
 <p><b>휴식 흐름</b></p>
 <ul>
-<li>음성 중 [정차했어요] → 남은 음성 및 퀴즈 중단 (<code>_flowStopped</code>). 기존에는 휴식 화면 위로 퀴즈가 뜸</li>
+<li>음성 중 [정차했어요] ⇒ 남은 음성 및 퀴즈 중단 (<code>_flowStopped</code>). 기존에는 휴식 화면 위로 퀴즈가 뜸</li>
 <li>[운행 재개] 뒤 운행 화면으로 복귀, 색도 바로 1단계로</li>
 <li>휴게 배너에 [정차했어요] 추가 (<code>drive_screen.dart</code> <code>_goRest</code>)</li>
 <li>[규정 듣기]는 알람, 음성, 퀴즈가 끝난 뒤 사용 (<code>_voiceDone</code>)</li>
@@ -54,7 +54,7 @@
 <ul>
 <li>현재: 홈에서 [이어서 운행]을 눌러야 휴식 화면이 열림</li>
 <li>원하는 것: 홈을 거치지 않고 바로 휴식 / 경고 화면</li>
-<li><code>home_screen.dart</code> 는 권덕윤 담당 → 권덕윤에게 문의함, 답 대기</li>
+<li><code>home_screen.dart</code> 는 권덕윤 담당 ⇒ 권덕윤에게 문의함, 답 대기</li>
 </ul></div><div class="n-tab"><p>전부 <b>커밋 전, 내 PC 에만 있음</b></p>
 <p><b>서버 답 없을 때 알람</b></p>
 <ul>
@@ -70,11 +70,11 @@
 <ul>
 <li>기존: TTS 로 높은 음 "삐삐"</li>
 <li>변경: <code>assets/sounds/alarm.wav</code> ("삐-뽀" 3번, 1.32초, 약 116KB)</li>
-<li>소리 파일은 코드로 직접 만듦 → 사용 권한 문제 없음</li>
+<li>소리 파일은 코드로 직접 만듦 ⇒ 사용 권한 문제 없음</li>
 <li>패키지 <code>audioplayers</code> 추가</li>
 <li>소리가 끝난 뒤 함수 종료, 3초 안전장치, 실패하면 예전 TTS 로 대체</li>
 <li>박은비 파일 <code>voice_service.dart</code> 는 <code>alarm()</code> 과 필요한 필드만 수정 (speak 및 listen 그대로, 박은비 승인)</li>
-<li>시연 폰 확인: 경고음 → 음성 → 퀴즈 답변까지 동작, 사용자 판단으로 문제 없음</li>
+<li>시연 폰 확인: 경고음 ⇒ 음성 ⇒ 퀴즈 답변까지 동작, 사용자 판단으로 문제 없음</li>
 <li>주의: <code>stop()</code> 은 안 고쳐서 경고음 중 [정차했어요]를 누르면 최대 1.3초 겹칠 수 있음</li>
 </ul>
 <p><b>같은 단계 소리</b></p>
@@ -82,53 +82,53 @@
 <li>같은 단계에서 또 졸면 알람 및 음성 보고 없이 낼 퀴즈만 (<code>silent</code>, <code>f592135</code>)</li>
 <li>3단계 30초 반복에 알람 추가, 퀴즈 2번 실패로 단계가 오를 때 알람 추가</li>
 <li>한계: 이미 3단계에서 퀴즈 2번 실패는 다음 반복 때 알람</li>
-</ul></div><div class="n-tab"><p><b>부팀장 피드백 (</b><b><code>901f97f</code></b><b>)</b></p>
+</ul></div><div class="n-tab"><p><b>김세호 피드백 (</b><b><code>901f97f</code></b><b>)</b></p>
 <ul>
-<li>카메라 안내가 거의 안 보임 → 눈에 띄는 배너, 얼굴이 다시 잡힐 때까지 유지</li>
+<li>카메라 안내가 거의 안 보임 ⇒ 눈에 띄는 배너, 얼굴이 다시 잡힐 때까지 유지</li>
 <li>음성 10초쯤마다 반복 (<code>_cameraRepeatSec</code>)</li>
-<li>취소 문구 "눈 뜸 → 취소" → "서버 확인: 취소" (얼굴을 못 찾은 취소에도 맞게)</li>
+<li>취소 문구 "눈 뜸 ⇒ 취소" ⇒ "서버 확인: 취소" (얼굴을 못 찾은 취소에도 맞게)</li>
 </ul>
 <p><b>시연 폰 보면서 수정 (커밋 전)</b></p>
 <ul>
-<li>경고 화면에도 배너 표시 (기존에는 음성만 나옴) → <code>CameraBanner</code> 공용 위젯</li>
-<li>"서버 확인: 취소" 위치 변경 과정: 안내 카드 위 → 맨 아래 → <b>화면 맨 아래 고정</b> (<code>ServerCancelText</code>, <code>Scaffold.bottomNavigationBar</code>)</li>
+<li>경고 화면에도 배너 표시 (기존에는 음성만 나옴) ⇒ <code>CameraBanner</code> 공용 위젯</li>
+<li>"서버 확인: 취소" 위치 변경 과정: 안내 카드 위 ⇒ 맨 아래 ⇒ <b>화면 맨 아래 고정</b> (<code>ServerCancelText</code>, <code>Scaffold.bottomNavigationBar</code>)</li>
 <li>스크롤 없이 항상 보이게, 흰 글자</li>
-<li>배너 자리를 항상 비워 둠 (<code>Visibility</code> maintainSize) → 기본 배치가 위로 쏠리지 않고 배너가 떠도 내용이 안 움직임</li>
-<li>사라지는 순서: 배너 → 1초 뒤 글자 (<code>_cancelClear</code>)</li>
+<li>배너 자리를 항상 비워 둠 (<code>Visibility</code> maintainSize) ⇒ 기본 배치가 위로 쏠리지 않고 배너가 떠도 내용이 안 움직임</li>
+<li>사라지는 순서: 배너 ⇒ 1초 뒤 글자 (<code>_cancelClear</code>)</li>
 <li>시연 폰에서 배치 확인, 사용자 판단 O</li>
 </ul>
 <p><b>주의</b></p>
 <ul>
-<li>"서버 확인: 취소" 글자는 사용자 요청으로 배너와 함께 뜸 → 서버가 실제로 취소하지 않았을 때도 나옴</li>
+<li>"서버 확인: 취소" 글자는 사용자 요청으로 배너와 함께 뜸 ⇒ 서버가 실제로 취소하지 않았을 때도 나옴</li>
 <li>실제 판정은 서버 <code>[detect]</code> 줄로 봐야 함</li>
 <li>1단계 노란 화면에서 흰 글자가 잘 보이는지 더 볼 필요 있음</li>
 </ul></div><div class="n-tab"><p><b>환경</b></p>
 <ul>
 <li>시연 폰 (SM-G977N) + 내 PC 진짜 서버 (<code>main.py</code>, 이 PC 에서 처음 실행)</li>
-<li>torch 없음 → <b>CNN 없이 EAR 만</b> (<code>/health</code> eye.loaded false). 박은비 PC 결과는 다를 수 있음</li>
-<li>Gemini 키 없음 → AI 문장은 기본 문장</li>
+<li>torch 없음 ⇒ <b>CNN 없이 EAR 만</b> (<code>/health</code> eye.loaded false). 박은비 PC 결과는 다를 수 있음</li>
+<li>Gemini 키 없음 ⇒ AI 문장은 기본 문장</li>
 <li>시험 계정 사용, 비밀번호는 기록하지 않음</li>
 </ul>
 <p><b>결과</b></p>
 <div class="n-tw"><table class="n-table"><thead><tr><th>시험</th><th>결과</th><th>판단</th></tr></thead><tbody><tr><td>고개 숙이고 눈 감기</td><td>경고 남</td><td>정상</td></tr><tr><td>눈 뜬 채 살짝 아래 보기</td><td>약 1.5초 경고 (눈 뜸 확률 0.011, EAR 0.112)</td><td>확인 필요</td></tr><tr><td>눈 뜬 채 푹 숙이기</td><td>약 1.5초 경고 (눈 뜸 확률 0.006, EAR 0.095)</td><td>확인 필요</td></tr><tr><td>재전송 (<code>serverCancelled</code>)</td><td>1건 확인: 눈 뜸 확률 0.99, 6.0초, 사진 없이 전송, 확정</td><td>동작</td></tr><tr><td>손으로 4초 가리기</td><td>경고 안 남, 카메라 안내만</td><td>정상</td></tr><tr><td>크게 웃기</td><td>많이 웃으면 감김으로 잡힘, 눈웃음은 안 잡힘</td><td>문제 (0.8 임시값)</td></tr><tr><td>평소 눈 뜨기</td><td>약 1분 30초 뒤 경고 1건. 21:13:21 perclos 0.15 기록으로 추정</td><td>확인 필요</td></tr></tbody></table></div>
 <p><b>알게 된 것</b></p>
 <ul>
-<li>고개를 숙이면 눈꺼풀이 내려가 앱과 서버 모두 감은 눈으로 봄 → 6초 흐름까지 가지 않고 약 1.5초에 경고</li>
+<li>고개를 숙이면 눈꺼풀이 내려가 앱과 서버 모두 감은 눈으로 봄 ⇒ 6초 흐름까지 가지 않고 약 1.5초에 경고</li>
 <li>위험을 놓치지는 않지만 내비처럼 잠깐 아래만 봐도 경고 가능</li>
-<li>눈 판정 코드는 김세호와 박은비 담당 → 결과 공유</li>
+<li>눈 판정 코드는 김세호와 박은비 담당 ⇒ 결과 공유</li>
 <li>재전송 판단 근거는 서버 기록 (취소는 DB 에 안 남고 <code>[detect]</code> 줄에만 나옴)</li>
 </ul>
 <p><b>관련 파일</b>: <code>eye_monitor.dart</code> <code>serverCancelled</code>, <code>drive_screen.dart</code> <code>_onSuspect</code>, <code>detect.py</code>, <code>face_service.py</code></p></div><div class="n-tab"><p><b>박은비 결정</b></p>
 <div class="n-tw"><table class="n-table"><thead><tr><th>질문</th><th>답</th></tr></thead><tbody><tr><td>서버 답 없을 때 알람</td><td>넣기 (연결 실패 즉시, 답 없으면 10초, 단계 안 올림, 1건 1번, 401 제외)</td></tr><tr><td><code>/drive/start</code></td><td>넣지 않기</td></tr><tr><td>경고음</td><td><code>alarm()</code> 만 수정, 권한 확인, 폰 확인</td></tr><tr><td>알람 및 음성 중 감지 쉼</td><td>그대로</td></tr></tbody></table></div>
-<p><b>부팀장 요청 처리</b></p>
+<p><b>김세호 요청 처리</b></p>
 <ul>
-<li><code>_eye.serverCancelled()</code> 한 줄 → <code>a-face</code> 를 <code>c-app</code> 으로 받아 추가 (<code>0bad947</code>), main 합침</li>
-<li><code>/drive/start</code> 호출 요청 → 박은비 답과 달라 결과 공유. 시연 폰에서 초록 없이 이어지는 것 확인</li>
-<li>카메라 배너 및 문구 → 반영</li>
+<li><code>_eye.serverCancelled()</code> 한 줄 ⇒ <code>a-face</code> 를 <code>c-app</code> 으로 받아 추가 (<code>0bad947</code>), main 합침</li>
+<li><code>/drive/start</code> 호출 요청 ⇒ 박은비 답과 달라 결과 공유. 시연 폰에서 초록 없이 이어지는 것 확인</li>
+<li>카메라 배너 및 문구 ⇒ 반영</li>
 </ul>
 <p><b>환경 변경 (내 PC)</b></p>
 <ul>
-<li><code>.env</code> <code>GEMINI_EMBEDDING_MODEL</code> → <code>gemini-embedding-2</code></li>
+<li><code>.env</code> <code>GEMINI_EMBEDDING_MODEL</code> ⇒ <code>gemini-embedding-2</code></li>
 <li>시험용 관리자 계정 1개 생성 (내 PC DB 만), 시험 중 단계 초기화에 사용</li>
 </ul>
 <p><b>남은 일 (내일)</b></p>
@@ -143,5 +143,5 @@
 </ul>
 <p><b>미결정</b></p>
 <ul>
-<li>숙임 시 눈 판정, 크게 웃기 기준, PERCLOS 경고 → 김세호와 박은비 답 대기</li>
+<li>숙임 시 눈 판정, 크게 웃기 기준, PERCLOS 경고 ⇒ 김세호와 박은비 답 대기</li>
 </ul></div><div class="n-tab"></div></div>

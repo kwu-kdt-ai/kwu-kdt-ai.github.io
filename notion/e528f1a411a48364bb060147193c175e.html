@@ -1,17 +1,17 @@
 
 <p></p>
-<p>역할: C (앱 운행 화면 · 경고 · 음성) / 브랜치: <code>c-app</code></p>
+<p>역할: 전지혜 (앱 운행 화면, 경고, 음성) / 브랜치: <code>c-app</code></p>
 <p>요약</p>
 <ul>
-<li>지난주 목요일 작업 보충: 운행 화면 단계별 문구 · 아이콘 (<code>07e73b9</code>)</li>
-<li>운행 · 경고 화면을 서버 · 음성 · 퀴즈와 연결 (<code>2989c6e</code>, <code>1c48770</code>, <code>92efec2</code>, <code>bc62a5b</code>)</li>
-<li>전부 <code>c-app</code> 에 올림 → 같은 날 팀장이 main 에 합침 (<code>473fb1c</code>)</li>
-<li>확인은 에뮬레이터 + 연습 서버(<code>mock_server.py</code>)로만. 소리 · 마이크는 시연 폰 확인 전</li>
+<li>지난주 목요일 작업 보충: 운행 화면 단계별 문구 및 아이콘 (<code>07e73b9</code>)</li>
+<li>운행 및 경고 화면을 서버, 음성, 퀴즈와 연결 (<code>2989c6e</code>, <code>1c48770</code>, <code>92efec2</code>, <code>bc62a5b</code>)</li>
+<li>전부 <code>c-app</code> 에 올림 → 같은 날 박은비가 main 에 합침 (<code>473fb1c</code>)</li>
+<li>확인은 에뮬레이터 + 연습 서버(<code>mock_server.py</code>)로만. 소리 및 마이크는 시연 폰 확인 전</li>
 <li>이후 변경: <code>/drive/start</code> 호출은 11/03 부팀장 요청으로 되돌림 (<code>f3462f1</code>)</li>
 </ul>
-<div class="n-tabs"><div class="n-tabbar"><button class="on">[화면] 단계 문구</button><button class="">[서버] ping · 위치</button><button class="">[음성] 경고 · 퀴즈</button><button class="">[수정] 피드백 · 버그</button><button class="">[시연] 환경 · 가이드</button><button class="">[협업] 전달 · 남은 일</button></div><div class="n-tab on"><p><b>무엇을 · 왜</b></p>
+<div class="n-tabs"><div class="n-tabbar"><button class="on">화면 단계 문구</button><button class="">서버 ping 및 위치</button><button class="">음성 경고 및 퀴즈</button><button class="">수정 피드백 및 버그</button><button class="">시연 환경 및 가이드</button><button class="">협업 전달 및 남은 일</button></div><div class="n-tab on"><p><b>무엇을, 왜</b></p>
 <ul>
-<li>운행 화면 큰 글자 · 아이콘을 단계에 맞게 바꿈</li>
+<li>운행 화면 큰 글자 및 아이콘을 단계에 맞게 바꿈</li>
 <li>기존 문제: 색은 단계대로 바뀌는데 글자는 항상 "안전 운전 중이에요" → 빨간 3단계 화면에도 안전하다고 나옴</li>
 <li>경고 화면을 닫고 돌아왔을 때 기사가 제일 먼저 보는 글자라 색과 같은 말을 해야 함</li>
 </ul>
@@ -24,9 +24,9 @@
 <ul>
 <li>아이콘도 경고 화면과 같게 맞춤</li>
 </ul>
-<p><b>결정 · 근거</b></p>
+<p><b>결정 및 근거</b></p>
 <ul>
-<li>기획안에는 경고 화면 문구만 있고 운행 화면 문구는 없음 → C 가 정함, 팀에 확인 요청 (전달사항)</li>
+<li>기획안에는 경고 화면 문구만 있고 운행 화면 문구는 없음 → 전지혜가 정함, 팀에 확인 요청 (전달사항)</li>
 <li>1단계는 새로 지은 문구 (경고 화면은 "일어나세요")</li>
 </ul>
 <p><b>카메라 확인 안내</b></p>
@@ -39,32 +39,32 @@
 <li>서버 ping 의 <code>restDue</code> → 흰 상자 배너 + 닫기 버튼 + 음성 1번 (2시간 연속 운전)</li>
 <li><b>시험 안 함</b> (2시간을 만들기 어려움)</li>
 </ul>
-<p><b>관련 파일</b>: <code>drive_screen.dart</code> <code>_stageTitle</code> · <code>_stageIcon</code></p></div><div class="n-tab"><p><b>30초 ping</b></p>
+<p><b>관련 파일</b>: <code>drive_screen.dart</code> <code>_stageTitle</code>, <code>_stageIcon</code></p></div><div class="n-tab"><p><b>30초 ping</b></p>
 <ul>
 <li>졸음 판정은 ping 을 쓰지 않음: 졸면 바로 <code>sendDetect</code></li>
 <li>ping 은 30초마다 서버에 "지금 몇 단계?"를 물어 운행 화면 색을 맞춤 (<code>sendPing</code>, perclos 같이 보냄)</li>
-<li>이유: 단계가 내려가는 일(1단계 10분 자동 해제 · 관리자 조치완료)은 서버에서 일어남 → 앱이 물어봐야 앎</li>
+<li>이유: 단계가 내려가는 일(1단계 10분 자동 해제, 관리자 조치완료)은 서버에서 일어남 → 앱이 물어봐야 앎</li>
 <li>실패하면 화면 표시 없이 30초 뒤 다시 시도</li>
 <li>에뮬레이터 확인: ping 으로 3단계 → 0단계 복귀 O</li>
 </ul>
-<p><b>위치 (위도 · 경도)</b></p>
+<p><b>위치 (위도, 경도)</b></p>
 <ul>
-<li>졸음 전송에 위도 · 경도를 같이 보냄 → 관리자 웹 상세에 표시 (D 의 관리자 웹 지도가 이 값을 씀)</li>
+<li>졸음 전송에 위도와 경도를 같이 보냄 → 관리자 웹 상세에 표시 (권덕윤의 관리자 웹 지도가 이 값을 씀)</li>
 <li>방식: 출발 때 권한 묻기 + ping 때마다 위치 갱신 + 마지막으로 알던 위치 먼저 사용</li>
-<li>결정: B 의 졸음쉼터 지도 화면(<code>map_screen</code>)과 같은 방식으로 통일 (사용자 결정). 위치를 새로 받는 데 10초쯤 걸릴 수 있어서 미리 받아 둠</li>
-<li>에뮬레이터 확인: 관리자 웹 상세에 위도 · 경도 표시 O</li>
+<li>결정: 장수연의 졸음쉼터 지도 화면(<code>map_screen</code>)과 같은 방식으로 통일 (사용자 결정). 위치를 새로 받는 데 10초쯤 걸릴 수 있어서 미리 받아 둠</li>
+<li>에뮬레이터 확인: 관리자 웹 상세에 위도와 경도 표시 O</li>
 <li>주의: 값은 에뮬레이터 기본 위치(미국 구글 본사, 37.42 / -122.08). 주소는 연습 서버라 모의 주소(판교로)로 나옴. 진짜 주소는 서버의 카카오 키 필요</li>
 </ul>
-<p><b>관련 파일</b>: <code>drive_screen.dart</code>, <code>api_service.dart</code> <code>sendPing</code> · <code>sendDetect</code></p></div><div class="n-tab"><p><b>음성 연결</b></p>
+<p><b>관련 파일</b>: <code>drive_screen.dart</code>, <code>api_service.dart</code> <code>sendPing</code>, <code>sendDetect</code></p></div><div class="n-tab"><p><b>음성 연결</b></p>
 <ul>
-<li>11/02부터 음성은 팀장 담당 <code>voice_service.dart</code>(VoiceService) 하나로만 사용 (팀 안내). C 는 화면에서 부르기만 함</li>
+<li>11/02부터 음성은 박은비 담당 <code>voice_service.dart</code>(VoiceService) 하나로만 사용 (팀 안내). 전지혜는 화면에서 부르기만 함</li>
 <li>운행 화면: "카메라를 확인하세요", 휴게 안내 읽기</li>
-<li>경고 화면: 알람 → 1 · 2단계 고정 문구("일어나세요" 등) → 기사 음성 보고</li>
+<li>경고 화면: 알람 → 1, 2단계 고정 문구("일어나세요" 등) → 기사 음성 보고</li>
 <li>3단계: 30초마다 "관리자에게 알렸습니다. 정차해 주세요." 반복</li>
 </ul>
 <p><b>퀴즈 화면 연결 (</b><b><code>92efec2</code></b><b>)</b></p>
 <ul>
-<li>경고 음성 뒤 D 의 운전 중 음성 퀴즈 화면(<code>QuizScreen</code>) 열기</li>
+<li>경고 음성 뒤 권덕윤의 운전 중 음성 퀴즈 화면(<code>QuizScreen</code>) 열기</li>
 <li>서버가 <code>voice_quiz</code> 를 줄 때만 열림 → 끝나면 돌려받은 단계로 색 갱신 (2번 실패면 단계 +1)</li>
 <li>3단계 30초 반복은 퀴즈가 끝난 뒤 시작</li>
 <li>에뮬레이터 확인: 1단계 경고 → 소리 → 퀴즈 화면 O</li>
@@ -76,24 +76,24 @@
 </ul>
 <p><b>주의</b></p>
 <ul>
-<li>소리 · 마이크는 시연 폰 확인 전 (에뮬레이터만)</li>
+<li>소리 및 마이크는 시연 폰 확인 전 (에뮬레이터만)</li>
 </ul>
-<p><b>관련 파일</b>: <code>warning_screen.dart</code>, <code>voice_service.dart</code>(팀장), <code>quiz_screen.dart</code>(D)</p></div><div class="n-tab"><p><b>카메라 지킴이 (</b><b><code>2989c6e</code></b><b>)</b></p>
+<p><b>관련 파일</b>: <code>warning_screen.dart</code>, <code>voice_service.dart</code>(박은비), <code>quiz_screen.dart</code>(권덕윤)</p></div><div class="n-tab"><p><b>카메라 지킴이 (</b><b><code>2989c6e</code></b><b>)</b></p>
 <ul>
-<li>문제: 측정 화면(D)이 카메라를 늦게 정리하면서 운행 화면이 막 켠 카메라까지 꺼짐 → 오류 없이 눈 뜸 확률이 <code>-</code> 로 멈추고 졸아도 못 잡음</li>
+<li>문제: 측정 화면(권덕윤)이 카메라를 늦게 정리하면서 운행 화면이 막 켠 카메라까지 꺼짐 → 오류 없이 눈 뜸 확률이 <code>-</code> 로 멈추고 졸아도 못 잡음</li>
 <li>해결: 사진이 들어올 때마다 시간 기록 → 2초마다 확인 → 3초 넘게 안 오면 카메라 다시 켬</li>
 <li>결과: 처음 1~3초는 <code>-</code> 일 수 있고 그 뒤로 숫자 표시</li>
 </ul>
 <p><b>부팀장 피드백 2가지 (</b><b><code>bc62a5b</code></b><b>)</b></p>
-<div class="n-tw"><table class="n-table"><thead><tr><th>피드백</th><th>고친 방법</th><th>에뮬레이터 확인</th></tr></thead><tbody><tr><td>새 운행이 빨간색으로 시작</td><td>운행 화면이 켜질 때 <code>/drive/start</code> 호출 (측정한 눈 기준은 안 지워짐)</td><td>O: 지난 3단계 상태에서도 새로 셈 · 운행 0분째</td></tr><tr><td>해제됐는데 경고 화면이 음성 반복</td><td>운행 화면이 지금 단계를 <code>ValueNotifier</code> 로 알려 줌 → 반복 멈춤 + 0단계면 경고 화면 자동 닫기</td><td>O: [조치완료] 뒤 약 7초 만에 닫힘</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th>피드백</th><th>고친 방법</th><th>에뮬레이터 확인</th></tr></thead><tbody><tr><td>새 운행이 빨간색으로 시작</td><td>운행 화면이 켜질 때 <code>/drive/start</code> 호출 (측정한 눈 기준은 안 지워짐)</td><td>O: 지난 3단계 상태에서도 새로 셈, 운행 0분째</td></tr><tr><td>해제됐는데 경고 화면이 음성 반복</td><td>운행 화면이 지금 단계를 <code>ValueNotifier</code> 로 알려 줌 → 반복 멈춤 + 0단계면 경고 화면 자동 닫기</td><td>O: [조치완료] 뒤 약 7초 만에 닫힘</td></tr></tbody></table></div>
 <ul>
-<li>C 가 정한 부분: <code>/drive/start</code> 부르는 위치(홈 버튼 대신 운행 화면), 경고 화면 자동 닫기, 퀴즈 · 휴식 중이면 끝난 뒤 닫기, ping 으로 3단계가 되면 반복 시작</li>
+<li>전지혜가 정한 부분: <code>/drive/start</code> 부르는 위치(홈 버튼 대신 운행 화면), 경고 화면 자동 닫기, 퀴즈 및 휴식 중이면 끝난 뒤 닫기, ping 으로 3단계가 되면 반복 시작</li>
 <li>퀴즈 중 해제는 코드 검사만, 화면 확인 안 함</li>
-<li><b>이후 변경</b>: <code>/drive/start</code> 호출은 11/03 부팀장 요청으로 되돌림 (<code>f3462f1</code>). 11/04 팀장 결정도 넣지 않기 (연속 운전 시간이 0이 됨)</li>
+<li><b>이후 변경</b>: <code>/drive/start</code> 호출은 11/03 부팀장 요청으로 되돌림 (<code>f3462f1</code>). 11/04 박은비 결정도 넣지 않기 (연속 운전 시간이 0이 됨)</li>
 </ul>
-<p><b>관련 파일</b>: <code>drive_screen.dart</code>, <code>warning_screen.dart</code></p></div><div class="n-tab"><p><b>에뮬레이터 · 웹캠 문제</b></p>
+<p><b>관련 파일</b>: <code>drive_screen.dart</code>, <code>warning_screen.dart</code></p></div><div class="n-tab"><p><b>에뮬레이터 및 웹캠 문제</b></p>
 <ul>
-<li>웹캠이 에뮬레이터 카메라로 안 잡힘 · 에뮬레이터가 꺼짐 반복 → Cold Boot 로 다시 켬</li>
+<li>웹캠이 에뮬레이터 카메라로 안 잡힘, 에뮬레이터가 꺼짐 반복 → Cold Boot 로 다시 켬</li>
 <li>Windows 카메라 앱이 켜져 있으면 웹캠을 가져감 → 시험 전에 끄기</li>
 <li>사용자가 켜면 타이밍이 어긋나 문제 → 앞으로 에뮬레이터는 Claude 가 켜기로 함</li>
 </ul>
@@ -102,7 +102,7 @@
 <ul>
 <li>켠 직후 1~3분은 창이 여러 개 뜰 수 있음 → 시연 10분 전에 미리 켜기</li>
 </ul>
-<p><b>C 파트 시연 순서 (초안)</b></p>
+<p><b>전지혜 파트 시연 순서 (초안)</b></p>
 <div class="n-tw"><table class="n-table"><thead><tr><th>장면</th><th>하는 것</th><th>보여 줄 것</th></tr></thead><tbody><tr><td>1 출발</td><td>[운행 시작] → 측정 5초</td><td>초록 화면, 눈 뜸 확률</td></tr><tr><td>2 카메라 확인</td><td>웹캠 3~4초 가리기</td><td>"카메라를 확인하세요"</td></tr><tr><td>3 1단계</td><td>눈 2초 감기</td><td>노란 경고 → 음성 → 퀴즈</td></tr><tr><td>4 2단계</td><td>또 졸기</td><td>주황 경고 → [정차했어요] → 휴식 → 재개</td></tr><tr><td>5 3단계</td><td>또 졸기</td><td>빨간 경고 → 관리자 [조치완료] → 앱이 초록으로</td></tr></tbody></table></div>
 <ul>
 <li>준비 순서: 파이참 <code>mock_server.py</code> 실행 → Android Studio <code>git pull origin main</code> → 에뮬레이터 → <code>main.dart</code> 실행 → 관리자 웹</li>
@@ -117,10 +117,10 @@
 <ul>
 <li><code>sleep_detector_api/uploads/events</code> 의 시험 얼굴 사진 66장 삭제, 연습 서버 기록도 비움</li>
 <li>GitHub 에는 원래 안 올라가는 폴더 (<code>.gitignore</code>)</li>
-</ul></div><div class="n-tab"><p><b>팀에 보낸 전달사항 (기획안에 없어 C 가 정함)</b></p>
+</ul></div><div class="n-tab"><p><b>팀에 보낸 전달사항 (기획안에 없어 전지혜가 정함)</b></p>
 <ol>
 <li>운행 화면 단계별 문구 (위 표), 아이콘도 경고 화면과 같게</li>
-<li>위치 받는 방식: B 지도 화면과 같은 방식 (출발 때 권한 + ping 때 갱신 + 마지막 위치 먼저)</li>
+<li>위치 받는 방식: 장수연 지도 화면과 같은 방식 (출발 때 권한 + ping 때 갱신 + 마지막 위치 먼저)</li>
 </ol>
 <p><b>참고로 알린 것</b></p>
 <ul>
@@ -130,13 +130,13 @@
 </ul>
 <p><b>팀 동향 (같은 날 main)</b></p>
 <ul>
-<li>팀장: <code>voice_service.dart</code> 바쁨 처리 · 따라 말하기 통과 기준 0.8 → 0.7, 서버 시작 때 눈 판정 모델 미리 읽기</li>
-<li>A: 앱 눈 기준 0.4 확정</li>
-<li>D: 홈 상태 카드가 지금 단계 표시, 관리자 웹 긴급 알림</li>
+<li>박은비: <code>voice_service.dart</code> 바쁨 처리, 따라 말하기 통과 기준 0.8 → 0.7, 서버 시작 때 눈 판정 모델 미리 읽기</li>
+<li>김세호: 앱 눈 기준 0.4 확정</li>
+<li>권덕윤: 홈 상태 카드가 지금 단계 표시, 관리자 웹 긴급 알림</li>
 </ul>
 <p><b>남은 일 (11/02 기준)</b></p>
 <ul>
-<li>소리 · 마이크 시연 폰 확인</li>
+<li>소리 및 마이크 시연 폰 확인</li>
 <li>휴게 배너 시험</li>
 <li>퀴즈 중 해제 화면 확인</li>
 <li>시연 가이드 마무리, 비상 시연(사진 1장 업로드) 가이드</li>
