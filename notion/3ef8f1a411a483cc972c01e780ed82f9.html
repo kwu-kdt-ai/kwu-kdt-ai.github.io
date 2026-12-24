@@ -1,6 +1,19 @@
 
-<p>기준: <code>sleep_detector_api/models/models.py</code> (d-admin 브랜치, 2026-11-11 코드 기준), MySQL + SQLAlchemy, 테이블 2개 (<code>users</code> 및 <code>sleep_events</code>)</p>
-<p>한 줄 요약: 기사 1명(<code>users</code>)이 졸음 경고 여러 건(<code>sleep_events</code>)을 가지는 1 : N 구조. 칸을 더 늘리지 않고 추가 정보는 <code>report</code> JSON 안에 넣는 설계.</p>
+<ul>
+<li>기준
+<ul>
+<li><code>sleep_detector_api/models/models.py</code> (d-admin 브랜치, 2026-11-11 코드 기준)</li>
+<li>MySQL + SQLAlchemy</li>
+<li>테이블 2개 (<code>users</code> 및 <code>sleep_events</code>)</li>
+</ul>
+</li>
+<li>한 줄 요약
+<ul>
+<li>기사 1명(<code>users</code>)이 졸음 경고 여러 건(<code>sleep_events</code>)을 가지는 1 : N 구조</li>
+<li>칸을 더 늘리지 않고 추가 정보는 <code>report</code> JSON 안에 넣는 설계</li>
+</ul>
+</li>
+</ul>
 <h2>1. ERD</h2>
 <pre class="mermaid">erDiagram
     users |o--o{ sleep_events : "1 : N (user_id)"
@@ -40,7 +53,11 @@
 <p>범례</p>
 <ul>
 <li>PK 기본키, FK 외래키, UK 유일값(중복 불가)</li>
-<li>관계 기호 <code>|o--o{</code> : 기사 1명 ⇒ 경고 0건 이상. 경고 쪽 <code>user_id</code> 는 DB 상 NULL 허용 (코드는 항상 기사 번호를 넣음)</li>
+<li>관계 기호 <code>|o--o{</code> : 기사 1명 ⇒ 경고 0건 이상
+<ul>
+<li>경고 쪽 <code>user_id</code> 는 DB 상 NULL 허용 (코드는 항상 기사 번호를 넣음)</li>
+</ul>
+</li>
 <li>테이블 이름과 칸 이름은 <code>schema/response.py</code> 의 <code>SleepEventResponse</code> 와 같음 ⇒ 바꾸면 앱과 관리자 웹까지 바뀜</li>
 </ul>
 <h2>2. 테이블 명세</h2>
@@ -55,14 +72,27 @@
 <li>관계: <code>users</code> 1 : N <code>sleep_events</code> — FK <code>sleep_events.user_id</code> ⇒ <code>users.id</code> (ORM 에서 <code>User.sleep_events</code> ↔ <code>SleepEvent.user</code>)</li>
 <li>ON DELETE 규칙 없음, 계정 삭제 API 없음 (시연 데이터 정리용 <code>tools/seed_demo.py --clear</code> 만 경고 ⇒ 기사 순서로 삭제)</li>
 <li>유일값(UK): <code>users.email</code> 및 <code>users.firebase_uid</code></li>
-<li>인덱스: <code>users.email</code> / <code>sleep_events.user_id</code>, <code>stage</code>, <code>reason</code>, <code>status</code>, <code>created_at</code></li>
+<li>인덱스
+<ul>
+<li><code>users.email</code></li>
+<li><code>sleep_events.user_id</code>, <code>stage</code>, <code>reason</code>, <code>status</code>, <code>created_at</code></li>
+</ul>
+</li>
 <li>경고 기록은 지우지 않음 — <code>services/photo_cleanup.py</code> 가 N일 지난 사진 파일만 지우고 <code>photo_path</code> 를 비움 (관리자 웹에는 "사진 없음")</li>
 <li>표는 서버가 켜질 때 <code>main.py</code> 의 <code>create_all</code> 이 자동 생성 — 이미 만든 DB 에는 칸이 추가되지 않음</li>
+<li>주의
+<ul>
+<li><code>phone</code> 및 <code>vehicle_no</code> 는 나중에 추가된 칸 (박은비 결정 10/29)</li>
+<li>예전에 만든 DB 는 MySQL 에서 한 번만 실행</li>
 </ul>
-<p>주의: <code>phone</code> 및 <code>vehicle_no</code> 는 나중에 추가된 칸 (박은비 결정 10/29). 예전에 만든 DB 는 MySQL 에서 한 번만 실행.</p>
+</li>
+</ul>
 <pre><code class="language-sql">ALTER TABLE users ADD COLUMN phone VARCHAR(20) NULL, ADD COLUMN vehicle_no VARCHAR(20) NULL;</code></pre>
 <h2>4. report JSON 구조 (<code>sleep_events.report</code>)</h2>
-<p>칸을 새로 만들지 않고 새 정보는 <code>report</code> 칸의 JSON 안에 넣는 원칙. DB 테이블은 아니고 논리 구조.</p>
+<ul>
+<li>칸을 새로 만들지 않고 새 정보는 <code>report</code> 칸의 JSON 안에 넣는 원칙</li>
+<li>DB 테이블은 아니고 논리 구조</li>
+</ul>
 <pre class="mermaid">erDiagram
     sleep_events ||--o| report : "report 칸 (JSON 문자열)"
     report ||--o| report_eye : "eye"
@@ -128,7 +158,10 @@
 <li><code>is_real</code>: LLM, RAG, Agent, 음성 문장이 진짜 AI 결과인지 가짜(기본 문장)인지 표시 — 관리자 웹에 "모의" 표시용</li>
 </ul>
 <h2>5. DB 밖 저장소 (논리 연결)</h2>
-<p>MySQL 표 2개 외에 경고 흐름이 쓰는 저장소. 외래키는 없고 코드에서만 이어짐.</p>
+<ul>
+<li>MySQL 표 2개 외에 경고 흐름이 쓰는 저장소</li>
+<li>외래키는 없고 코드에서만 이어짐</li>
+</ul>
 <pre class="mermaid">flowchart LR
     subgraph DB["MySQL (sleep_detector)"]
         U[("users")]

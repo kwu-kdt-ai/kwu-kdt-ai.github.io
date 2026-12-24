@@ -12,8 +12,21 @@
 </ul>
 <p><b>어떻게</b></p>
 <ul>
-<li>서버: <code>POST /admin/users</code> 삭제, <code>AdminDriverCreate</code>, <code>AdminDriverCreated</code>, <code>make_temp_password</code>, 관련 import 삭제</li>
-<li>화면: 버튼, 입력 창, 열기, 제출, 결과 보기 함수, 스타일, 아이콘 삭제, <code>api.js</code> 의 <code>createDriver</code> 삭제</li>
+<li>서버에서 삭제
+<ul>
+<li><code>POST /admin/users</code></li>
+<li><code>AdminDriverCreate</code>, <code>AdminDriverCreated</code>, <code>make_temp_password</code></li>
+<li>관련 import</li>
+</ul>
+</li>
+<li>화면에서 삭제
+<ul>
+<li>버튼, 입력 창</li>
+<li>열기, 제출, 결과 보기 함수</li>
+<li>스타일, 아이콘</li>
+<li><code>api.js</code> 의 <code>createDriver</code></li>
+</ul>
+</li>
 <li>모의 서버 <code>mock_server.py</code> 도 같은 엔드포인트 삭제</li>
 <li>기존 기사 목록 <code>GET /admin/users</code> 는 그대로 ⇒ 앱 가입자가 바로 보임</li>
 <li>앱 쪽은 수정 없음: <code>signup_screen.dart</code> ⇒ <code>AuthService.signup</code> ⇒ <code>POST /users/signup</code> (email, password, name, phone, vehicle_no, privacy_agreed 전송) 이미 구현돼 있음</li>
@@ -29,7 +42,12 @@
 </ul>
 <p><b>관련 파일</b></p>
 <ul>
-<li><code>routers/admin.py</code>, <code>schema/request.py</code>, <code>schema/response.py</code>, <code>mock_server.py</code>, <code>static/admin.html</code>, <code>static/js/api.js</code></li>
+<li><code>routers/admin.py</code></li>
+<li><code>schema/request.py</code></li>
+<li><code>schema/response.py</code></li>
+<li><code>mock_server.py</code></li>
+<li><code>static/admin.html</code></li>
+<li><code>static/js/api.js</code></li>
 <li>앱: <code>signup_screen.dart</code> 및 <code>auth_service.dart</code> (읽기만)</li>
 </ul>
 <p><b>남은 일 및 미결정</b></p>
@@ -47,16 +65,40 @@
 </ul>
 <p><b>어떻게</b></p>
 <ul>
-<li><code>GET /events/{id}/photo</code> 추가: 토큰 필요, 관리자 또는 경고 주인만, 아니면 404, 응답 헤더 <code>Cache-Control: private, no-store</code></li>
+<li><code>GET /events/{id}/photo</code> 추가
+<ul>
+<li>토큰 필요</li>
+<li>관리자 또는 경고 주인만, 아니면 404</li>
+<li>응답 헤더 <code>Cache-Control: private, no-store</code></li>
+</ul>
+</li>
 <li>파일 이름은 <code>os.path.basename</code> 으로 한 번 걸러 폴더 밖으로 못 나감</li>
 <li><code>main.py</code> 의 <code>/uploads/events</code> 정적 공개 삭제</li>
 <li>응답의 <code>photo_url</code> = <code>/events/{id}/photo</code> (사진이 있을 때만)</li>
-<li>관리자 웹: <code>&lt;img src&gt;</code> 는 토큰을 못 붙임 ⇒ <code>fetchPhotoUrl</code> 이 토큰을 붙여 받아 <code>blob:</code> 임시 주소로 표시, <code>photoBox</code> 가 '사진 불러오는 중…' 및 '사진을 불러올 수 없어요' 표시</li>
-<li>같은 사진은 한 번만 받음(10초 자동 갱신 때 깜빡임 방지), 최대 30장 보관, 오래된 것부터 해제</li>
+<li>관리자 웹
+<ul>
+<li><code>&lt;img src&gt;</code> 는 토큰을 못 붙임 ⇒ <code>fetchPhotoUrl</code> 이 토큰을 붙여 받아 <code>blob:</code> 임시 주소로 표시</li>
+<li><code>photoBox</code> 가 '사진 불러오는 중…' 및 '사진을 불러올 수 없어요' 표시</li>
+</ul>
+</li>
+<li>사진 캐시
+<ul>
+<li>같은 사진은 한 번만 받음(10초 자동 갱신 때 깜빡임 방지)</li>
+<li>최대 30장 보관</li>
+<li>오래된 것부터 해제</li>
+</ul>
+</li>
 </ul>
 <p><b>숫자 및 결과</b></p>
 <ul>
-<li>임시 SQLite 로 진짜 라우터 시험: 주인 O, 다른 기사 X, 관리자 O, 토큰 없음 X</li>
+<li>임시 SQLite 로 진짜 라우터 시험
+<ul>
+<li>주인 O</li>
+<li>다른 기사 X</li>
+<li>관리자 O</li>
+<li>토큰 없음 X</li>
+</ul>
+</li>
 <li>브라우저 화면에서 사진 표시 및 오류 문구 확인</li>
 <li>앱(Flutter)은 경고 사진 <code>photo_url</code> 을 쓰지 않음 (코드 검색으로 확인) ⇒ 앱 영향 없음</li>
 </ul>
@@ -67,8 +109,12 @@
 </ul>
 <p><b>관련 파일 및 함수</b></p>
 <ul>
-<li><code>routers/event.py</code> (<code>event_photo</code>), <code>schema/response.py</code> (<code>from_event</code>), <code>main.py</code>, <code>mock_server.py</code></li>
-<li><code>static/js/api.js</code> (<code>fetchPhotoUrl</code>) 및 <code>static/admin.html</code> (<code>photoBox</code>, <code>renderEventPage</code>)</li>
+<li><code>routers/event.py</code> (<code>event_photo</code>)</li>
+<li><code>schema/response.py</code> (<code>from_event</code>)</li>
+<li><code>main.py</code></li>
+<li><code>mock_server.py</code></li>
+<li><code>static/js/api.js</code> (<code>fetchPhotoUrl</code>)</li>
+<li><code>static/admin.html</code> (<code>photoBox</code>, <code>renderEventPage</code>)</li>
 </ul>
 <p><b>남은 일 및 미결정</b></p>
 <ul>
@@ -90,7 +136,13 @@
 </ul>
 <p><b>숫자 및 결과</b></p>
 <ul>
-<li>기준 3단계 우선순위 확인: 긴급 미처리 ⇒ 조치 필요, 미확인 ⇒ 확인 필요, 나머지 ⇒ 이상 없음</li>
+<li>기준 3단계 우선순위 확인
+<ul>
+<li>긴급 미처리 ⇒ 조치 필요</li>
+<li>미확인 ⇒ 확인 필요</li>
+<li>나머지 ⇒ 이상 없음</li>
+</ul>
+</li>
 </ul>
 <p><b>결정과 이유</b></p>
 <ul>
@@ -132,7 +184,9 @@
 </ul>
 <p><b>관련 파일 및 함수</b></p>
 <ul>
-<li><code>static/js/api.js</code> (<code>apiFetch</code>), <code>static/admin_login.html</code>, <code>static/admin.html</code> (<code>renderDriverPage</code>)</li>
+<li><code>static/js/api.js</code> (<code>apiFetch</code>)</li>
+<li><code>static/admin_login.html</code></li>
+<li><code>static/admin.html</code> (<code>renderDriverPage</code>)</li>
 </ul>
 <p><b>남은 일 및 미결정</b></p>
 <ul>
@@ -148,7 +202,14 @@
 <p><b>어떻게</b></p>
 <ul>
 <li>파일 직접 읽기 + 임시 서버 및 브라우저 화면으로 확인, 개선 후 같은 방법으로 재확인</li>
-<li>시험: <code>py_compile</code>, 화면 스크립트 <code>node --check</code>, FastAPI <code>TestClient</code> (모의 서버, 진짜 라우터 + 임시 SQLite), 내장 브라우저</li>
+<li>시험
+<ul>
+<li><code>py_compile</code></li>
+<li>화면 스크립트 <code>node --check</code></li>
+<li>FastAPI <code>TestClient</code> (모의 서버, 진짜 라우터 + 임시 SQLite)</li>
+<li>내장 브라우저</li>
+</ul>
+</li>
 <li>시험용 서버 및 임시 파일은 전부 정리</li>
 </ul>
 <p><b>숫자 및 결과</b></p>
@@ -158,7 +219,12 @@
 </ul>
 <p><b>결정과 이유</b></p>
 <ul>
-<li>3번 보류 (사용자 결정): 시연 규모(기사 3~4명, 경고 수십 건)에서는 문제 없음. 최근 며칠치로 제한하면 누적 건수와 기사 상태가 달라져서 몇 일치를 보여줄지 먼저 정해야 함</li>
+<li>3번 보류 (사용자 결정)
+<ul>
+<li>시연 규모(기사 3~4명, 경고 수십 건)에서는 문제 없음</li>
+<li>최근 며칠치로 제한하면 누적 건수와 기사 상태가 달라져서 몇 일치를 보여줄지 먼저 정해야 함</li>
+</ul>
+</li>
 </ul>
 <p><b>관련 파일</b></p>
 <ul>

@@ -48,14 +48,14 @@ id: b558f1a411a48278b3d201792cdd10a6
 <ul>
 <li>녹음은 남기지 않고 들은 글자만 기록</li>
 </ul></div></details>
-<details class="n-toggle"><summary><b>채점 도구 출력 항목</b></summary><div class="n-tb"><div class="n-tw"><table class="n-table"><thead><tr><th><b>출력</b></th><th><b>내용</b></th></tr></thead><tbody><tr><td><b>유형 × 환경 통과율</b></td><td>따라 말하기와 덧셈을 조용한 곳 및 주행 소음별로, 무응답 및 오류 수와 함께</td></tr><tr><td><b>기준별 통과율</b></td><td>유사도 기준을 0.6, 0.7, 0.8, 0.9로 바꿔 다시 채점한 통과율 (통과 기준을 정할 때 사용)</td></tr><tr><td><b>걸린 시간</b></td><td>듣기 끝까지 및 첫 글자까지 걸린 시간의 중간값과 최대</td></tr><tr><td><b>틀린 문제 목록</b></td><td>문제 ⇒ 들은 글자 그대로, 유사도 (원인을 보고 듣는 방식을 고칠 때 사용)</td></tr><tr><td><b>판정</b></td><td>전체 통과율이 90% (KPI 5) 이상인지</td></tr></tbody></table></div></div></details>
+<details class="n-toggle"><summary><b>채점 도구 출력 항목</b></summary><div class="n-tb"><div class="n-tw"><table class="n-table"><thead><tr><th><b>출력</b></th><th><b>내용</b></th></tr></thead><tbody><tr><td><b>유형 × 환경 통과율</b></td><td>따라 말하기와 덧셈을 조용한 곳 및 주행 소음별로, 무응답 및 오류 수와 함께</td></tr><tr><td><b>기준별 통과율</b></td><td>유사도 기준을 0.6, 0.7, 0.8, 0.9로 바꿔 다시 채점한 통과율 (통과 기준을 정할 때 사용)</td></tr><tr><td><b>걸린 시간</b></td><td>듣기 끝까지 및 첫 글자까지 걸린 시간의 중간값과 최대</td></tr><tr><td><b>틀린 문제 목록</b></td><td>문제 ⇒ 들은 글자 그대로, 유사도 (원인을 보고 듣는 방식을 고칠 때 사용)</td></tr><tr><td><b>판정</b></td><td>전체 통과율이 90% (KPI(5)) 이상인지</td></tr></tbody></table></div></div></details>
 <h3>2️⃣ 조건과 지표</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>내용</b></th></tr></thead><tbody><tr><td><b>환경</b></td><td>  • 조용한 곳 (quiet)<br/>  • 주행 소음 (noise): 박은비에게서 50cm 거리에 시연 폰, 시연 폰에서 약 70cm 거리에 아이패드 (화물차 주행 영상 약 65~70dB), <a href="https://youtu.be/b2uS42_txxI?si=OK-22oNLQN1mEKiD">주행 영상 링크</a></td></tr><tr><td><b>문제</b></td><td>1~3회차: 따라 말하기 10 + 덧셈 10 (20문제) / 4회차: 따라 말하기 100문장</td></tr><tr><td><b>통과율</b></td><td>통과한 문제 ÷ 전체 문제</td></tr><tr><td><b>따라 말하기 통과</b></td><td>들은 글자와 문장의 유사도(0~1)가 기준 이상 (0.8 ⇒ 11/02부터 0.7)</td></tr><tr><td><b>덧셈 통과</b></td><td>들은 말에서 숫자를 읽어 정답과 같으면 통과</td></tr><tr><td><b>함께 본 것</b></td><td>  • 무응답 수<br/>  • 걸린 시간<br/>  • 기준별(0.6~0.9) 통과율<br/>  • 틀린 문제 목록</td></tr></tbody></table></div>
 <hr/>
 <h2>3️⃣ 평가 결과</h2>
 <h3>1️⃣ 최종 결과 (4회차 11/19, 따라 말하기 100문장)</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>환경</b></th><th><b>통과</b></th><th><b>무응답</b></th></tr></thead><tbody><tr><td><b>조용한 곳</b></td><td><b>95/100 (95%)</b></td><td>0</td></tr><tr><td><b>주행 소음</b></td><td><b>67/100 (67%)</b></td><td>1</td></tr></tbody></table></div>
-<p>⇒ <b>KPI 5 (요구사항 NFR-05) 미달</b>: 주행 소음 67% (목표 90%)</p>
+<p>⇒ <b>KPI(5) (요구사항 NFR-05) 미달</b>: 주행 소음 67% (목표 90%)</p>
 <h3>2️⃣ 회차별 요약</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>회차</b></th><th><b>날짜</b></th><th><b>환경</b></th><th><b>목적</b></th><th><b>문제</b></th><th><b>결과</b></th></tr></thead><tbody><tr><td><b>1회차</b></td><td>10/29</td><td>조용</td><td>베이스라인 설정: 조용한 곳에서 듣는 방식을 먼저 확정</td><td>20문제 (따라 말하기 10 + 덧셈 10)</td><td>70% ⇒ <b>95%</b> (실제 앱 코드로 확인)</td></tr><tr><td><b>2회차</b></td><td>11/02</td><td>소음</td><td>주행 소음에서 생긴 문제 수정</td><td>20문제</td><td>1~8차 합계 <b>97/151 (64%)</b></td></tr><tr><td><b>3회차</b></td><td>11/19</td><td>조용, 소음</td><td>수정한 방식을 실제 앱 조건으로, 횟수를 늘려 재측정</td><td>20문제 × 5회</td><td>조용 <b>90%</b>, 소음 <b>66%</b> (덧셈 소음 52%)</td></tr><tr><td><b>4회차</b></td><td>11/19</td><td>조용, 소음</td><td>최종 확정한 따라 말하기 100문장으로 마지막 측정</td><td>따라 말하기 100문장</td><td>조용 <b>95%</b>, 소음 <b>67%</b></td></tr></tbody></table></div>
 <p>⇒ 3회차에서 덧셈이 가장 약해 (소음 52%, 계산하느라 화면을 보게 됨) <b>덧셈 퀴즈 제외</b></p>
@@ -67,7 +67,7 @@ id: b558f1a411a48278b3d201792cdd10a6
 <hr/>
 <h2>5️⃣ 한계</h2>
 <ul>
-<li>주행 소음 67%로 KPI 5 목표 90%에 <b>미달</b>. 퀴즈 기회 2번과 무응답 시 단계 상승으로 보완</li>
+<li>주행 소음 67%로 KPI(5) 목표 90%에 <b>미달</b>. 퀴즈 기회 2번과 무응답 시 단계 상승으로 보완</li>
 <li>안드로이드 기본 음성 인식을 그대로 사용해 인식기 자체의 소음 성능은 개선 불가</li>
 <li>통화용 이어폰으로 마이크를 입에 가깝게 하는 방법은 <b>미측정</b> (다음 시험 과제)</li>
 </ul>

@@ -56,7 +56,12 @@ df['synergy_leisure_weekend'] = df['leisure_infra_cnt'] * df['is_weekend']</code
 <h3>해결</h3>
 <ul>
 <li>복잡한 교차 곱셈 대신 과거 데이터의 통계 평균을 그대로 넣는 타겟 인코딩 도입</li>
-<li>타겟 인코딩: station_id, hour, is_weekend를 그룹화하여 4가지 타겟(일반/새싹 대여/반납 건수)의 평균을 산출. Train set에서만 집계하여 데이터 누수(Leakage)를 방지함.</li>
+<li>타겟 인코딩 방식
+<ul>
+<li>station_id, hour, is_weekend를 그룹화하여 4가지 타겟(일반/새싹 대여/반납 건수)의 평균 산출</li>
+<li>Train set에서만 집계하여 데이터 누수(Leakage) 방지</li>
+</ul>
+</li>
 <li>최종 레포 코드는 주말 여부 대신 요일(<code>day_of_week</code>)로 묶고, 값이 없으면 한 단계씩 넓은 평균으로 채움</li>
 <li>예시: "A 대여소에서 화요일 오후 6시에 평균 몇 대가 빌려졌는지"를 피처로 제공</li>
 </ul>

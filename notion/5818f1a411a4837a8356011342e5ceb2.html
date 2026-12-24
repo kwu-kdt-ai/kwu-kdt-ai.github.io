@@ -1,11 +1,13 @@
 
-<h3><span style="background:rgba(68,131,97,.14);">✅ 작업 내용 요약</span></h3>
+<h3>작업 내용 요약</h3>
 <ul>
 <li>Gemini API 키, 채팅, 임베딩 연결 확인 ⇒ 통과 (채팅은 서버 혼잡으로 지연)</li>
 <li>실제 규정 문서 9개 임베딩 검색 ⇒ 정답 문서 3위 이내 <span style="background:rgba(68,131,97,.14);"><b>12 / 12</b></span></li>
 <li>RAG 전체 흐름 9문항 ⇒ 1차 7 / 9, 호 단위 분할 및 지시문 수정 후 실패 2문항 해결, 지어낸 답 <span style="background:rgba(68,131,97,.14);"><b>0건</b></span></li>
-<li>검색 문제 4개 해결 (<code>test_rag_v3.py</code>), 규정 원문 확인 (<a href="http://law.go.kr/">law.go.kr</a>), 따라 말하기 문장 10개</li>
-<li>10.14 결정: 기본 채팅 <code>gemini-3.5-flash-lite</code>, 임베딩 <code>gemini-embedding-001</code> (3072차원)</li>
+<li>검색 문제 4개 해결 (<code>test_rag_v3.py</code>)</li>
+<li>규정 원문 확인 (<a href="http://law.go.kr/">law.go.kr</a>)</li>
+<li>따라 말하기 문장 10개</li>
+<li><span style="background:rgba(68,131,97,.14);">✅ 10.14 결정: 기본 채팅 </span><span style="background:rgba(68,131,97,.14);"><code>gemini-3.5-flash-lite</code></span><span style="background:rgba(68,131,97,.14);">, 임베딩 </span><span style="background:rgba(68,131,97,.14);"><code>gemini-embedding-001</code></span><span style="background:rgba(68,131,97,.14);"> (3072차원)</span></li>
 </ul>
 <div class="n-tabs"><div class="n-tabbar"><button class="on">API 연결 테스트</button><button class="">RAG 검색 품질</button><button class="">RAG 전체 흐름</button><button class="">RAG 문제 해결 자료 혼재</button><button class="">RAG 문제 해결 점수 차</button><button class="">RAG 문제 해결 빈 문단</button><button class="">RAG 문제 해결 유사도 분포</button><button class="">자료 규정 원문</button><button class="">퀴즈 따라 말하기</button><button class="">화면 페이지 예시</button><button class="">기타 결정 및 남은 일</button></div><div class="n-tab on"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3><b>결과</b></h3>
@@ -57,7 +59,13 @@
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>모델</b></th><th><b>재시도 끄고 호출했을 때</b></th></tr></thead><tbody><tr><td><code>gemini-3.8-flash</code>, <code>gemini-3.5-flash</code>, <code>gemini-flash-latest</code></td><td><span style="background:rgba(212,76,71,.13);"><b>503 UNAVAILABLE</b></span> (높은 수요)</td></tr><tr><td><code>gemini-3.8-flash</code>, <code>gemini-3.7-flash</code></td><td><span style="background:rgba(212,76,71,.13);"><b>요청 시간 초과</b></span> (45 ~ 60초 제한)</td></tr><tr><td><code>gemini-2.5-flash</code></td><td><span style="background:rgba(212,76,71,.13);"><b>404 NOT_FOUND</b></span> (신규 사용자 사용 불가)</td></tr></tbody></table></div>
 <ul>
 <li>이 시점 429 미발생 ⇒ 이후 RAG 테스트 중 <code>gemini-3.8-flash</code> 하루 20회 한도 소진</li>
-<li>응답 코드 ⇒ 503 = 서버 과부하로 지금 처리 불가, 404 = 요청한 모델을 찾을 수 없음, 429 = 허용된 요청 횟수(한도) 초과</li>
+<li>응답 코드
+<ul>
+<li>503 = 서버 과부하로 지금 처리 불가</li>
+<li>404 = 요청한 모델을 찾을 수 없음</li>
+<li>429 = 허용된 요청 횟수(한도) 초과</li>
+</ul>
+</li>
 </ul>
 </li>
 </ul></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
@@ -78,7 +86,7 @@
 <details class="n-toggle"><summary><b>질의 기준 검색 단위별 1위</b></summary><div class="n-tb"><p><span style="background:rgba(212,76,71,.13);"><b>📢 파일명 (유사도) 또는 문단명 (유사도) 형식으로 작성</b></span></p>
 <div class="n-tw"><table class="n-table"><thead><tr><th></th><th><b>질의</b></th><th><b>파일 단위 1위</b></th><th><b>문단 단위 1위</b></th></tr></thead><tbody><tr><th><b>1</b></th><td>졸음운전 휴게시간 규정</td><td>여객 시행규칙 제44조의6 (0.761)</td><td><span style="background:rgba(203,145,47,.15);"><b>도로교통공단 보도자료 예방수칙 (0.797)</b></span>, 정답 2위</td></tr><tr><th><b>2</b></th><td>화물차 운전자는 몇 시간 운전하면 쉬어야 하나</td><td>화물 제21조 제23호 (0.751)</td><td>화물 제22조 제6호 (0.774)</td></tr><tr><th><b>3</b></th><td>시외버스 기사 2시간 연속 운전 시 휴식시간</td><td>여객 제44조의6 (0.792)</td><td>여객 제44조의6 제3항 제2호 (0.814)</td></tr><tr><th><b>4</b></th><td>시내버스 1회 운행 종료 후 휴식시간</td><td>여객 제44조의6 (0.770)</td><td>여객 제44조의6 (0.798)</td></tr><tr><th><b>5</b></th><td>연장운행이 허용되는 사유</td><td>화물 제21조 제23호 (0.645)</td><td>여객 제44조의6 제3항 제2호 (0.715)</td></tr><tr><th><b>6</b></th><td>운전 중 휴대전화 사용 허용 예외</td><td>도로교통법 제49조 (0.721)</td><td>제49조 제10호 (0.796)</td></tr><tr><th><b>7</b></th><td>핸즈프리 장치는 운전 중에 써도 되나</td><td>시행령 제29조 (0.737)</td><td>제49조 제10호 (0.761)</td></tr><tr><th><b>8</b></th><td>운전 중 내비게이션 화면을 봐도 되나</td><td>도로교통법 제49조 (0.716)</td><td>제49조 제11호 지리안내 영상 (0.784)</td></tr><tr><th><b>9</b></th><td>피곤하거나 약을 먹은 상태 운전 금지 근거</td><td>도로교통법 제45조 (0.732)</td><td>제45조 제1항 (0.732)</td></tr><tr><th><b>10</b></th><td>졸음운전 사고 치사율 통계</td><td>정책브리핑 소방청 (0.783)</td><td>정책브리핑 소방청 (0.806)</td></tr><tr><th><b>11</b></th><td>졸음 예방을 위한 환기 주기</td><td>도로교통공단 보도자료 (0.730)</td><td>정책브리핑 소방청 (0.772)</td></tr><tr><th><b>12</b></th><td>졸음쉼터 찾는 법 및 이용법</td><td>정책브리핑 국토교통부 (0.834)</td><td>정책브리핑 국토교통부 (0.845)</td></tr></tbody></table></div></div></details>
 <hr/>
-<div class="n-cols"><div class="n-col"><h3><span style="background:rgba(68,131,97,.14);">잘 된 점</span></h3>
+<div class="n-cols"><div class="n-col"><h3>잘 된 점</h3>
 <ul>
 <li><b>원문에 없는 일상 표현의 의미 연결</b>
 <ul>
@@ -89,7 +97,7 @@
 </li>
 <li><b>화물과 여객 구분 정확</b> ⇒ [화물차] ⇒ 화물, [시외 / 시내버스] ⇒ 여객</li>
 <li><b>문단 단위 검색</b> ⇒ 호 및 목 단위까지 도달</li>
-</ul></div><div class="n-col"><h3><span style="background:rgba(212,76,71,.13);">문제점</span></h3>
+</ul></div><div class="n-col"><h3>문제점</h3>
 <ul>
 <li><b>법령과 일반 자료 혼재</b> ⇒ 1번 질의 문단 단위 1위 = 보도자료</li>
 <li><b>근소한 점수 차</b> ⇒ 0.761 대 0.759, 0.783 대 0.773</li>
@@ -444,9 +452,18 @@
 </ul></div></div>
 <h3>구현</h3>
 <details class="n-toggle"><summary><b>자료에 없는 질의</b></summary><div class="n-tb"><ul>
-<li>음주운전 처벌 기준 혈중알코올농도, 택시 기사 휴식시간 규정, 고속도로 제한속도, 어린이 보호구역 주차 과태료</li>
-<li>화물차 과적 단속 기준, 운전면허 갱신 주기, 전동킥보드 안전모 착용 의무, 안전띠 미착용 범칙금</li>
-<li>버스 운전기사 하루 최대 근무시간, 자동차 정기검사 주기, 교통사고 발생 시 조치 의무, 블랙박스 설치 의무</li>
+<li>음주운전 처벌 기준 혈중알코올농도</li>
+<li>택시 기사 휴식시간 규정</li>
+<li>고속도로 제한속도</li>
+<li>어린이 보호구역 주차 과태료</li>
+<li>화물차 과적 단속 기준</li>
+<li>운전면허 갱신 주기</li>
+<li>전동킥보드 안전모 착용 의무</li>
+<li>안전띠 미착용 범칙금</li>
+<li>버스 운전기사 하루 최대 근무시간</li>
+<li>자동차 정기검사 주기</li>
+<li>교통사고 발생 시 조치 의무</li>
+<li>블랙박스 설치 의무</li>
 </ul></div></details>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>방법</b></th><th><b>내용</b></th></tr></thead><tbody><tr><td>분포 비교</td><td>자료에 없는 질의 12개 새로 작성 ⇒ 자료에 있는 질의 12개와 1위 유사도 분포 비교</td></tr><tr><td>점수 기준선</td><td>24개를 가장 잘 나누는 1위 유사도 값 탐색</td></tr><tr><td>상대 지표</td><td>1위 유사도 − 4위 유사도 (정답만 도드라지는지)</td></tr><tr><td>임베딩 유형 지정</td><td>Gemini 고유 API로 질의용(<code>RETRIEVAL_QUERY</code>) 및 문서용(<code>RETRIEVAL_DOCUMENT</code>) 따로 임베딩</td></tr><tr><td>지시문</td><td>[근거가 질문 대상과 다른 대상에 관한 것이면 대신 적용하지 말 것], [근거에 없으면 거부]</td></tr></tbody></table></div>
 <hr/>
@@ -509,7 +526,12 @@
 <h4><b>핵심 정리</b></h4>
 <hr/>
 <ul>
-<li>[2시간 연속운전 후 15분 휴게] 법적 근거 ⇒ 화물 시행규칙 제 21조 제 23호(사업자), 제 22조 제 6호(운전자), 여객 시행 규칙 제 44조의 6 제 3항 제 2호(시외 및 전세버스)</li>
+<li>[2시간 연속운전 후 15분 휴게] 법적 근거
+<ul>
+<li>화물 시행규칙 제 21조 제 23호(사업자), 제 22조 제 6호(운전자)</li>
+<li>여객 시행 규칙 제 44조의 6 제 3항 제 2호(시외 및 전세버스)</li>
+</ul>
+</li>
 <li>출처 문구 [휴게시간 없이 2시간 연속운전한 운수종사자에게 15분 이상의 휴게시간을 보장할 것] ⇒ 화물 제21조 제23호 원문과 글자 그대로 <span style="background:rgba(68,131,97,.14);"><b>일치</b></span></li>
 <li>버스 휴식 규정 위치 ⇒ 제44조 및 별표 X, <span style="background:rgba(203,145,47,.15);"><b>제44조의6 본문</b></span></li>
 <li>졸음운전을 이름으로 적은 조문 없음 ⇒ 도로교통법 제45조 [과로, 질병 또는 약물의 영향과 그 밖의 사유]에 포함되는 구조</li>
@@ -526,7 +548,14 @@
 <p><b>(1) 제10호 휴대용 전화</b></p>
 <p>운전자는 자동차등 또는 노면전차의 운전 중에는 휴대용 전화(자동차용 전화를 포함한다)를 사용하지 아니할 것. 다만, 다음 각 목의 어느 하나에 해당하는 경우에는 그러하지 아니하다.</p>
 <ul>
-<li><b>예외</b>: 가목 정지 중, 나목 긴급자동차 운전, 다목 범죄 및 재해 신고 등 긴급, 라목 대통령령으로 정하는 장치 이용</li>
+<li><b>예외</b>
+<ul>
+<li>가목 정지 중</li>
+<li>나목 긴급자동차 운전</li>
+<li>다목 범죄 및 재해 신고 등 긴급</li>
+<li>라목 대통령령으로 정하는 장치 이용</li>
+</ul>
+</li>
 </ul>
 <p><b>(2) 시행령 제29조 </b><span style="background:rgba(120,120,120,.12);"><b>라목의 장치</b></span></p>
 <p>법 제49조제1항제10호라목에서 "대통령령으로 정하는 장치"란 손으로 잡지 아니하고도 휴대용 전화(자동차용 전화를 포함한다)를 사용할 수 있도록 해 주는 장치를 말한다.</p>
@@ -535,7 +564,18 @@
 </ul>
 <p><b>(3) 제11호 영상 표시 금지 및 제11호의2 조작 금지</b></p>
 <ul>
-<li>제11호: 운전자가 볼 수 있는 위치에 영상 표시 금지 ⇒ 예외: 정지 중, 장착 / 거치 장치의 지리안내 / 교통정보 영상, 긴급상황 안내 영상, 좌우 / 전후방 확인용 영상</li>
+<li>제11호: 운전자가 볼 수 있는 위치에 영상 표시 금지
+<ul>
+<li>예외
+<ul>
+<li>정지 중</li>
+<li>장착 / 거치 장치의 지리안내 / 교통정보 영상</li>
+<li>긴급상황 안내 영상</li>
+<li>좌우 / 전후방 확인용 영상</li>
+</ul>
+</li>
+</ul>
+</li>
 <li>제11호의2: 운전 중 영상표시장치 조작 금지 ⇒ 예외: 정지 중, 노면전차 운전자의 운전에 필요한 조작</li>
 </ul>
 <hr/>
@@ -582,7 +622,13 @@
 <h3><b>결과</b></h3>
 <ul>
 <li>음성 퀴즈용 문장 작성</li>
-<li>기준 ⇒ 짧은 한 문장, 존댓말 서술형, 졸음 예방 행동(휴식, 졸음쉼터, 환기, 차간 거리, 속도) 내용</li>
+<li>기준
+<ul>
+<li>짧은 한 문장</li>
+<li>존댓말 서술형</li>
+<li>졸음 예방 행동(휴식, 졸음쉼터, 환기, 차간 거리, 속도) 내용</li>
+</ul>
+</li>
 </ul></div></div>
 <h3>문장 목록</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th></th><th><b>문장</b></th><th><b>주제</b></th></tr></thead><tbody><tr><th><b>1</b></th><td>졸리면 쉬어 가겠습니다.</td><td>휴식</td></tr><tr><th><b>2</b></th><td>안전 운전이 최우선입니다.</td><td>안전 운전</td></tr><tr><th><b>3</b></th><td>졸음쉼터에서 쉬어 가겠습니다.</td><td>졸음쉼터</td></tr><tr><th><b>4</b></th><td>앞을 보고 천천히 갑니다.</td><td>전방 주시 및 속도</td></tr><tr><th><b>5</b></th><td>창문을 열고 환기하겠습니다.</td><td>환기</td></tr><tr><th><b>6</b></th><td>차간 거리를 충분히 둡니다.</td><td>차간 거리</td></tr><tr><th><b>7</b></th><td>잠깐 쉬고 다시 출발합니다.</td><td>휴식</td></tr><tr><th><b>8</b></th><td>제한 속도를 꼭 지킵니다.</td><td>속도</td></tr><tr><th><b>9</b></th><td>졸음운전은 절대 안 합니다.</td><td>졸음운전 금지</td></tr><tr><th><b>10</b></th><td>깨어 있는 상태로 운전합니다.</td><td>각성 유지</td></tr></tbody></table></div></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
@@ -599,11 +645,11 @@
 <li>임베딩 모델 ⇒ <span style="background:rgba(203,145,47,.15);"><b><code>gemini-embedding-001</code></b></span> (3072차원) 유지</li>
 </ul></div></div>
 <h3>채팅 모델 비교 (10.13 ~ 14 호출 기록)</h3>
-<div class="n-cols"><div class="n-col"><h3><span style="background:rgba(68,131,97,.14);">gemini-3.5-flash-lite</span></h3>
+<div class="n-cols"><div class="n-col"><h3>gemini-3.5-flash-lite</h3>
 <ul>
 <li>호출 21회 모두 첫 시도에 성공</li>
 <li>응답 0.7 ~ 28초, 대부분 1 ~ 2초</li>
-</ul></div><div class="n-col"><h3><span style="background:rgba(212,76,71,.13);">gemini-3.8-flash</span></h3>
+</ul></div><div class="n-col"><h3>gemini-3.8-flash</h3>
 <ul>
 <li>503(서버 과부하로 지금 처리 불가라는 응답 코드), 60초 시간 초과 반복</li>
 <li>1분 넘게 응답 없는 경우 발생</li>

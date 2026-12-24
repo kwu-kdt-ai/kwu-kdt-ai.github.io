@@ -1,9 +1,9 @@
 
-<h3><span style="background:rgba(68,131,97,.14);">✅ 작업 내용 요약</span></h3>
+<h3>작업 내용 요약</h3>
 <ul>
 <li>강사님 CNN 피드백 [MRL 은 외국인, 적외선, 실험실 데이터 ⇒ 실생활과 안 맞음] 대응 ⇒ 한국인 실제 운전자 데이터 AI-Hub 173 으로 재확인 및 미세 학습</li>
 <li>AI-Hub 173 PC 다운로드 (Colab 은 해외 IP 차단), 서버와 같은 방식 눈 자르기 ⇒ 학습용 눈 <b>223,872개</b> (운전자 599명)</li>
-<li>MRL 모델의 한국인 운전자 균형 정확도 <span style="background:rgba(212,76,71,.13);"><b>82.5%</b></span> ⇒ 미세 학습 후 <span style="background:rgba(68,131,97,.14);"><b>93.8%</b></span>, 트럭 96.5%</li>
+<li><span style="background:rgba(68,131,97,.14);">✅ MRL 모델의 한국인 운전자 균형 정확도 </span><span style="background:rgba(212,76,71,.13);"><b>82.5%</b></span><span style="background:rgba(68,131,97,.14);"> ⇒ 미세 학습 후 </span><span style="background:rgba(68,131,97,.14);"><b>93.8%</b></span><span style="background:rgba(68,131,97,.14);">, 트럭 96.5%</span></li>
 <li>팀 사진 평가 준비 (<code>cnn.csv</code>), 웹캠 실시간 확인 (프레임당 34ms, 깜빡임까지 감지)</li>
 <li>규정 도우미 채팅 화면 <code>chat_screen.dart</code> 제작 및 실제 서버로 확인, 오류 3건 수정</li>
 </ul>
@@ -109,7 +109,7 @@
 <li>MRL 모델 (MRL test 95.9%) 을 한국인 실제 운전자에 넣으면 균형 정확도 <span style="background:rgba(212,76,71,.13);"><b>82.5%</b></span> ⇒ 강사님 지적을 숫자로 확인</li>
 <li>AI-Hub 미세 학습 후 <span style="background:rgba(68,131,97,.14);"><b>93.8%</b></span>, 트럭 96.5%, MRL test 도 96.2% 로 유지</li>
 <li>처음부터 학습(AI-Hub만)보다 MRL 에서 시작한 미세 학습이 나음</li>
-<li>채택 및 기준값은 팀 사진(KPI ①)으로 결정</li>
+<li>채택 및 기준값은 팀 사진(KPI(1))으로 결정</li>
 </ul></div></div>
 <div class="n-cols"><div class="n-col"><h3>문제</h3>
 <ul>
@@ -168,7 +168,7 @@
 <hr/>
 <h3>고려사항</h3>
 <ul>
-<li>AI-Hub 도 적외선 ⇒ [외국인 ⇒ 한국인] 은 해결, [적외선 ⇒ 폰 카메라] 는 남음 ⇒ <span style="background:rgba(203,145,47,.15);"><b>채택 결정은 팀 사진(KPI ①) 점수로</b></span></li>
+<li>AI-Hub 도 적외선 ⇒ [외국인 ⇒ 한국인] 은 해결, [적외선 ⇒ 폰 카메라] 는 남음 ⇒ <span style="background:rgba(203,145,47,.15);"><b>채택 결정은 팀 사진(KPI(1)) 점수로</b></span></li>
 <li>발표 정리 ⇒ MRL(외국인, 적외선) ⇒ AI-Hub(한국인, 적외선)로 사람 차이를 줄이고, 카메라 차이는 팀 사진으로 확인</li>
 <li>팀원 눈 사진은 학습에 쓰지 않음 (평가만)</li>
 <li>김세호에게 드라이브로 전달 ⇒ <code>eye_cnn_aihub.pt</code>, <code>eye_cnn.pt</code>, <code>aihub_compare.json</code>, 서버는 <code>ml_models/</code> 에 넣고 <code>config.CNN_MODEL_PATH</code> 파일 이름만 변경</li>

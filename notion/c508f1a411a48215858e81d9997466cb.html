@@ -19,7 +19,15 @@
 <div class="n-tw"><table class="n-table"><thead><tr><th>구분</th><th>내용</th><th>처리</th></tr></thead><tbody><tr><td>기획안에 있는데 없음</td><td>첫 실행 동의 화면</td><td>추가</td></tr><tr><td>기획안에 있는데 없음</td><td>[운행 재개] 후 운행 화면 복귀</td><td>추가</td></tr><tr><td>기획안에 있는데 없음</td><td>휴게 알림의 [정차했어요]</td><td>추가</td></tr><tr><td>기획안과 다름</td><td>같은 단계에서 또 졸면 알람 및 음성 보고 반복</td><td>기획안 6-6 대로 변경</td></tr><tr><td>기획안에 있는데 없음</td><td>3단계 반복 및 퀴즈 2번 실패 때 알람음</td><td>추가</td></tr><tr><td>기획안과 다름 (의도)</td><td>알람, 음성, 퀴즈 중 눈 판정 쉼</td><td>유지, 박은비 확인 완료</td></tr><tr><td>기획안과 다름 (의도)</td><td>[규정 보기] ⇒ [규정 듣기]</td><td>유지</td></tr><tr><td>기획안 P2</td><td>2단계 쉼터 안내</td><td>미구현</td></tr></tbody></table></div>
 <p><b>기획안이 코드보다 옛날인 값 (발표 주의)</b></p>
 <div class="n-tw"><table class="n-table"><thead><tr><th>항목</th><th>기획안</th><th>코드</th></tr></thead><tbody><tr><td>앱 눈 감김 기준</td><td>0.25</td><td>0.4</td></tr><tr><td>CNN 모델</td><td><code>eye_cnn_aihub.pt</code></td><td><code>eye_cnn_548.pt</code></td></tr><tr><td>따라 말하기 통과 기준</td><td>0.8</td><td>0.7</td></tr><tr><td>퀴즈 중 눈 판정</td><td>계속</td><td>쉼</td></tr></tbody></table></div>
-<p><b>관련 파일</b>: <code>drive_screen.dart</code>, <code>warning_screen.dart</code>, <code>login_screen.dart</code>, <code>splash_screen.dart</code>, <code>config.dart</code>, <code>detect.py</code></p></div><div class="n-tab"><p><b>동의 화면</b></p>
+<p><b>관련 파일</b></p>
+<ul>
+<li><code>drive_screen.dart</code></li>
+<li><code>warning_screen.dart</code></li>
+<li><code>login_screen.dart</code></li>
+<li><code>splash_screen.dart</code></li>
+<li><code>config.dart</code></li>
+<li><code>detect.py</code></li>
+</ul></div><div class="n-tab"><p><b>동의 화면</b></p>
 <ul>
 <li>첫 실행 때 카메라, 마이크, 위치, 사진 저장 안내, 동의 안 하면 앱 종료</li>
 <li>이미 로그인한 폰에도 나오도록 스플래시에 둠 (<code>splash_screen.dart</code> <code>_checkConsent</code>)</li>
@@ -118,7 +126,13 @@
 <li>눈 판정 코드는 김세호와 박은비 담당 ⇒ 결과 공유</li>
 <li>재전송 판단 근거는 서버 기록 (취소는 DB 에 안 남고 <code>[detect]</code> 줄에만 나옴)</li>
 </ul>
-<p><b>관련 파일</b>: <code>eye_monitor.dart</code> <code>serverCancelled</code>, <code>drive_screen.dart</code> <code>_onSuspect</code>, <code>detect.py</code>, <code>face_service.py</code></p></div><div class="n-tab"><p><b>박은비 결정</b></p>
+<p><b>관련 파일</b></p>
+<ul>
+<li><code>eye_monitor.dart</code> <code>serverCancelled</code></li>
+<li><code>drive_screen.dart</code> <code>_onSuspect</code></li>
+<li><code>detect.py</code></li>
+<li><code>face_service.py</code></li>
+</ul></div><div class="n-tab"><p><b>박은비 결정</b></p>
 <div class="n-tw"><table class="n-table"><thead><tr><th>질문</th><th>답</th></tr></thead><tbody><tr><td>서버 답 없을 때 알람</td><td>넣기 (연결 실패 즉시, 답 없으면 10초, 단계 안 올림, 1건 1번, 401 제외)</td></tr><tr><td><code>/drive/start</code></td><td>넣지 않기</td></tr><tr><td>경고음</td><td><code>alarm()</code> 만 수정, 권한 확인, 폰 확인</td></tr><tr><td>알람 및 음성 중 감지 쉼</td><td>그대로</td></tr></tbody></table></div>
 <p><b>김세호 요청 처리</b></p>
 <ul>
@@ -138,10 +152,16 @@
 <li>사진 3장 합쳐지면 main 받고 <code>drive_screen.dart</code> 확인</li>
 <li>권덕윤 답 받아 쉬던 중, 2, 3단계 앱 시작 화면 처리</li>
 <li>관리자 웹 조치완료 및 3단계 30초 반복 흐름 재확인</li>
-<li>시연 가이드 갱신, KPI ② 측정</li>
+<li>시연 가이드 갱신, KPI(2) 측정</li>
 <li>시험으로 쌓인 내 얼굴 사진 삭제 (관리자 웹 또는 <code>uploads/events</code>)</li>
 </ul>
 <p><b>미결정</b></p>
 <ul>
-<li>숙임 시 눈 판정, 크게 웃기 기준, PERCLOS 경고 ⇒ 김세호와 박은비 답 대기</li>
+<li>김세호와 박은비 답 대기
+<ul>
+<li>숙임 시 눈 판정</li>
+<li>크게 웃기 기준</li>
+<li>PERCLOS 경고</li>
+</ul>
+</li>
 </ul></div><div class="n-tab"></div></div>

@@ -20,16 +20,49 @@
     class D model
     class E eval</pre></div></div>
 <ul>
-<li><b>그림 파일</b>: <code>D:\scratch\eda_ppt\fig\</code> (PNG, 슬라이드에 바로 사용), 생성 코드 <code>D:\scratch\eda_ppt\eda_charts.py</code> (분포 그래프), <code>eda_examples.py</code> (예시 사진 판)</li>
-<li><b>AI-Hub 예시 사진</b>: 박은비 허락 (11/11), 팀원 얼굴 X, 눈 영역만</li>
+<li><b>그림 파일</b>
+<ul>
+<li><code>D:\scratch\eda_ppt\fig\</code> (PNG, 슬라이드에 바로 사용)</li>
+<li>생성 코드
+<ul>
+<li><code>D:\scratch\eda_ppt\eda_charts.py</code> (분포 그래프)</li>
+<li><code>eda_examples.py</code> (예시 사진 판)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><b>AI-Hub 예시 사진</b>
+<ul>
+<li>박은비 허락 (11/11)</li>
+<li>팀원 얼굴 X, 눈 영역만</li>
+</ul>
+</li>
 </ul>
 <hr/>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>사용 데이터 개요: 적외선 / 컬러 × 외국인 / 한국인</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>구분</b></th><th><b>외국인</b></th><th><b>한국인</b></th></tr></thead><tbody><tr><th><b>적외선</b></th><td>MRL Eye Dataset (37명, 눈 영역 흑백 84,898장)</td><td>AI-Hub 173 「졸음운전 예방을 위한 운전자 상태 정보 영상」 (실제 운전자)</td></tr><tr><th><b>컬러</b></th><td>CEW (인터넷 얼굴 사진, 원인 확인용)</td><td>  • AI-Hub 548 「안구 움직임 영상 데이터」 (웹캠)<br/>  • AI-Hub 71421 「디스플레이 중심 안구 움직임」 (화면을 보는 영상)<br/>  • 팀 사진</td></tr></tbody></table></div>
 <ul>
-<li><b>학습 순서</b>: MRL ⇒ AI-Hub 173 ⇒ AI-Hub 548 / <b>평가 전용</b>: 팀 사진, 71421, CEW, 새 시험지</li>
-<li><b>공통 점검 항목</b>: 장수, 라벨, <b>인물 번호</b>, 감은 눈 비율, 사진 크기, 눈 크기, 조건별 (안경, 마스크, 차종, 기기)</li>
+<li><b>학습 순서</b>: MRL ⇒ AI-Hub 173 ⇒ AI-Hub 548</li>
+<li><b>평가 전용</b>
+<ul>
+<li>팀 사진</li>
+<li>71421</li>
+<li>CEW</li>
+<li>새 시험지</li>
+</ul>
+</li>
+<li><b>공통 점검 항목</b>
+<ul>
+<li>장수</li>
+<li>라벨</li>
+<li><b>인물 번호</b></li>
+<li>감은 눈 비율</li>
+<li>사진 크기</li>
+<li>눈 크기</li>
+<li>조건별 (안경, 마스크, 차종, 기기)</li>
+</ul>
+</li>
 <li><b>발견 사항</b>: 앱 = 휴대폰 컬러 카메라 ⇒ 적외선 데이터만으로는 부족 ⇒ AI-Hub 548 추가 학습의 근거</li>
 <li><b>그림 계획</b>: 2 × 2 데이터 지도 (위 표) + 하단에 예시 사진 판을 하나씩 작게 배치</li>
 </ul></div></div>
@@ -55,9 +88,28 @@
 </ul>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/b898f1a411a48384ac8981630789e0c7_4.png"/><figcaption class="n-cap"><code>03_aihub173_drivers.png</code> — 운전자 575명의 감은 눈 비율</figcaption></figure>
 <ul>
-<li><b>구성</b>: 원본도 흑백 (적외선), 버스, 승용, 택시, 트럭, 눈마다 열림 / 닫힘 라벨</li>
-<li><b>감은 눈 분포</b>: 두 눈 모두 감은 사진 약 8% (Validation), 운전자별 0 ~ 70% 편차, 한쪽만 감음 4%</li>
-<li><b>해결</b>: 눈 단위 라벨, 운전자 단위 분할, test = 실제도로 운전자만, 학습은 감음 / 뜸 균등 추출</li>
+<li><b>구성</b>
+<ul>
+<li>원본도 흑백 (적외선)</li>
+<li>버스, 승용, 택시, 트럭</li>
+<li>눈마다 열림 / 닫힘 라벨</li>
+</ul>
+</li>
+<li><b>감은 눈 분포</b>
+<ul>
+<li>두 눈 모두 감은 사진 약 8% (Validation)</li>
+<li>운전자별 0 ~ 70% 편차</li>
+<li>한쪽만 감음 4%</li>
+</ul>
+</li>
+<li><b>해결</b>
+<ul>
+<li>눈 단위 라벨</li>
+<li>운전자 단위 분할</li>
+<li>test = 실제도로 운전자만</li>
+<li>학습은 감음 / 뜸 균등 추출</li>
+</ul>
+</li>
 <li><b>문제 ⇒ 해결</b>: AI-Hub 해외 IP 차단 ⇒ Colab 사용 불가 ⇒ 국내 PC에서 수령 후 서버와 같은 방식으로 추출</li>
 <li><b>발견 사항</b>: 마스크 착용 시 MediaPipe 얼굴 미검출 47.6% ⇒ 서버는 앱 판단대로 경고</li>
 </ul></div></div>
@@ -67,7 +119,15 @@
 <div class="n-file">eda_photos_aihub548.zip</div>
 <ul>
 <li>위 판에 사용한 사진 14장 (원본 1280×720 4, 추출한 컬러 눈 10, PNG)</li>
-<li><b>구성</b>: 한국인 1,510명, 1280×720, 거리 30 / 50cm, 정면 / 왼쪽 / 오른쪽 응시, 눈마다 뜸 / 반쯤 / 감음</li>
+<li><b>구성</b>
+<ul>
+<li>한국인 1,510명</li>
+<li>1280×720</li>
+<li>거리 30 / 50cm</li>
+<li>정면 / 왼쪽 / 오른쪽 응시</li>
+<li>눈마다 뜸 / 반쯤 / 감음</li>
+</ul>
+</li>
 </ul>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>구분</b></th><th><b>내용</b></th></tr></thead><tbody><tr><th><b>문제</b></th><td>  • 시선 추적 데이터 ⇒ 감은 눈 1.5 ~ 1.8%, 반쯤 1.7 ~ 1.8%<br/>  • Validation 65명 전원이 Training에도 포함 (사진 단위 분할)</td></tr><tr><th><b>해결</b></th><td>  • Validation 151명을 학습에서 자동 제외<br/>  • 선정용 115명 별도 구성<br/>  • 처음 쓰는 255명 = 최종 시험지</td></tr></tbody></table></div>
 <ul>
@@ -93,8 +153,20 @@
 <ul>
 <li><b>문제</b>: MRL은 이미 눈 영역만 잘린 사진 ↔ 서버는 얼굴 사진에서 직접 추출 ⇒ 형식이 다르면 성능 저하</li>
 <li><b>해결</b>: MRL 평균 눈 사진 측정 (눈 폭 66%, 눈 중심이 위에서 53%) ⇒ 서버 추출 <b>한 변 = 눈 폭 × 1.5</b></li>
-<li><b>공용 함수</b>: <code>sleep_detector_api/services/eye_preprocess.py</code> (crop_eye 눈 추출, prep_eye 흑백 64×64, 사진별 평균 0, 표준편차 1)를 학습과 서버가 함께 사용</li>
-<li><b>정규화 4가지 비교</b>: 현재 방식 0.942 (가장 어려운 데이터 기준) 최고, CLAHE 0.940, 평활화 0.938</li>
+<li><b>공용 함수</b>: <code>sleep_detector_api/services/eye_preprocess.py</code>
+<ul>
+<li>crop_eye 눈 추출</li>
+<li>prep_eye 흑백 64×64, 사진별 평균 0, 표준편차 1</li>
+<li>학습과 서버가 함께 사용</li>
+</ul>
+</li>
+<li><b>정규화 4가지 비교</b>
+<ul>
+<li>현재 방식 0.942 (가장 어려운 데이터 기준) 최고</li>
+<li>CLAHE 0.940</li>
+<li>평활화 0.938</li>
+</ul>
+</li>
 <li><b>발견 사항</b>: fold 간 편차 0.7 ~ 1.1%p ⇒ 1%p 이내 차이는 개선으로 보지 않음</li>
 </ul></div></div>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
@@ -129,7 +201,14 @@
 <li><b>문제</b>: AI-Hub 71421 뜬 눈 오경보 41.9%, CNN 단독은 5.4%</li>
 <li><b>원인 ⇒ 결과</b>: 눈만 내려 화면을 응시 ⇒ 눈꺼풀이 내려옴 ⇒ 뜬 눈 EAR이 기준 0.23 부근으로 하락 ⇒ 오경보 대부분이 EAR 쪽</li>
 <li>고개 각도가 거의 없는 사람 (−2.5°)도 오경보 높음 ⇒ 원인 = 고개 X, 시선 O</li>
-<li><b>기기별</b>: 차량 LCD 63.2%, 노트북 49.5%, 태블릿 10.2%, 운전 자세 (팀 사진) 0.6%</li>
+<li><b>기기별</b>
+<ul>
+<li>차량 LCD 63.2%</li>
+<li>노트북 49.5%</li>
+<li>태블릿 10.2%</li>
+<li>운전 자세 (팀 사진) 0.6%</li>
+</ul>
+</li>
 <li><b>발견 사항</b>: EAR을 빼고 CNN만 쓰면 7.0% ⇒ 단, 반쯤 감은 눈에 대한 영향은 미확인 ⇒ 서버 규칙 유지, 발표에서 한계로 제시</li>
 </ul></div></div>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
@@ -146,7 +225,13 @@
     class C,D final</pre>
 <ul>
 <li><b>문제</b>: 선정에 쓴 데이터로 성능까지 측정하면 점수 과대 추정</li>
-<li><b>해결</b>: 역할을 미리 나눠 고정, 인물 번호로 중복 0을 수치로 확인, 규칙 사전 커밋 (<code>notebooks/new_test_rules.md</code>)</li>
+<li><b>해결</b>
+<ul>
+<li>역할을 미리 나눠 고정</li>
+<li>인물 번호로 중복 0을 수치로 확인</li>
+<li>규칙 사전 커밋 (<code>notebooks/new_test_rules.md</code>)</li>
+</ul>
+</li>
 <li><b>발견 사항</b>: 공개 데이터의 기존 분할은 그대로 신뢰하지 않기 ⇒ MRL과 AI-Hub 548 모두 같은 사람이 혼재</li>
 <li><b>그림 계획</b>: 위 표 (데이터 ⇒ 역할 흐름도로 대체 가능)</li>
 </ul></div></div>

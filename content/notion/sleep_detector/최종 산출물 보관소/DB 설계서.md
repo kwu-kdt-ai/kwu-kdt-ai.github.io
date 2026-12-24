@@ -106,10 +106,32 @@ id: 7fc8f1a411a48360808d815a8c422ba5
 <hr/>
 <h2>6️⃣ 설계 원칙</h2>
 <ul>
-<li><b>칸 추가 지양</b>: 새 정보는 <code>sleep_events.report</code> JSON에 저장. 예외는 <code>users.phone</code>, <code>vehicle_no</code>(관리자의 즉시 전화 연락용, 10/29)와 users.emp_no(사번 가입, 11/17) 3개뿐</li>
-<li><b>사진은 DB 밖에 보관</b>: 파일은 uploads/events/ 폴더, DB에는 경로만 저장. 30일 경과 시 파일 삭제 및 경로 비움, 경고 기록은 유지</li>
-<li><b>경고 단계는 서버 메모리에서 관리</b>: 서버 재시작 시 DB의 경고 기록으로 단계와 10분 졸음 기록 복원</li>
-<li><b>사번 중복은 서버 코드에서 직접 차단</b>: 기존 DB에 emp_no 칸을 나중에 추가하면 UNIQUE가 빠질 수 있기 때문</li>
-<li><b>인덱스는 관리자 웹 조회용</b>: sleep_events의 stage, status, reason, created_at으로 경고 필터링 및 최신순 정렬</li>
+<li><b>칸 추가 지양</b>
+<ul>
+<li>새 정보는 <code>sleep_events.report</code> JSON에 저장</li>
+<li>예외는 <code>users.phone</code>, <code>vehicle_no</code>(관리자의 즉시 전화 연락용, 10/29)와 users.emp_no(사번 가입, 11/17) 3개뿐</li>
+</ul>
+</li>
+<li><b>사진은 DB 밖에 보관</b>
+<ul>
+<li>파일은 uploads/events/ 폴더, DB에는 경로만 저장</li>
+<li>30일 경과 시 파일 삭제 및 경로 비움, 경고 기록은 유지</li>
+</ul>
+</li>
+<li><b>경고 단계는 서버 메모리에서 관리</b>
+<ul>
+<li>서버 재시작 시 DB의 경고 기록으로 단계와 10분 졸음 기록 복원</li>
+</ul>
+</li>
+<li><b>사번 중복은 서버 코드에서 직접 차단</b>
+<ul>
+<li>기존 DB에 emp_no 칸을 나중에 추가하면 UNIQUE가 빠질 수 있기 때문</li>
+</ul>
+</li>
+<li><b>인덱스는 관리자 웹 조회용</b>
+<ul>
+<li>sleep_events의 stage, status, reason, created_at으로 경고 필터링 및 최신순 정렬</li>
+</ul>
+</li>
 </ul>
 <p>⇒ 표는 3개로 단순하게 유지하고, 늘어나는 정보는 report JSON 하나에 집약</p>

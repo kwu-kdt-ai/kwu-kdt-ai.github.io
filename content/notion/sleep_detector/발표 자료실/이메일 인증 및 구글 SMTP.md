@@ -47,38 +47,103 @@ id: 81e8f1a411a4828081ea818cf0b6e284
 <ul>
 <li>모의 SMTP 시험만으로는 찾을 수 없는 문제 존재, 구글의 실제 동작 (잘못된 비밀번호 후 연결 끊기)은 실제 연결로만 확인 가능</li>
 <li>보안은 [비밀을 두지 않는 것]이 우선, [남용 방지]가 그다음 (앱에 계정 없음 ⇒ 서버 <code>.env</code> ⇒ 횟수 제한)</li>
-<li><b>박은비 지적 (11/19)</b>: Railway에서는 모든 접속이 같은 주소로 표시되어 관리자 가입 사번 잠금이 한 명 때문에 전원에게 적용 ⇒ <code>X-Real-IP</code>로 구분 (Railway에서만 활성화)</li>
-<li><b>주의</b>: Railway 요금제가 Trial이라 (11/23 대시보드 확인, 11/19 Hobby로 기재한 것은 오류) SMTP 포트 (465, 587) 차단 가능성 (커뮤니티 보고, 공식 문서 미확인, 배포 서버 직접 시험 불가) ⇒ 시연은 PC 서버, 배포 시 메일 끄기, Gmail API, Pro 중 결정</li>
+<li><b>박은비 지적 (11/19)</b>
+<ul>
+<li>Railway에서는 모든 접속이 같은 주소로 표시되어 관리자 가입 사번 잠금이 한 명 때문에 전원에게 적용</li>
+<li>⇒ <code>X-Real-IP</code>로 구분 (Railway에서만 활성화)</li>
+</ul>
+</li>
+<li><b>주의</b>
+<ul>
+<li>Railway 요금제가 Trial이라 (11/23 대시보드 확인, 11/19 Hobby로 기재한 것은 오류) SMTP 포트 (465, 587) 차단 가능성 (커뮤니티 보고, 공식 문서 미확인, 배포 서버 직접 시험 불가)</li>
+<li>⇒ 시연은 PC 서버</li>
+<li>배포 시 메일 끄기, Gmail API, Pro 중 결정</li>
+</ul>
+</li>
 </ul></div></div>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>수치 및 파일</h3>
 <h4>1️⃣ 수치</h4>
 <ul>
 <li>시험 158개 항목 전부 통과 (단위, 엔드포인트, 임시 DB, 실제 구글)</li>
-<li><b>실제 구글</b>: 메일 5통 전부 수락 (250), 한 통 평균 2.57초 (연결 + 암호화 + 로그인 + 전송), TLS 1.3, 인증서 검증, 주소가 다르면 연결 거절</li>
-<li>동시 200명 요청에도 정확히 50통에서 중단, 5000회 반복 요청에도 기록 100개 및 경고 로그 1줄</li>
-<li>저장소 파일 402개, git 커밋 414개 검사 ⇒ 앱 비밀번호 0건, 앱 및 관리자 웹 화면 코드에 <code>smtp</code> 문자열 0개</li>
+<li><b>실제 구글</b>
+<ul>
+<li>메일 5통 전부 수락 (250)</li>
+<li>한 통 평균 2.57초 (연결 + 암호화 + 로그인 + 전송)</li>
+<li>TLS 1.3</li>
+<li>인증서 검증</li>
+<li>주소가 다르면 연결 거절</li>
+</ul>
+</li>
+<li>동시 200명 요청에도 정확히 50통에서 중단</li>
+<li>5000회 반복 요청에도 기록 100개 및 경고 로그 1줄</li>
+<li>저장소 파일 402개, git 커밋 414개 검사
+<ul>
+<li>앱 비밀번호 0건</li>
+<li>앱 및 관리자 웹 화면 코드에 <code>smtp</code> 문자열 0개</li>
+</ul>
+</li>
 </ul>
 <h4>2️⃣ 파일</h4>
 <ul>
 <li><code>sleep_detector_api/services/mail_service.py</code> (메일 발송 및 횟수 제한)</li>
-<li><code>sleep_detector_api/routers/user.py</code> (<code>/users/email/send</code>, 이메일 변경), <code>routers/admin.py</code> (관리자 가입)</li>
-<li><code>sleep_detector_api/config.py</code> (<code>SMTP_*</code>, <code>MAIL_*</code>, <code>ADMIN_EMPLOYEE_NOS</code>, <code>TRUST_X_REAL_IP</code>), <code>tools/send_test_mail.py</code></li>
+<li><code>sleep_detector_api/routers/user.py</code> (<code>/users/email/send</code>, 이메일 변경)</li>
+<li><code>routers/admin.py</code> (관리자 가입)</li>
+<li><code>sleep_detector_api/config.py</code> (<code>SMTP_*</code>, <code>MAIL_*</code>, <code>ADMIN_EMPLOYEE_NOS</code>, <code>TRUST_X_REAL_IP</code>)</li>
+<li><code>tools/send_test_mail.py</code></li>
 </ul></div></div>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>캡처 (완료, 저장 위치 <code>발표/캡처/</code>)</h3>
 <h4>1️⃣ 현재 화면 7장 (11/23 촬영, 현재 디자인, 16:9 3840×2160, 하단 [캡처 이미지]에 수록)</h4>
 <ul>
-<li><b>관리자 가입</b> ⇒ <code>SMTP_관리자가입_사번확인_11-23_16x9.png</code>, <code>SMTP_관리자가입_완료_11-23_16x9.png</code> (mock 서버 모의 값, 메일 미발송)</li>
-<li><b>이메일 변경</b> ⇒ <code>SMTP_이메일변경_입력_11-23_16x9.png</code> (mock), <code>SMTP_이메일변경_인증번호발송_11-23_16x9.png</code> (실제 메일 1통)</li>
-<li><b>API 문서</b> ⇒ <code>SMTP_API문서_관리자가입_11-23_16x9.png</code>, <code>SMTP_API문서_가입이메일인증_11-23_16x9.png</code>, <code>SMTP_API문서_이메일변경_11-23_16x9.png</code> (실제 라우터 기준)</li>
-<li>인증번호 발송과 API 문서 4장: 실제 라우터 + 임시 SQLite 서버, 실제 구글 SMTP로 메일 1통 발송, 수신 주소는 전용 계정의 +demo 별칭이며 화면에서 가림</li>
+<li><b>관리자 가입</b> (mock 서버 모의 값, 메일 미발송)
+<ul>
+<li><code>SMTP_관리자가입_사번확인_11-23_16x9.png</code></li>
+<li><code>SMTP_관리자가입_완료_11-23_16x9.png</code></li>
+</ul>
+</li>
+<li><b>이메일 변경</b>
+<ul>
+<li><code>SMTP_이메일변경_입력_11-23_16x9.png</code> (mock)</li>
+<li><code>SMTP_이메일변경_인증번호발송_11-23_16x9.png</code> (실제 메일 1통)</li>
+</ul>
+</li>
+<li><b>API 문서</b> (실제 라우터 기준)
+<ul>
+<li><code>SMTP_API문서_관리자가입_11-23_16x9.png</code></li>
+<li><code>SMTP_API문서_가입이메일인증_11-23_16x9.png</code></li>
+<li><code>SMTP_API문서_이메일변경_11-23_16x9.png</code></li>
+</ul>
+</li>
+<li>인증번호 발송과 API 문서 4장
+<ul>
+<li>실제 라우터 + 임시 SQLite 서버</li>
+<li>실제 구글 SMTP로 메일 1통 발송</li>
+<li>수신 주소는 전용 계정의 +demo 별칭이며 화면에서 가림</li>
+</ul>
+</li>
 </ul>
 <h4>2️⃣ 이전 촬영본 및 미촬영</h4>
 <ul>
-<li>11/19 촬영본 (<code>SMTP_관리자가입_*.jpg</code>, <code>SMTP_이메일변경_*.jpg</code>, <code>SMTP_API문서_*.jpg</code>)은 이전 로고와 800px 폭이라 노션에서 내리고 위 현재 화면으로 교체 (로컬 파일은 보존)</li>
-<li>받은 인증 메일 (Gmail 화면) ⇒ <code>SMTP_인증메일_수신.png</code>, 잘못된 주소 반송 ⇒ <code>SMTP_잘못된주소_반송.png</code>, 11/19 촬영본이라 이전 화면 (노션에는 받은 메일 1장만 수록)</li>
-<li><b>미촬영</b>: 받은 메일 (Gmail 화면, Gmail 로그인이 필요해 직접 캡처 필요, 보낸 사람 주소가 보이므로 슬라이드 삽입 시 가림 처리)</li>
+<li>11/19 촬영본은 이전 로고와 800px 폭이라 노션에서 내리고 위 현재 화면으로 교체 (로컬 파일은 보존)
+<ul>
+<li><code>SMTP_관리자가입_*.jpg</code></li>
+<li><code>SMTP_이메일변경_*.jpg</code></li>
+<li><code>SMTP_API문서_*.jpg</code></li>
+</ul>
+</li>
+<li>11/19 촬영본이라 이전 화면 (노션에는 받은 메일 1장만 수록)
+<ul>
+<li>받은 인증 메일 (Gmail 화면) ⇒ <code>SMTP_인증메일_수신.png</code></li>
+<li>잘못된 주소 반송 ⇒ <code>SMTP_잘못된주소_반송.png</code></li>
+</ul>
+</li>
+<li><b>미촬영</b>: 받은 메일 (Gmail 화면)
+<ul>
+<li>Gmail 로그인이 필요해 직접 캡처 필요</li>
+<li>보낸 사람 주소가 보이므로 슬라이드 삽입 시 가림 처리</li>
+</ul>
+</li>
 <li>앱 회원가입 화면에서 실제 메일을 받는 캡처는 아직 없음</li>
 </ul></div></div>
 <h3>캡처 이미지: 현재 화면 (2026-11-23, 현재 디자인, 16:9 3840×2160)</h3>
@@ -96,22 +161,53 @@ id: 81e8f1a411a4828081ea818cf0b6e284
 <h3>근거 및 시험 자료</h3>
 <ul>
 <li>시험 7종, 결과, 발견한 문제 상세 ⇒ 작업 정리 페이지 <a class="n-link" href="#sleep_detector/n/41d2b2db6c8781ad99abd68de75e6040">Untitled</a>의 탭 SMTP 시험 및 결과 (시험 결과 txt 및 스크립트 zip 첨부)</li>
-<li>예상 질문: 「발표 예상 질문 - 권덕윤 파트」의 6️⃣ 이메일 인증 및 SMTP 예상 질문</li>
+<li>「발표 예상 질문 - 권덕윤 파트」의 6️⃣ 이메일 인증 및 SMTP 예상 질문</li>
 <li>발표 메모: <code>발표/발표메모_2026-11-19.md</code></li>
 </ul></div></div>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>보강 (2026-11-23): main 병합, 시험 수치 정리, 요금제 정정</h3>
 <ul>
-<li><b>병합 상태</b>: 11/19 커밋 3개 모두 origin/main에 반영: <code>18946e4</code> (메일, 가입, 이메일 변경), <code>da3c315</code> (X-Real-IP 사번 잠금), <code>f668d2c</code> (로그인 PLAIN 고정 및 한도 로그) ⇒ 박은비 <code>828b700</code> (11/22), 기존 [<code>da3c315</code>, <code>f668d2c</code>는 병합 전] 상태 해소</li>
-<li><b>시험 수치 정리</b>: 위 [실제 구글 메일 5통, 평균 2.57초]는 발송 시험 (G4)만의 수치, 종단 흐름 (앱 가입 1통 + 관리자 이메일 변경 1통)까지 합치면 실제 메일 7통 모두 구글 수락 (250), 잘못된 앱 비밀번호 로그인 1회는 별도, 원본 <code>발표/SMTP_시험자료/시험결과_2026-11-19.txt</code></li>
-<li><b>요금제 정정</b>: Railway는 Hobby가 아닌 Trial (11/23 대시보드 확인) ⇒ SMTP 포트 (587, 465) 차단 가능성은 유지 (공식 문서 최종 확인 미실시, 배포 서버 직접 시험 불가)</li>
-<li><b>배포 서버</b>: 아직 11/04판 ⇒ <code>/users/email/*</code>, <code>/admin/signup</code> 404 (11/20 확인), <code>SMTP_USER</code>, <code>SMTP_PASSWORD</code>, <code>ADMIN_EMPLOYEE_NOS</code> 변수 없음 ⇒ 현재 배포 서버에서는 메일 및 관리자 가입 미동작, 시연은 PC 서버 (점검 상세: [개인정보 보호 및 서버 배포]의 [보강, 2026-11-23])</li>
+<li>11/19 커밋 3개 모두 origin/main에 반영
+<ul>
+<li><code>18946e4</code> (메일, 가입, 이메일 변경)</li>
+<li><code>da3c315</code> (X-Real-IP 사번 잠금)</li>
+<li><code>f668d2c</code> (로그인 PLAIN 고정 및 한도 로그)</li>
+<li>⇒ 박은비 <code>828b700</code> (11/22), 기존 [<code>da3c315</code>, <code>f668d2c</code>는 병합 전] 상태 해소</li>
+</ul>
+</li>
+<li>위 [실제 구글 메일 5통, 평균 2.57초]는 발송 시험 (G4)만의 수치
+<ul>
+<li>종단 흐름 (앱 가입 1통 + 관리자 이메일 변경 1통)까지 합치면 실제 메일 7통 모두 구글 수락 (250)</li>
+<li>잘못된 앱 비밀번호 로그인 1회는 별도</li>
+<li>원본 <code>발표/SMTP_시험자료/시험결과_2026-11-19.txt</code></li>
+</ul>
+</li>
+<li>Railway는 Hobby가 아닌 Trial (11/23 대시보드 확인) ⇒ SMTP 포트 (587, 465) 차단 가능성은 유지 (공식 문서 최종 확인 미실시, 배포 서버 직접 시험 불가)</li>
+<li>배포 서버는 아직 11/04판
+<ul>
+<li><code>/users/email/*</code>, <code>/admin/signup</code> 404 (11/20 확인)</li>
+<li><code>SMTP_USER</code>, <code>SMTP_PASSWORD</code>, <code>ADMIN_EMPLOYEE_NOS</code> 변수 없음</li>
+<li>⇒ 현재 배포 서버에서는 메일 및 관리자 가입 미동작, 시연은 PC 서버 (점검 상세: [개인정보 보호 및 서버 배포]의 [보강, 2026-11-23])</li>
+</ul>
+</li>
 <li><b>남은 일</b>
 <ul>
 <li>앱 회원가입 화면에서 실제 메일 수신 캡처 (11/23 현재 없음)</li>
-<li>Railway 배포 시 메일 끄기, Gmail API (HTTPS) 전환, Pro 업그레이드 중 결정 + Variables 입력 (앱 비밀번호는 권덕윤 직접 입력) + 재배포 시 경고 사진 소실</li>
+<li>Railway 배포 시
+<ul>
+<li>메일 끄기, Gmail API (HTTPS) 전환, Pro 업그레이드 중 결정</li>
+<li>Variables 입력 (앱 비밀번호는 권덕윤 직접 입력)</li>
+<li>재배포 시 경고 사진 소실</li>
+</ul>
+</li>
 <li>발표 슬라이드 6️⃣ 반영</li>
 </ul>
 </li>
-<li><b>비밀값 재검사 (11/23)</b>: 앱 비밀번호의 저장소 포함 여부 재확인, 커밋 이력 430개 및 작업 폴더 파일 495개 (.env, venv, 빌드 폴더 제외)에서 0건 (값은 출력하지 않고 건수만 확인, 위 11/19 수치 [파일 402개, 커밋 414개]는 당시 기준이라 집계 범위가 다름)</li>
+<li>앱 비밀번호의 저장소 포함 여부 재확인 (11/23)
+<ul>
+<li>커밋 이력 430개 및 작업 폴더 파일 495개 (.env, venv, 빌드 폴더 제외)에서 0건</li>
+<li>값은 출력하지 않고 건수만 확인</li>
+<li>위 11/19 수치 [파일 402개, 커밋 414개]는 당시 기준이라 집계 범위가 다름</li>
+</ul>
+</li>
 </ul></div></div>

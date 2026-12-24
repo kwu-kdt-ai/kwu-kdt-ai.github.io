@@ -1,9 +1,9 @@
 
-<h3><span style="background:rgba(68,131,97,.14);">✅ 작업 내용 요약</span></h3>
+<h3>작업 내용 요약</h3>
 <ul>
 <li>팀 사진 및 영상 프레임 458장 CNN 확률 재계산 ⇒ 서버 값과 <span style="background:rgba(68,131,97,.14);"><b>458 / 458 일치</b></span> (MRL만 및 미세 학습 두 모델)</li>
-<li>KPI ① 팀 사진 결과 정리 및 CNN 채택 회의 자료 작성 ⇒ 완전히 감은 눈 CNN 두 모델 <span style="background:rgba(68,131,97,.14);"><b>100%</b></span>, 오탐 0%</li>
-<li>기준값 0.4 제안 (김세호 동의) ⇒ 10.28 회의 확정: CNN 채택, <code>eye_cnn_aihub.pt</code>, <code>CNN_CLOSED_PROB 0.4</code>, <code>EAR_THRESHOLD 0.23</code></li>
+<li>KPI(1) 팀 사진 결과 정리 및 CNN 채택 회의 자료 작성 ⇒ 완전히 감은 눈 CNN 두 모델 <span style="background:rgba(68,131,97,.14);"><b>100%</b></span>, 오탐 0%</li>
+<li><span style="background:rgba(68,131,97,.14);">✅ 기준값 0.4 제안 (김세호 동의) ⇒ 10.28 회의 확정: CNN 채택, </span><span style="background:rgba(68,131,97,.14);"><code>eye_cnn_aihub.pt</code></span><span style="background:rgba(68,131,97,.14);">, </span><span style="background:rgba(68,131,97,.14);"><code>CNN_CLOSED_PROB 0.4</code></span><span style="background:rgba(68,131,97,.14);">, </span><span style="background:rgba(68,131,97,.14);"><code>EAR_THRESHOLD 0.23</code></span></li>
 <li>서버 취소 규칙 [CNN 및 EAR 둘 다 확실히 뜸일 때만 취소] 제안 ⇒ 채택 ⇒ 반쯤 감은 눈 취소 <span style="background:rgba(68,131,97,.14);"><b>48.6% ⇒ 26.6%</b></span>, 바뀐 서버로 재확인</li>
 <li>웹캠 도구 개선 (<code>tools/webcam_eye_cnn.py</code>) ⇒ 서버 확인 결과 표시 및 화면 한글, 실시간 반쯤 감은 눈 취소 46% ⇒ 18.5%</li>
 </ul>
@@ -17,7 +17,7 @@
 <h3>목적</h3>
 <ul>
 <li>서버가 CNN 을 학습 때와 같은 방식(눈 자르기 ⇒ 전처리 ⇒ 두 눈 평균)으로 계산하는지 확인</li>
-<li>KPI ① 비교표의 CNN 값이 믿을 만한지 확인</li>
+<li>KPI(1) 비교표의 CNN 값이 믿을 만한지 확인</li>
 </ul>
 <h3>데이터 및 모델</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>내용</b></th></tr></thead><tbody><tr><td>팀 사진</td><td>458장 = 영상 프레임 178 + 기본 사진 250 + 조건 사진 30 (팀원 5명, 시연 폰 전면 카메라, 라벨 확인 후 애매한 프레임 2장 삭제)</td></tr><tr><td>서버 결과</td><td>김세호가 만든 <code>result_mrl.csv</code>, <code>result_aihub.csv</code> (같은 458장, 모델별 따로)</td></tr><tr><td>모델</td><td>MRL만 <code>eye_cnn.pt</code> (MRL Eye Dataset 37명), 미세 학습 <code>eye_cnn_aihub.pt</code> (MRL ⇒ AI-Hub 173 한국인 운전자)</td></tr><tr><td>파일 이름</td><td><code>사람_조명_상태_출처번호.jpg</code> ⇒ 사람 a, b, c, d, t, 영상 프레임 <code>_v</code> / 사진 <code>_s</code>, 조건 사진 <code>mask</code>, <code>sun</code>, <code>turn</code></td></tr><tr><td>위치</td><td><code>D:\aihub173\kpi_eye\</code> (팀원 얼굴 사진 = PC 및 드라이브만, GitHub X)</td></tr></tbody></table></div>
@@ -32,16 +32,22 @@
 <ul>
 <li>눈을 감으면 눈 점 높이가 당연히 작아짐 (김세호가 서버에서 같은 버그 발견 및 삭제)</li>
 <li>처음 설계 = 사진 기준, 기준값은 영상 쪽으로 정하기로 변경</li>
-<li>KPI ① 서버 확인 및 취소 계산은 서버 최종 판정 칸(<code>method</code>, <code>result</code>) 필요</li>
+<li>KPI(1) 서버 확인 및 취소 계산은 서버 최종 판정 칸(<code>method</code>, <code>result</code>) 필요</li>
 <li>촬영 양식 변경 (박은비)</li>
 </ul></div></div>
 <h3>구현</h3>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>방법</b></th><th><b>내용</b></th></tr></thead><tbody><tr><td>8px 검사 삭제</td><td><code>crop_eye</code> 가 None 일 때만 CNN 없음 (눈 크기는 폭 기준으로만, 서버와 같게)</td></tr><tr><td>영상 프레임 추가</td><td>사진과 프레임 같이 계산, 확인 출력은 사진 / 영상 따로</td></tr><tr><td>서버 값 확인용 전환</td><td>KPI ① 비교는 서버 CSV 하나로 (김세호와 결정), <code>cnn.csv</code> 는 서버 값과 같은지 확인용</td></tr><tr><td>폴더</td><td><code>kpi_eye/images</code> 하나 (<code>kpi_frames.py</code> 결과), 하위 <code>_full/</code> (원본 크기 프레임), <code>_check/</code> (모아보기) 제외 ⇒ 같은 프레임 두 번 계산 방지</td></tr><tr><td>비교 셀</td><td><code>result_mrl.csv</code> ↔ <code>p_mrl</code>, <code>result_aihub.csv</code> ↔ <code>p_aihub</code>, 차이 0.001 이하 = 같음 (서버 소수 3자리, 계산 4자리)</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>방법</b></th><th><b>내용</b></th></tr></thead><tbody><tr><td>8px 검사 삭제</td><td><code>crop_eye</code> 가 None 일 때만 CNN 없음 (눈 크기는 폭 기준으로만, 서버와 같게)</td></tr><tr><td>영상 프레임 추가</td><td>사진과 프레임 같이 계산, 확인 출력은 사진 / 영상 따로</td></tr><tr><td>서버 값 확인용 전환</td><td>KPI(1) 비교는 서버 CSV 하나로 (김세호와 결정), <code>cnn.csv</code> 는 서버 값과 같은지 확인용</td></tr><tr><td>폴더</td><td><code>kpi_eye/images</code> 하나 (<code>kpi_frames.py</code> 결과), 하위 <code>_full/</code> (원본 크기 프레임), <code>_check/</code> (모아보기) 제외 ⇒ 같은 프레임 두 번 계산 방지</td></tr><tr><td>비교 셀</td><td><code>result_mrl.csv</code> ↔ <code>p_mrl</code>, <code>result_aihub.csv</code> ↔ <code>p_aihub</code>, 차이 0.001 이하 = 같음 (서버 소수 3자리, 계산 4자리)</td></tr></tbody></table></div>
 <hr/>
 <h3>(1) 서버 일치</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>비교</b></th><th><b>같음</b></th><th><b>다름</b></th><th><b>한쪽만 CNN 값</b></th></tr></thead><tbody><tr><td><code>p_mrl</code> ↔ <code>result_mrl.csv</code></td><td><span style="background:rgba(68,131,97,.14);"><b>458 / 458</b></span></td><td>0</td><td>0</td></tr><tr><td><code>p_aihub</code> ↔ <code>result_aihub.csv</code></td><td><span style="background:rgba(68,131,97,.14);"><b>458 / 458</b></span></td><td>0</td><td>0</td></tr></tbody></table></div>
 <ul>
-<li>읽은 장 수 = 사진 280 (기본 250 + 조건 30), 영상 프레임 178, CNN 없음 0장</li>
+<li>읽은 장 수
+<ul>
+<li>사진 280 (기본 250 + 조건 30)</li>
+<li>영상 프레임 178</li>
+<li>CNN 없음 0장</li>
+</ul>
+</li>
 </ul>
 <h3>(2) 라벨별 감음 확률 중간값</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th></th><th><b>MRL만</b></th><th><b>미세 학습</b></th></tr></thead><tbody><tr><td>사진 뜸 / 반쯤 / 감음</td><td>0.001 / 0.768 / 0.998</td><td>0.001 / 0.634 / 0.996</td></tr><tr><td>영상 뜸 / 반쯤 / 감음</td><td>0.001 / 0.252 / 0.997</td><td>0.001 / <span style="background:rgba(203,145,47,.15);"><b>0.178</b></span> / 0.998</td></tr></tbody></table></div>
@@ -52,13 +58,18 @@
 <hr/>
 <h3>고려사항</h3>
 <ul>
-<li>측정 PC 환경: 서버 venv <code>torch 2.14.1+cpu</code>, <code>torchvision 0.29.1+cpu</code>, <code>mediapipe 1.1.0</code>, 모델 및 <code>face_landmarker.task</code> 준비 완료</li>
+<li>측정 PC 환경
+<ul>
+<li>서버 venv <code>torch 2.14.1+cpu</code>, <code>torchvision 0.29.1+cpu</code>, <code>mediapipe 1.1.0</code></li>
+<li>모델 및 <code>face_landmarker.task</code> 준비 완료</li>
+</ul>
+</li>
 <li>원본 사진 및 영상이 아닌 <code>kpi_frames.py</code> 로 이름과 라벨 정리된 <code>images/</code> 를 받아야 서버 CSV 와 <code>file</code> 이름으로 비교 가능</li>
 <li>모델 파일 2개 드라이브 공유 완료</li>
 </ul>
 <details class="n-toggle"><summary><span style="background:rgba(212,76,71,.13);"><b>한계</b></span></summary><div class="n-tb"><ul>
 <li>일치 = 같은 코드 경로 확인, 실제 졸음 판정 정확도와는 별개</li>
-<li>계산 결과 <code>cnn.csv</code> 는 KPI ① 비교표에 쓰지 않음 (확인용)</li>
+<li>계산 결과 <code>cnn.csv</code> 는 KPI(1) 비교표에 쓰지 않음 (확인용)</li>
 </ul></div></details></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3><b>결과</b></h3>
 <ul>
@@ -69,9 +80,15 @@
 </ul></div></div>
 <h3>평가 방법</h3>
 <ul>
-<li>김세호의 KPI ① 노트북 (<code>kpi_eye_accuracy.ipynb</code>) 결과 사용, 조건 사진 30장은 따로 집계</li>
+<li>김세호의 KPI(1) 노트북 (<code>kpi_eye_accuracy.ipynb</code>) 결과 사용, 조건 사진 30장은 따로 집계</li>
 <li>채점 두 가지 ⇒ <b>완전히 감음</b> (감음 vs 뜸), <b>반쯤 감음 포함</b> (감음 + 반쯤 vs 뜸)</li>
-<li>균형 정확도 = (감음 재현율 + 뜸 재현율) ÷ 2, 놓친 비율 = 감은 눈을 뜸으로 본 비율, 오탐률 = 뜬 눈을 감음으로 본 비율</li>
+<li>지표
+<ul>
+<li>균형 정확도 = (감음 재현율 + 뜸 재현율) ÷ 2</li>
+<li>놓친 비율 = 감은 눈을 뜸으로 본 비율</li>
+<li>오탐률 = 뜬 눈을 감음으로 본 비율</li>
+</ul>
+</li>
 </ul>
 <hr/>
 <h3>(1) 전체 428장</h3>
@@ -98,12 +115,12 @@
 <li>고개 돌림(미러 볼 때) = 거의 다 맞음 ⇒ 괜한 경고 걱정 적음</li>
 </ul>
 <hr/>
-<div class="n-cols"><div class="n-col"><h3><span style="background:rgba(68,131,97,.14);">잘 된 점</span></h3>
+<div class="n-cols"><div class="n-col"><h3>잘 된 점</h3>
 <ul>
 <li><b>완전히 감은 눈</b> ⇒ 폰 카메라에서도 CNN 100%, AI-Hub 의 [적외선 ⇒ 폰 카메라] 차이 문제 없음</li>
 <li><b>앱 해상도</b> ⇒ 눈 폭 약 17px 프레임에서도 ML Kit 99.2%, 서버 EAR 100%</li>
 <li><b>오탐</b> ⇒ 모든 방법 0%</li>
-</ul></div><div class="n-col"><h3><span style="background:rgba(212,76,71,.13);">문제점</span></h3>
+</ul></div><div class="n-col"><h3>문제점</h3>
 <ul>
 <li><b>반쯤 감은 눈</b> ⇒ 영상에서 30 ~ 40% 놓침</li>
 <li><b>폰 EAR</b> ⇒ 눈 폭 약 17px 라 120장은 값 자체가 안 나옴</li>
@@ -120,12 +137,28 @@
 <li>10.28 회의 확정</li>
 <li><span style="background:rgba(203,145,47,.15);"><b>CNN 채택, 미세 학습 </b></span><span style="background:rgba(203,145,47,.15);"><b><code>eye_cnn_aihub.pt</code></b></span><span style="background:rgba(203,145,47,.15);"><b>, 기준 0.4, EAR 0.23</b></span></li>
 <li>기준값 0.4 = 장수연 제안 ⇒ 김세호 동의 ⇒ 박은비 반영</li>
-<li>같이 정해진 것: 앱 <code>eyeClosedProb</code> 0.25, 고개 숙임 규칙, 폰 EAR 끔 유지</li>
+<li>같이 정해진 것
+<ul>
+<li>앱 <code>eyeClosedProb</code> 0.25</li>
+<li>고개 숙임 규칙</li>
+<li>폰 EAR 끔 유지</li>
+</ul>
+</li>
 </ul></div></div>
 <h3>회의 자료</h3>
 <ul>
 <li>위치: <code>D:\scratch\CNN_채택_회의_1104.md</code> (개인 폴더)</li>
-<li>구성: AI-Hub 비교표, 팀 사진 결과, 영상 프레임 표, 조건 사진, 취소 규칙 비교, 결정 칸, 한계</li>
+<li>구성
+<ul>
+<li>AI-Hub 비교표</li>
+<li>팀 사진 결과</li>
+<li>영상 프레임 표</li>
+<li>조건 사진</li>
+<li>취소 규칙 비교</li>
+<li>결정 칸</li>
+<li>한계</li>
+</ul>
+</li>
 </ul>
 <hr/>
 <h3>(1) CNN 채택</h3>
@@ -148,7 +181,14 @@
 <hr/>
 <h3>고려사항</h3>
 <ul>
-<li>반영: 박은비 <code>config.py</code> ⇒ <code>USE_CNN = True</code>, <code>CNN_MODEL_PATH</code> = <code>eye_cnn_aihub.pt</code>, <code>CNN_CLOSED_PROB = 0.4</code>, <code>EAR_THRESHOLD = 0.23</code></li>
+<li>반영: 박은비 <code>config.py</code>
+<ul>
+<li><code>USE_CNN = True</code></li>
+<li><code>CNN_MODEL_PATH</code> = <code>eye_cnn_aihub.pt</code></li>
+<li><code>CNN_CLOSED_PROB = 0.4</code></li>
+<li><code>EAR_THRESHOLD = 0.23</code></li>
+</ul>
+</li>
 <li>서버 PC 에 torch CPU 판 필요 (<code>tools/requirements-cnn.txt</code>), torch 없으면 서버가 자동으로 EAR 만 사용 ⇒ 시연 서버 확인 필요</li>
 <li>발표 표현 ⇒ [완전히 감은 눈은 거의 안 놓침] O / [졸음 감지 100%] X</li>
 </ul>
@@ -181,7 +221,13 @@
 </ul>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>규칙</b></th><th><b>감은 눈 취소</b> <span style="color:#787774;">나쁨</span></th><th><b>반쯤 감음 취소</b> <span style="color:#787774;">나쁨</span></th><th><b>뜬 눈 걸러냄</b> <span style="color:#787774;">좋음</span></th><th><b>고개 숙임 걸러냄</b></th></tr></thead><tbody><tr><td>EAR만 0.20</td><td>0 / 159</td><td>51.4%</td><td>100%</td><td>1 / 10</td></tr><tr><td>EAR만 0.23</td><td>0 / 159</td><td>34.9%</td><td>100%</td><td>0 / 10</td></tr><tr><td>CNN만 미세 학습 0.5</td><td>0 / 159</td><td>54.1%</td><td>100%</td><td>2 / 10</td></tr><tr><td>CNN만 미세 학습 0.4</td><td>0 / 159</td><td><span style="background:rgba(212,76,71,.13);">48.6%</span></td><td>100%</td><td>2 / 10</td></tr><tr><td><b>둘 다 (0.4 + EAR 0.23)</b></td><td><b>0 / 159</b></td><td><span style="background:rgba(68,131,97,.14);"><b>26.6%</b></span></td><td><b>100%</b></td><td>0 / 10</td></tr></tbody></table></div>
 <ul>
-<li>영상 178장: EAR만 0.23 47.5%, CNN만 0.4 55.9%, 둘 다 <b>39.0%</b></li>
+<li>영상 178장
+<ul>
+<li>EAR만 0.23 47.5%</li>
+<li>CNN만 0.4 55.9%</li>
+<li>둘 다 <b>39.0%</b></li>
+</ul>
+</li>
 <li>고개 숙임(눈 뜸)은 [둘 다] 에서 취소 0 ⇒ 졸음 의심 유지, 김세호의 고개 규칙과 같은 방향</li>
 </ul>
 <h3>(2) 바뀐 서버 재확인</h3>
@@ -203,7 +249,7 @@
 <h3>고려사항</h3>
 <ul>
 <li>반영 위치: <code>face_service._normalize</code> CNN 분기 <code>is_definitely_open = cnn_open and ear_open</code> (김세호, 감음 / 뜸 결과 자체는 CNN)</li>
-<li>김세호에게 함께 전달: KPI ① 노트북 서버 확인 계산도 같은 규칙으로, push 전 KPI ③ 시험(<code>tools/kpi3_scenarios.py</code>)</li>
+<li>김세호에게 함께 전달: KPI(1) 노트북 서버 확인 계산도 같은 규칙으로, push 전 KPI(3) 시험(<code>tools/kpi3_scenarios.py</code>)</li>
 </ul>
 <details class="n-toggle"><summary><span style="background:rgba(212,76,71,.13);"><b>한계</b></span></summary><div class="n-tb"><ul>
 <li>대가: 둘 다 '뜸' 이어야 취소 ⇒ 실제 도로의 애매한 뜬 눈(흔들림, 역광, 안경 반사)은 경고가 그대로 갈 수 있음</li>
@@ -223,10 +269,16 @@
 <li>팀원 사진 촬영 대체 여부 검토 ⇒ <span style="background:rgba(212,76,71,.13);"><b>대체 X</b></span>, 서버 EAR 근거 보조용만
 <ul>
 <li>웹캠은 서버 EAR 만 잼, 폰 ML Kit 및 폰 EAR 은 못 잼</li>
-<li>팀 사진 = ML Kit, 폰 EAR, 서버 EAR, CNN 을 같은 사진으로 비교하는 KPI ① 자료</li>
+<li>팀 사진 = ML Kit, 폰 EAR, 서버 EAR, CNN 을 같은 사진으로 비교하는 KPI(1) 자료</li>
 </ul>
 </li>
-<li>저장소판 확인: main 받기, CNN 패키지 설치(이미 같은 버전), 실행 및 종료 에러 없음 ⇒ 박은비, 김세호 전달</li>
+<li>저장소판 확인 ⇒ 박은비, 김세호 전달
+<ul>
+<li>main 받기</li>
+<li>CNN 패키지 설치(이미 같은 버전)</li>
+<li>실행 및 종료 에러 없음</li>
+</ul>
+</li>
 </ul>
 <h3>구현</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>방법</b></th><th><b>내용</b></th></tr></thead><tbody><tr><td>서버 확인 결과</td><td>매 프레임 서버 <code>face_service._normalize</code> 를 그대로 불러 [경고 유지 / 경고 취소] 표시 ⇒ 규칙을 베끼지 않아 규칙이 바뀌어도 자동으로 따라감</td></tr><tr><td>기록</td><td>CSV 에 <code>server_cancel</code> 칸, 끝내면 라벨별 서버 취소 비율 출력</td></tr><tr><td>화면 한글</td><td><code>cv2.putText</code> 는 한글 깨짐 ⇒ Pillow + 맑은 고딕으로 프레임마다 한 번에 그림 (Pillow 는 torchvision 이 같이 설치), <code>--font</code> 옵션</td></tr><tr><td>화면 글자</td><td>[MRL만 / 미세조정 감김 확률 0.45 (0.4: 감김 · 0.5: 뜸)], [EAR 0.215 ⇒ 감김 (기준 0.23)], [서버 확인 (CNN+EAR): 경고 유지], 키 안내, 기록 중 표시</td></tr></tbody></table></div>
@@ -240,7 +292,13 @@
 </ul>
 <h3>(2) 웹캠 테스트</h3>
 <ul>
-<li>198프레임 = 뜸 68, 반쯤 65, 감음 65, 정답 키(o / h / c)로 기록</li>
+<li>198프레임, 정답 키(o / h / c)로 기록
+<ul>
+<li>뜸 68</li>
+<li>반쯤 65</li>
+<li>감음 65</li>
+</ul>
+</li>
 </ul>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>결과</b></th></tr></thead><tbody><tr><td>완전히 감음 / 뜸</td><td>모든 방법 100% <span style="color:#787774;">프레임이 비슷해 부풀려진 숫자</span></td></tr><tr><td>반쯤 감음 감김 확률 중간값</td><td>MRL만 0.50, 미세 학습 0.32</td></tr><tr><td>감은 눈 취소</td><td>0 / 65</td></tr><tr><td>반쯤 감음 취소</td><td><span style="background:rgba(68,131,97,.14);"><b>12 / 65 (18.5%)</b></span> <span style="color:#787774;">CNN 혼자면 30 / 65 (46%)</span></td></tr><tr><td>뜬 눈 걸러냄</td><td>68 / 68</td></tr></tbody></table></div>
 <p><br/>⇒ 반쯤 감은 눈은 CNN 이 '뜸' 으로 넘겨도 EAR 이 잡아 경고 유지, 팀 사진과 같은 경향</p>
@@ -248,8 +306,22 @@
 <h3>고려사항</h3>
 <ul>
 <li>발표 시연: 반쯤 감은 눈 ⇒ [서버 확인: 경고 유지] 를 실시간으로 보여 줄 수 있음, 64×64 눈 두 장 = [CNN 이 무엇을 보는지]</li>
-<li>용도 정리: <code>D:\scratch\웹캠_도구_용도_정리.md</code> (비상 시연, 서버와 같은 판정, 정직한 채점, 속도 표시, 역할)</li>
-<li>남은 개선: 1초 1프레임 및 자동 구간 채점, 처리 시간(ms) 표시, 녹화용 얼굴 흐림</li>
+<li>용도 정리: <code>D:\scratch\웹캠_도구_용도_정리.md</code>
+<ul>
+<li>비상 시연</li>
+<li>서버와 같은 판정</li>
+<li>정직한 채점</li>
+<li>속도 표시</li>
+<li>역할</li>
+</ul>
+</li>
+<li>남은 개선
+<ul>
+<li>1초 1프레임 및 자동 구간 채점</li>
+<li>처리 시간(ms) 표시</li>
+<li>녹화용 얼굴 흐림</li>
+</ul>
+</li>
 </ul>
 <details class="n-toggle"><summary><span style="background:rgba(212,76,71,.13);"><b>한계</b></span></summary><div class="n-tb"><ul>
 <li>1초 30프레임을 모두 셈 ⇒ 거의 같은 프레임 반복 채점, 정확도 부풀려짐</li>

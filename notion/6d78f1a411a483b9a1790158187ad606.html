@@ -55,7 +55,12 @@ pop_spike_ratio = df['flwpop_tot'] / daily_avg_flwpop
 df['pop_spike_ratio'] = pop_spike_ratio.replace([np.inf, -np.inf], np.nan).fillna(0)</code></pre></div></details>
 <h3>결과</h3>
 <ul>
-<li>2024년 하반기 테스트 데이터에서 인구 총량만 쓴 기존 모델(회색선)은 급증 시점을 놓치고, <code>pop_spike_ratio</code>를 넣은 최종 모델(초록선)은 실제 수요(빨간선)의 피크를 따라감</li>
+<li>2024년 하반기 테스트 데이터
+<ul>
+<li>인구 총량만 쓴 기존 모델(회색선)은 급증 시점을 놓침</li>
+<li><code>pop_spike_ratio</code>를 넣은 최종 모델(초록선)은 실제 수요(빨간선)의 피크를 따라감</li>
+</ul>
+</li>
 <li>특정 하루가 아닌 테스트 셋 전체의 인구 급증 구간에서 RMSLE 0.482 ⇒ 0.364</li>
 </ul>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/6d78f1a411a483b9a1790158187ad606_5788f1a4.png"/></figure>
@@ -88,7 +93,12 @@ df['population_dynamic_flux'] = df.groupby('station_id')['lvgpop_tot'].diff().fi
 <li>무작정 변수를 늘리기보다 노이즈는 제거하고 시간 맥락 · 상대적 변화량에 집중하는 방향으로 튜닝</li>
 </ul>
 <details class="n-toggle"><summary><h3>정리 전 메모</h3></summary><div class="n-tb"><ul>
-<li>파생변수 총정리 V4: FLUX는 기획 과정에서 부족함을 느껴 구현하지 못했지만, RATIO는 분모로 사용한 하루 평균 유동인구(대여소별 기준선)라는 아이디어가 인상적이었음, 이후 FLUX를 노이즈로 구분하고 드랍한 것까지 수학을 이해하고 활용하려는 시도가 돋보임</li>
+<li>파생변수 총정리 V4
+<ul>
+<li>FLUX는 기획 과정에서 부족함을 느껴 구현하지 못했지만, RATIO는 분모로 사용한 하루 평균 유동인구(대여소별 기준선)라는 아이디어가 인상적이었음</li>
+<li>이후 FLUX를 노이즈로 구분하고 드랍한 것까지 수학을 이해하고 활용하려는 시도가 돋보임</li>
+</ul>
+</li>
 <li>ratio는 평균으로 나눠 숫자 1을 기준으로 삼을 수 있게 함</li>
 <li>단순한 인프라 개수나 총 인구수에 갇히지 않고 모델에게 맥락을 학습시키려는 의도</li>
 <li>subway_last_mile_synergy: 심야 대중교통 단절로 따릉이 수요 증가 예상, 새싹보다 일반 따릉이 수요에 영향이 있을 것으로 예상</li>

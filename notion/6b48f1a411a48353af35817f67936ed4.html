@@ -37,15 +37,41 @@
 <h3>화면, 수치, 파일</h3>
 <h4>1️⃣ 화면별 구성</h4>
 <ul>
-<li><b>홈</b>: 상태 카드, 최근 경고, [운행 시작], [가까운 졸음쉼터]</li>
-<li><b>운행 기록</b>: 오늘, 누적, 1 ~ 3단계 요약 + 날짜 구분 (오늘, 어제, 11월 1일 (토)) + 단계 필터, 상태 배지</li>
+<li><b>홈</b>
+<ul>
+<li>상태 카드</li>
+<li>최근 경고</li>
+<li>[운행 시작]</li>
+<li>[가까운 졸음쉼터]</li>
+</ul>
+</li>
+<li><b>운행 기록</b>
+<ul>
+<li>오늘, 누적, 1 ~ 3단계 요약</li>
+<li>날짜 구분 (오늘, 어제, 11월 1일 (토))</li>
+<li>단계 필터</li>
+<li>상태 배지</li>
+</ul>
+</li>
 </ul>
 <h4>2️⃣ 수치</h4>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>항목</b></th><th><b>값</b></th></tr></thead><tbody><tr><th><b>측정 사진</b></th><td>5장 (얼굴 3장 이상 검출 시 인정)</td></tr><tr><th><b>개인 기준</b></th><td>뜬 눈 EAR 중앙값 × 0.7 (0.15 ~ 0.25)</td></tr><tr><th><b>측정 시간</b></th><td>약 5초</td></tr><tr><th><b>휴식</b></th><td>15분 (시연 모드: 인정 1분, 정차했어요 후 대기 10초 / 11/23 정정, 하단 보강 참고)</td></tr></tbody></table></div>
 <h4>3️⃣ 파일</h4>
 <ul>
-<li><code>sleep_detector_app/lib/screens/home_screen.dart</code> (홈), <code>calibration_screen.dart</code> (개인 기준 측정), <code>rest_screen.dart</code> (휴식), <code>history_screen.dart</code> (운행 기록)</li>
-<li><b>서버</b>: <code>sleep_detector_api/config.py</code> (<code>CALIB_*</code>, <code>REST_MIN</code>), <code>routers/detect.py</code> (<code>/drive/rest</code>, <code>/drive/resume</code>)</li>
+<li><b>앱</b>
+<ul>
+<li><code>sleep_detector_app/lib/screens/home_screen.dart</code> (홈)</li>
+<li><code>calibration_screen.dart</code> (개인 기준 측정)</li>
+<li><code>rest_screen.dart</code> (휴식)</li>
+<li><code>history_screen.dart</code> (운행 기록)</li>
+</ul>
+</li>
+<li><b>서버</b>
+<ul>
+<li><code>sleep_detector_api/config.py</code> (<code>CALIB_*</code>, <code>REST_MIN</code>)</li>
+<li><code>routers/detect.py</code> (<code>/drive/rest</code>, <code>/drive/resume</code>)</li>
+</ul>
+</li>
 </ul>
 <h4>4️⃣ 캡처 (완료, 저장 위치 <code>발표/캡처/</code>)</h4>
 <ul>
@@ -94,9 +120,33 @@
 <li>⇒ 슬라이드 3️⃣의 앱 캡처 (<code>앱_홈.png</code>, <code>앱_휴식.png</code>, <code>앱_운행기록.png</code>)는 이전 화면이라 교체 필요</li>
 </ul>
 </li>
-<li><b>서버 값 유지</b> (11/23 main <code>config.py</code> 확인): 개인 기준 측정 사진 5장, 얼굴 3장 이상, 기준 = 뜬 눈 EAR 중앙값 × 0.7 (0.15 ~ 0.25), 휴식 인정 15분 (<code>REST_MIN</code>)</li>
-<li><b>정정: 시연 모드 수치</b> (위 11/11 항목): <code>DEMO_MODE=true</code>일 때 졸음 횟수 집계 창 10분 ⇒ 3분 (11/10 1분 ⇒ 3분), 휴식 인정 15분 ⇒ 1분, 연속 운전 휴게 알림 2시간 ⇒ 2분, 휴게 알림 후 유예 15분 ⇒ 1분</li>
+<li><b>서버 값 유지</b> (11/23 main <code>config.py</code> 확인)
+<ul>
+<li>개인 기준 측정 사진 5장</li>
+<li>얼굴 3장 이상</li>
+<li>기준 = 뜬 눈 EAR 중앙값 × 0.7 (0.15 ~ 0.25)</li>
+<li>휴식 인정 15분 (<code>REST_MIN</code>)</li>
+</ul>
+</li>
+<li><b>정정: 시연 모드 수치</b> (위 11/11 항목): <code>DEMO_MODE=true</code>일 때
+<ul>
+<li>졸음 횟수 집계 창 10분 ⇒ 3분 (11/10 1분 ⇒ 3분)</li>
+<li>휴식 인정 15분 ⇒ 1분</li>
+<li>연속 운전 휴게 알림 2시간 ⇒ 2분</li>
+<li>휴게 알림 후 유예 15분 ⇒ 1분</li>
+</ul>
+</li>
 <li><b>추가: [정차했어요] 후 대기 시간 </b><b><code>REST_WAIT_SEC</code></b>: 시연 모드에서 10초 (11/12 박은비, 환경 변수로 별도 조절 가능, 안내 문구와 연속 운전 계산은 <code>REST_MIN</code> 유지) ⇒ 슬라이드 시연 순서의 [휴식 (시연 1분)]은 실제로는 10초 대기</li>
-<li><b>11/18 박은비</b>: 2단계 퀴즈 필수, 2단계 규정 보기 ⇒ 휴식 화면 (<code>0cf8727</code>), 운전 중 퀴즈 2분 간격 삭제, 2단계 진입 시마다 반드시 퀴즈 (<code>a1c0d89</code>)</li>
-<li><b>남은 일</b>: 새 앱 화면 기준 홈, 휴식, 운행 기록 캡처 (휴대폰 실기기는 박은비) / 위 11/11 [한계, 남은 일, 미결정] 3개 (정차 GPS 미확인, 휴대폰 실기기 미확인, 시연 시 휴식 값) 유지 ⇒ 시연 값은 [시연 모드 10초] 기준으로 결정 필요</li>
+<li><b>11/18 박은비</b>
+<ul>
+<li>2단계 퀴즈 필수, 2단계 규정 보기 ⇒ 휴식 화면 (<code>0cf8727</code>)</li>
+<li>운전 중 퀴즈 2분 간격 삭제, 2단계 진입 시마다 반드시 퀴즈 (<code>a1c0d89</code>)</li>
+</ul>
+</li>
+<li><b>남은 일</b>
+<ul>
+<li>새 앱 화면 기준 홈, 휴식, 운행 기록 캡처 (휴대폰 실기기는 박은비)</li>
+<li>위 11/11 [한계, 남은 일, 미결정] 3개 (정차 GPS 미확인, 휴대폰 실기기 미확인, 시연 시 휴식 값) 유지 ⇒ 시연 값은 [시연 모드 10초] 기준으로 결정 필요</li>
+</ul>
+</li>
 </ul></div></div>

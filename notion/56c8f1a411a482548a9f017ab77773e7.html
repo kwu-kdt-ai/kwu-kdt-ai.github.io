@@ -1,10 +1,10 @@
 
-<h3><span style="background:rgba(68,131,97,.14);">✅ 요약</span></h3>
+<h3>요약</h3>
 <ul>
 <li>중간 점검 2 반영 ⇒ 정규화 × 5-fold 교차검증 대신 세로 누르기 증강 (vscale: MRL Eye Dataset 눈 사진 세로를 k배로 누름) 실험</li>
 <li>MRL Eye Dataset ⇒ AI-Hub(173) ⇒ AI-Hub(548) 처음부터 다시 학습, 설정 5개 × 시드 0 + 상위 2개 및 기준 × 시드 1 ⇒ run 8개 (그룹 <code>vscale12</code>)</li>
 <li>AI-Hub(548) 학습용 val 115명 눈 균형 5개 모두 98.5 ~ 98.9% ⇒ <span style="background:rgba(203,145,47,.15);"><b>이 숫자로는 못 고름</b></span> ⇒ PC 서버 판정으로 고르기</li>
-<li>고르기 결과 ⇒ <code>eye_cnn12_k085_100_s0</code> (세로 85 ~ 100% 누르기) + 기준 0.11, 반쯤 감은 사진 취소 평균 29.6% vs 기준 모델 32.7%</li>
+<li><span style="background:rgba(68,131,97,.14);">✅ 고르기 결과 ⇒ </span><span style="background:rgba(68,131,97,.14);"><code>eye_cnn12_k085_100_s0</code></span><span style="background:rgba(68,131,97,.14);"> (세로 85 ~ 100% 누르기) + 기준 0.11, 반쯤 감은 사진 취소 평균 29.6% vs 기준 모델 32.7%</span></li>
 </ul>
 <h3>실험 개요</h3>
 <hr/>

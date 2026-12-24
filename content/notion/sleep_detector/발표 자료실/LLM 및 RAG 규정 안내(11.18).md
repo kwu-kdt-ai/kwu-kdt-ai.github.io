@@ -41,7 +41,7 @@ id: 8208f1a411a483e3ba8b012605ad896d
 <li>2시간 / 15분 규정 = 화물차, 시외버스, 전세버스에만 해당 (시내버스와 택시는 다름)</li>
 </ul>
 </li>
-<li><b>첫 시험 참고</b>: 지어낸 조항 LLM 단독 5/10 vs RAG 0/10 (자료를 보고 질문을 만든 편향 ⇒ 참고용)</li>
+<li>첫 시험에서는 지어낸 조항 LLM 단독 5/10 vs RAG 0/10 (자료를 보고 질문을 만든 편향 ⇒ 참고용)</li>
 <li><b>그림 계획</b>: LLM 단독 vs RAG 답변 비교 카드</li>
 </ul></div></div>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
@@ -51,7 +51,7 @@ id: 8208f1a411a483e3ba8b012605ad896d
 </ul>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>구분</b></th><th><b>문서</b></th></tr></thead><tbody><tr><th><b>법령</b></th><td>  • 도로교통법 제45조, 제49조, 제154조, 시행령 제29조<br/>  • 화물자동차 운수사업법 시행규칙 제21조, 제22조<br/>  • 여객자동차 운수사업법 시행규칙 제44조의6<br/>  • 교통사고처리 특례법 제3조</td></tr><tr><th><b>공식 자료</b></th><td>  • 도로교통공단 보도자료 (2025.4.11, 졸음운전 사고 통계)<br/>  • 소방청 (2024.4.9)<br/>  • 국토교통부 졸음쉼터 (2026.8.11)</td></tr></tbody></table></div>
 <ul>
-<li><b>검증</b>: 국가법령정보센터 HWP와 130문단 대조 ⇒ 전부 일치</li>
+<li>국가법령정보센터 HWP와 130문단 대조 ⇒ 전부 일치</li>
 <li><b>도로교통법 전체를 넣지 않은 이유</b>: 약 2천 문단 ⇒ 무료 한도 기준 색인 1시간 + 면허 및 주차 조문이 섞여 검색 정확도 저하</li>
 <li><b>그림 계획</b>: 문서 구성도 (법령 / 일반 자료)</li>
 </ul></div></div>
@@ -74,7 +74,7 @@ id: 8208f1a411a483e3ba8b012605ad896d
 <ul>
 <li><b>수치와 판정은 코드가 담당</b> ⇒ 답 속 수치가 근거와 다르면 코드가 템플릿 문장으로 교체</li>
 <li><b>모의 ↔ 실제 스위치</b> + 실패 시 대표 규정 3개 ⇒ API 키 없이도 앱 동작, is_real 표시로 구분</li>
-<li><b>호출 최소화</b>: 무료 한도 하루 약 20회 ⇒ 눈을 뜬 상태에서는 호출 없음, 졸음 확정 시에만 호출</li>
+<li>무료 한도가 하루 약 20회라 <b>호출 최소화</b> ⇒ 눈을 뜬 상태에서는 호출 없음, 졸음 확정 시에만 호출</li>
 <li><b>단계별 처리</b>: 1단계 (주의, 첫 졸음) = 수치 템플릿 / 2단계 (휴식 권고)부터 LLM 호출</li>
 <li><b>파일</b>: <code>sleep_detector_api/services/llm_service.py</code> (상황 요약), <code>sleep_detector_api/services/chat_service.py</code> (규정 도우미 답변)</li>
 </ul></div></div>
@@ -86,7 +86,7 @@ id: 8208f1a411a483e3ba8b012605ad896d
 <li>AI 실패 시 [AI 답변 아님 · 규정 원문] 표시</li>
 <li><b>문제 ⇒ 해결</b>: [버스는요?] 같은 이어지는 질문 ⇒ 근거 검색 실패 ⇒ 직전 질문을 붙여 검색 ⇒ 시외 및 시내버스로 나눠 답변</li>
 <li><b>사용 범위</b>: 채팅 = 휴식 시간 및 운행 전 전용 (운전 중 화면 조작은 도로교통법 제49조) ⇒ 운전 중에는 음성 퀴즈만</li>
-<li><b>KPI 4️⃣ 규정 검색 효과 시험</b>: <code>sleep_detector_api/tools/kpi4_rag.py</code> (LLM 단독 vs LLM + RAG), <code>sleep_detector_api/tools/kpi4_questions.csv</code> (팀원 질문) ⇒ 결과 <span style="color:#d9730d;">(본 시험 수치 기입 예정)</span></li>
+<li><b>KPI(4) 규정 검색 효과 시험</b>: <code>sleep_detector_api/tools/kpi4_rag.py</code> (LLM 단독 vs LLM + RAG), <code>sleep_detector_api/tools/kpi4_questions.csv</code> (팀원 질문) ⇒ 결과 <span style="color:#d9730d;">(본 시험 수치 기입 예정)</span></li>
 <li><b>캡처 계획</b>: 채팅 화면 (질문 ⇒ 답변 ⇒ 근거 카드)</li>
 </ul></div></div>
 <hr/>

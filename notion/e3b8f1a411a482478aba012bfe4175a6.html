@@ -1,7 +1,7 @@
 
-<h3><span style="background:rgba(68,131,97,.14);">✅ 작업 내용 요약</span></h3>
+<h3>작업 내용 요약</h3>
 <ul>
-<li>규정 문서 9개 저장소 반영 + <code>rag_service.py</code> 구현 ⇒ 1번째 규정 = 도로교통법 제45조 고정, 차종 4가지 모두 <span style="background:rgba(68,131,97,.14);"><b>정상</b></span></li>
+<li><span style="background:rgba(68,131,97,.14);">✅ 규정 문서 9개 저장소 반영 + </span><span style="background:rgba(68,131,97,.14);"><code>rag_service.py</code></span><span style="background:rgba(68,131,97,.14);"> 구현 ⇒ 1번째 규정 = 도로교통법 제45조 고정, 차종 4가지 모두 </span><span style="background:rgba(68,131,97,.14);"><b>정상</b></span></li>
 <li><code>llm_service.py</code> 상황 요약 ⇒ 입력에 없는 숫자 거부 및 템플릿 대체, 실제 호출 <span style="background:rgba(68,131,97,.14);"><b>첫 시도 성공</b></span> (약 3초)</li>
 <li><code>voice_quiz_service.py</code> 출제 및 채점 ⇒ 받아올림 없는 덧셈, 한글 숫자 읽기, 시험 <span style="background:rgba(68,131,97,.14);"><b>54 / 54 통과</b></span></li>
 <li>MRL Eye Dataset 확인 (84,898장, 37명) ⇒ 사람 단위 분할 및 눈 자르기 범위 <span style="background:rgba(203,145,47,.15);"><b>S = 1.5W, 중심 0.03S 위</b></span> 확정</li>
@@ -134,12 +134,12 @@
 </li>
 </ul>
 <hr/>
-<div class="n-cols"><div class="n-col"><h3><span style="background:rgba(68,131,97,.14);">잘 된 점</span></h3>
+<div class="n-cols"><div class="n-col"><h3>잘 된 점</h3>
 <ul>
 <li><b>제45조 고정</b> ⇒ 임베딩 없이 메타데이터로 조회, 순위와 무관</li>
 <li><b>법령명별 1개</b> ⇒ 같은 내용 휴게 조문 중복 방지</li>
 <li><b>문서 바뀌면 자동 재구축</b> ⇒ 지문 비교</li>
-</ul></div><div class="n-col"><h3><span style="background:rgba(212,76,71,.13);">문제점</span></h3>
+</ul></div><div class="n-col"><h3>문제점</h3>
 <ul>
 <li><b>차종 오분류</b> ⇒ 제44조의6 ④ 본문에 [시내버스] 단어가 있어 bus_city 로 분류<br/>⇒ [노선 여객자동차] 를 먼저 보게 순서 수정</li>
 <li><b>임베딩 오류</b> ⇒ <code>check_embedding_ctx_length=True</code> 면 OpenAI 토큰 번호 전송 ⇒ Gemini 불가<br/>⇒ False 필수</li>

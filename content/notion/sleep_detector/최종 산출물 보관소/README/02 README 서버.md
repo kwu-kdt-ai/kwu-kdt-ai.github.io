@@ -10,7 +10,13 @@ id: 43c8f1a411a4813aa9a3dfa848804b26
 <ul>
 <li><b>배포 주소</b>: <a href="https://sleepdetector-production-aecd7971.up.railway.app/">https://sleepdetector-production-aecd7971.up.railway.app</a></li>
 <li><b>API 문서(Swagger)</b>: <a href="https://sleepdetector-production-aecd7971.up.railway.app/docs">https://sleepdetector-production-aecd7971.up.railway.app/docs</a></li>
-<li><b>관련 문서</b>: <a href="01_README_%EC%A0%84%EC%B2%B4.md">전체 README</a>, <a href="03_README_%EC%95%B1.md">앱 README</a>, <a href="04_README_%EB%85%B8%ED%8A%B8%EB%B6%81.md">노트북 README</a></li>
+<li><b>관련 문서</b>
+<ul>
+<li><a href="01_README_%EC%A0%84%EC%B2%B4.md">전체 README</a></li>
+<li><a href="03_README_%EC%95%B1.md">앱 README</a></li>
+<li><a href="04_README_%EB%85%B8%ED%8A%B8%EB%B6%81.md">노트북 README</a></li>
+</ul>
+</li>
 </ul>
 <hr/>
 <h1>실행 환경</h1>
@@ -231,7 +237,14 @@ flowchart LR
     class B,C,D,E gray
     class A red</pre>
 <ul>
-<li>공통: 10초 자동 갱신, 새 3단계, 퀴즈 응답 없음 시 알림 띠, 알림음 (삐 3번), 탭 제목 깜빡임</li>
+<li>공통
+<ul>
+<li>10초 자동 갱신</li>
+<li>새 3단계, 퀴즈 응답 없음 시 알림 띠</li>
+<li>알림음 (삐 3번)</li>
+<li>탭 제목 깜빡임</li>
+</ul>
+</li>
 <li>경고 상세를 열면 미확인 ⇒ 확인 자동 변경, 긴급 경고 먼저 정렬</li>
 </ul>
 <blockquote class="n-quote"><p><b>로그인 및 관리자 가입</b></p></blockquote>
@@ -269,7 +282,13 @@ flowchart LR
 <ul>
 <li>두 방법 <b>모두</b> '확실히 뜸'일 때만 취소 ⇒ 진짜 졸음을 놓치지 않는 쪽 우선</li>
 <li>반쯤 감은 눈: 평소 뜬 눈 EAR × 0.85 미만이 최근 4번 중 3번 ⇒ 확정</li>
-<li>평가 결과: 진짜 졸음 잘못 취소 <b>0/159</b>, 뜬 눈 걸러 냄 159/160, AI-Hub 안구 움직임 영상 데이터 감은 눈 잘못 취소 0/900</li>
+<li>평가 결과
+<ul>
+<li>진짜 졸음 잘못 취소 <b>0/159</b></li>
+<li>뜬 눈 걸러 냄 159/160</li>
+<li>AI-Hub 안구 움직임 영상 데이터 감은 눈 잘못 취소 0/900</li>
+</ul>
+</li>
 </ul>
 <h3>기준값 및 반쯤 감은 눈 취소율</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>EAR 기준 0.23</td><td>감은 눈 159장, 뜬 눈 160장 비교, 0.26 초과 시 오경보 급증</td></tr><tr><td>개인 기준</td><td>평소 EAR × 0.7 (0.15 ~ 0.25)</td></tr><tr><td>CNN 구간</td><td>0 ~ 0.3 취소 가능, 0.3 ~ 0.4 애매 ⇒ 경고 쪽, 0.4 이상 감김</td></tr><tr><td>얼굴 없음</td><td>취소 ⇒ 앱이 6초 뒤 사진 없이 재전송 ⇒ 확정</td></tr><tr><td>작은 눈</td><td>8px 미만 ⇒ CNN 없이 EAR만</td></tr></tbody></table></div>
@@ -338,13 +357,21 @@ flowchart LR
     F --&gt;|2번 실패| G["&lt;b&gt;3단계&lt;/b&gt;&lt;br/&gt;&lt;small&gt;퀴즈 응답 없음, 관리자 알림&lt;/small&gt;"]
     classDef gray fill:#f5f7fb,stroke:#cbd5e1,stroke-width:1.5px,color:#1e293b
     class A,B,C,D,E,F,G gray</pre>
-<div class="n-tw"><table class="n-table"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>유형</td><td><b>따라 말하기만</b> (<code>VOICE_QUIZ_TYPES = ("repeat",)</code>), 10 ~ 15글자 안전 다짐 문장 100개</td></tr><tr><td>채점</td><td>공백 및 문장부호 제거 후 1 − 편집 거리 ÷ 글자 수 ≥ <b>0.7</b> (들은 말 중 가장 비슷한 부분)</td></tr><tr><td>시간 및 기회</td><td>듣기 10초, 기회 2번</td></tr><tr><td>덧셈 제외 이유</td><td>숫자를 기억해 계산하느라 폰 화면을 보게 됨 (11/19 시연에서 발견)</td></tr><tr><td>인식률 (KPI 5️⃣)</td><td>조용한 곳 95%, 주행 소음 64 ⇒ 66 ⇒ 67% (목표 90% 미달)</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>유형</td><td><b>따라 말하기만</b> (<code>VOICE_QUIZ_TYPES = ("repeat",)</code>), 10 ~ 15글자 안전 다짐 문장 100개</td></tr><tr><td>채점</td><td>공백 및 문장부호 제거 후 1 − 편집 거리 ÷ 글자 수 ≥ <b>0.7</b> (들은 말 중 가장 비슷한 부분)</td></tr><tr><td>시간 및 기회</td><td>듣기 10초, 기회 2번</td></tr><tr><td>덧셈 제외 이유</td><td>숫자를 기억해 계산하느라 폰 화면을 보게 됨 (11/19 시연에서 발견)</td></tr><tr><td>인식률 (KPI(5))</td><td>조용한 곳 95%, 주행 소음 64 ⇒ 66 ⇒ 67% (목표 90% 미달)</td></tr></tbody></table></div>
 <ul>
 <li>근거: 도로교통법 제49조 + 시행령 제29조 (손 안 쓰는 장치 예외) ⇒ 음성 방식</li>
-<li>정답은 서버에만, 채점한 문제 삭제 (재전송 방지), 같은 문장 연달아 출제 X</li>
+<li>정답은 서버에만</li>
+<li>채점한 문제 삭제 (재전송 방지)</li>
+<li>같은 문장 연달아 출제 X</li>
 <li>100문장 × 99 = 9,900짝 전수 채점 ⇒ 다른 문장으로 통과되는 짝 36 ⇒ 0</li>
 <li>퀴즈 통과해도 단계 유지 (회복은 휴식으로만), 퀴즈 중에도 졸음 감지 계속</li>
-<li>문장 틀이 같은 짝 (유사도 0.92) ⇒ 22문장 재작성, 참고 연구 Takayama &amp; Nass (2008), Zhang 외 (2025)</li>
+<li>문장 틀이 같은 짝 (유사도 0.92) ⇒ 22문장 재작성</li>
+<li>참고 연구
+<ul>
+<li>Takayama &amp; Nass (2008)</li>
+<li>Zhang 외 (2025)</li>
+</ul>
+</li>
 </ul>
 <hr/>
 <h1>눈 판정 모델 (CNN)</h1>
@@ -444,8 +471,21 @@ flowchart LR
 <h3>RAG 문서 (<code>knowledge/</code> 11개)</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th>파일</th><th>내용</th><th>쓰는 곳</th></tr></thead><tbody><tr><td><code>law_road_traffic_act_art45.txt</code></td><td>도로교통법 제45조 — 과로, 질병, 약물 등 상태 운전 금지 (졸음운전 법적 근거)</td><td>경고 안내 및 보고서 근거 (경고 경로 1순위)</td></tr><tr><td><code>law_road_traffic_act_art49.txt</code></td><td>도로교통법 제49조 — 운전 중 휴대전화 및 영상표시장치</td><td>핸즈프리 예외 (음성 퀴즈)</td></tr><tr><td><code>law_road_traffic_act_art154.txt</code></td><td>도로교통법 제154조 — 제45조 위반 30만원 이하 벌금 / 구류</td><td>규정 도우미 처벌 질문</td></tr><tr><td><code>law_road_traffic_decree_art29.txt</code></td><td>도로교통법 시행령 제29조 — 손으로 잡지 않고 쓰는 장치</td><td>핸즈프리 예외</td></tr><tr><td><code>law_freight_transport_rule_art21.txt</code></td><td>화물자동차 운수사업법 시행규칙 제21조 — 휴게시간 보장 (2시간 ⇒ 15분)</td><td>휴게 알림 및 관리자 보고서</td></tr><tr><td><code>law_freight_transport_rule_art22.txt</code></td><td>같은 규칙 제22조 — 운전자 휴게 및 휴대전화 준수사항</td><td>휴게 알림</td></tr><tr><td><code>law_passenger_transport_rule_art44_6.txt</code></td><td>여객자동차 운수사업법 시행규칙 제44조의6 — 버스 휴식시간</td><td>버스 기사 안내</td></tr><tr><td><code>law_traffic_accident_act_art3.txt</code></td><td>교통사고처리 특례법 제3조 — 처벌의 특례</td><td>사고 처벌 질문</td></tr><tr><td><code>guide_drowsy_driving_koroad_20250411.txt</code></td><td>한국도로교통공단 보도자료 — 졸음운전 통계 및 예방수칙</td><td>쉬는 방법 및 통계</td></tr><tr><td><code>guide_drowsy_driving_nfa_20240409.txt</code></td><td>정책브리핑 (소방청) — 졸음운전 예방수칙</td><td>쉬는 방법 및 통계</td></tr><tr><td><code>guide_rest_area_molit_20260811.txt</code></td><td>정책브리핑 (국토교통부) — 졸음쉼터 이용 안내</td><td>졸음쉼터 안내</td></tr></tbody></table></div>
 <ul>
-<li>문서 형식: 파일 1개 = 조 1개, 첫 줄 머리말 4칸 (법령명, 조항, 시행일, 출처 URL), 조항에 '해당 없음' = 일반 자료, '벌칙' / '처벌' = 처벌 주제 분류</li>
-<li>파일 이름: <code>law_</code> = 법령, <code>guide_</code> = 일반 자료, <code>law_freight</code> = 화물차 규정</li>
+<li>문서 형식
+<ul>
+<li>파일 1개 = 조 1개</li>
+<li>첫 줄 머리말 4칸 (법령명, 조항, 시행일, 출처 URL)</li>
+<li>조항에 '해당 없음' = 일반 자료</li>
+<li>'벌칙' / '처벌' = 처벌 주제 분류</li>
+</ul>
+</li>
+<li>파일 이름
+<ul>
+<li><code>law_</code> = 법령</li>
+<li><code>guide_</code> = 일반 자료</li>
+<li><code>law_freight</code> = 화물차 규정</li>
+</ul>
+</li>
 <li>색인: 문서 변경 시 다음 검색 때 <code>chroma_db/</code> 재생성, 문단 100개 초과 시 90개씩 1분 간격 (임베딩 무료 한도 분당 100)</li>
 <li>법령 원문 = 국가법령정보센터 HWP와 130문단 전부 대조 완료, 정책브리핑 자료 = 공공누리 제4유형 (변경 금지 및 출처 표기)</li>
 <li>미포함: 범칙금 및 과태료 액수 (법령 별표 내용 없음) ⇒ 휴대전화 처벌 질문은 금지 및 예외까지만 답변</li>
@@ -464,8 +504,21 @@ flowchart LR
 <h1>보안 및 개인정보</h1>
 <div class="n-tw"><table class="n-table"><thead><tr><th>데이터</th><th>보관</th><th>처리 위치</th></tr></thead><tbody><tr><td>출발 전 얼굴 사진 (5장)</td><td>개인 기준 EAR 계산 직후 삭제</td><td><code>/drive/calibrate</code></td></tr><tr><td>졸음 의심 사진 (취소)</td><td>확인 직후 삭제</td><td><code>/detect</code> (<code>uploads/tmp/</code>)</td></tr><tr><td>인증번호</td><td>5 ~ 10분</td><td>메일 / 전화 인증</td></tr><tr><td>로그인 토큰</td><td>12시간 (운행 중 ping으로 갱신)</td><td>JWT</td></tr><tr><td>졸음 확정 사진 및 기록</td><td>30일 뒤 자동 삭제</td><td><code>services/photo_cleanup.py</code></td></tr></tbody></table></div>
 <ul>
-<li>외부 전송: Gemini (졸음 판정 수치, 규정 도우미 질문, 얼굴 사진 X), Firebase, 구글 SMTP, Kakao (확정 위치 좌표, 쉼터 길찾기 출발 위치)</li>
-<li>미수집: 주행 영상, 음성 녹음, 가짜 얼굴 사진</li>
+<li>외부 전송
+<ul>
+<li>Gemini (졸음 판정 수치, 규정 도우미 질문, 얼굴 사진 X)</li>
+<li>Firebase</li>
+<li>구글 SMTP</li>
+<li>Kakao (확정 위치 좌표, 쉼터 길찾기 출발 위치)</li>
+</ul>
+</li>
+<li>미수집
+<ul>
+<li>주행 영상</li>
+<li>음성 녹음</li>
+<li>가짜 얼굴 사진</li>
+</ul>
+</li>
 </ul>
 <div class="n-tw"><table class="n-table"><thead><tr><th>접근 통제</th><th>내용</th></tr></thead><tbody><tr><td>동의</td><td>가입 시 사진, 위치 수집 및 외부 전송, 보관 동의 필수 (미동의 422)</td></tr><tr><td>권한 분리</td><td>기사 계정의 관리자 API 호출 403, 연락처는 관리자 전용 API</td></tr><tr><td>사진 열람</td><td>본인 및 관리자만, 권한 없음 / 미존재 모두 404, 캐싱 비활성화</td></tr><tr><td>암호화</td><td>비밀번호 Argon2 단방향 해시, 비밀 키 <code>.env</code> 분리</td></tr><tr><td>관리자 가입</td><td>등록 사번만 (<code>ADMIN_EMPLOYEE_NOS</code>), 같은 접속 주소 5번 틀리면 10분 잠금</td></tr><tr><td>구글 로그인</td><td>관리자는 id_token 항상 검증, 기사는 <code>FIREBASE_VERIFY</code></td></tr></tbody></table></div>
 <h2>메일 인증 구조 및 요청 제한</h2>
@@ -486,7 +539,7 @@ flowchart LR
 <div class="n-tw"><table class="n-table"><thead><tr><th>요청 제한</th><th>값</th></tr></thead><tbody><tr><td>같은 이메일 재요청</td><td>1분에 1번 (<code>MAIL_COOLDOWN_SEC</code>)</td></tr><tr><td>같은 이메일 시간당</td><td>1시간에 5번 (<code>MAIL_PER_EMAIL_HOURLY</code>)</td></tr><tr><td>서버 전체 하루</td><td>100통 (<code>MAIL_DAILY_LIMIT</code>)</td></tr></tbody></table></div>
 <hr/>
 <h1>설정값 (<code>config.py</code>)</h1>
-<div class="n-tw"><table class="n-table"><thead><tr><th>설정</th><th>값</th><th>설명</th></tr></thead><tbody><tr><td><code>EAR_THRESHOLD</code></td><td>0.23</td><td>기본 EAR 기준 (10/28 KPI 1️⃣ 0.20 ⇒ 0.23)</td></tr><tr><td><code>CONFIRM_OPEN_MARGIN</code></td><td>0.03</td><td>EAR ≥ 기준 + 이 값 ⇒ 확실히 뜸</td></tr><tr><td><code>CNN_CLOSED_PROB</code></td><td>0.4</td><td>CNN 감음 기준 (<code>eye_cnn_548.pt</code>)</td></tr><tr><td><code>CALIB_FRAMES</code> / <code>CALIB_RATIO</code></td><td>5장 / 0.7</td><td>개인 기준 = 뜬 눈 EAR 중간값 × 0.7 (0.15 ~ 0.25)</td></tr><tr><td><code>WINDOW_MIN</code></td><td>10분 (시연 3분)</td><td>졸음 횟수 구간 및 1단계 자동 해제</td></tr><tr><td><code>DRIVE_LIMIT_MIN</code></td><td>120분 (시연 2분)</td><td>연속 운전 휴게 알림</td></tr><tr><td><code>REST_MIN</code> / <code>REST_GRACE_MIN</code></td><td>15분 / 15분</td><td>휴식 인정 시간 / 알림 뒤 휴식 유예</td></tr><tr><td><code>PING_SEC</code></td><td>30초</td><td>앱 상태 전송 간격 (앱 <code>pingSec</code>과 동일)</td></tr><tr><td><code>TOKEN_EXPIRE_MIN</code></td><td>12시간</td><td>운행 중 로그인 끊김 방지</td></tr><tr><td><code>VOICE_QUIZ_MAX_TRIES</code> / <code>LISTEN_SEC</code></td><td>2번 / 10초</td><td>퀴즈 기회 / 듣는 시간</td></tr><tr><td><code>REPEAT_MIN_SCORE</code></td><td>0.7</td><td>따라 말하기 통과 기준 (KPI 5️⃣ 0.8 ⇒ 0.7)</td></tr><tr><td><code>ADMIN_SIGNUP_MAX_FAILS</code> / <code>LOCK_MIN</code></td><td>5번 / 10분</td><td>관리자 사번 알아맞히기 방지</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th>설정</th><th>값</th><th>설명</th></tr></thead><tbody><tr><td><code>EAR_THRESHOLD</code></td><td>0.23</td><td>기본 EAR 기준 (10/28 KPI(1) 0.20 ⇒ 0.23)</td></tr><tr><td><code>CONFIRM_OPEN_MARGIN</code></td><td>0.03</td><td>EAR ≥ 기준 + 이 값 ⇒ 확실히 뜸</td></tr><tr><td><code>CNN_CLOSED_PROB</code></td><td>0.4</td><td>CNN 감음 기준 (<code>eye_cnn_548.pt</code>)</td></tr><tr><td><code>CALIB_FRAMES</code> / <code>CALIB_RATIO</code></td><td>5장 / 0.7</td><td>개인 기준 = 뜬 눈 EAR 중간값 × 0.7 (0.15 ~ 0.25)</td></tr><tr><td><code>WINDOW_MIN</code></td><td>10분 (시연 3분)</td><td>졸음 횟수 구간 및 1단계 자동 해제</td></tr><tr><td><code>DRIVE_LIMIT_MIN</code></td><td>120분 (시연 2분)</td><td>연속 운전 휴게 알림</td></tr><tr><td><code>REST_MIN</code> / <code>REST_GRACE_MIN</code></td><td>15분 / 15분</td><td>휴식 인정 시간 / 알림 뒤 휴식 유예</td></tr><tr><td><code>PING_SEC</code></td><td>30초</td><td>앱 상태 전송 간격 (앱 <code>pingSec</code>과 동일)</td></tr><tr><td><code>TOKEN_EXPIRE_MIN</code></td><td>12시간</td><td>운행 중 로그인 끊김 방지</td></tr><tr><td><code>VOICE_QUIZ_MAX_TRIES</code> / <code>LISTEN_SEC</code></td><td>2번 / 10초</td><td>퀴즈 기회 / 듣는 시간</td></tr><tr><td><code>REPEAT_MIN_SCORE</code></td><td>0.7</td><td>따라 말하기 통과 기준 (KPI(5) 0.8 ⇒ 0.7)</td></tr><tr><td><code>ADMIN_SIGNUP_MAX_FAILS</code> / <code>LOCK_MIN</code></td><td>5번 / 10분</td><td>관리자 사번 알아맞히기 방지</td></tr></tbody></table></div>
 <hr/>
 <h1>모듈별 상세</h1>
 <blockquote class="n-quote"><p>각 파일 맨 위 주석 = 담당, 우선순위, 하는 일, 이름 약속 (다른 파일이 부르는 함수 이름 및 JSON 칸 이름은 변경 금지)</p></blockquote>
@@ -511,7 +564,7 @@ flowchart LR
 <hr/>
 <h1>도구, 배포 및 문제 해결</h1>
 <h2>1️⃣ 도구 목록</h2>
-<div class="n-tw"><table class="n-table"><thead><tr><th>도구</th><th>용도</th></tr></thead><tbody><tr><td><code>mock_server.py</code></td><td>DB 및 AI 없이 앱 화면 개발용 모의 서버 (진짜 서버와 같은 응답 모양)</td></tr><tr><td><code>tools/seed_demo.py</code></td><td>시연 데이터 입력</td></tr><tr><td><code>tools/send_test_mail.py</code></td><td>SMTP 메일 발송 시험</td></tr><tr><td><code>tools/kpi3_scenarios.py</code></td><td>KPI 3️⃣ 단계 전환 시나리오 자동 시험 (임시 SQLite, 가짜 AI)</td></tr><tr><td><code>tools/kpi4_rag.py</code></td><td>KPI 4️⃣ RAG 효과 비교 (질문 CSV는 드라이브)</td></tr><tr><td><code>tools/stt_score.py</code></td><td>KPI 5️⃣ STT 채점</td></tr><tr><td><code>tools/check_cnn.py</code>, <code>webcam_eye_cnn.py</code></td><td>CNN 모델 확인, 웹캠 실시간 확인</td></tr><tr><td><code>tools/eye_replay.py</code>, <code>kpi_frames.py</code>, <code>phone_drive_wandb.py</code></td><td>영상 재생, 프레임 정리 (앱 카메라 크기 640×480), 시연 폰 운행 W&amp;B 기록</td></tr><tr><td><code>tools/requirements-cnn.txt</code></td><td>CNN 도구용 torch 설치 목록</td></tr><tr><td><code>services/photo_cleanup.py --days 7</code></td><td>사진 정리 기준 일수 바꿔 수동 실행 (시연 및 시험용)</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th>도구</th><th>용도</th></tr></thead><tbody><tr><td><code>mock_server.py</code></td><td>DB 및 AI 없이 앱 화면 개발용 모의 서버 (진짜 서버와 같은 응답 모양)</td></tr><tr><td><code>tools/seed_demo.py</code></td><td>시연 데이터 입력</td></tr><tr><td><code>tools/send_test_mail.py</code></td><td>SMTP 메일 발송 시험</td></tr><tr><td><code>tools/kpi3_scenarios.py</code></td><td>KPI(3) 단계 전환 시나리오 자동 시험 (임시 SQLite, 가짜 AI)</td></tr><tr><td><code>tools/kpi4_rag.py</code></td><td>KPI(4) RAG 효과 비교 (질문 CSV는 드라이브)</td></tr><tr><td><code>tools/stt_score.py</code></td><td>KPI(5) STT 채점</td></tr><tr><td><code>tools/check_cnn.py</code>, <code>webcam_eye_cnn.py</code></td><td>CNN 모델 확인, 웹캠 실시간 확인</td></tr><tr><td><code>tools/eye_replay.py</code>, <code>kpi_frames.py</code>, <code>phone_drive_wandb.py</code></td><td>영상 재생, 프레임 정리 (앱 카메라 크기 640×480), 시연 폰 운행 W&amp;B 기록</td></tr><tr><td><code>tools/requirements-cnn.txt</code></td><td>CNN 도구용 torch 설치 목록</td></tr><tr><td><code>services/photo_cleanup.py --days 7</code></td><td>사진 정리 기준 일수 바꿔 수동 실행 (시연 및 시험용)</td></tr></tbody></table></div>
 <h2>2️⃣ 배포 (Railway)</h2>
 <ul>
 <li><code>Procfile</code>: <code>uvicorn main:app --host 0.0.0.0 --port $PORT</code></li>

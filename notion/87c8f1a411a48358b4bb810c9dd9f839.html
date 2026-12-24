@@ -1,5 +1,5 @@
 
-<h3><span style="background:rgba(68,131,97,.14);">✅ 요약</span></h3>
+<h3>요약</h3>
 <ul>
 <li>반쯤 감은 눈 학습 실험 상위 2개 시드 1 재학습 ⇒ run 2개 추가 (총 29개)
 <ul>
@@ -7,7 +7,7 @@
 <li><code>eye_cnn13_focal_s1</code> (focal loss, 헷갈리는 눈에 학습 비중, 시드 1)</li>
 </ul>
 </li>
-<li>두 시드 모두 반쯤 감은 사진 취소 ↓ 재현 ⇒ <code>eye_cnn13_half1</code> 23.8 ~ 24.3%, <code>eye_cnn13_focal</code> 24.7 ~ 25.2% vs 기준 <code>eye_cnn12_k100_100</code> 35.4 ~ 40.3%</li>
+<li><span style="background:rgba(68,131,97,.14);">✅ 두 시드 모두 반쯤 감은 사진 취소 ↓ 재현 ⇒ </span><span style="background:rgba(68,131,97,.14);"><code>eye_cnn13_half1</code></span><span style="background:rgba(68,131,97,.14);"> 23.8 ~ 24.3%, </span><span style="background:rgba(68,131,97,.14);"><code>eye_cnn13_focal</code></span><span style="background:rgba(68,131,97,.14);"> 24.7 ~ 25.2% vs 기준 </span><span style="background:rgba(68,131,97,.14);"><code>eye_cnn12_k100_100</code></span><span style="background:rgba(68,131,97,.14);"> 35.4 ~ 40.3%</span></li>
 <li>최종 후보 <code>eye_cnn13_half1_s0</code> + 기준 0.48 ⇒ 최종 시험에서 뜬 눈 오경보 ↑ 로 <span style="background:rgba(212,76,71,.13);"><b>탈락</b></span></li>
 <li>결론 ⇒ <span style="background:rgba(203,145,47,.15);"><b>서버 </b></span><span style="background:rgba(203,145,47,.15);"><b><code>eye_cnn_548</code></b></span><span style="background:rgba(203,145,47,.15);"><b> + 0.4 유지</b></span></li>
 </ul>

@@ -1,13 +1,13 @@
 
 <p><span style="background:rgba(212,76,71,.13);"><b>📢 각자 </b></span><span style="background:rgba(212,76,71,.13);"><b><code>.env</code></b></span><span style="background:rgba(212,76,71,.13);"><b>의 </b></span><span style="background:rgba(212,76,71,.13);"><b><code>GEMINI_EMBEDDING_MODEL</code></b></span><span style="background:rgba(212,76,71,.13);"><b>을 </b></span><span style="background:rgba(212,76,71,.13);"><b><code>gemini-embedding-2</code></b></span><span style="background:rgba(212,76,71,.13);"><b>로 교체 필요</b></span></p>
 <figure class="n-img"><img alt="" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></figure>
-<h3><span style="background:rgba(68,131,97,.14);">✅ 작업 내용 요약</span></h3>
+<h3>작업 내용 요약</h3>
 <ul>
 <li>중간 점검 피드백 반영 ⇒ 기준값 곡선, 고정 보고 형식, 조건별 표, CEW 원인 확인 (해상도는 일부 원인)</li>
 <li>세로 누르기 증강(vscale) 5개 설정 × MRL ⇒ AI-Hub 173 ⇒ AI-Hub 548 재학습 ⇒ 548 학습용 val 115명으로 고르기 및 시드 재확인 ⇒ <code>eye_cnn12_k085_100_s0</code> + 기준 0.11 선정</li>
 <li>Validation 151명 1회 측정 ⇒ 반쯤 감은 눈 취소 43.6% ⇒ 34.9%, 감은 눈 취소 <span style="background:rgba(68,131,97,.14);"><b>0%</b></span>, 단 뜬 눈 오경보 3.2% ⇒ <span style="background:rgba(212,76,71,.13);"><b>5.1%</b></span>, vscale 우위 <span style="background:rgba(212,76,71,.13);"><b>재현 안 됨</b></span> ⇒ 서버는 <code>eye_cnn_548.pt</code> + 0.4 유지, 강사님 보고 뒤 결정</li>
 <li>모델 전체 비교 (학습 O / X, 국내 / 국외, 적외선 / 컬러) ⇒ AI-Hub 71421 오경보 40 ~ 50% 는 EAR 조건 원인</li>
-<li>RAG 임베딩 <code>gemini-embedding-001</code> ⇒ <code>gemini-embedding-2</code> ⇒ 문단 1위 11 ⇒ <span style="background:rgba(68,131,97,.14);"><b>12 / 12</b></span>, 졸음운전 처벌 질문 거절 지시문 수정</li>
+<li><span style="background:rgba(68,131,97,.14);">✅ RAG 임베딩 </span><span style="background:rgba(68,131,97,.14);"><code>gemini-embedding-001</code></span><span style="background:rgba(68,131,97,.14);"> ⇒ </span><span style="background:rgba(68,131,97,.14);"><code>gemini-embedding-2</code></span><span style="background:rgba(68,131,97,.14);"> ⇒ 문단 1위 11 ⇒ </span><span style="background:rgba(68,131,97,.14);"><b>12 / 12</b></span><span style="background:rgba(68,131,97,.14);">, 졸음운전 처벌 질문 거절 지시문 수정</span></li>
 </ul>
 <div class="n-tabs"><div class="n-tabbar"><button class="on">CNN 중간 점검 기준값 곡선</button><button class="">CNN 중간 점검 조건별 표</button><button class="">CNN 중간 점검 CEW 원인</button><button class="">CNN 세로 누르기 증강</button><button class="">CNN 시드 재확인 및 측정</button><button class="">CNN 팀 사진 안전 확인</button><button class="">RAG 임베딩 교체</button><button class="">RAG 처벌 질문 지시문</button></div><div class="n-tab on"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3><b>결과</b></h3>
@@ -300,14 +300,14 @@
 </ul>
 <details class="n-toggle"><summary><span style="background:rgba(212,76,71,.13);"><b>한계</b></span></summary><div class="n-tb"><ul>
 <li>질문 12 ~ 16개 소규모</li>
-<li>KPI ④ 공식 (LLM만 vs RAG) 은 팀원 질문 대기로 아직 못 잼</li>
+<li>KPI(4) 공식 (LLM만 vs RAG) 은 팀원 질문 대기로 아직 못 잼</li>
 </ul></div></details></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3><b>결과</b></h3>
 <ul>
 <li>[졸음운전으로 사고 나면 처벌은?] ⇒ 근거는 맞게 찾는데 [제공된 자료에서 확인되지 않습니다] (원래 지시문 5 / 5 거절)</li>
 <li>원인 ⇒ <span style="background:rgba(212,76,71,.13);"><b>채팅 지시문</b></span>의 [다른 대상 근거 대신 적용 금지] 가 졸음 ⇒ 과로 연결까지 막음</li>
 <li>지시문 한 문장 추가 ⇒ 답함, 다른 질문 그대로</li>
-<li>단정 표현 위험 ⇒ [관련 근거로 안내 + 적용은 사안에 따라 다름] 으로 완화, 이 질문은 KPI ④ 집계 제외</li>
+<li>단정 표현 위험 ⇒ [관련 근거로 안내 + 적용은 사안에 따라 다름] 으로 완화, 이 질문은 KPI(4) 집계 제외</li>
 </ul></div></div>
 <div class="n-cols"><div class="n-col"><h3>문제</h3>
 <ul>
@@ -334,9 +334,9 @@
 <li>a1 [화물차 몇 시간 운전하면 쉬어야 해?] ⇒ 그대로 (2시간 ⇒ 15분, 연장 1시간 ⇒ 30분)</li>
 </ul>
 </li>
-<li>KPI ④ 의 LLM만 지시문도 같은 문장 ⇒ 두 조건 공정성 유지</li>
+<li>KPI(4)의 LLM만 지시문도 같은 문장 ⇒ 두 조건 공정성 유지</li>
 </ul>
-<h3>(3) KPI ④ 정리</h3>
+<h3>(3) KPI(4) 정리</h3>
 <ul>
 <li>a3 = 지시문 조정에 쓴 질문 ⇒ 집계 제외</li>
 <li>예전 메모 [knowledge/ 에 처벌 및 벌칙 조문 없음] ⇒ <span style="background:rgba(212,76,71,.13);"><b>틀림</b></span> (제154조 제3호 및 교특법 제3조 있음) ⇒ 고침</li>
@@ -345,11 +345,11 @@
 <hr/>
 <h3>고려사항</h3>
 <ul>
-<li>KPI ④ 전에 넣을지 검토 중인 RAG 수정 2가지 (코드 안 바꿈)
+<li>KPI(4) 전에 넣을지 검토 중인 RAG 수정 2가지 (코드 안 바꿈)
 <ul>
-<li><b>(1) 관련 없는 질문 기준 점수</b> ⇒ 지금은 기준 점수 없이 채팅 모델이 거절. 넣으면 모름 비율 ↑, 지어낸 조항 ↓, 단 기준 점수를 KPI ④ 가 아닌 별도 질문으로 골라야 함</li>
+<li><b>(1) 관련 없는 질문 기준 점수</b> ⇒ 지금은 기준 점수 없이 채팅 모델이 거절. 넣으면 모름 비율 ↑, 지어낸 조항 ↓, 단 기준 점수를 KPI(4)가 아닌 별도 질문으로 골라야 함</li>
 <li><b>(2) '방법' 단어</b> ⇒ <code>LAW_WORDS</code> 의 [법] 이 [방법] 에도 걸려 항상 법령 3 + 일반 1. 고치면 [예방 방법] 같은 안내 질문은 좋아지고 [전화 받는 방법] 같은 규정 질문은 법령을 놓칠 위험</li>
-<li>의견 ⇒ KPI ④ 는 지금 코드 그대로, 두 수정은 뒤에 따로 비교</li>
+<li>의견 ⇒ KPI(4)는 지금 코드 그대로, 두 수정은 뒤에 따로 비교</li>
 </ul>
 </li>
 <li>발표 소재 ⇒ 지시문 한 줄이 [안전한 거절] 과 [근거 있는 답] 을 가름</li>

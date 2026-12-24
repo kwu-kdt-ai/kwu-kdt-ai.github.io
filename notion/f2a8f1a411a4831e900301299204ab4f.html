@@ -1,9 +1,9 @@
 
-<h3><span style="background:rgba(68,131,97,.14);">✅ 작업 내용 요약</span></h3>
+<h3>작업 내용 요약</h3>
 <ul>
 <li>박은비 main 반영 ⇒ 충돌 0, 새 <code>config.py</code> 로 LLM, RAG, 음성 퀴즈 재시험 <span style="background:rgba(68,131,97,.14);"><b>통과</b></span></li>
 <li>앱 Firebase 준비 (SHA-1 및 <code>google-services.json</code>) ⇒ <code>app-debug.apk</code> 빌드 <span style="background:rgba(68,131,97,.14);"><b>성공</b></span>, 첫 화면은 에뮬레이터 과부하로 미확인</li>
-<li>MRL 눈 사진 CNN 학습 (ResNet18 전이학습) ⇒ test 11명 정확도 <span style="background:rgba(68,131,97,.14);"><b>95.9%</b></span>, 감음 재현율 <b>97.5%</b>, 데이터 유출 없음 확인</li>
+<li><span style="background:rgba(68,131,97,.14);">✅ MRL 눈 사진 CNN 학습 (ResNet18 전이학습) ⇒ test 11명 정확도 </span><span style="background:rgba(68,131,97,.14);"><b>95.9%</b></span><span style="background:rgba(68,131,97,.14);">, 감음 재현율 </span><span style="background:rgba(68,131,97,.14);"><b>97.5%</b></span><span style="background:rgba(68,131,97,.14);">, 데이터 유출 없음 확인</span></li>
 <li>규정 도우미 채팅 API (<code>chat_service.py</code> 및 <code>chat.py</code>) ⇒ 실제 Gemini 질문 5개, 지어낸 숫자 <span style="background:rgba(68,131,97,.14);"><b>0건</b></span></li>
 <li>증강 방식 = 딥러닝 8차시 원칙 대조 후 <b>증강 있음</b> 유지, 웹캠 검증 스크립트 준비 (MediaPipe 대기)</li>
 </ul>
@@ -186,7 +186,7 @@
 <h3>고려사항</h3>
 <ul>
 <li>기준값 표는 test 로 본 것 ⇒ 기준값을 바꾸려면 다른 데이터로 정해야 함</li>
-<li>실제 성능은 팀 사진 및 웹캠으로 따로 확인 (KPI ①)</li>
+<li>실제 성능은 팀 사진 및 웹캠으로 따로 확인 (KPI(1))</li>
 </ul>
 <details class="n-toggle"><summary><span style="background:rgba(212,76,71,.13);"><b>한계</b></span></summary><div class="n-tb"><ul>
 <li>MRL = 적외선 흑백, 눈만 꽉 찬 사진 ↔ 서버 = 폰 컬러 얼굴에서 잘라낸 눈 ⇒ 실제 정확도는 더 낮을 수 있음 (가장 큰 걱정)</li>

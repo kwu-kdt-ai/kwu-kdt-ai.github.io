@@ -1,11 +1,55 @@
 
 <p>이어서 공원 데이터, 학교(초, 중, 고) 데이터 전처리를 진행한 후, 인프라 데이터 통합을 진행해주시길 바랍니다. </p>
-<p>기존의 <code>business_univ_geo.py</code> 파일은 카카오맵 API를 사용하여 직장과 대학교 위치의 위도와 경도를 찾아내고 <code>/models/models.py</code> 파일을 수정하여 위도 및 경도 칼럼을 추가한 <code>infra_business</code> 테이블과 <code>infra_univ</code> 테이블에 데이터를 적재하는 코드로 확인되었습니다.</p>
-<p>데이터 병합 단계를 위한 칼럼 추가는 <code>/ml/ml.ipynb</code> 파일에서 DataFrame(df)를 통해 진행하고 있기 때문에, <code>business_univ_geo.py</code> 파일을 <code>.ipynb</code> 파일에서 실행할 수 있게 수정하여 <code>/ml/ml.ipynb</code> 파일에 업로드하였습니다. </p>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb"><p><b>첫 번째</b>로, <code>/ml/ml.ipynb</code> 파일을 복제하여 <code>/ml/ml(박은비).ipynb</code> 파일을 만든 후, <u>환경 설정 부분과 데이터베이스 연결 및 데이터 조회 부분, 전처리 중 인프라 데이터 부분 이외의 부분을 삭제</u>한 후 아래에 셀을 추가하여 <code>infra_business_df</code>, <code>infra_park_df</code>, <code>infra_univ_df</code>, <code>infra_school_df</code>를 가지고 전처리를 진행해주시면 됩니다. 환경 설정 부분과 데이터베이스 연결 및 데이터 조회 부분은 전체적인 환경 변수를 정의한 내용이니 수정하지 말아주세요. 필요한 라이브러리나 모듈이 있다면, 아래에 셀을 추가하여 불러와주시길 바랍니다.</p>
-<p><b>두 번째</b>로, 전처리한 내용을 <code>models/models.py</code>에 <code>InfraMaster</code> 클래스를 정의하여 <code>infra_master</code> 테이블을 만듭니다</p>
-<p><b>세 번째</b>로, 지하철 역 출입구 위치 데이터를 <span class="n-mention">@권덕윤</span>에게 <code>/models/models.py</code> 파일과 <code>.env</code> 파일, <code>/data/collect_infra.py</code> 파일을 받아 넣은 후, 전체 데이터베이스 리셋 파일 실행 후, 데이터 적재 파일(<code>/data</code> 폴더 안 파일)을 실행한 후, <code>/ml/ml(박은비).ipynb</code> 파일의 데이터베이스 연결 및 데이터 조회 부분 첫 번째 셀에서 인프라 데이터를 불러오는 코드 중 맨 아래에 아래의 코드를 추가합니다.</p>
+<ul>
+<li>기존 <code>business_univ_geo.py</code> 파일
+<ul>
+<li>카카오맵 API를 사용하여 직장과 대학교 위치의 위도와 경도 탐색</li>
+<li><code>/models/models.py</code> 파일을 수정하여 위도 및 경도 칼럼을 추가한 <code>infra_business</code> 테이블과 <code>infra_univ</code> 테이블에 데이터를 적재하는 코드로 확인</li>
+</ul>
+</li>
+<li>수정 내용
+<ul>
+<li>데이터 병합 단계를 위한 칼럼 추가는 <code>/ml/ml.ipynb</code> 파일에서 DataFrame(df)를 통해 진행 중</li>
+<li>⇒ <code>business_univ_geo.py</code> 파일을 <code>.ipynb</code> 파일에서 실행할 수 있게 수정하여 <code>/ml/ml.ipynb</code> 파일에 업로드</li>
+</ul>
+</li>
+</ul>
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
+<ul>
+<li><b>첫 번째</b>: <code>/ml/ml.ipynb</code> 파일을 복제해 <code>/ml/ml(박은비).ipynb</code> 파일 생성
+<ul>
+<li><u>환경 설정 부분과 데이터베이스 연결 및 데이터 조회 부분, 전처리 중 인프라 데이터 부분 이외의 부분을 삭제</u></li>
+<li>아래에 셀을 추가해 <code>infra_business_df</code>, <code>infra_park_df</code>, <code>infra_univ_df</code>, <code>infra_school_df</code>로 전처리 진행</li>
+<li>환경 설정 부분과 데이터베이스 연결 및 데이터 조회 부분은 전체적인 환경 변수를 정의한 내용이라 수정 금지</li>
+<li>필요한 라이브러리나 모듈은 아래에 셀을 추가해 불러오기</li>
+</ul>
+</li>
+<li><b>두 번째</b>: 전처리한 내용을 <code>models/models.py</code>에 <code>InfraMaster</code> 클래스로 정의해 <code>infra_master</code> 테이블 생성</li>
+<li><b>세 번째</b>: 지하철 역 출입구 위치 데이터 추가
+<ul>
+<li><span class="n-mention">@권덕윤</span>에게 <code>/models/models.py</code> 파일과 <code>.env</code> 파일, <code>/data/collect_infra.py</code> 파일을 받아 넣기</li>
+<li>전체 데이터베이스 리셋 파일 실행</li>
+<li>데이터 적재 파일(<code>/data</code> 폴더 안 파일) 실행</li>
+<li><code>/ml/ml(박은비).ipynb</code> 파일의 데이터베이스 연결 및 데이터 조회 부분 첫 번째 셀에서 인프라 데이터를 불러오는 코드 중 맨 아래에 아래의 코드 추가</li>
+</ul>
+</li>
+</ul>
 <pre><code class="language-python">infra_subway_df = pd.read_sql_table("infra_subway", con=engine)</code></pre>
-<p><code>infra_business_df</code>, <code>infra_park_df</code>, <code>infra_univ_df</code>, <code>infra_school_df</code>, <code>infra_subway_df</code>, <code>station_loc_df</code>를 가지고 병합하여 <code>infra_master_df</code>를 저장하고 <code>infra_master</code> 테이블에 적재합니다. 아래 사진은 <code>infra_master_df</code>의 예시 사진입니다. 칼럼 이름은 변경하는 것을 추천합니다. 해발 고도 칼럼은 이전에 Google Colab에서 실행했을 때도 데이터 오류가 생겼었기에 추가하지 않는 것을 권장합니다.</p>
+<ul>
+<li>병합 및 적재
+<ul>
+<li><code>infra_business_df</code>, <code>infra_park_df</code>, <code>infra_univ_df</code>, <code>infra_school_df</code>, <code>infra_subway_df</code>, <code>station_loc_df</code>를 병합해 <code>infra_master_df</code> 저장 후 <code>infra_master</code> 테이블에 적재</li>
+<li>아래 사진은 <code>infra_master_df</code>의 예시 (칼럼 이름은 변경 추천)</li>
+<li>해발 고도 칼럼은 이전에 Google Colab에서 실행했을 때도 데이터 오류가 생겨 추가하지 않는 것을 권장</li>
+</ul>
+</li>
+</ul>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a4806ea0f3d8e3ad4b57a0_e288f1a4.png"/></figure></div></div>
-<p><span style="background:rgba(212,76,71,.13);"><b>참고</b></span> 전처리 및 병합은 <code>ml(박은비).ipynb</code> 파일의DataFrame(df)에서만 진행합니다. DataFrame(df)의 이름은 <a class="n-link" href="#seoul_bike/n/9878f1a411a483eba93481480ae7d19b">📄 서브 프로젝트 변수 규칙</a>을 참고해주세요.</p>
+<ul>
+<li><span style="background:rgba(212,76,71,.13);"><b>참고</b></span>
+<ul>
+<li>전처리 및 병합은 <code>ml(박은비).ipynb</code> 파일의 DataFrame(df)에서만 진행</li>
+<li>DataFrame(df)의 이름은 <a href="https://app.notion.com/p/9878f1a411a483eba93481480ae7d19b">📄 서브 프로젝트 변수 규칙</a> 참고</li>
+</ul>
+</li>
+</ul>

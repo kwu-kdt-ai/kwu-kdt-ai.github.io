@@ -13,7 +13,13 @@ id: 43c8f1a411a4810fbfc3f8fbb50cd523
 <li><b>배포 주소</b>: <a href="https://sleepdetector-production-aecd7971.up.railway.app/">https://sleepdetector-production-aecd7971.up.railway.app</a></li>
 <li><b>API 문서(Swagger)</b>: <a href="https://sleepdetector-production-aecd7971.up.railway.app/docs">https://sleepdetector-production-aecd7971.up.railway.app/docs</a></li>
 <li><b>개발 기간</b>: 2026.10.12 ~ 2026.11.26 (6주)</li>
-<li><b>상세 문서</b>: <a href="02_README_%EC%84%9C%EB%B2%84.md">서버 README</a>, <a href="03_README_%EC%95%B1.md">앱 README</a>, <a href="04_README_%EB%85%B8%ED%8A%B8%EB%B6%81.md">노트북 README</a></li>
+<li><b>상세 문서</b>
+<ul>
+<li><a href="02_README_%EC%84%9C%EB%B2%84.md">서버 README</a></li>
+<li><a href="03_README_%EC%95%B1.md">앱 README</a></li>
+<li><a href="04_README_%EB%85%B8%ED%8A%B8%EB%B6%81.md">노트북 README</a></li>
+</ul>
+</li>
 </ul>
 <hr/>
 <h1>프로젝트 개요</h1>
@@ -393,8 +399,19 @@ xychart-beta horizontal
     bar [0.5, 0.21, 0, 0, 0]
     bar [0, 0, 0.1, 0.07, 0.05]</pre>
 <ul>
-<li>측정: 실제 서버, 갤럭시 S10, 20회, 폰 밀리초 자동 기록 (1차 판정 제외)</li>
-<li>결과: 평균 0.21초, 최대 0.26초, 20/20 통과</li>
+<li>측정
+<ul>
+<li>실제 서버, 갤럭시 S10, 20회</li>
+<li>폰 밀리초 자동 기록 (1차 판정 제외)</li>
+</ul>
+</li>
+<li>결과
+<ul>
+<li>평균 0.21초</li>
+<li>최대 0.26초</li>
+<li>20/20 통과</li>
+</ul>
+</li>
 <li>가장 긴 구간: 사진 변환 (카메라 프레임 ⇒ jpg)</li>
 </ul>
 <h2>4️⃣ 단계 전환 정확도</h2>
@@ -527,7 +544,12 @@ flutter run</code></pre>
 <div class="n-tw"><table class="n-table"><thead><tr><th>ID</th><th>영역</th><th>기능 요구사항</th><th>우선</th></tr></thead><tbody><tr><td>FR-01</td><td>인증</td><td>사번 회원가입 및 로그인</td><td>P0</td></tr><tr><td>FR-02</td><td>개인화</td><td>출발 전 개인 눈 기준 측정 (5초)</td><td>P1</td></tr><tr><td>FR-03</td><td>1차 판정</td><td>연속 감김 1.5초, PERCLOS 15%, 고개 숙임 3초</td><td>P0</td></tr><tr><td>FR-04</td><td>2차 판정</td><td>CNN + EAR 재판정, 확실히 뜬 눈은 취소</td><td>P0</td></tr><tr><td>FR-05</td><td>단계 경고</td><td>10분 내 졸음 횟수 ⇒ 0 ~ 3단계 화면 및 음성</td><td>P0</td></tr><tr><td>FR-06</td><td>각성 확인</td><td>2단계 음성 퀴즈, 2회 실패 시 단계 상승</td><td>P1</td></tr><tr><td>FR-07</td><td>해제</td><td>정차 ⇒ 15분 휴식 ⇒ 1단계 / 조치완료 ⇒ 0단계</td><td>P0</td></tr><tr><td>FR-08</td><td>예방</td><td>2시간 연속 운전 휴게 알림 및 미준수 기록</td><td>P1</td></tr><tr><td>FR-09</td><td>관제</td><td>실시간 경고, 긴급 알림, AI 보고서</td><td>P0</td></tr><tr><td>FR-10</td><td>부가</td><td>졸음쉼터 안내, 규정 도우미, 운행 기록, 통계</td><td>P2</td></tr></tbody></table></div>
 <ul>
 <li>P0 필수, P1 차별점, P2 부가 ⇒ <b>전부 구현</b></li>
-<li>비기능 요구사항: 정확성, 성능, 신뢰성, 사용성, 효율성 ⇒ KPI 1️⃣ ~ 6️⃣으로 검증, 보안 (사진 즉시 삭제, JWT, 해시) 및 가용성 (AI 장애 시 템플릿 대체) ⇒ 설계 반영</li>
+<li>비기능 요구사항
+<ul>
+<li>정확성, 성능, 신뢰성, 사용성, 효율성 ⇒ KPI(1) ~ (6)으로 검증</li>
+<li>보안 (사진 즉시 삭제, JWT, 해시) 및 가용성 (AI 장애 시 템플릿 대체) ⇒ 설계 반영</li>
+</ul>
+</li>
 </ul>
 <h3>주요 결정</h3>
 <pre class="mermaid">%%{init: {

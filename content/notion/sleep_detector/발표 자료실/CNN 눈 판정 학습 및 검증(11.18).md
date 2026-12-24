@@ -13,7 +13,13 @@ id: 5168f1a411a483e6b5f001c1b4371585
 <li>서버 모델 = <b><code>eye_cnn_548.pt</code></b> (ResNet18, MRL ⇒ AI-Hub 173 ⇒ AI-Hub 548 컬러 순서로 학습, 기준 0.4)</li>
 <li>정확도를 결정한 요인 ⇒ 모델 종류 X, <b>데이터</b> O</li>
 <li>최종 시험 후보 탈락 ⇒ 규칙대로 서버 모델 유지</li>
-<li><span style="background:rgba(51,126,169,.13);">11/18 추가</span> 베이스라인 82.5% ⇒ 최종 99.4% 비교 ([베이스라인 ⇒ 실험 ⇒ 최종값]), W&amp;B 실험 관리 ([실험 진행 및 관리]), 김세호 요청 문구 통일 ([미세조정], [서버 확인 규칙], [한계])</li>
+<li><span style="background:rgba(51,126,169,.13);">11/18 추가</span>
+<ul>
+<li>베이스라인 82.5% ⇒ 최종 99.4% 비교 ([베이스라인 ⇒ 실험 ⇒ 최종값])</li>
+<li>W&amp;B 실험 관리 ([실험 진행 및 관리])</li>
+<li>김세호 요청 문구 통일 ([미세조정], [서버 확인 규칙], [한계])</li>
+</ul>
+</li>
 </ul>
 <pre class="mermaid">flowchart LR
     A["MRL Eye Dataset&lt;br/&gt;외국인, 적외선&lt;br/&gt;eye_cnn.pt&lt;br/&gt;균형 82.5%"] --&gt;|"한국인 운전자 미세조정&lt;br/&gt;(학습률 1/10)"| B["AI-Hub 173&lt;br/&gt;한국인, 적외선&lt;br/&gt;eye_cnn_aihub.pt&lt;br/&gt;균형 93.8%"]
@@ -91,7 +97,13 @@ id: 5168f1a411a483e6b5f001c1b4371585
 <h3>한국인 운전자 데이터로 미세조정</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>구분</b></th><th><b>내용</b></th></tr></thead><tbody><tr><th><b>해결</b></th><td>MRL 모델에서 시작 ⇒ AI-Hub 173으로 미세조정 (학습률 1/10) ⇒ <code>eye_cnn_aihub.pt</code> (적외선용, 현재 보관)</td></tr><tr><th><b>결과</b></th><td>  • 균형 정확도 82.5% ⇒ <span style="background:rgba(68,131,97,.14);"><b>93.8%</b></span><br/>  • 뜬 눈 재현율 73.2 ⇒ 95.9%<br/>  • 감음 정밀도 40 ⇒ 81.2%<br/>  • MRL 96.2% 유지</td></tr><tr><th><b>세부 결과</b></th><td>  • 트럭(서비스 대상) 86.0 ⇒ <b>96.5%</b><br/>  • 마스크 착용 시에도 차이 1%p (93.2 vs 94.1%)<br/>  • AI-Hub 173만으로 처음부터 학습 ⇒ MRL 92.9%로 하락 ⇒ MRL에서 시작한 미세조정이 우수</td></tr></tbody></table></div>
 <ul>
-<li><b>공들인 점</b>: 학습 데이터도 서버와 동일하게 추출 (MediaPipe 눈 특징점 ⇒ <code>crop_eye</code> ⇒ <code>prep_eye</code>), 운전자 단위 분할, 정확도 대신 균형 정확도 (실제 도로는 뜬 눈 83%)</li>
+<li><b>공들인 점</b>
+<ul>
+<li>학습 데이터도 서버와 동일하게 추출 (MediaPipe 눈 특징점 ⇒ <code>crop_eye</code> ⇒ <code>prep_eye</code>)</li>
+<li>운전자 단위 분할</li>
+<li>정확도 대신 균형 정확도 (실제 도로는 뜬 눈 83%)</li>
+</ul>
+</li>
 <li><b>문제 ⇒ 해결</b>: AI-Hub 해외 IP 다운로드 차단 ⇒ Colab 사용 불가 ⇒ 국내 PC에서 수령 후 추출</li>
 <li><b>발견 사항</b>: 마스크 착용 시 서버 얼굴 미검출 47.6% (AI-Hub, 미착용 시 4.7%) ⇒ 얼굴을 찾지 못하면 취소 ⇒ 계속 감으면 6초 재전송으로 확정 (김세호 통일 문구, 11/18)</li>
 <li><b>파일</b>: <code>notebooks/aihub_crop.py</code> (AI-Hub 사진 ⇒ 서버와 같은 방식으로 눈 영역 추출)</li>
@@ -159,12 +171,18 @@ id: 5168f1a411a483e6b5f001c1b4371585
 <li><b>취소 기준</b>: CNN 0.3 미만 그리고 EAR 0.26 이상 (EAR 0.26 = 기준 0.23 + 0.03, 개인 기준 사용 시 개인 기준 + 0.03)</li>
 <li><b>설계 이유</b>: 가장 위험한 오류 = 실제 졸음인데 경고 취소</li>
 <li><b>결과</b>: 팀 사진 반쯤 감은 눈 취소 48.6% (CNN 단독) ⇒ 26.6% (이중 확인) ⇒ <span style="background:rgba(68,131,97,.14);"><b>22.9%</b></span> (<code>eye_cnn_548</code>)</li>
-<li><b>감은 눈 취소</b>: 팀 사진 0/159, AI-Hub 548 Validation 0/900, CEW 0/1,171</li>
+<li><b>감은 눈 취소</b>
+<ul>
+<li>팀 사진 0/159</li>
+<li>AI-Hub 548 Validation 0/900</li>
+<li>CEW 0/1,171</li>
+</ul>
+</li>
 <li><b>발견 사항</b>: CNN 단독(48.6%)이 EAR 단독(34.9%)보다 불리 ⇒ [CNN을 도입했다] X, [어떻게 결합할지까지 수치로 결정했다] O</li>
 <li><b>시연 도구</b>: <code>sleep_detector_api/tools/webcam_eye_cnn.py</code> (웹캠 실시간, 모델이 보는 64×64 눈 표시, 서버 판정 한 줄)</li>
 <li><b>그림 계획</b>: 규칙별 취소율 표, 웹캠 도구 화면</li>
 </ul></div></div>
-<h3><span style="background:rgba(120,120,120,.12);">⚠️ 한계: 눈만으로 해결되지 않는 상황</span></h3>
+<h3>한계: 눈만으로 해결되지 않는 상황</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>상황</b></th><th><b>결과</b></th><th><b>대응</b></th></tr></thead><tbody><tr><th><b>고개 숙임</b></th><td>뜬 눈도 100% 감음 판정</td><td>앱 고개 숙임 규칙이 담당 (김세호)</td></tr><tr><th><b>선글라스 + 감은 눈</b></th><td>휴대폰이 2/10만 의심 ⇒ 서버까지 사진 미전송</td><td>남은 한계 (대응 기능 없음, 11/18)</td></tr><tr><th><b>반쯤 감은 눈</b></th><td>서버 23 ~ 44% 취소</td><td>PERCLOS(누적 비율)로 보완</td></tr><tr><th><b>CEW (외국인 인터넷 사진)</b></th><td>뜬 눈 68% 감음</td><td>원인 = 해상도 일부 + 사진 자체 차이 (EAR도 32% 오판) + 추가 학습의 일반성 손실</td></tr></tbody></table></div>
 <ul>
 <li><b>그림 계획</b>: 조건별 표 (밝은 곳, 어두운 곳, 마스크, 선글라스, 고개)</li>
@@ -173,7 +191,16 @@ id: 5168f1a411a483e6b5f001c1b4371585
 <h3>베이스라인 ⇒ 실험 ⇒ 최종값 (11/18 추가, 틀 45쪽, 테마본 44쪽)</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>단계</b></th><th><b>모델 (특징)</b></th><th><b>변경 사항</b></th><th><b>시험지</b></th><th><b>결과</b></th></tr></thead><tbody><tr><th><b>베이스라인</b></th><td><code>eye_cnn.pt</code> (MRL만, ResNet18)</td><td>—</td><td>AI-Hub 173 실제 도로 (눈 33,190개)</td><td>균형 82.5%, 감음 정밀도 40.0%</td></tr><tr><th><b>실험 1</b></th><td><code>eye_cnn_aihub.pt</code> (MRL ⇒ AI-Hub 173)</td><td>한국인 운전자 미세조정 (학습률 1/10)</td><td>같은 시험지</td><td>균형 93.8%, 감음 정밀도 81.2%</td></tr><tr><th><b>실험 2 (최종)</b></th><td><code>eye_cnn_548.pt</code> (+ AI-Hub 548 컬러, 기준 0.4)</td><td>휴대폰과 같은 컬러 사진 추가 학습</td><td>AI-Hub 548 Validation 151명</td><td>83.1% ⇒ <b>99.4%</b>, 감은 눈 취소 9.2% ⇒ 0%</td></tr><tr><th><b>실험 3 (탈락)</b></th><td><code>eye_cnn13_half1_s0</code> (반쯤 감은 눈 = 감음 학습)</td><td>반쯤 라벨 학습</td><td>AI-Hub 548 TS_G1_2 255명 (처음 쓰는 인물)</td><td>반쯤 취소 47.6 ⇒ 33.2%, 오경보 +2.9%p ⇒ 탈락</td></tr></tbody></table></div>
 <ul>
-<li><b>실험 기준 (결과 확인 전)</b>: 균형 정확도 (감은 눈 비중 2 ~ 17%), 감은 눈 취소 증가 시 X, 오경보 +1%p 초과 시 X, 시드 2개, 시험지 1회만, 규칙 사전 커밋 (<code>notebooks/new_test_rules.md</code>)</li>
+<li><b>실험 기준 (결과 확인 전)</b>
+<ul>
+<li>균형 정확도 (감은 눈 비중 2 ~ 17%)</li>
+<li>감은 눈 취소 증가 시 X</li>
+<li>오경보 +1%p 초과 시 X</li>
+<li>시드 2개</li>
+<li>시험지 1회만</li>
+<li>규칙 사전 커밋 (<code>notebooks/new_test_rules.md</code>)</li>
+</ul>
+</li>
 <li><b>발견 사항</b>: 정확도를 결정한 요인 = 모델 종류 X, 데이터 O (EfficientNet-B0, MobileNetV3, 앙상블도 유사)</li>
 </ul>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/5168f1a411a483e6b5f001c1b4371585_7.png"/><figcaption class="n-cap">베이스라인 ⇒ 실험 ⇒ 최종값 | CNN 눈 판정 (테마본)</figcaption></figure></div></div>
@@ -186,9 +213,24 @@ id: 5168f1a411a483e6b5f001c1b4371585
     D --&gt; E["5️⃣ 새 시험지 1회&lt;br/&gt;⇒ 채택 / 탈락"]
     E --&gt; F["6️⃣ 노션 W&amp;B 실험 관리 기록&lt;br/&gt;및 팀 회의"]</pre>
 <ul>
-<li><b>프로젝트</b>: <code>eye-cnn</code> (CNN, 장수연), <code>eye-kpi1</code> (KPI 1️⃣, 김세호)</li>
-<li><b>명명 규칙</b>: run 이름 <code>b_{실험}_{설정}_s{시드}</code> (예: <code>b_v13_half1_s0</code>), 그룹 vscale12 / exp13 / eval, 태그 = 서버 모델 / 베이스라인 / 후보 / 탈락</li>
-<li><b>기록 항목</b>: 설정, val 손실, 재현율, 기준값별 표, 차종별 표 / 사진 업로드 X (AI-Hub 재배포 금지 ⇒ 수치만)</li>
+<li><b>프로젝트</b>: <code>eye-cnn</code> (CNN, 장수연), <code>eye-kpi1</code> (KPI(1), 김세호)</li>
+<li><b>명명 규칙</b>
+<ul>
+<li>run 이름 <code>b_{실험}_{설정}_s{시드}</code> (예: <code>b_v13_half1_s0</code>)</li>
+<li>그룹 vscale12 / exp13 / eval</li>
+<li>태그 = 서버 모델 / 베이스라인 / 후보 / 탈락</li>
+</ul>
+</li>
+<li><b>기록 항목</b>
+<ul>
+<li>설정</li>
+<li>val 손실</li>
+<li>재현율</li>
+<li>기준값별 표</li>
+<li>차종별 표</li>
+<li>사진 업로드 X (AI-Hub 재배포 금지 ⇒ 수치만)</li>
+</ul>
+</li>
 <li><b>규모</b>: <code>eye-cnn</code> 29개 (11/07 기준), <code>eye-kpi1</code> = 김세호 작성 예정</li>
 <li><b>발견 사항</b>: 시드만 바꿔도 MRL 시험 96 ~ 97%로 동일 ⇒ 한국인 운전자 감음 재현율 66 ~ 92% ⇒ 공개 데이터 점수로 모델 선정 X</li>
 </ul>

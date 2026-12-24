@@ -10,11 +10,11 @@ id: 0f58f1a411a4820aa4ae01efe2884280
 형식: html
 ---
 
-<h3><span style="background:rgba(68,131,97,.14);">✅ 요약</span></h3>
+<h3>요약</h3>
 <ul>
 <li>세로 누르기 증강 선택 모델 <code>eye_cnn12_k085_100_s0</code> (세로 85 ~ 100% 누르기, 기준 0.11) 을 AI-Hub 548 Validation 151명 (한국인, 웹캠 컬러, 학습 제외) 에서 1회 측정 ⇒ <span style="background:rgba(212,76,71,.13);"><b>우위 재현 안 됨</b></span> (반쯤 취소 34.9% vs 기준 모델 33.6%)</li>
 <li>반쯤 감은 눈 학습 실험 5개 (그룹 <code>exp13</code>) ⇒ 반쯤 감은 눈을 감음으로, 0.5 로, focal loss, 감음 65% 뽑기, 입력 96×96</li>
-<li>고르기 (AI-Hub 548 Training 중 고르기용 115명) ⇒ <code>eye_cnn13_half1_s0</code> (반쯤 ⇒ 감음 학습) 반쯤 취소 <span style="background:rgba(68,131,97,.14);"><b>24.3%</b></span>, <code>eye_cnn13_focal_s0</code> (focal loss) 24.7% vs 기준 35.4%</li>
+<li><span style="background:rgba(68,131,97,.14);">✅ 고르기 (AI-Hub 548 Training 중 고르기용 115명) ⇒ </span><span style="background:rgba(68,131,97,.14);"><code>eye_cnn13_half1_s0</code></span><span style="background:rgba(68,131,97,.14);"> (반쯤 ⇒ 감음 학습) 반쯤 취소 </span><span style="background:rgba(68,131,97,.14);"><b>24.3%</b></span><span style="background:rgba(68,131,97,.14);">, </span><span style="background:rgba(68,131,97,.14);"><code>eye_cnn13_focal_s0</code></span><span style="background:rgba(68,131,97,.14);"> (focal loss) 24.7% vs 기준 35.4%</span></li>
 <li><code>eye_cnn13_half1_s0</code> ⇒ MRL Eye Dataset test 균형 <span style="background:rgba(212,76,71,.13);"><b>65.7%</b></span>, 적외선 뜬 눈도 감음 쪽으로 기울음</li>
 </ul>
 <h3>실험 개요</h3>

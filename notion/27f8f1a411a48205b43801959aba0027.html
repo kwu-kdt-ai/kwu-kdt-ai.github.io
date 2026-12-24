@@ -1,5 +1,5 @@
 
-<div class="n-tabs"><div class="n-tabbar"><button class="on">촬영 자료 정리</button><button class="">KPI ① 측정 결과</button><button class="">CNN 채택 회의 반영</button><button class="">고개 숙임 규칙</button><button class="">팀원 전달 및 확인</button></div><div class="n-tab on"><h2>1. 폰 ⇒ PC 옮기기 (USB)</h2>
+<div class="n-tabs"><div class="n-tabbar"><button class="on">촬영 자료 정리</button><button class="">KPI(1) 측정 결과</button><button class="">CNN 채택 회의 반영</button><button class="">고개 숙임 규칙</button><button class="">팀원 전달 및 확인</button></div><div class="n-tab on"><h2>1. 폰 ⇒ PC 옮기기 (USB)</h2>
 <ul>
 <li>카톡 등 메신저는 사진을 압축하므로 쓰지 않고, 시연 폰(갤럭시 S10)을 USB 로 연결해 <b>adb 로 원본 그대로</b> 복사</li>
 <li>오늘 찍은 파일: <b>영상 10개, 사진 280장 (962MB)</b>, 폰 원본과 파일 크기 전부 일치 확인</li>
@@ -30,11 +30,17 @@ venv\Scripts\python tools/kpi_frames.py photo &lt;고개 숙임&gt; images --peo
 <ul>
 <li>영상: 2초 대기 뒤 5초 구간마다 1.5, 2.5, 3.5초 지점 ⇒ 영상 1개에 open, half, closed 6장씩</li>
 <li>영상 프레임 크기: 자르지 않고 긴 변 640 (세로 영상 ⇒ <b>360×640</b>, 박은비 수정 반영 — 앱 화면과 얼굴 크기가 같게)</li>
-<li>이름 예: <code>a_bright_open_v01.jpg</code> (영상), <code>a_dark_half_s03.jpg</code> (사진), <code>c_bright_down_open_s01.jpg</code> (조건)</li>
+<li>이름 예
+<ul>
+<li><code>a_bright_open_v01.jpg</code> (영상)</li>
+<li><code>a_dark_half_s03.jpg</code> (사진)</li>
+<li><code>c_bright_down_open_s01.jpg</code> (조건)</li>
+</ul>
+</li>
 </ul>
 <h2>5. 라벨 확인</h2>
 <ul>
-<li><b>서버 EAR 로 확인</b>: 영상 10개와 사진 10묶음 모두 EAR 이 open &gt; half &gt; closed 순서, 얼굴 못 찾음 0장</li>
+<li><b>서버 EAR 로 확인</b>한 결과, 영상 10개와 사진 10묶음 모두 EAR 이 open &gt; half &gt; closed 순서, 얼굴 못 찾음 0장</li>
 <li>라벨과 숫자가 안 맞는 프레임은 확대해서 눈으로 확인
 <ul>
 <li><code>a_bright_closed_v04</code> (눈이 덜 감김), <code>a_bright_half_v05</code> (거의 감김) ⇒ <b>2장 삭제</b> (팀원 확인 후)</li>
@@ -50,7 +56,12 @@ venv\Scripts\python tools/kpi_frames.py photo &lt;고개 숙임&gt; images --peo
    └─▶ [PC] KPI 노트북 ⇒ 비교표 · 추천 기준값</code></pre>
 <ul>
 <li>두 서버 CSV 모두 458장 전부 얼굴 찾음 및 CNN 판정</li>
-<li>폰 측정 앱은 <b>파일 저장 실패</b> (Android 12 에서 앱 전용 폴더를 경로로 직접 못 만듦) ⇒ 같은 결과가 로그에 남아 있어서 <code>adb logcat</code> 으로 458줄 복구, 파일 이름 458장 모두 서버 CSV 와 일치</li>
+<li>폰 측정 앱은 <b>파일 저장 실패</b> (Android 12 에서 앱 전용 폴더를 경로로 직접 못 만듦)
+<ul>
+<li>같은 결과가 로그에 남아 있어서 <code>adb logcat</code> 으로 458줄 복구</li>
+<li>파일 이름 458장 모두 서버 CSV 와 일치</li>
+</ul>
+</li>
 <li>장수연이 <code>eye_cnn.ipynb</code> 4번 구간으로 같은 458장을 다시 계산 ⇒ <b>두 모델 모두 458/458 서버 값과 일치</b></li>
 </ul>
 <h2>2. 완전히 감은 눈 (기본 428장, 균형 정확도)</h2>
@@ -110,7 +121,7 @@ is_definitely_open = cnn_open and ear_open</code></pre>
 <div class="n-tw"><table class="n-table"><thead><tr><th></th><th>취소</th></tr></thead><tbody><tr><td>감은 눈</td><td>0 / 159</td></tr><tr><td>반쯤 감은 눈</td><td><b>29 / 109 = 26.6%</b> (예전 규칙 48.6%)</td></tr><tr><td>뜬 눈 (오탐 걸러 냄)</td><td>160 / 160</td></tr><tr><td>고개 돌림</td><td>20 / 20</td></tr><tr><td>고개 숙임</td><td>0 / 10 ⇒ 졸음 의심 유지 (고개 규칙과 같은 방향)</td></tr></tbody></table></div>
 <ul>
 <li>장수연 계산 및 KPI 노트북 숫자와 정확히 같음</li>
-<li><b>KPI ③ 시나리오 12/12 통과</b> (박은비도 main 에 시험으로 합쳐 12/12, flutter analyze 문제 없음 확인)</li>
+<li><b>KPI(3) 시나리오 12/12 통과</b> (박은비도 main 에 시험으로 합쳐 12/12, flutter analyze 문제 없음 확인)</li>
 <li>둘 다 뜸이어야 취소하므로 실제 주행에서 괜한 경고가 조금 늘 수 있음 ⇒ 4주차 시연 폰 시험에서 확인</li>
 </ul>
 <h2>3. KPI 노트북 수정</h2>
@@ -136,7 +147,7 @@ is_definitely_open = cnn_open and ear_open</code></pre>
 <li>김세호 PC: 있음 (장수연 원본과 SHA-256 같음), 박은비 PC: 장수연에게 받아 넣음</li>
 </ul></div><div class="n-tab"><h2>1. 왜 필요한가</h2>
 <ul>
-<li>KPI ① 조건 사진: 고개를 숙이고 눈을 뜬 사진 10장을 <b>ML Kit 10/10, 서버 EAR 9/10, CNN 8/10</b> 이 ‘감음’ 으로 봄</li>
+<li>KPI(1) 조건 사진에서 고개를 숙이고 눈을 뜬 사진 10장을 <b>ML Kit 10/10, 서버 EAR 9/10, CNN 8/10</b> 이 ‘감음’ 으로 봄</li>
 <li>눈 판정 방법이 아니라 <b>각도의 문제</b> ⇒ CNN 으로 해결 안 됨</li>
 <li>현실에서는 고개를 푹 숙이는 것 자체가 졸음 신호일 수 있음 ⇒ <b>숙임 ⇒ 졸음 의심</b> 규칙으로 넣기로 결정</li>
 <li>내비 및 계기판을 오래 내려다볼 때 경고가 나는 것은 <b>발표에서 한계로</b> 말함</li>
@@ -173,7 +184,7 @@ static const int headBaseSec = 60;         // 평소 각도 계산 구간
 static const int headBaseMinFrames = 20;   // 평소 각도를 낼 최소 프레임 수</code></pre>
 <h2>4. 확인</h2>
 <ul>
-<li><code>flutter analyze</code> 문제 없음, 박은비가 main 에 시험으로 합쳐 KPI ③ 12/12</li>
+<li><code>flutter analyze</code> 문제 없음, 박은비가 main 에 시험으로 합쳐 KPI(3) 12/12</li>
 <li><b>실제 카메라로는 아직 안 돌려 봄</b> (폰에는 측정 앱이 설치돼 있음)</li>
 </ul>
 <h2>5. 남은 일 및 한계</h2>
@@ -214,15 +225,45 @@ static const int headBaseMinFrames = 20;   // 평소 각도를 낼 최소 프레
 </ul>
 <h2>4. 박은비 확인 결과</h2>
 <ul>
-<li><code>eb5f4b87</code> main 시험 합치기: 충돌 없음, flutter analyze 문제 없음, KPI ③ 12/12</li>
-<li>박은비가 <code>config.py</code> 를 회의 기준대로 수정 (<code>USE_CNN</code>, 미세조정 모델, 0.4, EAR 0.23)</li>
+<li><code>eb5f4b87</code> main 시험 합치기
+<ul>
+<li>충돌 없음</li>
+<li>flutter analyze 문제 없음</li>
+<li>KPI(3) 12/12</li>
+</ul>
+</li>
+<li>박은비가 <code>config.py</code> 를 회의 기준대로 수정
+<ul>
+<li><code>USE_CNN</code></li>
+<li>미세조정 모델</li>
+<li>0.4</li>
+<li>EAR 0.23</li>
+</ul>
+</li>
 <li>요청 2가지 반영 ⇒ <code>83ec0d45</code> (주석 및 미세수면 사진, 3번 문서 4절)</li>
-<li>발표 기록용 표 전달 (5번 서버 확인, 고개 숙임 CNN, 조명별 / 사람별 균형 정확도)</li>
+<li>발표 기록용 표 전달
+<ul>
+<li>5번 서버 확인</li>
+<li>고개 숙임 CNN</li>
+<li>조명별 / 사람별 균형 정확도</li>
+</ul>
+</li>
 </ul>
 <h2>5. 남은 일</h2>
 <ol>
-<li>리허설: 고개 숙임 규칙 실제 동작, 계기판 / 내비 볼 때 괜한 경고, 서버가 취소 안 한 것 중 실제로 뜬 눈이었던 경우</li>
+<li>리허설
+<ul>
+<li>고개 숙임 규칙 실제 동작</li>
+<li>계기판 / 내비 볼 때 괜한 경고</li>
+<li>서버가 취소 안 한 것 중 실제로 뜬 눈이었던 경우</li>
+</ul>
+</li>
 <li>측정 앱 파일 저장 실패 수정 (급하지 않음 — logcat 으로 꺼낼 수 있음)</li>
-<li>전지혜에게: 고개를 숙이면 경고가 난다는 동작 공유, <code>upload_screen</code> 에서 <code>analyzeFile</code> 사용 가능</li>
+<li>전지혜에게
+<ul>
+<li>고개를 숙이면 경고가 난다는 동작 공유</li>
+<li><code>upload_screen</code> 에서 <code>analyzeFile</code> 사용 가능</li>
+</ul>
+</li>
 <li>촬영 원본 및 결과 CSV 구글 드라이브에 올리기</li>
 </ol></div></div>
