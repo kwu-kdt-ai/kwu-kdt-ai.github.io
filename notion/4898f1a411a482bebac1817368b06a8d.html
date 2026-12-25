@@ -35,7 +35,15 @@
 <h3>(1) 기존 학습 3개 기록</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>run</b></th><th><b>데이터</b></th><th><b>시작 가중치</b></th><th><b>학습률</b></th><th><b>멈춘 에포크</b></th><th><b>최고 에포크 (val 손실)</b></th></tr></thead><tbody><tr><td><code>b_mrl_lr3e-4_s0</code></td><td>MRL</td><td>ImageNet</td><td>3e-4</td><td>4</td><td>1 (0.0986)</td></tr><tr><td><code>b_ft_lr3e-5_s0</code></td><td>MRL ⇒ AI-Hub 173</td><td>MRL만</td><td>3e-5 (1/10)</td><td>5</td><td>4 (0.1475)</td></tr><tr><td><code>b_aihub-only_lr3e-4_s0</code></td><td>AI-Hub 173</td><td>ImageNet</td><td>3e-4</td><td>4</td><td>1 (0.1440)</td></tr></tbody></table></div>
 <ul>
-<li>공통: ResNet18, 64×64 흑백, <code>prep_eye</code>, batch 256, val 손실 기준 조기 종료</li>
+<li>공통
+<ul>
+<li>ResNet18</li>
+<li>64×64 흑백</li>
+<li><code>prep_eye</code></li>
+<li>batch 256</li>
+<li>val 손실 기준 조기 종료</li>
+</ul>
+</li>
 <li>MRL만 및 AI-Hub만 ⇒ 1 에포크 최고, 이후 train 손실만 ↓, val 손실 ↑ (과적합)<br/>⇒ 조기 종료가 1 에포크 가중치 보존</li>
 <li>미세조정 ⇒ 작은 학습률로 4 에포크까지 val 손실 꾸준히 ↓ (0.1661 ⇒ 0.1475)</li>
 </ul>
@@ -234,7 +242,12 @@
 <hr/>
 <h3>고려사항</h3>
 <ul>
-<li>검토한 대안 ⇒ 오픈스트리트맵 (Leaflet, 키 및 결제 없음), 목록 + 길찾기만 ⇒ 키 교체로 해결되어 미사용</li>
+<li>검토한 대안 ⇒ 키 교체로 해결되어 미사용
+<ul>
+<li>오픈스트리트맵 (Leaflet, 키 및 결제 없음)</li>
+<li>목록 + 길찾기만</li>
+</ul>
+</li>
 <li>키는 코드, GitHub, 단톡 X, 커밋 전 실제 키 포함 여부 비교 (매번 0건)</li>
 </ul></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3><b>결과</b></h3>

@@ -82,7 +82,15 @@ flowchart LR
     class QZ orange
     class WN red</pre>
 <ul>
-<li>하단 탭: <b>홈, 운행 기록, 가까운 졸음쉼터, 규정 도우미, MY</b></li>
+<li>하단 탭
+<ul>
+<li><b>홈</b></li>
+<li><b>운행 기록</b></li>
+<li><b>가까운 졸음쉼터</b></li>
+<li><b>규정 도우미</b></li>
+<li><b>MY</b></li>
+</ul>
+</li>
 </ul>
 <h2>2️⃣ 디자인</h2>
 <div class="n-tw"><table class="n-table"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>분위기</td><td>  • 신한 슈퍼SOL 느낌<br/>  • 바탕 <code>#F0F4FB</code> 그라데이션<br/>  • 남색 탭바</td></tr><tr><td>글꼴</td><td>스포카 한 산스 Neo (예전 Pretendard)</td></tr><tr><td>규격</td><td>  • 버튼 높이 56, 둥글기 16<br/>  • 누르면 살짝 작아지는 버튼<br/>  • 아이폰식 확인 창</td></tr><tr><td>캐릭터</td><td>  • 단계별 표정의 동그란 해 캐릭터 (<code>widgets/buddy.dart</code>)<br/>  • 3단계 캐릭터 콩콩</td></tr><tr><td>앱 아이콘</td><td>단계 표정 4개, 스플래시는 단계 얼굴 파도타기 + 스피너</td></tr><tr><td>문장</td><td>문장 끝 마침표 없음, 한글 단어 중간 줄바꿈 방지</td></tr></tbody></table></div>
@@ -239,5 +247,22 @@ assets/
 <li><code>services/drive_log.dart</code>: [운행 시작] ~ [운행 종료]를 폰에 기록 ⇒ 홈 리포트 '운행 1', '운행 2' 묶음</li>
 <li><code>services/rest_area_service.dart</code>: <code>assets/rest_areas.json</code> 읽기, 서버 도로 거리 요청 (실패 시 직선 거리)</li>
 <li><code>assets/rest_areas.json</code>: 공공데이터 「전국졸음쉼터표준데이터」 ⇒ <code>notebooks/rest_areas_json.py</code>로 생성</li>
-<li><code>widgets/</code> 전체: auth_ui, buddy, chatbot_icon, contact_dialog, google_logo, home_ui, month_picker, month_report, owl_says, press, stage_layout, system_status, verify_field, web_ui</li>
+<li><code>widgets/</code> 전체
+<ul>
+<li>auth_ui</li>
+<li>buddy</li>
+<li>chatbot_icon</li>
+<li>contact_dialog</li>
+<li>google_logo</li>
+<li>home_ui</li>
+<li>month_picker</li>
+<li>month_report</li>
+<li>owl_says</li>
+<li>press</li>
+<li>stage_layout</li>
+<li>system_status</li>
+<li>verify_field</li>
+<li>web_ui</li>
+</ul>
+</li>
 </ul>

@@ -10,7 +10,13 @@ id: 0d38f1a411a483b7a0db818c0a0e9d4e
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3>운행 기록, AI 보고서 및 MY 분석 구성</h3>
 <ul>
-<li><b>파일</b>: <code>lib/screens/history_screen.dart</code> (운행 기록), <code>lib/screens/event_detail_screen.dart</code> (AI 보고서), <code>lib/widgets/month_report.dart</code> (MY 이번 달 운행 분석)</li>
+<li><b>파일</b>
+<ul>
+<li><code>lib/screens/history_screen.dart</code> (운행 기록)</li>
+<li><code>lib/screens/event_detail_screen.dart</code> (AI 보고서)</li>
+<li><code>lib/widgets/month_report.dart</code> (MY 이번 달 운행 분석)</li>
+</ul>
+</li>
 </ul>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>화면</b></th><th><b>구성</b></th></tr></thead><tbody><tr><th><b>운행 기록</b></th><td>  • 노랑 카드 [졸음 경고 n건 · 지난달 대비]<br/>  • 단계별 캐릭터 + 건수 및 비율<br/>  • 달력 (경고 발생일 표시)<br/>  • 단계 필터<br/>  • 날짜별 타임라인</td></tr><tr><th><b>AI 보고서</b></th><td>  • 해당 단계 색 카드, 운행 회차<br/>  • 사진 및 실제 주소 (geocoding)<br/>  • AI 분석 (상황, 단계 판정 이유, 관련 법규 ⇒ 법령 원문 보기)<br/>  • 기사 대처</td></tr><tr><th><b>MY</b></th><td>  • 월 선택<br/>  • 운행, 주의, 휴식 권고, 긴급 건수<br/>  • 졸음이 잦은 시간대 막대그래프<br/>  • 이번 달 정리</td></tr></tbody></table></div></div></div>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">

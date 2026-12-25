@@ -26,8 +26,18 @@
 <li><b>증상</b>: <code>Connection closed before test suite loaded</code>, 한 번은 멈춤</li>
 <li><b>원인 확인</b>: <code>-v</code> 로그에서 테스트 연결 파일 주소가 <code>.../Users/%EC%97%B002/...</code>로 변환돼 있었고, <code>flutter_tester</code>가 <code>Could not create root isolate</code>로 실패</li>
 <li><b>시도한 것</b>: 8.3 짧은 경로로 같은 폴더를 가리키기 ⇒ 이 PC에는 짧은 이름이 없음(한글 2글자 + 숫자라 별칭이 안 생김)</li>
-<li><b>해결</b>: 테스트 <b>명령 안에서만</b> <code>TEMP</code> / <code>TMP</code>를 <code>D:\flt_tmp</code>로 지정. 시스템 설정은 바꾸지 않음</li>
-<li><b>알게 된 것</b>: <code>flutter analyze</code> / 실행 / 빌드는 한글 경로에서도 정상. 문제는 <code>flutter test</code>뿐</li>
+<li><b>해결</b>
+<ul>
+<li>테스트 <b>명령 안에서만</b> <code>TEMP</code> / <code>TMP</code>를 <code>D:\flt_tmp</code>로 지정</li>
+<li>시스템 설정은 바꾸지 않음</li>
+</ul>
+</li>
+<li><b>알게 된 것</b>
+<ul>
+<li><code>flutter analyze</code> / 실행 / 빌드는 한글 경로에서도 정상</li>
+<li>문제는 <code>flutter test</code>뿐</li>
+</ul>
+</li>
 </ul>
 <h3>(2) 테스트로 찾은 <b>실제 코드 버그</b></h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th>버그</th><th>증상</th><th>고침</th></tr></thead><tbody><tr><td><code>setState(() =&gt; _future = ...)</code> — 화살표가 <code>Future</code>를 반환</td><td>홈의 당겨서 새로고침, 프로필의 [다시 시도]를 누르면 Flutter 오류</td><td>중괄호로 대입만 하도록 수정 (홈, 프로필, 기록)</td></tr><tr><td>받은 목록을 복사하지 않고 그대로 정렬</td><td>다른 테스트가 같은 목록을 쓰면 순서가 바뀜</td><td>복사해서 정렬</td></tr><tr><td>mock 서버에서 <code>PHOTOS</code> 변수를 파일 뒤쪽에 정의</td><td>서버가 켜지는 순간 <code>reset_all()</code>이 먼저 불려 오류가 날 뻔함</td><td>변수를 앞쪽(<code>USERS</code> 옆)으로 이동</td></tr><tr><td>빠르게 실패하는 요청</td><td>화면이 결과를 받기 전에 끝나면 "처리 안 된 오류" 가능</td><td><code>Future.ignore()</code> 추가 (오류는 화면이 받아서 안내)</td></tr></tbody></table></div>

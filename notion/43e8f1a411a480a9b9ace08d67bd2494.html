@@ -55,7 +55,12 @@
 <ul>
 <li>베이스라인 8개 모델 비교 ⇒ 6개 모델(XGBoost · LightGBM · RandomForest · Lasso · Ridge · ElasticNet) Optuna 튜닝</li>
 <li>LightGBM + XGBoost <code>VotingRegressor</code>를 비교 기준으로 사용</li>
-<li>일반 <code>StackingRegressor</code>는 시계열에서 미래 데이터가 학습에 섞이는 누수 발생 ⇒ <code>TimeSeriesSplit(n_splits=5)</code> 폴드를 직접 돌며 OOF 예측을 만드는 <code>ManualStackingRegressor</code> 구현, 메타 모델은 <code>Ridge</code></li>
+<li>일반 <code>StackingRegressor</code>는 시계열에서 미래 데이터가 학습에 섞이는 누수 발생
+<ul>
+<li><code>TimeSeriesSplit(n_splits=5)</code> 폴드를 직접 돌며 OOF 예측을 만드는 <code>ManualStackingRegressor</code> 구현</li>
+<li>메타 모델은 <code>Ridge</code></li>
+</ul>
+</li>
 </ul>
 <h3>최종 Test 평가</h3>
 <p>Val 과적합을 막기 위해 학습 과정에서 쓰지 않은 마지막 20% 구간으로 챔피언 모델을 한 번만 평가</p>
@@ -70,7 +75,13 @@
 <h3>실험 기록 현황</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th>실험</th><th>기간</th><th>run 수</th><th>저장된 아티팩트</th></tr></thead><tbody><tr><th><code>bike_demand_prediction_baseline</code></th><td>07.17 ~ 07.20</td><td>42</td><td>  • 8개 모델 × 4개 타깃 피처 중요도 그래프<br/>  • 모델 파일 (<code>model.pkl</code> · <code>model.skops</code>)</td></tr><tr><th><code>bike_demand_prediction_tuning</code></th><td>07.18 ~ 07.27</td><td>135</td><td>  • 모델 × 타깃별 <code>best_params.json</code><br/>  • 피처 중요도 그래프 (XGBoost는 Top 10 전용 그래프 별도)</td></tr><tr><th><code>bike_demand_prediction_ensemble</code></th><td>07.25 ~ 07.26</td><td>-</td><td>  • Voting · Stacking · 챔피언 모델 파일</td></tr></tbody></table></div>
 <ul>
-<li>튜닝은 같은 모델 · 타깃을 여러 번 다시 돌리며 탐색 범위를 조정 ⇒ Ridge · Lasso · ElasticNet 4차, XGBoost 3차, LightGBM 2 ~ 3차까지 기록</li>
+<li>튜닝은 같은 모델 · 타깃을 여러 번 다시 돌리며 탐색 범위를 조정
+<ul>
+<li>Ridge · Lasso · ElasticNet 4차</li>
+<li>XGBoost 3차</li>
+<li>LightGBM 2 ~ 3차까지 기록</li>
+</ul>
+</li>
 <li>GradientBoosting · LinearRegression은 튜닝 실험 초기(07.18)에 탐색 파라미터 없이 기록된 뒤 튜닝 대상에서 제외</li>
 <li>지표(RMSLE · RMSE · MAE)는 MLflow 기록 서버(팀원 PC의 로컬 파일 저장소)에만 있고, Supabase에는 그래프 · 파라미터 · 모델 파일만 저장</li>
 </ul>
@@ -89,7 +100,13 @@
 <div class="n-tw"><table class="n-table"><thead><tr><th>XGBoost</th><th>일반 대여</th><th>일반 반납</th><th>새싹 대여</th><th>새싹 반납</th></tr></thead><tbody><tr><th><code>n_estimators</code></th><td>499</td><td>466</td><td>488</td><td>482</td></tr><tr><th><code>learning_rate</code></th><td>0.0220</td><td>0.0164</td><td>0.0213</td><td>0.0159</td></tr><tr><th><code>max_depth</code></th><td>8</td><td>8</td><td>9</td><td>8</td></tr><tr><th><code>min_child_weight</code></th><td>9</td><td>4</td><td>9</td><td>8</td></tr><tr><th><code>subsample</code></th><td>0.866</td><td>0.899</td><td>0.688</td><td>0.727</td></tr><tr><th><code>colsample_bytree</code></th><td>0.610</td><td>0.617</td><td>0.762</td><td>0.832</td></tr></tbody></table></div>
 <div class="n-tw"><table class="n-table"><thead><tr><th>RandomForest</th><th>일반 대여</th><th>일반 반납</th><th>새싹 대여</th><th>새싹 반납</th></tr></thead><tbody><tr><th><code>n_estimators</code></th><td>250</td><td>150</td><td>250</td><td>200</td></tr><tr><th><code>max_depth</code></th><td>10</td><td>10</td><td>10</td><td>10</td></tr><tr><th><code>min_samples_split</code></th><td>16</td><td>29</td><td>31</td><td>22</td></tr><tr><th><code>max_features</code></th><td>sqrt</td><td>sqrt</td><td>sqrt</td><td>sqrt</td></tr></tbody></table></div>
 <ul>
-<li>선형 모델(일반 대여 기준): Ridge <code>alpha</code> 49.2, Lasso <code>alpha</code> 0.0100, ElasticNet <code>alpha</code> 0.0001 · <code>l1_ratio</code> 0.508</li>
+<li>선형 모델(일반 대여 기준)
+<ul>
+<li>Ridge <code>alpha</code> 49.2</li>
+<li>Lasso <code>alpha</code> 0.0100</li>
+<li>ElasticNet <code>alpha</code> 0.0001 · <code>l1_ratio</code> 0.508</li>
+</ul>
+</li>
 <li>새싹 타깃 LightGBM은 <code>reg_alpha</code> · <code>reg_lambda</code> 규제가 일반 타깃보다 크게 잡힘</li>
 <li>새싹 반납 챔피언인 RandomForest는 모든 타깃에서 깊이 10 · <code>sqrt</code> 피처 샘플링으로 수렴</li>
 </ul>
@@ -113,7 +130,18 @@ best_params = mlflow.artifacts.load_dict(f"runs:/{run_id}/{best_params_files[0]}
 <li>일반 타깃은 자기 자신의 lag(1 · 24 · 168시간)가 2 ~ 4위로 시계열 관성이 강함</li>
 <li>새싹 타깃은 반대편 타깃(대여 ⇔ 반납)의 이동평균 · lag가 상위권 ⇒ 대여 흐름과 반납 흐름이 서로의 예측 신호로 쓰임</li>
 <li>기상 변수는 <code>precipitation</code> · <code>temperature</code> · <code>month</code> 정도만 Top 10에 진입</li>
-<li>튜닝된 RandomForest(새싹 반납) 기준 하위 10개: <code>is_bad_weather</code>, <code>is_season_change</code>, <code>is_biz_hour</code>, <code>is_extreme_temp</code>, <code>subway_last_mile_synergy</code>, <code>is_long_weekend</code>, <code>is_riverside_park</code>, <code>synergy_biz_weekday</code> 등 이진 플래그 · 시너지 변수</li>
+<li>튜닝된 RandomForest(새싹 반납) 기준 하위 10개 (이진 플래그 · 시너지 변수)
+<ul>
+<li><code>is_bad_weather</code></li>
+<li><code>is_season_change</code></li>
+<li><code>is_biz_hour</code></li>
+<li><code>is_extreme_temp</code></li>
+<li><code>subway_last_mile_synergy</code></li>
+<li><code>is_long_weekend</code></li>
+<li><code>is_riverside_park</code></li>
+<li><code>synergy_biz_weekday</code> 등</li>
+</ul>
+</li>
 </ul>
 <details class="n-toggle"><summary><h4>피처 중요도 그래프 (Supabase 저장본)</h4></summary><div class="n-tb"><figure class="n-img"><img alt="" loading="lazy" src="https://(프로젝트).(Supabase)/storage/v1/object/public/mlflow-artifacts/556999428113252672/f06c5523be574b71aa5cd83e7e3ea777/artifacts/feature_importances/XGBoost_general_rent_cnt_3_feature_importance.png"/><figcaption class="n-cap">XGBoost 일반 대여 Top 10</figcaption></figure>
 <figure class="n-img"><img alt="" loading="lazy" src="https://(프로젝트).(Supabase)/storage/v1/object/public/mlflow-artifacts/556999428113252672/a2d3cb02714e479f94ce83196de780a0/artifacts/feature_importances/XGBoost_general_rtn_cnt_3_feature_importance.png"/><figcaption class="n-cap">XGBoost 일반 반납 Top 10</figcaption></figure>

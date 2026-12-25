@@ -28,7 +28,13 @@
 <ul>
 <li><code>law_</code> = 법령, <code>guide_</code> = 일반 자료 (사람이 보기 위한 구분)</li>
 <li>실제 분류 기준 = 파일 이름 X ⇒ <b>첫 줄 머리말 4칸</b> (법령명/자료명, 조항, 시행일/발행일, 출처 URL), 조항 칸 [해당 없음] ⇒ 일반 자료</li>
-<li><code>knowledge/README.md</code> 재작성 ⇒ 파일 목록, 머리말 형식, 주의사항 (2시간 / 15분 적용 범위, 제45조 = 졸음운전 근거, 요약본 이용 조건)</li>
+<li><code>knowledge/README.md</code> 재작성
+<ul>
+<li>파일 목록</li>
+<li>머리말 형식</li>
+<li>주의사항 (2시간 / 15분 적용 범위, 제45조 = 졸음운전 근거, 요약본 이용 조건)</li>
+</ul>
+</li>
 </ul>
 <hr/>
 <h3>(1) 분할 재현</h3>
@@ -54,7 +60,12 @@
 </ul>
 <details class="n-toggle"><summary><span style="background:rgba(212,76,71,.13);"><b>한계</b></span></summary><div class="n-tb"><ul>
 <li>법령은 필요한 호만 발췌, 조 전체 원문 아님</li>
-<li>이후 변경: 11.02 법령 조 전체 원문, 일반 자료 원문, 벌칙 조문 추가 ⇒ 11개, 11.04 임베딩 <code>gemini-embedding-2</code> 교체</li>
+<li>이후 변경
+<ul>
+<li>11.02 법령 조 전체 원문, 일반 자료 원문, 벌칙 조문 추가 ⇒ 11개</li>
+<li>11.04 임베딩 <code>gemini-embedding-2</code> 교체</li>
+</ul>
+</li>
 </ul></div></details></div><div class="n-tab"><div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3><b>결과</b></h3>
 <ul>
@@ -97,7 +108,13 @@
 </ul>
 </li>
 <li>설정 = <code>_cfg()</code> ⇒ <code>config.py</code> ⇒ .env ⇒ 기본값 (당시 <code>config.py</code> 가 주석뿐)</li>
-<li>대표 규정 (mock) 3개 = 원문 ⇒ 제45조 ①, 화물 제22조 제6호, 여객 제44조의6 ③2호</li>
+<li>대표 규정 (mock) 3개 = 원문
+<ul>
+<li>제45조 ①</li>
+<li>화물 제22조 제6호</li>
+<li>여객 제44조의6 ③2호</li>
+</ul>
+</li>
 </ul>
 <hr/>
 <h3>(1) 핵심 경로 순서</h3>
@@ -113,7 +130,9 @@
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>vehicle</b></th><th><b>1번째</b></th><th><b>2번째</b></th><th><b>3번째</b></th></tr></thead><tbody><tr><td>freight</td><td>제45조 ①</td><td>화물 제22조 제6호</td><td>화물 제21조 제23호</td></tr><tr><td>bus_intercity</td><td>제45조 ①</td><td>여객 ③2호</td><td>여객 ③1호</td></tr><tr><td>bus_city</td><td>제45조 ①</td><td>여객 ①항</td><td>여객 ②항</td></tr><tr><td>None</td><td>제45조 ①</td><td>여객 ③2호</td><td>화물 제22조 제6호</td></tr></tbody></table></div>
 <h3>(3) 채팅 경로</h3>
 <ul>
-<li>법령 단어 10개 [규정, 법, 의무, 허용, 금지, 근거 …], 일반 단어 9개 [통계, 치사율, 예방, 방법, 주기 …], 조문당 최대 2개</li>
+<li>법령 단어 10개 [규정, 법, 의무, 허용, 금지, 근거 …]</li>
+<li>일반 단어 9개 [통계, 치사율, 예방, 방법, 주기 …]</li>
+<li>조문당 최대 2개</li>
 </ul>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>질의</b></th><th><b>1위</b></th></tr></thead><tbody><tr><td>[핸즈프리]</td><td>제49조 제10호 및 시행령 제29조 <span style="background:rgba(68,131,97,.14);">적절</span></td></tr><tr><td>[환기 주기]</td><td>예방 자료 <span style="background:rgba(68,131,97,.14);">적절</span></td></tr><tr><td>[시내버스 휴식]</td><td>여객 제44조의6 ①항 <span style="background:rgba(68,131,97,.14);">적절</span></td></tr></tbody></table></div>
 <h3>(4) 실패 경로</h3>
@@ -146,7 +165,15 @@
 </ul></div></div>
 <h3>고려사항</h3>
 <ul>
-<li>차종 판별 순서 ⇒ 화물 파일 ⇒ freight / [노선 여객자동차] ⇒ bus / [시외버스] ⇒ bus_intercity / [시내버스 / 마을버스] ⇒ bus_city / 그 외 all</li>
+<li>차종 판별 순서
+<ul>
+<li>화물 파일 ⇒ freight</li>
+<li>[노선 여객자동차] ⇒ bus</li>
+<li>[시외버스] ⇒ bus_intercity</li>
+<li>[시내버스 / 마을버스] ⇒ bus_city</li>
+<li>그 외 all</li>
+</ul>
+</li>
 <li>커밋 <code>60b0ecf</code>, <code>9ecebcd</code>, <code>9def4b1</code></li>
 </ul>
 <details class="n-toggle"><summary><span style="background:rgba(212,76,71,.13);"><b>한계</b></span></summary><div class="n-tb"><ul>
@@ -173,7 +200,13 @@
 <h3>구현</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>방법</b></th><th><b>내용</b></th></tr></thead><tbody><tr><td>입력</td><td><code>eye</code> 칸 = <code>reason</code>, <code>closed_sec</code>, <code>perclos</code>, <code>eye_open_prob</code>, <code>ear</code>, <code>sleep_count_10min</code> (기획안 9-1 및 9-4 이름, 없는 칸 생략 가능)</td></tr><tr><td>입력 정리</td><td>졸음 종류 한글 (microsleep ⇒ 미세수면, perclos ⇒ 피로 누적), PERCLOS ⇒ [최근 30초 눈 감은 비율 33%]</td></tr><tr><td>사진</td><td>base64 data URL <code>image_url</code>, 없거나 못 읽으면 숫자만</td></tr><tr><td>모델</td><td><code>gemini-3.5-flash-lite</code> ⇒ 실패 시 <code>gemini-3.1-flash-lite</code> <b>1회만</b></td></tr><tr><td>호출 설정</td><td>SDK <code>max_retries=0</code>, timeout 15초, temperature 0.2, reasoning_effort low</td></tr><tr><td>프롬프트</td><td>역할 = 운수회사 관제 시스템 요약 담당 / 지시 = 한국어 1 ~ 2문장, 사진 및 숫자만, 원인 / 건강 / 감정 추측 금지, 숫자 바꾸기 및 새 숫자 금지 / 예시 = 기획안 6-1 출력 예 / 형식 = 요약 문장만</td></tr><tr><td>코드 보증</td><td><code>_normalize</code> ⇒ 코드펜스, [요약:], 따옴표 제거, 한글 없음 거부, 120자 초과 시 [다.] / [요.] 경계에서 자르기, <b>입력에 없는 숫자 거부</b></td></tr></tbody></table></div>
 <ul>
-<li>모델 설정 이유 ⇒ 무료 한도 모델당 하루 약 20회, 실패한 호출도 한도 포함, <code>gemini-3.8-flash</code> 는 503 (서버 과부하) 및 60초 초과 반복 (10.13)</li>
+<li>모델 설정 이유
+<ul>
+<li>무료 한도 모델당 하루 약 20회</li>
+<li>실패한 호출도 한도 포함</li>
+<li><code>gemini-3.8-flash</code> 는 503 (서버 과부하) 및 60초 초과 반복 (10.13)</li>
+</ul>
+</li>
 <li>허용 숫자 = 입력값 + 반올림 + 소수 1, 2자리 + perclos × 100 + 기준 숫자 10, 30</li>
 </ul>
 <hr/>
@@ -229,7 +262,13 @@
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>함수</b></th><th><b>동작</b></th></tr></thead><tbody><tr><td><code>make_quiz(user_id, qtype=None, event_id=None)</code></td><td>문제 1개 ⇒ <code>{quiz_id, type, speak, display, listen_sec}</code>, 정답 및 event_id 는 서버 메모리에만</td></tr><tr><td><code>check_answer(quiz_id, answer_text)</code></td><td>통과 여부 bool, 채점한 문제 삭제, 없는 문제 ⇒ KeyError (<code>quiz.py</code> 404)</td></tr><tr><td><code>get_quiz(quiz_id)</code> <span style="color:#787774;">신규</span></td><td>채점 전 정보 (정답 제외) ⇒ user_id, type, event_id, attempt, display, 없으면 None</td></tr></tbody></table></div>
 <ul>
 <li>약속된 이름 및 인자 유지, <code>event_id</code> = 기본값 있는 추가 인자 (기획안 9-6 [문제 낼 때 event_id 함께 기억])</li>
-<li><code>get_quiz</code> 추가 이유 ⇒ <code>quiz.py</code> 의 404, 같은 유형 다음 문제, 결과를 붙일 경고 결정</li>
+<li><code>get_quiz</code> 추가 이유
+<ul>
+<li><code>quiz.py</code> 의 404</li>
+<li>같은 유형 다음 문제</li>
+<li>결과를 붙일 경고 결정</li>
+</ul>
+</li>
 </ul>
 <hr/>
 <h3>(1) 따라 말하기 문장</h3>
@@ -242,12 +281,25 @@
 <li>안전 다짐 문장 ⇒ 퀴즈 중 스스로 [쉬어 가겠다] 를 소리 내어 말함</li>
 </ul>
 </li>
-<li><b>예</b> [졸리면 쉬어 가겠습니다], [졸음쉼터에서 잠깐 쉬겠습니다], [눈이 감기면 바로 쉬겠습니다], [안전하게 집으로 돌아가겠습니다]</li>
+<li><b>예</b>
+<ul>
+<li>[졸리면 쉬어 가겠습니다]</li>
+<li>[졸음쉼터에서 잠깐 쉬겠습니다]</li>
+<li>[눈이 감기면 바로 쉬겠습니다]</li>
+<li>[안전하게 집으로 돌아가겠습니다]</li>
+</ul>
+</li>
 </ul>
 <h3>(2) 출제 규칙</h3>
 <ul>
 <li>유형 = <code>repeat</code> (따라 말하기) / <code>add</code> (덧셈) 랜덤, qtype 주면 같은 유형 (두 번째 기회 ⇒ attempt 2)</li>
-<li>덧셈 = 십의 자리 1 ~ 8 및 합 ≤ 9, 일의 자리 1 ~ 8 및 합 ≤ 9 ⇒ <span style="background:rgba(203,145,47,.15);"><b>받아올림 없음</b></span>, 답 22 ~ 99, [이십 더하기 삼십] 같은 쉬운 문제 없음 (5,000문제 검증)</li>
+<li>덧셈
+<ul>
+<li>십의 자리 1 ~ 8 및 합 ≤ 9, 일의 자리 1 ~ 8 및 합 ≤ 9 ⇒ <span style="background:rgba(203,145,47,.15);"><b>받아올림 없음</b></span></li>
+<li>답 22 ~ 99</li>
+<li>[이십 더하기 삼십] 같은 쉬운 문제 없음 (5,000문제 검증)</li>
+</ul>
+</li>
 <li>읽을 문장 = 숫자를 <b>한자어 글자</b>로 [이십삼 더하기 사십오. 답을 말해 주세요.]
 <ul>
 <li>TTS 가 [23] 을 [스물셋] 으로 읽는 혼동 방지, 조사 없이 (기획안 8-3)</li>
@@ -411,7 +463,15 @@ if not passed and q["attempt"] == 1:
 <h3>구현</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th><b>방법</b></th><th><b>내용</b></th></tr></thead><tbody><tr><td>파일 규칙</td><td>cv2 및 numpy 만 ⇒ FastAPI, MediaPipe, <code>config.py</code> import 금지 (Colab 에 파일만 올려도 동작)</td></tr><tr><td>크기</td><td>인자 (서버 <code>config.CNN_INPUT_SIZE</code>, 노트북 64)</td></tr><tr><td>정규화</td><td>이 파일에서만 (노트북에서 따로 /255 금지)</td></tr><tr><td>증강</td><td>미포함 (학습 때만 ⇒ 노트북)</td></tr><tr><td><code>prep_eye</code> 순서</td><td>흑백 ⇒ size×size (줄이기 INTER_AREA, 키우기 INTER_LINEAR) ⇒ /255 ⇒ <b>사진마다 평균 0, 표준편차 1</b> ⇒ float32</td></tr><tr><td>단색 사진</td><td><code>MIN_STD</code> 1e-3 ⇒ 0 나누기 방지</td></tr></tbody></table></div>
 <ul>
-<li>입력 = 흑백 (H×W), BGR, BGRA, 1채널, uint8</li>
+<li>입력
+<ul>
+<li>흑백 (H×W)</li>
+<li>BGR</li>
+<li>BGRA</li>
+<li>1채널</li>
+<li>uint8</li>
+</ul>
+</li>
 <li>키우기도 필요한 이유 ⇒ MRL 52px 사진</li>
 <li>데이터 전체 값 (0.3426, 0.1024) 은 주석으로만 남김</li>
 <li>Colab 사용 ⇒ 파일 탭 업로드 ⇒ <code>from eye_preprocess import prep_eye</code> (비공개 저장소라 clone 대신)</li>
@@ -423,7 +483,10 @@ if not passed and q["attempt"] == 1:
 <li>오른눈 33, 160, 158, 133, 153, 144 / 왼눈 362, 385, 387, 263, 373, 380</li>
 </ul>
 </li>
-<li>W = 눈꼬리 거리, S = 1.5W, 중심 0.03S 위, 사진 밖은 가장자리 색, 반환 = 정사각형 눈 사진</li>
+<li>W = 눈꼬리 거리</li>
+<li>S = 1.5W, 중심 0.03S 위</li>
+<li>사진 밖은 가장자리 색</li>
+<li>반환 = 정사각형 눈 사진</li>
 </ul>
 <hr/>
 <h3>(1) 시험</h3>

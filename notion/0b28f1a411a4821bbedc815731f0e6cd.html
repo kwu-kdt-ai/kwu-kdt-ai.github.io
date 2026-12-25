@@ -22,7 +22,13 @@
 <ul>
 <li>AI-Hub test 는 감은 눈이 약 8% 뿐 ⇒ 전부 ’뜸’이라고만 해도 정확도 92% ⇒ <b>균형 정확도를 주 지표로 씀</b></li>
 <li><code>runs.summary["..."]</code> = W&amp;B 표 패널이 run 요약값에서 표를 읽어 오는 표시 (따옴표 안이 표 이름)</li>
-<li><code>기준값별 곡선_table</code> 표: <code>step</code> = <b>판정 기준값</b> (에포크 아님), <code>lineKey</code> = 지표 이름, <code>lineVal</code> = 값</li>
+<li><code>기준값별 곡선_table</code> 표
+<ul>
+<li><code>step</code> = <b>판정 기준값</b> (에포크 아님)</li>
+<li><code>lineKey</code> = 지표 이름</li>
+<li><code>lineVal</code> = 값</li>
+</ul>
+</li>
 </ul>
 <h3>5. 파일 및 코드 이름</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th>이름</th><th>뜻</th></tr></thead><tbody><tr><td><code>eye_cnn.pt</code></td><td>MRL만 모델 가중치</td></tr><tr><td><code>eye_cnn_aihub.pt</code></td><td>미세조정 모델 가중치 (서버 채택)</td></tr><tr><td><code>last.pt</code></td><td>학습 중간 저장 (Colab 끊김 대비). W&amp;B 학습 곡선은 여기 기록된 에포크별 값을 올린 것</td></tr><tr><td><code>aihub_compare.json</code></td><td>세 모델 비교 숫자 + 미세조정 및 AI-Hub만 에포크별 기록</td></tr><tr><td><code>crop_eye</code></td><td>MediaPipe 눈꼬리 점 사이 폭 W ⇒ 한 변 1.5W 정사각형으로 눈 자르기</td></tr><tr><td><code>prep_eye</code></td><td>흑백 ⇒ 64×64 ⇒ 사진마다 평균 0, 표준편차 1 정규화</td></tr><tr><td><code>face_service</code></td><td>서버에서 CNN 및 EAR 로 눈 판정하는 파일</td></tr><tr><td><code>CNN_CLOSED_PROB</code></td><td>서버 감음 판정 기준 (0.4)</td></tr><tr><td><code>EAR</code> / <code>EAR_THRESHOLD</code></td><td>Eye Aspect Ratio (눈 점 6개의 세로/가로 비율), 서버 기준 0.23</td></tr></tbody></table></div>
