@@ -1,49 +1,49 @@
 
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">
 <h3><b>서울시 따릉이 데이터 분석 및 대여소 배치 예측 웹 서비스</b></h3>
-<p>머신러닝 기반 대여소별 수요 예측과 재배치 최적화를 지원하는 관리자 · 기사 · 일반 회원 맞춤형 웹 서비스</p></div></div>
+<p>머신러닝 기반 대여소별 수요 예측과 재배치 최적화를 지원하는 관리자, 기사, 일반 회원 맞춤형 웹 서비스</p></div></div>
 <div class="n-tw"><table class="n-table"><tbody><tr><th><b>개발 기간</b></th><td>2026.07.06 ~ 2026.08.03</td></tr><tr><th><b>목표</b></th><td>분석 지역 대여소별 시간대 수요 예측 및 따릉이 재배치 최적화</td></tr><tr><th><b>분석 지역</b></th><td>  • 마포구<br/>  • 강서구 (마곡지구)<br/>  • 송파구<br/>  • 영등포구 (여의도)</td></tr><tr><th><b>이용권</b></th><td>1인 이용권 중심으로 정제</td></tr></tbody></table></div>
 <h2>기획 배경</h2>
 <ul>
 <li>따릉이 이용량 증가로 대여소 간 수급 불균형 발생</li>
-<li>특정 시간대 · 지역에서 반복되는 고갈 및 과포화 현상 해소 필요</li>
+<li>특정 시간대 및 지역에서 반복되는 고갈 및 과포화 현상 해소 필요</li>
 <li>머신러닝 기반 대여소별 미래 수요 예측과 효율적인 재배치를 위한 웹 서비스 구축</li>
 </ul>
 <h2>분석 전략</h2>
 <ol>
-<li>2024년 대여 · 반납 이력에 환경 · 인구 · 인프라 외부 요인 데이터 결합</li>
+<li>2024년 대여/반납 이력에 환경, 인구, 인프라 외부 요인 데이터 결합</li>
 <li>시간대별 수요 예측 머신러닝 모델 학습 및 최적화</li>
 <li>실시간 데이터 기반 대여소별 수요 예측 ⇒ 재배치 지시에 활용</li>
 </ol>
 <h2>시스템 전체 흐름</h2>
 <pre class="mermaid">flowchart LR
-    A["접속&lt;br/&gt;일반 회원 · 관리자"] --&gt; B["API 호출"]
+    A["접속&lt;br/&gt;일반 회원 및 관리자"] --&gt; B["API 호출"]
     B --&gt; C["재고 상태 판정&lt;br/&gt;GET /station/*"]
     B --&gt; D["수요 예측&lt;br/&gt;GET /predict/stations/{station_id}"]
-    C --&gt; E["지도 · 대시보드 표시"]
+    C --&gt; E["지도 및 대시보드 표시"]
     D --&gt; E
     E --&gt; F["관리자 지시서 발송&lt;br/&gt;자동 추천 또는 수동 작성"]
     F --&gt; G["기사 재배치 완료&lt;br/&gt;카카오내비 길 안내"]
-    G --&gt; H[("DB 반영&lt;br/&gt;station_stock · dispatch")]</pre>
+    G --&gt; H[("DB 반영&lt;br/&gt;station_stock 및 dispatch")]</pre>
 <ul>
 <li>재고 상태는 실시간 재고와 거치대 수 비율, 이력 기반 시간대별 순감소량으로 판정</li>
-<li>수요 예측은 실시간 피처와 MLflow 챔피언 모델로 다음 1시간 대여 · 반납 건수 계산</li>
-<li>대여소 재고는 대여 · 반납 · 지시서 완료 때만 갱신 (실시간 수집 스케줄러는 덮어쓰지 않음)</li>
+<li>수요 예측은 실시간 피처와 MLflow 챔피언 모델로 다음 1시간 대여/반납 건수 계산</li>
+<li>대여소 재고는 대여/반납 및 지시서 완료 때만 갱신 (실시간 수집 스케줄러는 덮어쓰지 않음)</li>
 </ul>
 <h2>데이터 소스</h2>
-<div class="n-tw"><table class="n-table"><thead><tr><th><b>구분</b></th><th><b>데이터</b></th><th><b>출처</b></th></tr></thead><tbody><tr><th><b>따릉이</b></th><td>대여 · 반납 이력</td><td><a href="https://data.seoul.go.kr/dataList/OA-15182/F/1/datasetView.do">서울시 공공자전거 따릉이 대여이력 정보</a></td></tr><tr><th></th><td>대여소 위치</td><td><a href="https://data.seoul.go.kr/dataList/OA-21235/S/1/datasetView.do">서울시 공공자전거 따릉이 대여소 마스터 정보</a></td></tr><tr><th></th><td>실시간 대여 · 거치 정보</td><td><a href="https://data.seoul.go.kr/dataList/OA-15493/A/1/datasetView.do">서울시 공공자전거 따릉이 실시간 대여정보</a></td></tr><tr><th><b>환경</b></th><td>실시간 미세먼지</td><td><a href="https://data.seoul.go.kr/dataList/OA-1200/S/1/datasetView.do">서울시 실시간 자치구별 대기환경 현황</a></td></tr><tr><th></th><td>시간별 미세먼지</td><td><a href="https://data.kma.go.kr/data/climate/selectDustRltmList.do?pgmNo=68">기상자료개방포털 황사관측(PM10)</a></td></tr><tr><th></th><td>실시간 기상</td><td><a href="https://www.airkorea.or.kr/web/">에어코리아</a> | <a href="https://data.kma.go.kr/data/grnd/selectAsosRltmList.do">기상자료개방포털 종관기상관측(ASOS)</a></td></tr><tr><th></th><td>시간별 기상</td><td><a href="https://apihub.kma.go.kr/">기상청 API허브</a></td></tr><tr><th><b>인구</b></th><td>유동 인구</td><td><a href="https://data.seoul.go.kr/dataList/OA-22179/S/1/datasetView.do">서울시 상권분석서비스(길단위인구-자치구)</a></td></tr><tr><th></th><td>생활 인구</td><td><a href="https://data.seoul.go.kr/dataList/OA-15439/S/1/datasetView.do">자치구 단위 서울 생활인구(내국인)</a></td></tr><tr><th><b>인프라</b></th><td>공원 위치</td><td><a href="https://data.seoul.go.kr/dataList/OA-394/S/1/datasetView.do">서울시 주요 공원현황</a></td></tr><tr><th></th><td>하천 위치</td><td><a href="https://www.vworld.kr/dtmk/dtmk_ntads_s002.do?dsId=30603">브이월드 하천 공간정보 (1)</a> | <a href="https://www.vworld.kr/dtmk/dtmk_ntads_s002.do?dsId=30207">브이월드 하천 공간정보 (2)</a></td></tr><tr><th></th><td>학교(초 · 중 · 고) 위치</td><td><a href="https://www.data.go.kr/data/15152021/fileData.do#tab-layer-openapi">공공데이터포털 학교 위치</a></td></tr><tr><th></th><td>대학교 위치</td><td><a href="https://data.seoul.go.kr/dataList/OA-12974/S/1/datasetView.do">서울시 대학 및 전문대학 DB 정보(2015년)</a></td></tr><tr><th></th><td>직장 위치</td><td><a href="https://data.seoul.go.kr/dataList/OA-22243/F/1/datasetView.do">서울시 정보통신 사업체 등록 현황</a></td></tr><tr><th></th><td>지하철역 출입구 위치</td><td><a href="https://data.seoul.go.kr/dataList/OA-21232/S/1/datasetView.do?tab=A">서울시 역사마스터 정보</a></td></tr><tr><th><b>기타</b></th><td>공휴일</td><td>holidays 라이브러리 (2024년 한국 공휴일)</td></tr></tbody></table></div>
-<h2>데이터 수집 · 병합 순서</h2>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">⚠️</div><div class="n-cb"><p><code>data/collection_guide.txt</code> 순서대로 실행해야 함 (앞 단계 테이블을 뒤 단계에서 조회)</p></div></div>
-<div class="n-tw"><table class="n-table"><thead><tr><th>단계</th><th>스크립트</th><th>내용</th></tr></thead><tbody><tr><th>1. 기본 세팅</th><td><code>collect_common.py</code></td><td>대여소 마스터(<code>station_loc</code>) 및 공휴일(<code>korea_holidays</code>) 적재</td></tr><tr><th>2. 외부 요인</th><td>  • <code>collect_infra.py</code><br/>  • <code>collect_env_2024.py</code><br/>  • <code>collect_pop.py</code></td><td>인프라 · 2024년 기상 · 2024년 인구 데이터 적재 (서로 순서 무관)</td></tr><tr><th>3. 대여 이력</th><td>  • <code>collect_rent_history_2023.py</code><br/>  • <code>collect_rent_history_2024.py</code></td><td>2023년 12월 마지막 주 패딩용 이력 및 2024년 월별 대여 이력 적재</td></tr><tr><th>4. 실시간</th><td><code>collect_rt.py</code></td><td>실시간 날씨 · 미세먼지 · 자전거 거치 현황 적재</td></tr><tr><th>5. 대여소 정비</th><td>  • <code>backfill_neighborhood.py</code><br/>  • <code>init_tables.py</code><br/>  • <code>fix_station_loc.py</code></td><td>행정동 역지오코딩 ⇒ 서비스 테이블 생성 및 재고 시딩 ⇒ 좌표 오류 보정 및 중복 대여소 정리</td></tr><tr><th>6. 최종 마스터</th><td><code>total_master.py</code></td><td>환경 · 인구 · 인프라 마스터 생성 후 대여 이력과 결합 ⇒ <code>infra_master</code> · <code>demand_prediction_master_2024</code> 저장</td></tr></tbody></table></div>
-<h3>수집 · 병합 흐름도</h3>
+<div class="n-tw"><table class="n-table"><thead><tr><th><b>구분</b></th><th><b>데이터</b></th><th><b>출처</b></th></tr></thead><tbody><tr><th><b>따릉이</b></th><td>대여/반납 이력</td><td><a href="https://data.seoul.go.kr/dataList/OA-15182/F/1/datasetView.do">서울시 공공자전거 따릉이 대여이력 정보</a></td></tr><tr><th></th><td>대여소 위치</td><td><a href="https://data.seoul.go.kr/dataList/OA-21235/S/1/datasetView.do">서울시 공공자전거 따릉이 대여소 마스터 정보</a></td></tr><tr><th></th><td>실시간 대여 및 거치 정보</td><td><a href="https://data.seoul.go.kr/dataList/OA-15493/A/1/datasetView.do">서울시 공공자전거 따릉이 실시간 대여정보</a></td></tr><tr><th><b>환경</b></th><td>실시간 미세먼지</td><td><a href="https://data.seoul.go.kr/dataList/OA-1200/S/1/datasetView.do">서울시 실시간 자치구별 대기환경 현황</a></td></tr><tr><th></th><td>시간별 미세먼지</td><td><a href="https://data.kma.go.kr/data/climate/selectDustRltmList.do?pgmNo=68">기상자료개방포털 황사관측(PM10)</a></td></tr><tr><th></th><td>실시간 기상</td><td><a href="https://www.airkorea.or.kr/web/">에어코리아</a> | <a href="https://data.kma.go.kr/data/grnd/selectAsosRltmList.do">기상자료개방포털 종관기상관측(ASOS)</a></td></tr><tr><th></th><td>시간별 기상</td><td><a href="https://apihub.kma.go.kr/">기상청 API허브</a></td></tr><tr><th><b>인구</b></th><td>유동 인구</td><td><a href="https://data.seoul.go.kr/dataList/OA-22179/S/1/datasetView.do">서울시 상권분석서비스(길단위인구-자치구)</a></td></tr><tr><th></th><td>생활 인구</td><td><a href="https://data.seoul.go.kr/dataList/OA-15439/S/1/datasetView.do">자치구 단위 서울 생활인구(내국인)</a></td></tr><tr><th><b>인프라</b></th><td>공원 위치</td><td><a href="https://data.seoul.go.kr/dataList/OA-394/S/1/datasetView.do">서울시 주요 공원현황</a></td></tr><tr><th></th><td>하천 위치</td><td><a href="https://www.vworld.kr/dtmk/dtmk_ntads_s002.do?dsId=30603">브이월드 하천 공간정보 (1)</a> | <a href="https://www.vworld.kr/dtmk/dtmk_ntads_s002.do?dsId=30207">브이월드 하천 공간정보 (2)</a></td></tr><tr><th></th><td>학교(초, 중, 고) 위치</td><td><a href="https://www.data.go.kr/data/15152021/fileData.do#tab-layer-openapi">공공데이터포털 학교 위치</a></td></tr><tr><th></th><td>대학교 위치</td><td><a href="https://data.seoul.go.kr/dataList/OA-12974/S/1/datasetView.do">서울시 대학 및 전문대학 DB 정보(2015년)</a></td></tr><tr><th></th><td>직장 위치</td><td><a href="https://data.seoul.go.kr/dataList/OA-22243/F/1/datasetView.do">서울시 정보통신 사업체 등록 현황</a></td></tr><tr><th></th><td>지하철역 출입구 위치</td><td><a href="https://data.seoul.go.kr/dataList/OA-21232/S/1/datasetView.do?tab=A">서울시 역사마스터 정보</a></td></tr><tr><th><b>기타</b></th><td>공휴일</td><td>holidays 라이브러리 (2024년 한국 공휴일)</td></tr></tbody></table></div>
+<h2>데이터 수집 및 병합 순서</h2>
+<p><span style="background:rgba(120,120,120,.12);">⚠ </span><span style="background:rgba(120,120,120,.12);"><code>data/collection_guide.txt</code></span><span style="background:rgba(120,120,120,.12);"> 순서대로 실행해야 함 (앞 단계 테이블을 뒤 단계에서 조회)</span></p>
+<div class="n-tw"><table class="n-table"><thead><tr><th>단계</th><th>스크립트</th><th>내용</th></tr></thead><tbody><tr><th>1. 기본 세팅</th><td><code>collect_common.py</code></td><td>대여소 마스터(<code>station_loc</code>) 및 공휴일(<code>korea_holidays</code>) 적재</td></tr><tr><th>2. 외부 요인</th><td>  • <code>collect_infra.py</code><br/>  • <code>collect_env_2024.py</code><br/>  • <code>collect_pop.py</code></td><td>인프라, 2024년 기상, 2024년 인구 데이터 적재 (서로 순서 무관)</td></tr><tr><th>3. 대여 이력</th><td>  • <code>collect_rent_history_2023.py</code><br/>  • <code>collect_rent_history_2024.py</code></td><td>2023년 12월 마지막 주 패딩용 이력 및 2024년 월별 대여 이력 적재</td></tr><tr><th>4. 실시간</th><td><code>collect_rt.py</code></td><td>실시간 날씨, 미세먼지, 자전거 거치 현황 적재</td></tr><tr><th>5. 대여소 정비</th><td>  • <code>backfill_neighborhood.py</code><br/>  • <code>init_tables.py</code><br/>  • <code>fix_station_loc.py</code></td><td>행정동 역지오코딩 ⇒ 서비스 테이블 생성 및 재고 시딩 ⇒ 좌표 오류 보정 및 중복 대여소 정리</td></tr><tr><th>6. 최종 마스터</th><td><code>total_master.py</code></td><td>환경, 인구, 인프라 마스터 생성 후 대여 이력과 결합 ⇒ <code>infra_master</code> 및 <code>demand_prediction_master_2024</code> 저장</td></tr></tbody></table></div>
+<h3>수집 및 병합 흐름도</h3>
 <pre class="mermaid">flowchart TD
     S1["1. 기본 세팅&lt;br/&gt;collect_common.py"]
-    S2["2. 외부 요인&lt;br/&gt;collect_infra.py · collect_env_2024.py · collect_pop.py"]
-    S3["3. 대여 이력&lt;br/&gt;collect_rent_history_2023.py · collect_rent_history_2024.py"]
+    S2["2. 외부 요인&lt;br/&gt;collect_infra.py, collect_env_2024.py, collect_pop.py"]
+    S3["3. 대여 이력&lt;br/&gt;collect_rent_history_2023.py 및 collect_rent_history_2024.py"]
     S4["4. 실시간&lt;br/&gt;collect_rt.py"]
     S5a["5-1. 행정동 역지오코딩&lt;br/&gt;backfill_neighborhood.py"]
-    S5b["5-2. 서비스 테이블 생성 · 재고 시딩&lt;br/&gt;init_tables.py"]
-    S5c["5-3. 좌표 보정 · 중복 대여소 정리&lt;br/&gt;fix_station_loc.py"]
+    S5b["5-2. 서비스 테이블 생성 및 재고 시딩&lt;br/&gt;init_tables.py"]
+    S5c["5-3. 좌표 보정 및 중복 대여소 정리&lt;br/&gt;fix_station_loc.py"]
     S6["6. 최종 마스터&lt;br/&gt;total_master.py"]
     OUT[("infra_master&lt;br/&gt;demand_prediction_master_2024")]
 

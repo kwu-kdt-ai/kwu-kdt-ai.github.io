@@ -1,18 +1,18 @@
 
-<blockquote class="n-quote"><p>외부 요인 위주의 초기 피처에서 시계열 · 공간 맥락 · 타겟 인코딩까지, 다섯 번의 EDA로 피처를 쌓아 올린 기록</p></blockquote>
+<blockquote class="n-quote"><p>외부 요인 위주의 초기 피처에서 시계열, 공간 맥락, 타겟 인코딩까지, 다섯 번의 EDA로 피처를 쌓아 올린 기록</p></blockquote>
 <h2>피처가 쌓인 순서</h2>
 <pre class="mermaid">flowchart LR
-  V1["v1&lt;br&gt;시간 주기 · 도메인 플래그 · lag"] --&gt; V2["v2&lt;br&gt;변동성 rolling_std_3h"]
-  V2 --&gt; V3["v3&lt;br&gt;수변공원 · lag168h"]
-  V3 --&gt; V4["v4&lt;br&gt;심야 시너지 · 인구 급증"]
-  V4 --&gt; V5["v5&lt;br&gt;인프라 시너지 · 타겟 인코딩"]
+  V1["v1&lt;br&gt;시간 주기, 도메인 플래그, lag"] --&gt; V2["v2&lt;br&gt;변동성 rolling_std_3h"]
+  V2 --&gt; V3["v3&lt;br&gt;수변공원 및 lag168h"]
+  V3 --&gt; V4["v4&lt;br&gt;심야 시너지 및 인구 급증"]
+  V4 --&gt; V5["v5&lt;br&gt;인프라 시너지 및 타겟 인코딩"]
   V5 --&gt; FE["최종 피처 81개"]</pre>
 <h2>버전별 핵심</h2>
-<div class="n-tw"><table class="n-table"><thead><tr><th>버전</th><th>부딪힌 문제</th><th>해결</th><th>결과</th></tr></thead><tbody><tr><th>v1</th><td>  • 23시 · 0시 주기 단절<br/>  • 원본 환경 변수 영향도 낮음<br/>  • 직전 수요 흐름 미반영</td><td>  • sin · cos 주기 변환<br/>  • 도메인 플래그 5종<br/>  • lag · rolling 피처</td><td>  • lag · rolling이 트리 모델 최상위 중요도<br/>  • 기본 시계열 뼈대 완성</td></tr><tr><th>v2</th><td>  • 평균 추세만 보고 출렁임 미반영<br/>  • 극한 기온 · 환절기 효과 불확실</td><td>  • 직전 3시간 표준편차<br/>  • 극한 기온 · 환절기 플래그</td><td>  • <code>rolling_std_3h</code> 4개 타깃 중요도 1위<br/>  • 기온 · 계절 플래그는 기존 변수로 충분</td></tr><tr><th>v3</th><td>  • 공원 · 강 수치만으로 레저 수요 구분 불가<br/>  • 요일 범주형으로 반복 패턴 미학습</td><td>  • 공원 AND 하천 교집합<br/>  • 1주일 전 같은 시간 수요</td><td>  • 평균 대여 4.15건 ⇒ 7.82건<br/>  • <code>lag168h</code> 중요도 Top 4</td></tr><tr><th>v4</th><td>  • 심야 수요 과소예측<br/>  • 인구 총량과 수요의 괴리</td><td>  • 심야 × 지하철역 시너지<br/>  • 평소 대비 유동인구 비율</td><td>  • 심야 예측 0.76건 ⇒ 1.25건 (실제 1.27건)<br/>  • 인구 급증 구간 RMSLE 0.482 ⇒ 0.364</td></tr><tr><th>v5</th><td>  • 인프라 개수만으로 시간대 의미 미반영<br/>  • 곱셈 시너지 변수의 값 단절</td><td>  • 시간 조건 × 인프라 시너지<br/>  • 대여소 · 요일 · 시간대 타겟 인코딩</td><td>  • 여가 시너지 관련 피처 중 1위<br/>  • RMSLE 0.724 ⇒ 0.644 ⇒ 0.582</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th>버전</th><th>부딪힌 문제</th><th>해결</th><th>결과</th></tr></thead><tbody><tr><th>v1</th><td>  • 23시 및 0시 주기 단절<br/>  • 원본 환경 변수 영향도 낮음<br/>  • 직전 수요 흐름 미반영</td><td>  • sin/cos 주기 변환<br/>  • 도메인 플래그 5종<br/>  • lag 및 rolling 피처</td><td>  • lag 및 rolling이 트리 모델 최상위 중요도<br/>  • 기본 시계열 뼈대 완성</td></tr><tr><th>v2</th><td>  • 평균 추세만 보고 출렁임 미반영<br/>  • 극한 기온 및 환절기 효과 불확실</td><td>  • 직전 3시간 표준편차<br/>  • 극한 기온 및 환절기 플래그</td><td>  • <code>rolling_std_3h</code> 4개 타깃 중요도 1위<br/>  • 기온 및 계절 플래그는 기존 변수로 충분</td></tr><tr><th>v3</th><td>  • 공원 및 강 수치만으로 레저 수요 구분 불가<br/>  • 요일 범주형으로 반복 패턴 미학습</td><td>  • 공원 AND 하천 교집합<br/>  • 1주일 전 같은 시간 수요</td><td>  • 평균 대여 4.15건 ⇒ 7.82건<br/>  • <code>lag168h</code> 중요도 Top 4</td></tr><tr><th>v4</th><td>  • 심야 수요 과소예측<br/>  • 인구 총량과 수요의 괴리</td><td>  • 심야 × 지하철역 시너지<br/>  • 평소 대비 유동인구 비율</td><td>  • 심야 예측 0.76건 ⇒ 1.25건 (실제 1.27건)<br/>  • 인구 급증 구간 RMSLE 0.482 ⇒ 0.364</td></tr><tr><th>v5</th><td>  • 인프라 개수만으로 시간대 의미 미반영<br/>  • 곱셈 시너지 변수의 값 단절</td><td>  • 시간 조건 × 인프라 시너지<br/>  • 대여소, 요일, 시간대 타겟 인코딩</td><td>  • 여가 시너지 관련 피처 중 1위<br/>  • RMSLE 0.724 ⇒ 0.644 ⇒ 0.582</td></tr></tbody></table></div>
 <h2>공통으로 얻은 것</h2>
 <ul>
-<li>원본 수치를 나열하기보다 관계 · 맥락을 담은 피처가 효과적</li>
-<li>과거 실제 수요(lag · rolling · 1주일 전)가 가장 강한 신호</li>
+<li>원본 수치를 나열하기보다 관계 및 맥락을 담은 피처가 효과적</li>
+<li>과거 실제 수요(lag, rolling, 1주일 전)가 가장 강한 신호</li>
 <li>사람이 만든 플래그가 기존 피처와 겹치면 중요도가 낮게 나옴 ⇒ 실패한 변수도 검증 결과로 의미</li>
 </ul>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-cb">

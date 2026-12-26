@@ -1,7 +1,7 @@
 
 <blockquote class="n-quote"><p>시간 맥락과 공간 맥락을 결합하고, 절대 수치 대신 평소 대비 변화를 담아 예측 정확도 향상</p></blockquote>
 <h2>한눈에 보기</h2>
-<div class="n-tw"><table class="n-table"><thead><tr><th>피처</th><th>계산 방식</th><th>결과</th></tr></thead><tbody><tr><th><code>subway_last_mile_synergy</code></th><td>300m 안 지하철역 수 × 심야 여부(23 · 0 · 1시)</td><td>심야 예측 0.76건 ⇒ 1.25건 (실제 1.27건)</td></tr><tr><th><code>pop_spike_ratio</code></th><td>현재 유동인구 ÷ 직전 24시간 평균 유동인구</td><td>인구 급증 구간 RMSLE 0.482 ⇒ 0.364</td></tr><tr><th><code>population_dynamic_flux</code></th><td>생활인구의 직전 시간 대비 변화량</td><td>노이즈로 분류, 제거 결정</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th>피처</th><th>계산 방식</th><th>결과</th></tr></thead><tbody><tr><th><code>subway_last_mile_synergy</code></th><td>300m 안 지하철역 수 × 심야 여부(23, 0, 1시)</td><td>심야 예측 0.76건 ⇒ 1.25건 (실제 1.27건)</td></tr><tr><th><code>pop_spike_ratio</code></th><td>현재 유동인구 ÷ 직전 24시간 평균 유동인구</td><td>인구 급증 구간 RMSLE 0.482 ⇒ 0.364</td></tr><tr><th><code>population_dynamic_flux</code></th><td>생활인구의 직전 시간 대비 변화량</td><td>노이즈로 분류, 제거 결정</td></tr></tbody></table></div>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/6d78f1a411a483b9a1790158187ad606_d488f1a4.png"/></figure>
 <hr/>
 <h2>1. 심야 대중교통 연계</h2>
@@ -14,7 +14,7 @@
 <h3>해결</h3>
 <ul>
 <li>심야 여부와 역 개수를 교차 결합한 <code>subway_last_mile_synergy</code> 설계</li>
-<li>v1 시계열 피처(주기성 · lag)가 기본 흐름을 잡고, 그 위에 심야 맥락 변수를 얹어 학습</li>
+<li>v1 시계열 피처(주기성 및 lag)가 기본 흐름을 잡고, 그 위에 심야 맥락 변수를 얹어 학습</li>
 </ul>
 <details class="n-toggle"><summary><h4>구현 코드</h4></summary><div class="n-tb"><pre><code class="language-python">is_late_night = df['hour'].isin([23, 0, 1]).astype(int)
 df['subway_last_mile_synergy'] = df['subway_cnt_300m'] * is_late_night</code></pre></div></details>
@@ -34,7 +34,7 @@ df['subway_last_mile_synergy'] = df['subway_cnt_300m'] * is_late_night</code></p
 <h3>문제 상황</h3>
 <ul>
 <li>처음에는 인구 총량이 많으면 따릉이 수요도 비례해서 높을 것이라 가정</li>
-<li>인구가 많은 오피스 지역인데 심야 · 주말에 수요가 급감하거나, 인구가 적은 지역인데 출퇴근 · 행사 때 수요가 급증하는 괴리 발생</li>
+<li>인구가 많은 오피스 지역인데 심야 및 주말에 수요가 급감하거나, 인구가 적은 지역인데 출퇴근 및 행사 때 수요가 급증하는 괴리 발생</li>
 <li>수요는 사람이 평소보다 갑자기 몰릴 때 생기는데, 절대 수치인 인구 총량은 이 상대적 변화를 담지 못함</li>
 </ul>
 <h3>해결</h3>
@@ -44,7 +44,7 @@ df['subway_last_mile_synergy'] = df['subway_cnt_300m'] * is_late_night</code></p
 </ul>
 <pre class="mermaid">flowchart LR
   F["현재 시간대&lt;br&gt;유동인구 flwpop_tot"] --&gt; R["pop_spike_ratio"]
-  A["직전 24시간 평균 유동인구&lt;br&gt;shift 1 · rolling 24"] --&gt; R
+  A["직전 24시간 평균 유동인구&lt;br&gt;shift 1 및 rolling 24"] --&gt; R
   R --&gt; H{"1보다&lt;br&gt;큰가"}
   H --&gt;|예| U["평소보다 붐빔"]
   H --&gt;|아니오| D["평소 수준 이하"]</pre>
@@ -83,14 +83,14 @@ df['population_dynamic_flux'] = df.groupby('station_id')['lvgpop_tot'].diff().fi
 <p>MLflow 실험이 Supabase에 남긴 피처 중요도 그래프 기준</p>
 <div class="n-tw"><table class="n-table"><thead><tr><th>v4 피처</th><th>MLflow 그래프에서의 위치</th></tr></thead><tbody><tr><th><code>subway_last_mile_synergy</code></th><td>  • 베이스라인 LightGBM 일반 대여 하위 10개 (분기 횟수 0)<br/>  • 튜닝된 RandomForest 새싹 반납 하위 10개</td></tr><tr><th><code>pop_spike_ratio</code></th><td>베이스라인 LightGBM 일반 대여 하위 10개 (분기 횟수 0)</td></tr></tbody></table></div>
 <ul>
-<li>전체 중요도로는 하위권이지만, 심야 예측(0.76건 ⇒ 1.25건) · 인구 급증 구간 RMSLE(0.482 ⇒ 0.364)처럼 특정 구간 오차를 줄이는 보정 역할</li>
+<li>전체 중요도로는 하위권이지만, 심야 예측(0.76건 ⇒ 1.25건) 및 인구 급증 구간 RMSLE(0.482 ⇒ 0.364)처럼 특정 구간 오차를 줄이는 보정 역할</li>
 <li>전체 중요도만 보고 제거하면 이런 구간별 효과를 놓칠 수 있다는 근거</li>
 </ul>
-<figure class="n-img"><img alt="" loading="lazy" src="https://(프로젝트).(Supabase)/storage/v1/object/public/mlflow-artifacts/239387232777494054/20d4d8da937d4a949b563bcfade00ece/artifacts/feature_importances/LightGBM_general_rent_cnt.png"/><figcaption class="n-cap">베이스라인 LightGBM 일반 대여 Top 10 · Bottom 10 (MLflow 아티팩트)</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="https://(프로젝트).(Supabase)/storage/v1/object/public/mlflow-artifacts/239387232777494054/20d4d8da937d4a949b563bcfade00ece/artifacts/feature_importances/LightGBM_general_rent_cnt.png"/><figcaption class="n-cap">베이스라인 LightGBM 일반 대여 Top 10 및 Bottom 10 (MLflow 아티팩트)</figcaption></figure>
 <h2>배운 점</h2>
 <ul>
-<li>단순한 인프라 개수나 총인구에 머물지 않고, 시간 · 공간 맥락을 결합한 변수가 모델의 빈 곳을 채움</li>
-<li>무작정 변수를 늘리기보다 노이즈는 제거하고 시간 맥락 · 상대적 변화량에 집중하는 방향으로 튜닝</li>
+<li>단순한 인프라 개수나 총인구에 머물지 않고, 시간 및 공간 맥락을 결합한 변수가 모델의 빈 곳을 채움</li>
+<li>무작정 변수를 늘리기보다 노이즈는 제거하고 시간 맥락 및 상대적 변화량에 집중하는 방향으로 튜닝</li>
 </ul>
 <details class="n-toggle"><summary><h3>정리 전 메모</h3></summary><div class="n-tb"><ul>
 <li>파생변수 총정리 V4

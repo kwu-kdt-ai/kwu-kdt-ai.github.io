@@ -1,3 +1,12 @@
 
+<blockquote class="n-quote"><p>피처를 쌓아 올린 과정과 앙상블을 고른 과정에서 부딪힌 문제와 해결 기록</p></blockquote>
+<h2>전체 흐름</h2>
+<pre class="mermaid">flowchart LR
+  A["피처 v1 ~ v5&lt;br&gt;EDA 기반 개선"] --&gt; B["최종 피처 81개"]
+  B --&gt; C["Voting 및 Stacking&lt;br&gt;앙상블 비교"]
+  C --&gt; D["최종 테스트&lt;br&gt;1회 평가"]</pre>
+<h2>문서별 요약</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>문서</th><th>다룬 범위</th><th>핵심 결과</th></tr></thead><tbody><tr><td><a class="n-link" href="#seoul_bike/n/43e8f1a411a480a68558de9a9d4b73cd">Untitled</a></td><td>다섯 번의 EDA로 진행한 피처 엔지니어링 (v1 ~ v5)</td><td>  • 관계와 맥락을 담은 피처가 원본 수치보다 효과적<br/>  • 과거 실제 수요(lag, rolling, 1주일 전)가 가장 강한 신호<br/>  • RMSLE 0.724 ⇒ 0.644 ⇒ 0.582</td></tr><tr><td><a class="n-link" href="#seoul_bike/n/43e8f1a411a48098b583e0c551768727">Untitled</a></td><td>앙상블 방식 선택과 최종 성능 검증</td><td>  • Stacking의 ValueError를 직접 설계한 <code>ManualStackingRegressor</code>로 해결<br/>  • 성능 차이가 오차 범위 안이라 단순한 Voting 우선 채택<br/>  • 새싹 대여 RMSLE 0.190 ⇒ 0.135</td></tr></tbody></table></div>
+<h2>상세 문서</h2>
 <p><a class="n-page" href="#seoul_bike/n/43e8f1a411a480a68558de9a9d4b73cd">트러블 슈팅(1)</a></p>
 <p><a class="n-page" href="#seoul_bike/n/43e8f1a411a48098b583e0c551768727">트러블 슈팅(2)</a></p>

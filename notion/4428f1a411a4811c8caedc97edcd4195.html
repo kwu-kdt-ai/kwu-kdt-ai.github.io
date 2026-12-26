@@ -1,0 +1,81 @@
+
+<h2>1️⃣ 전체 구조</h2>
+<pre class="mermaid">flowchart LR
+    subgraph WEB["웹 화면 (HTML, CSS, JavaScript)"]
+        U["일반 회원&lt;br/&gt;대여소 지도, 대여 이력"]
+        D["기사&lt;br/&gt;지시서 목록, 경로 지도"]
+        A["관리자&lt;br/&gt;관제 지도, 지시서, 고장 신고, 데이터 분석"]
+    end
+    subgraph SRV["API 서버 (FastAPI, Railway)"]
+        R["라우터&lt;br/&gt;/auth, /station, /predict&lt;br/&gt;/user, /driver, /admin, /analytics"]
+        P["1️⃣ 재고 판정&lt;br/&gt;실시간 재고, 순감소량"]
+        M["2️⃣ 수요 예측&lt;br/&gt;챔피언 모델 4개"]
+        S["3️⃣ 스케줄러&lt;br/&gt;APScheduler"]
+    end
+    DB[("MySQL&lt;br/&gt;서비스 테이블, 피처 마스터")]
+    SB[("Supabase Storage&lt;br/&gt;모델, 그래프, best_params")]
+    EXT["공공 API&lt;br/&gt;따릉이 실시간, 기상, 미세먼지"]
+    KAKAO["카카오 맵&lt;br/&gt;지도, 카카오내비"]
+    WEB -- "JWT 인증 요청" --&gt; R
+    R --&gt; P
+    R --&gt; M
+    P --&gt; DB
+    M --&gt; DB
+    SB -- "서버 시작 시 모델 로드" --&gt; M
+    S -- "30분마다 수집" --&gt; EXT
+    S --&gt; DB
+    WEB --&gt; KAKAO</pre>
+<div class="n-tw"><table class="n-table"><thead><tr><th>구성</th><th>기술</th><th>역할</th></tr></thead><tbody><tr><td>웹 화면</td><td>  • HTML, CSS, JavaScript<br/>  • Bootstrap, Chart.js<br/>  • Kakao Maps API, html5-qrcode</td><td>역할별 화면, 지도, 그래프, QR 스캔 (FastAPI가 <code>static/</code> 화면을 함께 제공)</td></tr><tr><td>API 서버</td><td>  • FastAPI, Uvicorn<br/>  • Pydantic</td><td>인증, 대여소, 예측, 지시서, 통계 API</td></tr><tr><td>데이터베이스</td><td>  • MySQL<br/>  • SQLAlchemy</td><td>회원, 대여소, 재고, 대여, 지시서, 고장 신고, 학습용 마스터</td></tr><tr><td>모델 저장소</td><td>  • MLflow<br/>  • Supabase Storage, boto3</td><td>챔피언 모델 파일, 피처 중요도 그래프, <code>best_params.json</code></td></tr><tr><td>스케줄러</td><td>APScheduler</td><td>30분마다 실시간 데이터 수집, 매일 새벽 1시 10분 모델 모니터링 배치</td></tr><tr><td>배포</td><td>Railway</td><td>서버와 데이터베이스</td></tr></tbody></table></div>
+<h2>2️⃣ 서비스 흐름</h2>
+<pre class="mermaid">flowchart LR
+    A["접속&lt;br/&gt;일반 회원, 관리자"] --&gt; B["API 호출"]
+    B --&gt; C["재고 상태 판정&lt;br/&gt;GET /station/*"]
+    B --&gt; D["수요 예측&lt;br/&gt;GET /predict/stations/{station_id}"]
+    C --&gt; E["지도, 대시보드 표시"]
+    D --&gt; E
+    E --&gt; F["관리자 지시서 발송&lt;br/&gt;AI 추천 또는 수동"]
+    F --&gt; G["기사 재배치&lt;br/&gt;카카오내비 길 안내"]
+    G --&gt; H[("DB 반영&lt;br/&gt;station_stock, dispatch")]</pre>
+<ul>
+<li>1️⃣ 접속: 일반 회원은 대여소 지도, 관리자는 관제 지도 조회</li>
+<li>2️⃣ 재고 판정: 실시간 재고, 거치대 수 대비 비율, 이력 기반 시간대별 평균 순감소량으로 고갈, 과포화 판정</li>
+<li>3️⃣ 수요 예측: 실시간 피처와 챔피언 모델로 다음 1시간 대여, 반납 건수 계산</li>
+<li>4️⃣ 지시서 발송: 관리자가 AI 추천 또는 수동으로 재배치 지시서 발송</li>
+<li>5️⃣ 재배치: 기사가 지시서 확인 후 길 안내를 받아 수거와 배치 완료</li>
+<li>6️⃣ DB 반영: 지시서 완료 시 대여소 재고와 지시서 상태 갱신</li>
+</ul>
+<p><span style="background:rgba(120,120,120,.12);">⚠️ 대여소 재고(</span><span style="background:rgba(120,120,120,.12);"><code>station_stock</code></span><span style="background:rgba(120,120,120,.12);">)는 대여, 반납, 지시서 완료 때만 갱신 (실시간 수집 스케줄러는 덮어쓰지 않음)</span></p>
+<h2>3️⃣ 예측 요청 흐름</h2>
+<pre class="mermaid">sequenceDiagram
+    participant W as 웹 화면
+    participant API as FastAPI 서버
+    participant DB as MySQL
+    participant M as 챔피언 모델 4개
+    Note over API,M: 서버 시작 시 Supabase에서 챔피언 모델 로드, 스케줄러 시작
+    W-&gt;&gt;API: GET /predict/stations/{station_id}
+    API-&gt;&gt;DB: station_loc, infra_master 조회
+    API-&gt;&gt;DB: 실시간 기상, 최근 인구, 대여 이력 lag 조회
+    API-&gt;&gt;API: 다음 1시간 피처 1행 생성
+    API-&gt;&gt;M: 타깃별 예측
+    M--&gt;&gt;API: 일반 및 새싹 대여, 반납 건수
+    API--&gt;&gt;W: 예측 결과 (음수는 0으로)</pre>
+<h2>4️⃣ 스케줄러 흐름</h2>
+<pre class="mermaid">flowchart LR
+    T1["30분마다"] --&gt; R["collect_rt.py&lt;br/&gt;rt_weather, rt_air, rt_bike_status 적재"]
+    T2["매일 새벽 1시 10분"] --&gt; F["모델 모니터링 배치&lt;br/&gt;전일 실제 대여량 추정 vs 백테스트 예측"]
+    R --&gt; F
+    F --&gt; D[("demand_prediction_forecast")]
+    D --&gt; A["데이터 분석 화면&lt;br/&gt;실제 대여량 vs AI 예측량"]</pre>
+<h2>5️⃣ 데이터 수집 및 학습 흐름</h2>
+<pre class="mermaid">flowchart LR
+    S1["1️⃣ 기본 세팅&lt;br/&gt;대여소, 공휴일"] --&gt; S3["3️⃣ 대여 이력&lt;br/&gt;2023 패딩, 2024"]
+    S2["2️⃣ 외부 요인&lt;br/&gt;인프라, 기상, 인구"] --&gt; S6
+    S1 --&gt; S4["4️⃣ 실시간&lt;br/&gt;날씨, 미세먼지, 거치 현황"]
+    S3 --&gt; S5["5️⃣ 대여소 정비&lt;br/&gt;행정동, 재고 시딩, 좌표 보정"]
+    S4 --&gt; S5
+    S5 --&gt; S6["6️⃣ 최종 마스터&lt;br/&gt;total_master.py"]
+    S6 --&gt; ML["학습&lt;br/&gt;Baseline ⇒ 튜닝 ⇒ 앙상블"]
+    ML --&gt; SB[("Supabase&lt;br/&gt;챔피언 모델")]</pre>
+<ul>
+<li>수집 순서는 <a href="https://github.com/kwu-kdt-ai/seoul_bike/blob/v1.0/data/collection_guide.txt"><code>data/collection_guide.txt</code></a> 기준 (앞 단계 테이블을 뒤 단계에서 조회)</li>
+</ul>

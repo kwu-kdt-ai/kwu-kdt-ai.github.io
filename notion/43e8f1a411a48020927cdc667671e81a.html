@@ -1,28 +1,28 @@
 
 <h2>주요 테이블</h2>
-<div class="n-tw"><table class="n-table"><thead><tr><th>테이블</th><th>내용</th><th>주요 칼럼</th></tr></thead><tbody><tr><th><code>account</code></th><td>회원 (관리자 · 기사 · 일반 회원)</td><td>  • <code>id</code><br/>  • <code>login_id</code><br/>  • <code>role</code><br/>  • <code>district_id</code></td></tr><tr><th><code>station_loc</code></th><td>대여소 기본 정보</td><td>  • <code>station_id</code><br/>  • <code>address_1</code><br/>  • <code>lat</code> · <code>lon</code><br/>  • <code>district</code></td></tr><tr><th><code>station_stock</code></th><td>대여소 실시간 재고</td><td>  • <code>station_id</code> (FK)<br/>  • <code>general_bike_cnt</code><br/>  • <code>sprout_bike_cnt</code><br/>  • <code>broken_bike_cnt</code></td></tr><tr><th><code>rental</code></th><td>대여 · 반납 이력</td><td>  • <code>user_id</code> (FK)<br/>  • <code>bike_id</code><br/>  • <code>rent_station_id</code> · <code>return_station_id</code><br/>  • <code>status</code></td></tr><tr><th><code>dispatch</code></th><td>재배치 · 고장 수거 지시서</td><td>  • <code>from_station_id</code> · <code>to_station_id</code><br/>  • <code>driver_id</code><br/>  • <code>status</code><br/>  • <code>order_type</code></td></tr><tr><th><code>report</code></th><td>고장 신고</td><td>  • <code>bike_id</code><br/>  • <code>station_id</code> (FK)<br/>  • <code>reported_by</code><br/>  • <code>status</code></td></tr><tr><th><code>favorite_station</code></th><td>즐겨찾기 대여소</td><td>  • <code>user_id</code> (FK)<br/>  • <code>station_id</code> (FK)</td></tr><tr><th><code>demand_prediction_master_2024</code></th><td>수요 예측 학습용 마스터</td><td>  • <code>datetime_hr</code><br/>  • <code>station_id</code><br/>  • <code>general_rent_cnt</code> 등 타깃<br/>  • <code>temperature</code> · <code>flwpop_tot</code> 등 피처</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th>테이블</th><th>내용</th><th>주요 칼럼</th></tr></thead><tbody><tr><th><code>account</code></th><td>회원 (관리자, 기사, 일반 회원)</td><td>  • <code>id</code><br/>  • <code>login_id</code><br/>  • <code>role</code><br/>  • <code>district_id</code></td></tr><tr><th><code>station_loc</code></th><td>대여소 기본 정보</td><td>  • <code>station_id</code><br/>  • <code>address_1</code><br/>  • <code>lat</code> 및 <code>lon</code><br/>  • <code>district</code></td></tr><tr><th><code>station_stock</code></th><td>대여소 실시간 재고</td><td>  • <code>station_id</code> (FK)<br/>  • <code>general_bike_cnt</code><br/>  • <code>sprout_bike_cnt</code><br/>  • <code>broken_bike_cnt</code></td></tr><tr><th><code>rental</code></th><td>대여/반납 이력</td><td>  • <code>user_id</code> (FK)<br/>  • <code>bike_id</code><br/>  • <code>rent_station_id</code> 및 <code>return_station_id</code><br/>  • <code>status</code></td></tr><tr><th><code>dispatch</code></th><td>재배치 및 고장 수거 지시서</td><td>  • <code>from_station_id</code> 및 <code>to_station_id</code><br/>  • <code>driver_id</code><br/>  • <code>status</code><br/>  • <code>order_type</code></td></tr><tr><th><code>report</code></th><td>고장 신고</td><td>  • <code>bike_id</code><br/>  • <code>station_id</code> (FK)<br/>  • <code>reported_by</code><br/>  • <code>status</code></td></tr><tr><th><code>favorite_station</code></th><td>즐겨찾기 대여소</td><td>  • <code>user_id</code> (FK)<br/>  • <code>station_id</code> (FK)</td></tr><tr><th><code>demand_prediction_master_2024</code></th><td>수요 예측 학습용 마스터</td><td>  • <code>datetime_hr</code><br/>  • <code>station_id</code><br/>  • <code>general_rent_cnt</code> 등 타깃<br/>  • <code>temperature</code> 및 <code>flwpop_tot</code> 등 피처</td></tr></tbody></table></div>
 <h2>테이블 관계</h2>
 <ul>
 <li><code>account</code> 1 : N <code>rental</code> (한 회원이 여러 번 대여)</li>
 <li><code>account</code> 1 : N <code>dispatch</code> (관리자가 지시, 기사 한 명이 여러 지시서 수행)</li>
 <li><code>station_loc</code> 1 : 1 <code>station_stock</code> (대여소마다 실시간 재고 하나)</li>
-<li><code>station_loc</code> 1 : N <code>rental</code> (한 대여소에서 여러 번 대여 · 반납)</li>
+<li><code>station_loc</code> 1 : N <code>rental</code> (한 대여소에서 여러 번 대여/반납)</li>
 <li><code>station_loc</code> 1 : N <code>dispatch</code> (한 대여소가 재배치 출발지 또는 도착지)</li>
 <li><code>account</code> 1 : N <code>report</code> (한 회원이 여러 번 고장 신고)</li>
 <li><code>station_loc</code> 1 : N <code>report</code> (한 대여소에 여러 고장 신고 접수)</li>
 <li><code>report</code> 1 : N <code>dispatch</code> (고장 수거 지시서가 대표 신고와 연결)</li>
-<li><code>account</code> · <code>station_loc</code> 1 : N <code>favorite_station</code> (회원별 즐겨찾기 대여소)</li>
+<li><code>account</code> 및 <code>station_loc</code> 1 : N <code>favorite_station</code> (회원별 즐겨찾기 대여소)</li>
 </ul>
 <h2>서비스 테이블 ERD</h2>
 <pre class="mermaid">erDiagram
     account ||--o{ rental : "대여"
     account ||--o{ report : "신고"
-    account ||--o{ dispatch : "지시 · 수행"
+    account ||--o{ dispatch : "지시 및 수행"
     account ||--o{ favorite_station : "즐겨찾기"
     station_loc ||--|| station_stock : "재고"
-    station_loc ||--o{ rental : "대여 · 반납 대여소"
+    station_loc ||--o{ rental : "대여/반납 대여소"
     station_loc ||--o{ report : "신고 대여소"
-    station_loc ||--o{ dispatch : "수거 · 배치 대여소"
+    station_loc ||--o{ dispatch : "수거/배치 대여소"
     station_loc ||--o{ favorite_station : "즐겨찾기 대상"
     report |o--o{ dispatch : "고장 수거 지시"
 
@@ -31,7 +31,7 @@
         string login_id UK
         string password_hash
         string name
-        string role "admin · driver · user"
+        string role "admin, driver, user"
         int district_id "기사 담당 구역 1~4"
         string phone
         string email
@@ -62,10 +62,10 @@
         int id PK
         int user_id FK
         string bike_id
-        string bike_type "general · sprout"
+        string bike_type "general 및 sprout"
         string rent_station_id FK
         string return_station_id FK
-        string status "대여중 · 완료"
+        string status "대여중/완료"
         datetime rent_time
         datetime return_time
         float distance_km
@@ -78,7 +78,7 @@
         string station_id FK
         int reported_by FK
         string issue
-        string status "수리대기 · 해결완료"
+        string status "수리대기 및 해결완료"
         datetime reported_at
     }
     dispatch {
@@ -92,9 +92,9 @@
         datetime ordered_at
         datetime pickup_completed_at
         datetime dropoff_completed_at
-        string status "대기 · 진행중 · 완료"
+        string status "대기, 진행중, 완료"
         boolean is_emergency
-        string order_type "일반 · 고장수거"
+        string order_type "일반 및 고장수거"
         int report_id FK
     }
     favorite_station {
@@ -104,8 +104,8 @@
     }</pre>
 <ul>
 <li><code>dispatch</code>는 관리자(<code>ordered_by</code>)와 기사(<code>driver_id</code>) 두 곳에서 <code>account</code>를 참조</li>
-<li>고장 수거 지시서는 <code>report_id</code>로 대표 신고와 연결, 수거 · 배치 대여소가 같은 대여소</li>
-<li><code>favorite_station</code>은 회원 · 대여소 조합이 중복되지 않도록 유니크 제약 적용</li>
+<li>고장 수거 지시서는 <code>report_id</code>로 대표 신고와 연결, 수거/배치 대여소가 같은 대여소</li>
+<li><code>favorite_station</code>은 회원 및 대여소 조합이 중복되지 않도록 유니크 제약 적용</li>
 </ul>
 <h2>머신러닝 테이블 ERD</h2>
 <pre class="mermaid">erDiagram
@@ -173,7 +173,7 @@
     }</pre>
 <ul>
 <li>실선은 실제 외래키 (<code>infra_master.station_id</code>), 점선은 <code>total_master.py</code>에서 결합할 때 쓰는 키 기준 관계</li>
-<li>피처 마스터에는 성별 · 연령대별 대여 · 반납 건수, 인프라 · 기상 · 인구 피처가 함께 들어 있음 (전체 칼럼은 <code>models/models.py</code>)</li>
+<li>피처 마스터에는 성별 및 연령대별 대여/반납 건수, 인프라, 기상, 인구 피처가 함께 들어 있음 (전체 칼럼은 <code>models/models.py</code>)</li>
 </ul>
 <h2>상태 변화</h2>
 <h3>대여 <code>rental</code></h3>
@@ -182,14 +182,14 @@
     state "완료" as DONE
     [*] --&gt; RENTING: 대여 (출발 대여소 재고 1대 감소)
     RENTING --&gt; DONE: 반납 (반납 대여소 재고 1대 증가)
-    DONE --&gt; [*]: 이동 거리 · 이용 시간 · 탄소 절감량 기록</pre>
+    DONE --&gt; [*]: 이동 거리, 이용 시간, 탄소 절감량 기록</pre>
 <h3>지시서 <code>dispatch</code></h3>
 <pre class="mermaid">stateDiagram-v2
     state "대기" as WAIT
     state "진행중" as DOING
     state "완료" as DONE
     state "재고 갱신" as STOCK {
-        state "재배치: 수거 대여소 감소 · 배치 대여소 증가" as MOVE
+        state "재배치: 수거 대여소 감소 및 배치 대여소 증가" as MOVE
         state "고장 수거: 고장 자전거 수 감소" as BROKEN
     }
     [*] --&gt; WAIT: 관리자 지시서 발송

@@ -1,9 +1,9 @@
 ---
 id: da08f1a411a4824bbd8981d54466a1b5
 제목: EDA 기반 트러블 슈팅(v3)
-아이콘: 📁
+아이콘: /notion/icons/search_gray.svg
 상위_페이지_id: 43e8f1a411a480a68558de9a9d4b73cd
-순서: 690
+순서: 670
 형식: html
 ---
 
@@ -15,9 +15,9 @@ id: da08f1a411a4824bbd8981d54466a1b5
 <h2>1. 공간 교집합</h2>
 <h3>문제 상황</h3>
 <ul>
-<li>처음에는 대여소 근처에 공원이 많거나 강이 가까우면 수요가 높을 것이라 보고, 공원 수 · 강 거리를 각각 투입</li>
+<li>처음에는 대여소 근처에 공원이 많거나 강이 가까우면 수요가 높을 것이라 보고, 공원 수 및 강 거리를 각각 투입</li>
 <li>모델은 두 값을 따로 떨어진 숫자로만 인식 ⇒ 공원이 많아도 강과 멀면 레저 수요가 적은데 이를 구분하지 못해 예측 오차 발생</li>
-<li>개수 · 거리 같은 단순 수치로는 "자전거 타기 좋은 수변 공원인지"라는 공간 맥락 전달 불가</li>
+<li>개수 및 거리 같은 단순 수치로는 "자전거 타기 좋은 수변 공원인지"라는 공간 맥락 전달 불가</li>
 </ul>
 <h3>해결</h3>
 <ul>
@@ -43,9 +43,9 @@ id: da08f1a411a4824bbd8981d54466a1b5
 <h2>2. 1주일 전 수요</h2>
 <h3>문제 상황</h3>
 <ul>
-<li>처음에는 날짜 · 요일을 범주형으로 넣으면 요일별 대여 패턴을 자연스럽게 학습할 것이라 예상</li>
-<li>모델은 전체 경향만 잡고, 특정 요일 · 시간대에 반복되는 대여소별 급증 패턴은 놓친 채 평균값에 수렴</li>
-<li><code>dayofweek</code> · <code>month</code> 같은 이름표만으로는 "지난주 같은 시간에 사람들이 어떻게 탔는지"를 기억하지 못함 (기존 방식에서 중요도 15위 밖)</li>
+<li>처음에는 날짜 및 요일을 범주형으로 넣으면 요일별 대여 패턴을 자연스럽게 학습할 것이라 예상</li>
+<li>모델은 전체 경향만 잡고, 특정 요일 및 시간대에 반복되는 대여소별 급증 패턴은 놓친 채 평균값에 수렴</li>
+<li><code>dayofweek</code> 및 <code>month</code> 같은 이름표만으로는 "지난주 같은 시간에 사람들이 어떻게 탔는지"를 기억하지 못함 (기존 방식에서 중요도 15위 밖)</li>
 </ul>
 <h3>해결</h3>
 <ul>
@@ -55,7 +55,7 @@ id: da08f1a411a4824bbd8981d54466a1b5
 <pre class="mermaid">flowchart LR
   W1["지난주 화요일 18시&lt;br&gt;실제 대여량"] --&gt;|"168시간 뒤로 이동"| W2["이번 주 화요일 18시&lt;br&gt;lag168h 값"]
   W2 --&gt; M["모델 입력"]
-  D["day_of_week · month&lt;br&gt;범주형 이름표"] -.-&gt;|"중요도 15위 밖"| M</pre>
+  D["day_of_week 및 month&lt;br&gt;범주형 이름표"] -.-&gt;|"중요도 15위 밖"| M</pre>
 <details class="n-toggle"><summary><h4>구현 코드</h4></summary><div class="n-tb"><pre><code class="language-python">shifts = [1, 2, 3, 24, 168]   # 168 = 24시간 × 7일
 for h in shifts:
     temp_df = lag_base_df.copy()
@@ -72,7 +72,7 @@ for h in shifts:
 <p>[그림2] 1주일 전 같은 시간대 데이터(<code>lag168h</code>)의 설명력</p>
 <h2>최종 모델에서 다시 확인</h2>
 <p>MLflow 실험이 Supabase에 남긴 피처 중요도 그래프 기준</p>
-<div class="n-tw"><table class="n-table"><thead><tr><th>v3 피처</th><th>최종 튜닝 모델에서의 위치</th></tr></thead><tbody><tr><th><code>lag168h</code></th><td>XGBoost 일반 대여 · 일반 반납 모두 4위 (중요도 약 0.09)</td></tr><tr><th><code>is_riverside_park</code></th><td>튜닝된 RandomForest 새싹 반납 하위 10개</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th>v3 피처</th><th>최종 튜닝 모델에서의 위치</th></tr></thead><tbody><tr><th><code>lag168h</code></th><td>XGBoost 일반 대여 및 일반 반납 모두 4위 (중요도 약 0.09)</td></tr><tr><th><code>is_riverside_park</code></th><td>튜닝된 RandomForest 새싹 반납 하위 10개</td></tr></tbody></table></div>
 <ul>
 <li>1주일 전 수요는 최종 모델에서도 일반 타깃의 핵심 신호로 유지</li>
 <li>수변공원 여부는 대여량 차이(4.15건 ⇒ 7.82건)는 뚜렷했지만, 최종 트리 모델 순위는 낮음 (대여소별 타깃 인코딩이 공간 특성을 함께 담는 것으로 추정)</li>

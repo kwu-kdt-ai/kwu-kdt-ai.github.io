@@ -1,17 +1,17 @@
 
 <h2>전체 흐름</h2>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🔁</div><div class="n-cb"><p>데이터 수집 · 병합 ⇒ 베이스라인 8개 모델 ⇒ Optuna 튜닝 ⇒ Voting · Stacking 앙상블 ⇒ 타깃별 챔피언 선정 ⇒ Test 최종 평가 ⇒ 서버 서빙</p></div></div>
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">🔁</div><div class="n-cb"><p>데이터 수집 및 병합 ⇒ 베이스라인 8개 모델 ⇒ Optuna 튜닝 ⇒ Voting 및 Stacking 앙상블 ⇒ 타깃별 챔피언 선정 ⇒ Test 최종 평가 ⇒ 서버 서빙</p></div></div>
 <pre class="mermaid">flowchart TD
-    A[("demand_prediction_master_2024")] --&gt; B["피처 엔지니어링&lt;br/&gt;파생 변수 · lag · 이동평균 · 타깃 인코딩"]
-    B --&gt; C["시간순 분할&lt;br/&gt;Train 60% · Val 20% · Test 20%"]
+    A[("demand_prediction_master_2024")] --&gt; B["피처 엔지니어링&lt;br/&gt;파생 변수, lag, 이동평균, 타깃 인코딩"]
+    B --&gt; C["시간순 분할&lt;br/&gt;Train 60%, Val 20%, Test 20%"]
     C --&gt; D["베이스라인 8개 모델"]
     D --&gt; E["Optuna 튜닝 6개 모델"]
-    E --&gt; F["Voting · Stacking 앙상블"]
+    E --&gt; F["Voting 및 Stacking 앙상블"]
     F --&gt; G["타깃별 챔피언 선정"]
     G --&gt; H["Test 최종 평가"]
 
-    M[("MLflow&lt;br/&gt;파라미터 · 지표 기록")]
-    S[("Supabase Storage&lt;br/&gt;best_params.json · 모델 .pkl")]
+    M[("MLflow&lt;br/&gt;파라미터 및 지표 기록")]
+    S[("Supabase Storage&lt;br/&gt;best_params.json 및 모델 .pkl")]
 
     D -.-&gt; M
     E -.-&gt; M
@@ -19,41 +19,41 @@
     E -.-&gt; S
     S -.-&gt; F
     H --&gt; S</pre>
-<h2>1. DB · ORM 구조</h2>
+<h2>1. DB 및 ORM 구조</h2>
 <ul>
 <li>MySQL + PyMySQL 드라이버</li>
 <li>SQLAlchemy ORM으로 테이블을 파이썬 클래스로 매핑, Alembic으로 스키마 변경 이력 관리</li>
 <li>서비스용 테이블(<code>account</code>, <code>rental</code>, <code>dispatch</code> 등)과 머신러닝용 대용량 테이블을 분리해 조회 부하 격리</li>
 </ul>
-<div class="n-tw"><table class="n-table"><thead><tr><th>파일 · 폴더</th><th>역할</th></tr></thead><tbody><tr><th><code>.env</code></th><td>DB 접속 정보 등 민감한 값을 코드와 분리</td></tr><tr><th><code>database/db_connection.py</code></th><td>Engine · Session 생성, FastAPI 의존성 주입으로 요청마다 세션을 열고 닫음</td></tr><tr><th>  • <code>database/orm.py</code><br/>  • <code>models/models.py</code></th><td>테이블 스키마 · 관계 · 제약 조건을 파이썬 클래스로 정의</td></tr><tr><th><code>schema/</code></th><td>Pydantic 요청 · 응답 검증 (DB 모델과 API 스키마 분리)</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th>파일 및 폴더</th><th>역할</th></tr></thead><tbody><tr><th><code>.env</code></th><td>DB 접속 정보 등 민감한 값을 코드와 분리</td></tr><tr><th><code>database/db_connection.py</code></th><td>Engine 및 Session 생성, FastAPI 의존성 주입으로 요청마다 세션을 열고 닫음</td></tr><tr><th>  • <code>database/orm.py</code><br/>  • <code>models/models.py</code></th><td>테이블 스키마, 관계, 제약 조건을 파이썬 클래스로 정의</td></tr><tr><th><code>schema/</code></th><td>Pydantic 요청 및 응답 검증 (DB 모델과 API 스키마 분리)</td></tr></tbody></table></div>
 <h2>2. 머신러닝 데이터 계층</h2>
-<div class="n-tw"><table class="n-table"><thead><tr><th>계층</th><th>테이블</th><th>내용</th></tr></thead><tbody><tr><th>원천</th><td>  • <code>rent_history_2023</code> · <code>2024</code><br/>  • <code>hourly_air</code> · <code>temp</code> · <code>precip</code> · <code>snow</code><br/>  • <code>pop_flow</code> · <code>pop_living</code><br/>  • <code>infra_park</code> · <code>school</code> · <code>subway</code> 등</td><td>외부에서 수집한 원본 데이터</td></tr><tr><th>도메인 마스터</th><td>  • <code>env_master_2024</code><br/>  • <code>pop_master_2024</code><br/>  • <code>infra_master</code></td><td>도메인별 1차 정제 · 병합</td></tr><tr><th>피처 마스터</th><td><code>demand_prediction_master_2024</code></td><td>시간(<code>datetime_hr</code>) × 대여소(<code>station_id</code>) 기준 약 441만 행 학습용 테이블, 복합 인덱스 <code>ix_demand_prediction_master_2024_station_dt</code> 적용</td></tr><tr><th>모니터링</th><td><code>demand_prediction_forecast</code></td><td>매일 새벽 야간 배치로 전일 실제 대여량 추정치와 챔피언 모델 백테스트 예측치를 시간대별로 비교해 저장</td></tr></tbody></table></div>
-<p>피처 마스터를 중심에 두고 대여소(<code>station_loc</code>) · 인프라(<code>infra_master</code>) 테이블이 1:N으로 연결되는 스타 스키마 구조</p>
-<div class="n-tw"><table class="n-table"><thead><tr><th>마스터 테이블</th><th>결합 원천</th><th>결합 기준</th></tr></thead><tbody><tr><th>⛅ <code>env_master_2024</code></th><td>시간별 기온 · 강수량 · 적설량 · 미세먼지(PM10)</td><td>측정 일시(<code>measure_date</code>) · 지역(<code>region_name</code>) 기준 1시간 단위 평균 후 결합</td></tr><tr><th>👥 <code>pop_master_2024</code></th><td>유동 인구 · 생활 인구</td><td>기준 일시 · 자치구 기준 연령대별 인구 병합</td></tr><tr><th>🏢 <code>infra_master</code></th><td>대여소 위치 + 지하철 · 공원 · 학교 · 직장 · 하천</td><td>대여소 반경(300m · 500m · 1km) 내 시설 수 및 최단 거리 계산</td></tr><tr><th>🎯 <code>demand_prediction_master_2024</code></th><td>도메인 마스터 3개 + 대여 이력 + 공휴일(<code>korea_holidays</code>)</td><td>시간 · 대여소 복합키 기준 파생 변수까지 최종 병합</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th>계층</th><th>테이블</th><th>내용</th></tr></thead><tbody><tr><th>원천</th><td>  • <code>rent_history_2023</code> 및 <code>2024</code><br/>  • <code>hourly_air</code>, <code>temp</code>, <code>precip</code>, <code>snow</code><br/>  • <code>pop_flow</code> 및 <code>pop_living</code><br/>  • <code>infra_park</code>, <code>school</code>, <code>subway</code> 등</td><td>외부에서 수집한 원본 데이터</td></tr><tr><th>도메인 마스터</th><td>  • <code>env_master_2024</code><br/>  • <code>pop_master_2024</code><br/>  • <code>infra_master</code></td><td>도메인별 1차 정제 및 병합</td></tr><tr><th>피처 마스터</th><td><code>demand_prediction_master_2024</code></td><td>시간(<code>datetime_hr</code>) × 대여소(<code>station_id</code>) 기준 약 441만 행 학습용 테이블, 복합 인덱스 <code>ix_demand_prediction_master_2024_station_dt</code> 적용</td></tr><tr><th>모니터링</th><td><code>demand_prediction_forecast</code></td><td>매일 새벽 야간 배치로 전일 실제 대여량 추정치와 챔피언 모델 백테스트 예측치를 시간대별로 비교해 저장</td></tr></tbody></table></div>
+<p>피처 마스터를 중심에 두고 대여소(<code>station_loc</code>) 및 인프라(<code>infra_master</code>) 테이블이 1:N으로 연결되는 스타 스키마 구조</p>
+<div class="n-tw"><table class="n-table"><thead><tr><th>마스터 테이블</th><th>결합 원천</th><th>결합 기준</th></tr></thead><tbody><tr><th><code>env_master_2024</code></th><td>시간별 기온, 강수량, 적설량, 미세먼지(PM10)</td><td>측정 일시(<code>measure_date</code>) 및 지역(<code>region_name</code>) 기준 1시간 단위 평균 후 결합</td></tr><tr><th><code>pop_master_2024</code></th><td>유동 인구 및 생활 인구</td><td>기준 일시 및 자치구 기준 연령대별 인구 병합</td></tr><tr><th><code>infra_master</code></th><td>대여소 위치 + 지하철, 공원, 학교, 직장, 하천</td><td>대여소 반경(300m, 500m, 1km) 내 시설 수 및 최단 거리 계산</td></tr><tr><th><code>demand_prediction_master_2024</code></th><td>도메인 마스터 3개 + 대여 이력 + 공휴일(<code>korea_holidays</code>)</td><td>시간 및 대여소 복합키 기준 파생 변수까지 최종 병합</td></tr></tbody></table></div>
 <h2>3. 데이터 전처리</h2>
 <ul>
 <li>기상 데이터의 비정상 측정값(<code>-9</code>)을 결측치로 바꾼 뒤 지역별 선형 보간</li>
-<li>보간 후 남은 결측치는 기온 · 미세먼지는 전체 평균, 강수량 · 적설량은 0으로 대체</li>
+<li>보간 후 남은 결측치는 기온 및 미세먼지는 전체 평균, 강수량 및 적설량은 0으로 대체</li>
 <li>좌표가 부정확한 대여소 14곳(<code>ST-1066</code> 등) 위경도 수기 보정</li>
 <li>대여 이력은 <code>read_sql_table(chunksize=100000)</code>로 10만 행씩 나눠 읽은 뒤 병합 (메모리 초과 방지)</li>
 <li>커스텀 함수 <code>downcast_numeric</code>으로 64-bit 자료형을 32-bit로 낮춰 메모리 사용량 절감</li>
-<li>시간순 분할 Train 60% · Val 20% · Test 20% (Test 882,241행)</li>
+<li>시간순 분할 Train 60%, Val 20%, Test 20% (Test 882,241행)</li>
 </ul>
 <h2>4. 피처 엔지니어링</h2>
-<div class="n-tw"><table class="n-table"><thead><tr><th>피처</th><th>내용</th></tr></thead><tbody><tr><th><code>subway_last_mile_synergy</code></th><td>심야(23시 ~ 01시) × 반경 300m 지하철역 수로 막차 귀가 수요 반영</td></tr><tr><th><code>pop_spike_ratio</code></th><td>최근 24시간 평균 대비 현재 유동 인구 비율로 일시적 인구 밀집 반영</td></tr><tr><th><code>population_dynamic_flux</code></th><td>1시간 전 생활 인구와의 차이로 인구 유입 · 유출 반영</td></tr><tr><th>  • <code>hour_sin</code> · <code>hour_cos</code><br/>  • <code>month_sin</code> · <code>month_cos</code></th><td>시간 · 월을 삼각함수로 바꿔 23시 ⇒ 0시, 12월 ⇒ 1월의 연속성 반영</td></tr><tr><th>타깃 인코딩</th><td>대여소 · 요일 · 시간대별 타깃 평균, 누수 방지를 위해 Train 구간에서만 계산 후 전체에 매핑</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th>피처</th><th>내용</th></tr></thead><tbody><tr><th><code>subway_last_mile_synergy</code></th><td>심야(23시 ~ 01시) × 반경 300m 지하철역 수로 막차 귀가 수요 반영</td></tr><tr><th><code>pop_spike_ratio</code></th><td>최근 24시간 평균 대비 현재 유동 인구 비율로 일시적 인구 밀집 반영</td></tr><tr><th><code>population_dynamic_flux</code></th><td>1시간 전 생활 인구와의 차이로 인구 유입 및 유출 반영</td></tr><tr><th>  • <code>hour_sin</code> 및 <code>hour_cos</code><br/>  • <code>month_sin</code> 및 <code>month_cos</code></th><td>시간 및 월을 삼각함수로 바꿔 23시 ⇒ 0시, 12월 ⇒ 1월의 연속성 반영</td></tr><tr><th>타깃 인코딩</th><td>대여소, 요일, 시간대별 타깃 평균, 누수 방지를 위해 Train 구간에서만 계산 후 전체에 매핑</td></tr></tbody></table></div>
 <ul>
-<li>이 밖에 lag(1 · 24 · 168시간), 이동평균 · 표준편차, 출퇴근 · 악천후 · 환절기 플래그 등 전체 피처 목록은 레포 README 참고</li>
+<li>이 밖에 lag(1, 24, 168시간), 이동평균 및 표준편차, 출퇴근, 악천후, 환절기 플래그 등 전체 피처 목록은 레포 README 참고</li>
 <li>8개 알고리즘의 피처 중요도를 정규화해 평균 낸 뒤 0.01 미만 변수 제거</li>
 </ul>
-<h2>5. 평가 지표 · 타깃 변환</h2>
+<h2>5. 평가 지표 및 타깃 변환</h2>
 <ul>
-<li>수요 편차가 큰 데이터 특성상 상대 오차를 보는 RMSLE를 주 지표로 사용 (RMSE · MAE는 보조 지표)</li>
+<li>수요 편차가 큰 데이터 특성상 상대 오차를 보는 RMSLE를 주 지표로 사용 (RMSE 및 MAE는 보조 지표)</li>
 <li>학습 시 <code>TransformedTargetRegressor</code>로 타깃에 <code>np.log1p</code> 적용</li>
 <li>예측 후 <code>np.expm1</code> 복원 시 음수가 나오지 않도록 0 하한을 둔 커스텀 역변환 함수(<code>inverse_log_clip</code>) 적용</li>
 </ul>
-<h2>6. 튜닝 · 앙상블</h2>
+<h2>6. 튜닝 및 앙상블</h2>
 <ul>
-<li>베이스라인 8개 모델 비교 ⇒ 6개 모델(XGBoost · LightGBM · RandomForest · Lasso · Ridge · ElasticNet) Optuna 튜닝</li>
+<li>베이스라인 8개 모델 비교 ⇒ 6개 모델(XGBoost, LightGBM, RandomForest, Lasso, Ridge, ElasticNet) Optuna 튜닝</li>
 <li>LightGBM + XGBoost <code>VotingRegressor</code>를 비교 기준으로 사용</li>
 <li>일반 <code>StackingRegressor</code>는 시계열에서 미래 데이터가 학습에 섞이는 누수 발생
 <ul>
@@ -64,38 +64,38 @@
 </ul>
 <h3>최종 Test 평가</h3>
 <p>Val 과적합을 막기 위해 학습 과정에서 쓰지 않은 마지막 20% 구간으로 챔피언 모델을 한 번만 평가</p>
-<div class="n-tw"><table class="n-table"><thead><tr><th>타깃</th><th>챔피언 모델</th><th>RMSLE</th><th>RMSE</th><th>MAE</th></tr></thead><tbody><tr><th>🚲 일반 대여 <code>general_rent_cnt</code></th><td>Stacking</td><td>0.48941</td><td>2.352</td><td>1.412</td></tr><tr><th>🚲 일반 반납 <code>general_rtn_cnt</code></th><td>Stacking</td><td>0.47058</td><td>2.242</td><td>1.350</td></tr><tr><th>🌱 새싹 대여 <code>sprout_rent_cnt</code></th><td>LightGBM (단일, 튜닝)</td><td>0.13473</td><td>0.263</td><td>0.060</td></tr><tr><th>🌱 새싹 반납 <code>sprout_rtn_cnt</code></th><td>RandomForest (단일, 튜닝)</td><td>0.13567</td><td>0.228</td><td>0.070</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th>타깃</th><th>챔피언 모델</th><th>RMSLE</th><th>RMSE</th><th>MAE</th></tr></thead><tbody><tr><th>일반 대여 <code>general_rent_cnt</code></th><td>Stacking</td><td>0.48941</td><td>2.352</td><td>1.412</td></tr><tr><th>일반 반납 <code>general_rtn_cnt</code></th><td>Stacking</td><td>0.47058</td><td>2.242</td><td>1.350</td></tr><tr><th>새싹 대여 <code>sprout_rent_cnt</code></th><td>LightGBM (단일, 튜닝)</td><td>0.13473</td><td>0.263</td><td>0.060</td></tr><tr><th>새싹 반납 <code>sprout_rtn_cnt</code></th><td>RandomForest (단일, 튜닝)</td><td>0.13567</td><td>0.228</td><td>0.070</td></tr></tbody></table></div>
 <h2>7. MLflow 실험 관리</h2>
 <ul>
-<li>Optuna 탐색 파라미터와 RMSLE · RMSE · MAE 자동 기록</li>
-<li>피처 중요도 Top 10 · Bottom 10 그래프(PNG) 자동 생성 후 업로드</li>
+<li>Optuna 탐색 파라미터와 RMSLE, RMSE, MAE 자동 기록</li>
+<li>피처 중요도 Top 10 및 Bottom 10 그래프(PNG) 자동 생성 후 업로드</li>
 <li>커스텀 역변환 함수가 들어간 파이프라인 로드 오류를 막기 위해 <code>serialization_format="cloudpickle"</code>로 모델 저장</li>
 <li>타깃별 챔피언 모델은 <code>Champion_Summary</code> 이름의 별도 run으로 기록해 서빙 단계에서 바로 식별</li>
 </ul>
 <h3>실험 기록 현황</h3>
-<div class="n-tw"><table class="n-table"><thead><tr><th>실험</th><th>기간</th><th>run 수</th><th>저장된 아티팩트</th></tr></thead><tbody><tr><th><code>bike_demand_prediction_baseline</code></th><td>07.17 ~ 07.20</td><td>42</td><td>  • 8개 모델 × 4개 타깃 피처 중요도 그래프<br/>  • 모델 파일 (<code>model.pkl</code> · <code>model.skops</code>)</td></tr><tr><th><code>bike_demand_prediction_tuning</code></th><td>07.18 ~ 07.27</td><td>135</td><td>  • 모델 × 타깃별 <code>best_params.json</code><br/>  • 피처 중요도 그래프 (XGBoost는 Top 10 전용 그래프 별도)</td></tr><tr><th><code>bike_demand_prediction_ensemble</code></th><td>07.25 ~ 07.26</td><td>-</td><td>  • Voting · Stacking · 챔피언 모델 파일</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th>실험</th><th>기간</th><th>run 수</th><th>저장된 아티팩트</th></tr></thead><tbody><tr><th><code>bike_demand_prediction_baseline</code></th><td>07.17 ~ 07.20</td><td>42</td><td>  • 8개 모델 × 4개 타깃 피처 중요도 그래프<br/>  • 모델 파일 (<code>model.pkl</code> 및 <code>model.skops</code>)</td></tr><tr><th><code>bike_demand_prediction_tuning</code></th><td>07.18 ~ 07.27</td><td>135</td><td>  • 모델 × 타깃별 <code>best_params.json</code><br/>  • 피처 중요도 그래프 (XGBoost는 Top 10 전용 그래프 별도)</td></tr><tr><th><code>bike_demand_prediction_ensemble</code></th><td>07.25 ~ 07.26</td><td>-</td><td>  • Voting, Stacking, 챔피언 모델 파일</td></tr></tbody></table></div>
 <ul>
-<li>튜닝은 같은 모델 · 타깃을 여러 번 다시 돌리며 탐색 범위를 조정
+<li>튜닝은 같은 모델 및 타깃을 여러 번 다시 돌리며 탐색 범위를 조정
 <ul>
-<li>Ridge · Lasso · ElasticNet 4차</li>
+<li>Ridge, Lasso, ElasticNet 4차</li>
 <li>XGBoost 3차</li>
 <li>LightGBM 2 ~ 3차까지 기록</li>
 </ul>
 </li>
-<li>GradientBoosting · LinearRegression은 튜닝 실험 초기(07.18)에 탐색 파라미터 없이 기록된 뒤 튜닝 대상에서 제외</li>
-<li>지표(RMSLE · RMSE · MAE)는 MLflow 기록 서버(팀원 PC의 로컬 파일 저장소)에만 있고, Supabase에는 그래프 · 파라미터 · 모델 파일만 저장</li>
+<li>GradientBoosting 및 LinearRegression은 튜닝 실험 초기(07.18)에 탐색 파라미터 없이 기록된 뒤 튜닝 대상에서 제외</li>
+<li>지표(RMSLE, RMSE, MAE)는 MLflow 기록 서버(팀원 PC의 로컬 파일 저장소)에만 있고, Supabase에는 그래프, 파라미터, 모델 파일만 저장</li>
 </ul>
-<details class="n-toggle"><summary><h4>MLflow 화면 캡처</h4></summary><div class="n-tb"><div class="n-tabs"><div class="n-tabbar"><button class="on">baseline</button><button class="">tuning</button><button class="">ensemble</button></div><div class="n-tab on"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a480a9b9ace08d67bd2494_deb76b5aaccb.png"/><figcaption class="n-cap">baseline 실험 · 타깃별로 묶은 8개 모델 run과 mae · rmse · rmsle</figcaption></figure>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a480a9b9ace08d67bd2494_ee1ad704b4ee.png"/><figcaption class="n-cap">baseline 실험 · sprout_rent_cnt · general_rent_cnt 그룹</figcaption></figure></div><div class="n-tab"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a480a9b9ace08d67bd2494_eda8294dd6b7.png"/><figcaption class="n-cap">tuning 실험 · general_rent_cnt 그룹 run 목록</figcaption></figure>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a480a9b9ace08d67bd2494_e11397c6b6a7.png"/><figcaption class="n-cap">tuning 실험 · sprout_rent_cnt 그룹 run 목록</figcaption></figure>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a480a9b9ace08d67bd2494_f507702c1b9b.png"/><figcaption class="n-cap">tuning 실험 · general_rtn_cnt 그룹 run 목록</figcaption></figure>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a480a9b9ace08d67bd2494_d424e7bd3fa3.png"/><figcaption class="n-cap">tuning 실험 · sprout_rtn_cnt 그룹 run 목록</figcaption></figure>
+<details class="n-toggle"><summary><h4>MLflow 화면 캡처</h4></summary><div class="n-tb"><div class="n-tabs"><div class="n-tabbar"><button class="on">baseline</button><button class="">tuning</button><button class="">ensemble</button></div><div class="n-tab on"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a480a9b9ace08d67bd2494_deb76b5aaccb.png"/><figcaption class="n-cap">baseline 실험, 타깃별로 묶은 8개 모델 run과 mae, rmse, rmsle</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a480a9b9ace08d67bd2494_ee1ad704b4ee.png"/><figcaption class="n-cap">baseline 실험, sprout_rent_cnt, general_rent_cnt 그룹</figcaption></figure></div><div class="n-tab"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a480a9b9ace08d67bd2494_eda8294dd6b7.png"/><figcaption class="n-cap">tuning 실험, general_rent_cnt 그룹 run 목록</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a480a9b9ace08d67bd2494_e11397c6b6a7.png"/><figcaption class="n-cap">tuning 실험, sprout_rent_cnt 그룹 run 목록</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a480a9b9ace08d67bd2494_f507702c1b9b.png"/><figcaption class="n-cap">tuning 실험, general_rtn_cnt 그룹 run 목록</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a480a9b9ace08d67bd2494_d424e7bd3fa3.png"/><figcaption class="n-cap">tuning 실험, sprout_rtn_cnt 그룹 run 목록</figcaption></figure>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a480a9b9ace08d67bd2494_ee6ae2cf2d82.png"/><figcaption class="n-cap">RandomForest 하이퍼파라미터별 rmsle 비교 (평행 좌표)</figcaption></figure>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a480a9b9ace08d67bd2494_f81576e16c5b.png"/><figcaption class="n-cap">RandomForest 하이퍼파라미터별 rmse 비교</figcaption></figure>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a480a9b9ace08d67bd2494_f157b08de0d2.png"/><figcaption class="n-cap">RandomForest 하이퍼파라미터별 mae 비교</figcaption></figure></div><div class="n-tab"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a480a9b9ace08d67bd2494_cd93d6a35417.png"/><figcaption class="n-cap">ensemble 실험 · 타깃별 FinalTest 챔피언 4개</figcaption></figure>
-<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a480a9b9ace08d67bd2494_cf81c4e56a1e.png"/><figcaption class="n-cap">ensemble 실험 · Voting · Stacking · FinalTest run 전체</figcaption></figure></div></div></div></details>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a480a9b9ace08d67bd2494_f157b08de0d2.png"/><figcaption class="n-cap">RandomForest 하이퍼파라미터별 mae 비교</figcaption></figure></div><div class="n-tab"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a480a9b9ace08d67bd2494_cd93d6a35417.png"/><figcaption class="n-cap">ensemble 실험, 타깃별 FinalTest 챔피언 4개</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a480a9b9ace08d67bd2494_cf81c4e56a1e.png"/><figcaption class="n-cap">ensemble 실험, Voting, Stacking, FinalTest run 전체</figcaption></figure></div></div></div></details>
 <h3>최종 하이퍼파라미터</h3>
-<p>각 모델 · 타깃의 마지막 튜닝 run에 저장된 <code>best_params.json</code> 기준</p>
+<p>각 모델 및 타깃의 마지막 튜닝 run에 저장된 <code>best_params.json</code> 기준</p>
 <div class="n-tw"><table class="n-table"><thead><tr><th>LightGBM</th><th>일반 대여</th><th>일반 반납</th><th>새싹 대여</th><th>새싹 반납</th></tr></thead><tbody><tr><th><code>learning_rate</code></th><td>0.0262</td><td>0.0434</td><td>0.0187</td><td>0.0302</td></tr><tr><th><code>n_estimators</code></th><td>1,444</td><td>3,568</td><td>4,706</td><td>3,920</td></tr><tr><th><code>num_leaves</code></th><td>88</td><td>13</td><td>31</td><td>19</td></tr><tr><th><code>max_depth</code></th><td>11</td><td>3</td><td>6</td><td>6</td></tr><tr><th><code>min_child_samples</code></th><td>89</td><td>275</td><td>152</td><td>50</td></tr><tr><th><code>subsample</code></th><td>0.828</td><td>0.725</td><td>0.651</td><td>0.510</td></tr><tr><th><code>colsample_bytree</code></th><td>0.713</td><td>0.512</td><td>0.622</td><td>0.590</td></tr><tr><th><code>reg_alpha</code></th><td>0.102</td><td>0.211</td><td>7.19</td><td>4.21</td></tr><tr><th><code>reg_lambda</code></th><td>0.0003</td><td>0.183</td><td>0.106</td><td>36.4</td></tr></tbody></table></div>
 <div class="n-tw"><table class="n-table"><thead><tr><th>XGBoost</th><th>일반 대여</th><th>일반 반납</th><th>새싹 대여</th><th>새싹 반납</th></tr></thead><tbody><tr><th><code>n_estimators</code></th><td>499</td><td>466</td><td>488</td><td>482</td></tr><tr><th><code>learning_rate</code></th><td>0.0220</td><td>0.0164</td><td>0.0213</td><td>0.0159</td></tr><tr><th><code>max_depth</code></th><td>8</td><td>8</td><td>9</td><td>8</td></tr><tr><th><code>min_child_weight</code></th><td>9</td><td>4</td><td>9</td><td>8</td></tr><tr><th><code>subsample</code></th><td>0.866</td><td>0.899</td><td>0.688</td><td>0.727</td></tr><tr><th><code>colsample_bytree</code></th><td>0.610</td><td>0.617</td><td>0.762</td><td>0.832</td></tr></tbody></table></div>
 <div class="n-tw"><table class="n-table"><thead><tr><th>RandomForest</th><th>일반 대여</th><th>일반 반납</th><th>새싹 대여</th><th>새싹 반납</th></tr></thead><tbody><tr><th><code>n_estimators</code></th><td>250</td><td>150</td><td>250</td><td>200</td></tr><tr><th><code>max_depth</code></th><td>10</td><td>10</td><td>10</td><td>10</td></tr><tr><th><code>min_samples_split</code></th><td>16</td><td>29</td><td>31</td><td>22</td></tr><tr><th><code>max_features</code></th><td>sqrt</td><td>sqrt</td><td>sqrt</td><td>sqrt</td></tr></tbody></table></div>
@@ -104,11 +104,11 @@
 <ul>
 <li>Ridge <code>alpha</code> 49.2</li>
 <li>Lasso <code>alpha</code> 0.0100</li>
-<li>ElasticNet <code>alpha</code> 0.0001 · <code>l1_ratio</code> 0.508</li>
+<li>ElasticNet <code>alpha</code> 0.0001 및 <code>l1_ratio</code> 0.508</li>
 </ul>
 </li>
-<li>새싹 타깃 LightGBM은 <code>reg_alpha</code> · <code>reg_lambda</code> 규제가 일반 타깃보다 크게 잡힘</li>
-<li>새싹 반납 챔피언인 RandomForest는 모든 타깃에서 깊이 10 · <code>sqrt</code> 피처 샘플링으로 수렴</li>
+<li>새싹 타깃 LightGBM은 <code>reg_alpha</code> 및 <code>reg_lambda</code> 규제가 일반 타깃보다 크게 잡힘</li>
+<li>새싹 반납 챔피언인 RandomForest는 모든 타깃에서 깊이 10 및 <code>sqrt</code> 피처 샘플링으로 수렴</li>
 </ul>
 <details class="n-toggle"><summary><h4>best_params 불러오기 코드</h4></summary><div class="n-tb"><pre><code class="language-python">runs = mlflow.search_runs(
     experiment_ids=[experiment.experiment_id],
@@ -127,10 +127,10 @@ best_params = mlflow.artifacts.load_dict(f"runs:/{run_id}/{best_params_files[0]}
 <div class="n-tw"><table class="n-table"><thead><tr><th>순위</th><th>일반 대여</th><th>일반 반납</th><th>새싹 대여</th><th>새싹 반납</th></tr></thead><tbody><tr><th>1</th><td>타깃 인코딩 (약 0.26)</td><td>타깃 인코딩 (약 0.35)</td><td>타깃 인코딩 (약 0.09)</td><td>타깃 인코딩 (약 0.17)</td></tr><tr><th>2</th><td><code>lag1h</code></td><td><code>lag1h</code></td><td>새싹 반납 <code>roll3h_mean</code></td><td><code>roll24h_mean</code></td></tr><tr><th>3</th><td><code>lag24h</code></td><td><code>lag24h</code></td><td>새싹 반납 <code>roll24h_mean</code></td><td>새싹 대여 <code>roll3h_mean</code></td></tr><tr><th>4</th><td><code>lag168h</code></td><td><code>lag168h</code></td><td>새싹 반납 <code>lag1h</code></td><td>새싹 대여 <code>lag1h</code></td></tr><tr><th>5</th><td>일반 반납 <code>lag1h</code></td><td><code>roll3h_mean</code></td><td>새싹 반납 <code>rolling_std_3h</code></td><td><code>temperature</code></td></tr></tbody></table></div>
 <ul>
 <li>4개 타깃 모두 타깃 인코딩(<code>{target}_station_dow_hour_mean</code>)이 1위</li>
-<li>일반 타깃은 자기 자신의 lag(1 · 24 · 168시간)가 2 ~ 4위로 시계열 관성이 강함</li>
-<li>새싹 타깃은 반대편 타깃(대여 ⇔ 반납)의 이동평균 · lag가 상위권 ⇒ 대여 흐름과 반납 흐름이 서로의 예측 신호로 쓰임</li>
-<li>기상 변수는 <code>precipitation</code> · <code>temperature</code> · <code>month</code> 정도만 Top 10에 진입</li>
-<li>튜닝된 RandomForest(새싹 반납) 기준 하위 10개 (이진 플래그 · 시너지 변수)
+<li>일반 타깃은 자기 자신의 lag(1, 24, 168시간)가 2 ~ 4위로 시계열 관성이 강함</li>
+<li>새싹 타깃은 반대편 타깃(대여 ⇔ 반납)의 이동평균 및 lag가 상위권 ⇒ 대여 흐름과 반납 흐름이 서로의 예측 신호로 쓰임</li>
+<li>기상 변수는 <code>precipitation</code>, <code>temperature</code>, <code>month</code> 정도만 Top 10에 진입</li>
+<li>튜닝된 RandomForest(새싹 반납) 기준 하위 10개 (이진 플래그 및 시너지 변수)
 <ul>
 <li><code>is_bad_weather</code></li>
 <li><code>is_season_change</code></li>
@@ -147,20 +147,20 @@ best_params = mlflow.artifacts.load_dict(f"runs:/{run_id}/{best_params_files[0]}
 <figure class="n-img"><img alt="" loading="lazy" src="https://(프로젝트).(Supabase)/storage/v1/object/public/mlflow-artifacts/556999428113252672/a2d3cb02714e479f94ce83196de780a0/artifacts/feature_importances/XGBoost_general_rtn_cnt_3_feature_importance.png"/><figcaption class="n-cap">XGBoost 일반 반납 Top 10</figcaption></figure>
 <figure class="n-img"><img alt="" loading="lazy" src="https://(프로젝트).(Supabase)/storage/v1/object/public/mlflow-artifacts/556999428113252672/038063e467f24ffc8017fd021520a12f/artifacts/feature_importances/XGBoost_sprout_rent_cnt_3_feature_importance.png"/><figcaption class="n-cap">XGBoost 새싹 대여 Top 10</figcaption></figure>
 <figure class="n-img"><img alt="" loading="lazy" src="https://(프로젝트).(Supabase)/storage/v1/object/public/mlflow-artifacts/556999428113252672/6ef834e462bf4d14ab639839acf09ebe/artifacts/feature_importances/XGBoost_sprout_rtn_cnt_3_feature_importance.png"/><figcaption class="n-cap">XGBoost 새싹 반납 Top 10</figcaption></figure>
-<figure class="n-img"><img alt="" loading="lazy" src="https://(프로젝트).(Supabase)/storage/v1/object/public/mlflow-artifacts/556999428113252672/f883836775db43dea550594569e8b61e/artifacts/feature_importances/RandomForest_sprout_rtn_cnt.png"/><figcaption class="n-cap">RandomForest 새싹 반납 Top 10 · Bottom 10</figcaption></figure></div></details>
+<figure class="n-img"><img alt="" loading="lazy" src="https://(프로젝트).(Supabase)/storage/v1/object/public/mlflow-artifacts/556999428113252672/f883836775db43dea550594569e8b61e/artifacts/feature_importances/RandomForest_sprout_rtn_cnt.png"/><figcaption class="n-cap">RandomForest 새싹 반납 Top 10 및 Bottom 10</figcaption></figure></div></details>
 <h2>8. Supabase Storage 연동</h2>
 <ul>
 <li>무거운 모델 파일(<code>.pkl</code>)과 그래프를 로컬 대신 S3 호환 Supabase Storage(<code>mlflow-artifacts</code> 버킷)에 저장</li>
-<li><code>.env</code>의 Supabase 주소 · 키를 <code>AWS_ACCESS_KEY_ID</code> 등 표준 환경 변수로 연결해 <code>boto3</code>로 통신</li>
+<li><code>.env</code>의 Supabase 주소 및 키를 <code>AWS_ACCESS_KEY_ID</code> 등 표준 환경 변수로 연결해 <code>boto3</code>로 통신</li>
 <li>튜닝 결과 <code>best_params.json</code>을 저장해 두고 앙상블 단계에서 <code>mlflow.artifacts.load_dict()</code>로 불러와 수동 입력 실수 방지</li>
 </ul>
 <h2>9. 모델 서빙</h2>
 <ul>
-<li>서버 시작 시 챔피언 모델 4개 로드 (<code>MLFLOW_TRACKING_URI</code>가 없으면 <code>serving/constant.py</code>에 고정한 모델을 Supabase에서 받아 캐시)</li>
-<li><code>GET /predict/stations/{station_id}</code>로 해당 대여소의 다음 1시간 일반 · 새싹 대여 · 반납 건수 예측</li>
-<li>APScheduler로 30분마다 실시간 날씨 · 미세먼지 · 거치 현황 수집, 매일 새벽 1시 10분 모델 모니터링 배치 실행</li>
+<li>서버 시작 시 MLflow에서 타깃별 최신 FinalTest run을 찾아 챔피언 모델 4개 로드 (모델 파일은 Supabase Storage에 저장)</li>
+<li><code>GET /predict/stations/{station_id}</code>로 해당 대여소의 다음 1시간 일반/새싹 대여/반납 건수 예측</li>
+<li>APScheduler로 30분마다 실시간 날씨, 미세먼지, 거치 현황 수집, 매일 새벽 1시 10분 모델 모니터링 배치 실행</li>
 </ul>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">⚠️</div><div class="n-cb"><p>대여소 재고(<code>station_stock</code>)는 대여 · 반납 트랜잭션으로만 갱신 (스케줄러가 실시간 값으로 덮어쓰지 않음)</p></div></div>
+<p><span style="background:rgba(120,120,120,.12);">⚠ 대여소 재고(</span><span style="background:rgba(120,120,120,.12);"><code>station_stock</code></span><span style="background:rgba(120,120,120,.12);">)는 대여/반납 트랜잭션으로만 갱신 (스케줄러가 실시간 값으로 덮어쓰지 않음)</span></p>
 <h3>예측 요청 흐름</h3>
 <pre class="mermaid">sequenceDiagram
     participant W as 웹 화면
@@ -168,17 +168,17 @@ best_params = mlflow.artifacts.load_dict(f"runs:/{run_id}/{best_params_files[0]}
     participant DB as DB
     participant M as 챔피언 모델 4개
 
-    Note over API,M: 서버 시작 시 Supabase에서 챔피언 모델 로드 · 스케줄러 시작
+    Note over API,M: 서버 시작 시 MLflow에서 챔피언 모델 로드 및 스케줄러 시작
     W-&gt;&gt;API: GET /predict/stations/{station_id}
-    API-&gt;&gt;DB: station_loc · infra_master 조회
-    API-&gt;&gt;DB: 실시간 기상 · 최근 인구 · 대여 이력 lag 조회
+    API-&gt;&gt;DB: station_loc 및 infra_master 조회
+    API-&gt;&gt;DB: 실시간 기상, 최근 인구, 대여 이력 lag 조회
     API-&gt;&gt;API: 다음 1시간 피처 1행 생성
     API-&gt;&gt;M: 타깃별 예측
-    M--&gt;&gt;API: 일반 · 새싹 대여 · 반납 건수
+    M--&gt;&gt;API: 일반/새싹 대여/반납 건수
     API--&gt;&gt;W: 예측 결과 (음수는 0으로)</pre>
 <h3>스케줄러 흐름</h3>
 <pre class="mermaid">flowchart LR
-    T1["30분마다"] --&gt; R["collect_rt.py&lt;br/&gt;rt_weather · rt_air · rt_bike_status 적재"]
+    T1["30분마다"] --&gt; R["collect_rt.py&lt;br/&gt;rt_weather, rt_air, rt_bike_status 적재"]
     T2["매일 새벽 1시 10분"] --&gt; F["모델 모니터링 배치&lt;br/&gt;전일 실제 대여량 추정 vs 백테스트 예측"]
     R --&gt; F
     F --&gt; D[("demand_prediction_forecast")]

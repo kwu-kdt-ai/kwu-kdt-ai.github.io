@@ -1,19 +1,19 @@
 ---
 id: d3a8f1a411a4836abd2a81172a1392d9
 제목: EDA 기반 트러블 슈팅(앙상블)
-아이콘: 📁
+아이콘: /notion/icons/search_gray.svg
 상위_페이지_id: 43e8f1a411a48098b583e0c551768727
-순서: 740
+순서: 720
 형식: html
 ---
 
 <blockquote class="n-quote"><p>더 정교한 방법이 항상 더 좋은 성능은 아님, 테스트 데이터는 마지막에 한 번만 평가</p></blockquote>
 <h2>한눈에 보기</h2>
 <pre class="mermaid">flowchart LR
-  SP["시계열 순서 분할&lt;br&gt;Train 60 · Val 20 · Test 20"] --&gt; TU["Optuna 튜닝&lt;br&gt;best_params를 MLflow에 기록"]
+  SP["시계열 순서 분할&lt;br&gt;Train 60, Val 20, Test 20"] --&gt; TU["Optuna 튜닝&lt;br&gt;best_params를 MLflow에 기록"]
   TU --&gt; VO["Voting&lt;br&gt;LightGBM + XGBoost"]
   TU --&gt; ST["Stacking&lt;br&gt;Ridge 메타모델"]
-  TU --&gt; SI["단일 모델 3종&lt;br&gt;LightGBM · XGBoost · RandomForest"]
+  TU --&gt; SI["단일 모델 3종&lt;br&gt;LightGBM, XGBoost, RandomForest"]
   VO --&gt; CH["타깃별 챔피언&lt;br&gt;검증 RMSLE 최저"]
   ST --&gt; CH
   SI --&gt; CH
@@ -49,7 +49,7 @@ voting_model = TransformedTargetRegressor(
 voting_model.fit(X_train, y_train_raw)</code></pre></div></details>
 <h3>결과</h3>
 <ul>
-<li>검증 RMSLE 일반 대여 0.506 · 일반 반납 0.480 · 새싹 대여 0.190 · 새싹 반납 0.193</li>
+<li>검증 RMSLE 일반 대여 0.506, 일반 반납 0.480, 새싹 대여 0.190, 새싹 반납 0.193</li>
 <li>여러 모델의 평균적인 의견을 반영하는 견고한 기준선</li>
 </ul>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/d3a8f1a411a4836abd2a81172a1392d9_1518f1a4.png"/></figure>
@@ -99,7 +99,7 @@ voting_model.fit(X_train, y_train_raw)</code></pre></div></details>
         return self</code></pre></div></details>
 <h3>결과</h3>
 <ul>
-<li>검증 RMSLE 일반 대여 0.503 · 일반 반납 0.478 · 새싹 대여 0.190 · 새싹 반납 0.193</li>
+<li>검증 RMSLE 일반 대여 0.503, 일반 반납 0.478, 새싹 대여 0.190, 새싹 반납 0.193</li>
 <li>Voting과 거의 같은 수준 ⇒ 메타모델까지 학습하는 복잡함이 뚜렷한 이득으로 이어지지 않음</li>
 </ul>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/d3a8f1a411a4836abd2a81172a1392d9_0f68f1a4.png"/></figure>
@@ -110,7 +110,7 @@ voting_model.fit(X_train, y_train_raw)</code></pre></div></details>
 <li>더 정교한 Stacking이 모든 타깃에서 Voting을 앞설 것이라 예상</li>
 </ul>
 <h3>결과</h3>
-<div class="n-tw"><table class="n-table"><thead><tr><th>타깃</th><th>Voting ⇒ Stacking</th><th>차이</th></tr></thead><tbody><tr><th>일반 대여</th><td>0.506 ⇒ 0.503</td><td>0.003</td></tr><tr><th>일반 반납</th><td>0.480 ⇒ 0.478</td><td>0.002</td></tr><tr><th>새싹 대여 · 반납</th><td>0.190대 동일</td><td>없음</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th>타깃</th><th>Voting ⇒ Stacking</th><th>차이</th></tr></thead><tbody><tr><th>일반 대여</th><td>0.506 ⇒ 0.503</td><td>0.003</td></tr><tr><th>일반 반납</th><td>0.480 ⇒ 0.478</td><td>0.002</td></tr><tr><th>새싹 대여/반납</th><td>0.190대 동일</td><td>없음</td></tr></tbody></table></div>
 <ul>
 <li>두 base 모델(LightGBM, XGBoost)의 예측 경향이 이미 비슷해 메타모델이 조정할 여지가 작음</li>
 <li>차이가 오차 범위 안이라면 학습 시간이 긴 Stacking보다 단순한 Voting 우선</li>
@@ -118,7 +118,7 @@ voting_model.fit(X_train, y_train_raw)</code></pre></div></details>
 </ul>
 <details class="n-toggle"><summary><h4>챔피언 선정 코드</h4></summary><div class="n-tb"><pre><code class="language-python">SINGLE_CANDIDATE_MODELS = ["LightGBM", "XGBoost", "RandomForest"]
 
-# Voting · Stacking 결과에 단일 모델 3종 결과를 합쳐 타깃별 RMSLE 최저 모델 선택
+# Voting 및 Stacking 결과에 단일 모델 3종 결과를 합쳐 타깃별 RMSLE 최저 모델 선택
 champion_df = pd.DataFrame(champion_results)
 champion_idx = champion_df.groupby("target")["RMSLE"].idxmin()
 champion_table = champion_df.loc[champion_idx].sort_values("target").reset_index(drop=True)</code></pre></div></details>
@@ -127,12 +127,12 @@ champion_table = champion_df.loc[champion_idx].sort_values("target").reset_index
 <h2>4. 테스트 데이터는 한 번만</h2>
 <h3>문제 상황</h3>
 <ul>
-<li>검증 데이터로 여러 번 비교 · 선택하다 보면 모델이 검증 데이터에 조금씩 맞춰질 위험</li>
+<li>검증 데이터로 여러 번 비교 및 선택하다 보면 모델이 검증 데이터에 조금씩 맞춰질 위험</li>
 <li>테스트 결과를 보고 다시 튜닝하면 테스트 데이터도 검증 데이터처럼 오염됨</li>
 </ul>
 <h3>해결</h3>
 <ul>
-<li>데이터를 시간순으로 Train 60% · Val 20% · Test 20%로 나누고, 모델 선택은 Val 안에서 끝냄</li>
+<li>데이터를 시간순으로 Train 60%, Val 20%, Test 20%로 나누고, 모델 선택은 Val 안에서 끝냄</li>
 <li>챔피언 모델을 X_train으로 재학습 ⇒ 한 번도 쓰지 않은 X_test로 한 번만 평가 ⇒ <code>FinalTest_{target}</code>로 MLflow 기록</li>
 </ul>
 <h3>결과</h3>
@@ -142,7 +142,7 @@ champion_table = champion_df.loc[champion_idx].sort_values("target").reset_index
 <li>특히 새싹 타깃에서 크게 개선 ⇒ 처음 보는 기간에서도 안정적인 일반화 성능 확인</li>
 </ul>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/d3a8f1a411a4836abd2a81172a1392d9_2bb8f1a4.png"/></figure>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">⚠️</div><div class="n-cb"><p>최종 테스트 결과는 보고용으로만 사용하고, 재튜닝이나 모델 교체의 근거로 쓰지 않기</p></div></div>
+<p><span style="background:rgba(120,120,120,.12);">⚠ 최종 테스트 결과는 보고용으로만 사용하고, 재튜닝이나 모델 교체의 근거로 쓰지 않기</span></p>
 <h2>5. 타깃별 챔피언과 MLflow 기록</h2>
 <h3>최종 챔피언</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th>타깃</th><th>챔피언 모델</th><th>RMSLE</th><th>RMSE</th><th>MAE</th></tr></thead><tbody><tr><th>일반 대여</th><td>Stacking</td><td>0.48941</td><td>2.352</td><td>1.412</td></tr><tr><th>일반 반납</th><td>Stacking</td><td>0.47058</td><td>2.242</td><td>1.350</td></tr><tr><th>새싹 대여</th><td>LightGBM (단일, 튜닝)</td><td>0.13473</td><td>0.263</td><td>0.060</td></tr><tr><th>새싹 반납</th><td>RandomForest (단일, 튜닝)</td><td>0.13567</td><td>0.228</td><td>0.070</td></tr></tbody></table></div>
@@ -152,13 +152,13 @@ champion_table = champion_df.loc[champion_idx].sort_values("target").reset_index
 </ul>
 <h3>base 모델에 들어간 best_params</h3>
 <p>앙상블은 튜닝 실험의 마지막 run에 저장된 <code>best_params.json</code>을 그대로 불러와 사용</p>
-<div class="n-tw"><table class="n-table"><thead><tr><th>모델</th><th>일반 대여</th><th>일반 반납</th><th>새싹 대여</th><th>새싹 반납</th></tr></thead><tbody><tr><th>LightGBM</th><td>  • 학습률 0.0262<br/>  • 트리 1,444개<br/>  • 잎 88 · 깊이 11</td><td>  • 학습률 0.0434<br/>  • 트리 3,568개<br/>  • 잎 13 · 깊이 3</td><td>  • 학습률 0.0187<br/>  • 트리 4,706개<br/>  • 잎 31 · 깊이 6</td><td>  • 학습률 0.0302<br/>  • 트리 3,920개<br/>  • 잎 19 · 깊이 6</td></tr><tr><th>XGBoost</th><td>  • 학습률 0.0220<br/>  • 트리 499개 · 깊이 8</td><td>  • 학습률 0.0164<br/>  • 트리 466개 · 깊이 8</td><td>  • 학습률 0.0213<br/>  • 트리 488개 · 깊이 9</td><td>  • 학습률 0.0159<br/>  • 트리 482개 · 깊이 8</td></tr><tr><th>RandomForest</th><td>  • 트리 250개 · 깊이 10</td><td>  • 트리 150개 · 깊이 10</td><td>  • 트리 250개 · 깊이 10</td><td>  • 트리 200개 · 깊이 10</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th>모델</th><th>일반 대여</th><th>일반 반납</th><th>새싹 대여</th><th>새싹 반납</th></tr></thead><tbody><tr><th>LightGBM</th><td>  • 학습률 0.0262<br/>  • 트리 1,444개<br/>  • 잎 88 및 깊이 11</td><td>  • 학습률 0.0434<br/>  • 트리 3,568개<br/>  • 잎 13 및 깊이 3</td><td>  • 학습률 0.0187<br/>  • 트리 4,706개<br/>  • 잎 31 및 깊이 6</td><td>  • 학습률 0.0302<br/>  • 트리 3,920개<br/>  • 잎 19 및 깊이 6</td></tr><tr><th>XGBoost</th><td>  • 학습률 0.0220<br/>  • 트리 499개 및 깊이 8</td><td>  • 학습률 0.0164<br/>  • 트리 466개 및 깊이 8</td><td>  • 학습률 0.0213<br/>  • 트리 488개 및 깊이 9</td><td>  • 학습률 0.0159<br/>  • 트리 482개 및 깊이 8</td></tr><tr><th>RandomForest</th><td>  • 트리 250개 및 깊이 10</td><td>  • 트리 150개 및 깊이 10</td><td>  • 트리 250개 및 깊이 10</td><td>  • 트리 200개 및 깊이 10</td></tr></tbody></table></div>
 <ul>
-<li>전체 파라미터는 <a class="n-link" href="#seoul_bike/n/3ac8f1a411a480d8a478c31f4f64a90a">프로젝트 머신러닝</a>의 최종 하이퍼파라미터 표에 정리</li>
+<li>전체 파라미터는 <a class="n-link" href="#seoul_bike/n/43e8f1a411a480d48b71d3f3bc2fd885">프로젝트 머신러닝</a>의 최종 하이퍼파라미터 표에 정리</li>
 </ul>
 <h3>MLflow 기록 규칙</h3>
-<div class="n-tw"><table class="n-table"><thead><tr><th>항목</th><th>규칙</th></tr></thead><tbody><tr><th>실험 이름</th><td><code>bike_demand_prediction_ensemble</code> (팀 공통)</td></tr><tr><th>run 이름</th><td>  • <code>Voting_{target}</code> · <code>Stacking_{target}</code><br/>  • 최종 평가 <code>FinalTest_{target}</code><br/>  • 챔피언 요약 <code>Champion_Summary</code></td></tr><tr><th>태그</th><td><code>target</code> · <code>model</code> · <code>author</code> · <code>run_date</code> (최종 평가는 <code>stage=final_test</code> 추가)</td></tr><tr><th>모델 저장</th><td><code>mlflow.sklearn.log_model(..., serialization_format="cloudpickle")</code> ⇒ Supabase <code>mlflow-artifacts</code> 버킷</td></tr></tbody></table></div>
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><p>skops(기본 직렬화)는 커스텀 역변환 함수와 LightGBM · XGBoost 객체를 신뢰되지 않은 타입으로 보고 로드를 거부해 cloudpickle로 저장</p></div></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th>항목</th><th>규칙</th></tr></thead><tbody><tr><th>실험 이름</th><td><code>bike_demand_prediction_ensemble</code> (팀 공통)</td></tr><tr><th>run 이름</th><td>  • <code>Voting_{target}</code> 및 <code>Stacking_{target}</code><br/>  • 최종 평가 <code>FinalTest_{target}</code><br/>  • 챔피언 요약 <code>Champion_Summary</code></td></tr><tr><th>태그</th><td><code>target</code>, <code>model</code>, <code>author</code>, <code>run_date</code> (최종 평가는 <code>stage=final_test</code> 추가)</td></tr><tr><th>모델 저장</th><td><code>mlflow.sklearn.log_model(..., serialization_format="cloudpickle")</code> ⇒ Supabase <code>mlflow-artifacts</code> 버킷</td></tr></tbody></table></div>
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><p>skops(기본 직렬화)는 커스텀 역변환 함수와 LightGBM 및 XGBoost 객체를 신뢰되지 않은 타입으로 보고 로드를 거부해 cloudpickle로 저장</p></div></div>
 <h2>배운 점</h2>
 <ul>
 <li>정교한 방법이 항상 더 좋은 성능을 내지는 않음 ⇒ 차이가 없다면 단순한 방법 선택</li>

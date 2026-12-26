@@ -1,0 +1,46 @@
+
+<blockquote class="n-quote"><p>수요 예측에 쓴 데이터의 종류와 수집 순서, 최종 마스터 테이블 정리</p></blockquote>
+<h2>데이터 흐름</h2>
+<pre class="mermaid">flowchart LR
+  A["1️⃣ 공통 데이터&lt;br&gt;대여소 마스터, 공휴일"] --&gt; C["3️⃣ 대여 이력&lt;br&gt;2023년 패딩, 2024년 월별"]
+  A --&gt; D["4️⃣ 실시간 데이터&lt;br&gt;날씨, 미세먼지, 자전거 상태"]
+  C --&gt; E["5️⃣ 대여소 정비&lt;br&gt;행정동, 좌표, 중복 정리"]
+  D --&gt; E
+  B["2️⃣ 외부 요인 데이터&lt;br&gt;인프라, 환경, 인구"] --&gt; F["6️⃣ 마스터 테이블&lt;br&gt;학습용 데이터"]
+  E --&gt; F</pre>
+<h2>수집 데이터</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>분류</th><th>데이터</th><th>수집 코드</th></tr></thead><tbody><tr><td>공통</td><td>  • 대여소 마스터(<code>station_loc</code>)<br/>  • 공휴일</td><td><code>collect_common.py</code></td></tr><tr><td>인프라</td><td>  • 공원, 학교, 대학<br/>  • 직장, 하천, 지하철</td><td><code>collect_infra.py</code></td></tr><tr><td>환경</td><td>  • 2024년 기온, 강수량<br/>  • 2024년 미세먼지, 적설량</td><td><code>collect_env_2024.py</code></td></tr><tr><td>인구</td><td>  • 2024년 유동인구<br/>  • 2024년 생활인구</td><td><code>collect_pop.py</code></td></tr><tr><td>대여 이력</td><td>  • 2023년 12월 25일 ~ 31일 패딩용 이력<br/>  • 2024년 월별 대여 이력 (1월 ~ 12월)</td><td>  • <code>collect_rent_history_2023.py</code><br/>  • <code>collect_rent_history_2024.py</code></td></tr><tr><td>실시간</td><td>  • 날씨, 미세먼지<br/>  • 자전거 상태</td><td><code>collect_rt.py</code></td></tr></tbody></table></div>
+<h2>데이터 출처</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>구분</th><th>데이터</th><th>출처</th></tr></thead><tbody><tr><th>따릉이</th><td>대여 및 반납 이력</td><td><a href="https://data.seoul.go.kr/dataList/OA-15182/F/1/datasetView.do">서울시 공공자전거 따릉이 대여이력 정보</a></td></tr><tr><th></th><td>대여소 위치</td><td><a href="https://data.seoul.go.kr/dataList/OA-21235/S/1/datasetView.do">서울시 공공자전거 따릉이 대여소 마스터 정보</a></td></tr><tr><th></th><td>실시간 대여 및 거치 정보</td><td><a href="https://data.seoul.go.kr/dataList/OA-15493/A/1/datasetView.do">서울시 공공자전거 따릉이 실시간 대여정보</a></td></tr><tr><th>환경</th><td>실시간 미세먼지</td><td>  • <a href="https://data.seoul.go.kr/dataList/OA-1200/S/1/datasetView.do">서울시 실시간 자치구별 대기환경 현황</a><br/>  • <a href="https://www.data.go.kr/data/15073861/openapi.do">공공데이터포털 한국환경공단 에어코리아 대기오염정보</a></td></tr><tr><th></th><td>시간별 미세먼지</td><td><a href="https://data.kma.go.kr/data/climate/selectDustRltmList.do?pgmNo=68">기상자료개방포털 황사관측(PM10)</a></td></tr><tr><th></th><td>실시간 기상</td><td>  • <a href="https://www.airkorea.or.kr/web/">에어코리아</a><br/>  • <a href="https://data.kma.go.kr/data/grnd/selectAsosRltmList.do">기상자료개방포털 종관기상관측(ASOS)</a><br/>  • <a href="https://www.data.go.kr/data/15084084/openapi.do">공공데이터포털 기상청 단기예보 조회서비스(초단기실황)</a></td></tr><tr><th></th><td>시간별 기상</td><td><a href="https://apihub.kma.go.kr/">기상청 API허브</a></td></tr><tr><th>인구</th><td>유동 인구</td><td><a href="https://data.seoul.go.kr/dataList/OA-22179/S/1/datasetView.do">서울시 상권분석서비스(길단위인구-자치구)</a></td></tr><tr><th></th><td>생활 인구</td><td><a href="https://data.seoul.go.kr/dataList/OA-15439/S/1/datasetView.do">자치구 단위 서울 생활인구(내국인)</a></td></tr><tr><th>인프라</th><td>공원 위치</td><td><a href="https://data.seoul.go.kr/dataList/OA-394/S/1/datasetView.do">서울시 주요 공원현황</a></td></tr><tr><th></th><td>하천 위치</td><td>  • <a href="https://www.vworld.kr/dtmk/dtmk_ntads_s002.do?dsId=30603">브이월드 하천 공간정보 (1)</a><br/>  • <a href="https://www.vworld.kr/dtmk/dtmk_ntads_s002.do?dsId=30207">브이월드 하천 공간정보 (2)</a></td></tr><tr><th></th><td>학교(초, 중, 고) 위치</td><td><a href="https://www.data.go.kr/data/15152021/fileData.do#tab-layer-openapi">공공데이터포털 학교 위치</a></td></tr><tr><th></th><td>대학교 위치</td><td><a href="https://data.seoul.go.kr/dataList/OA-12974/S/1/datasetView.do">서울시 대학 및 전문대학 DB 정보(2015년)</a></td></tr><tr><th></th><td>직장 위치</td><td><a href="https://data.seoul.go.kr/dataList/OA-22243/F/1/datasetView.do">서울시 정보통신 사업체 등록 현황</a></td></tr><tr><th></th><td>지하철역 출입구 위치</td><td><a href="https://data.seoul.go.kr/dataList/OA-21232/S/1/datasetView.do?tab=A">서울시 역사마스터 정보</a></td></tr><tr><th>기타</th><td>공휴일</td><td>holidays 라이브러리 (2024년 한국 공휴일)</td></tr></tbody></table></div>
+<ul>
+<li>출처 목록은 <a class="n-link" href="#seoul_bike/n/43e8f1a411a480c38019d5dea474baf7">프로젝트 주제</a>의 데이터 표 기준</li>
+<li>공공데이터포털 링크 2개는 실시간 수집 코드(<code>collect_rt.py</code>)가 실제로 호출하는 API</li>
+</ul>
+<h2>대여소 정비</h2>
+<ul>
+<li>좌표 기반 행정동 역지오코딩: <code>backfill_neighborhood.py</code></li>
+<li>서비스 테이블 생성 및 대여소 재고 시딩: <code>init_tables.py</code></li>
+<li>좌표 (0, 0) 오류 보정 및 중복 대여소 정리: <code>fix_station_loc.py</code></li>
+</ul>
+<p><span style="background:rgba(120,120,120,.12);">⚠ </span><span style="background:rgba(120,120,120,.12);"><code>fix_station_loc.py</code></span><span style="background:rgba(120,120,120,.12);">는 반드시 </span><span style="background:rgba(120,120,120,.12);"><code>init_tables.py</code></span><span style="background:rgba(120,120,120,.12);"> 다음에 실행 (순서가 바뀌면 거치 대수가 0으로 보여 정상 대여소까지 삭제 대상이 될 수 있음)</span></p>
+<p><span style="background:rgba(120,120,120,.12);">⚠ </span><span style="background:rgba(120,120,120,.12);"><code>reset_db.py</code></span><span style="background:rgba(120,120,120,.12);">는 데이터베이스 전체 테이블을 지우며 되돌릴 수 없으므로, 처음부터 다시 수집할 때만 실행</span></p>
+<h2>마스터 테이블</h2>
+<ul>
+<li><code>total_master.py</code>로 앞 단계의 모든 테이블을 합쳐 두 테이블 생성
+<ul>
+<li><code>infra_master</code>: 인프라 데이터 통합본</li>
+<li><code>demand_prediction_master_2024</code>: 머신러닝 수요 예측용 학습 마스터 (<code>datetime_hr</code>, <code>station_id</code>, <code>general_rent_cnt</code>, <code>temperature</code>, <code>flwpop_tot</code> 등)</li>
+</ul>
+</li>
+</ul>
+<h2>관련 문서</h2>
+<ul>
+<li>수집 순서 원문: <a href="https://github.com/kwu-kdt-ai/seoul_bike/blob/v1.0/data/collection_guide.txt">데이터 수집 가이드</a></li>
+<li><a class="n-link" href="#seoul_bike/n/43e8f1a411a480b09efbdb42b94f6486">데이터 베이스 초기화</a></li>
+<li><a class="n-link" href="#seoul_bike/n/43e8f1a411a48020927cdc667671e81a">프로젝트 데이터베이스</a></li>
+</ul>
+<h2>데이터 수집 및 전처리 문서</h2>
+<p><a class="n-page" href="#seoul_bike/n/28b8f1a411a483258c4081e539c55332">2024년 따릉이 대여 및 반납 이력 데이터 수집 및 전처리</a></p>
+<p><a class="n-page" href="#seoul_bike/n/f758f1a411a4839786a401392fd773b7">공원 데이터, 학교(초, 중, 고) 데이터 전처리 및 인프라 데이터 통합</a></p>
+<p><a class="n-page" href="#seoul_bike/n/d328f1a411a482e1a8b701cf740177a4">지하철 역 출입구 위치 데이터 ORM</a></p>
+<p><a class="n-page" href="#seoul_bike/n/23e8f1a411a483d7b14a81e37e6b5248">따릉이 종류별 현황 데이터</a></p>
