@@ -16,6 +16,7 @@ content/notion/<프로젝트>/ 의 글 파일(앞머리 + HTML 본문)로 저장
   - 읽은 글 수가 지금 있는 글 수의 70% 아래로 줄면 지우지 않고 멈춤
   - 키 · 비밀번호 · 이메일 · 전화번호 · 서버 주소는 (가림)으로 바꿔서 저장
 """
+import collections
 import hashlib
 import html
 import json
@@ -609,6 +610,9 @@ class Sync:
         self.skipped_imgs = []
         self.new_imgs = {}    # 파일 이름 → 임시 경로
         self.img_map = dict(state.get('그림', {}))
+        # 예전 이름 규칙(블록 id 앞 8자리)으로 여러 그림이 한 파일에 겹친 경우: 다시 받기
+        self.shared_imgs = {fn for fn, n in collections.Counter(self.img_map.values()).items() if n > 1}
+        self.img_map = {k: v for k, v in self.img_map.items() if v not in self.shared_imgs}
         self.used_imgs = set()
         self.titles = {}
         self.names = cfg.get('이름_바꾸기') or {}
@@ -668,7 +672,10 @@ class Sync:
         ext = os.path.splitext(urlparse(url).path)[1].lower()
         if ext not in ('.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg'):
             ext = '.png'
-        fn = f'{page_id}_{bid[:8]}{ext}'
+        # 블록 id 앞부분은 같은 시기에 만든 블록끼리 겹치므로 뒷부분으로 이름 짓기
+        fn = f'{page_id}_{bid[-12:]}{ext}'
+        if fn in self.img_map.values():
+            fn = f'{page_id}_{bid}{ext}'
         path = os.path.join(self.tmp, fn)
         for attempt in range(4):
             try:
@@ -742,6 +749,8 @@ class Sync:
         """본문 HTML. 노션에서 안 바뀐 글은 지난번 본문을 그대로 쓰고 하위 페이지 · DB 만 다시 확인"""
         prev = self.prev.get(pid) or {}
         old = self.old_body(pid) if edited and prev.get('수정') == edited else None
+        if old is not None and any(f'/notion/img/{fn}' in old for fn in self.shared_imgs):
+            old = None  # 겹친 그림 파일을 쓰던 글은 다시 읽기
         self.kid_stack.append([])
         if old is not None:
             self.reused += 1
