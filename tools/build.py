@@ -146,6 +146,7 @@ def load_site():
         btns = [[s(b['글자']), s(b['주소'])] + ([1] if b.get('강조') else []) for b in m.get('버튼', [])]
         site['projects'][key] = {
             'root': s(m['노션_첫_페이지_id']),
+            'adv': [s(x) for x in (m.get('고도화_첫_페이지_id') or [])],  # 고도화 탭 (노션 AI 페이지의 고도화 문서)
             'title': s(m.get('제목')), 'period': s(m.get('기간')),
             'team': sorted([[s(x['이름'])] + ([1] if x.get('팀장') else []) for x in m.get('팀원', [])]),  # 이름 가나다순
             'gh': s(m.get('깃허브')), 'btns': btns,
@@ -222,6 +223,9 @@ def write(path, text):
 def main():
     site = load_site()
     readmes = load_readmes(site)
+    index, pages = load_notion()
+    for p in site['projects'].values():  # 백업된 고도화 글이 있을 때만 고도화 탭
+        p['adv'] = [x for x in p['adv'] if x in index]
     with open(os.path.join(ROOT, 'templates', 'index.html'), encoding='utf-8') as f:
         tpl = f.read()
     data = json.dumps(site, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
@@ -230,7 +234,6 @@ def main():
     page = page.replace('__COURSE__', escape(site['course'])).replace('__TEAM_GH__', escape(site['team_gh']))
     write('index.html', page)
 
-    index, pages = load_notion()
     write('notion/index.json', json.dumps(index, ensure_ascii=False, separators=(',', ':')))
     keep = set()
     for pid, html in pages.items():
@@ -247,7 +250,8 @@ def main():
             rel = os.path.relpath(os.path.join(dirpath, fn), ROOT).replace(os.sep, '/')
             if fn.endswith('.html') and rel not in readmes:
                 os.remove(os.path.join(dirpath, fn))
-    print(f'완료: 프로젝트 {len(site["projects"])}개, 노션 글 {len(index)}개, README {len(readmes)}개')
+    adv = sum(len(p['adv']) for p in site['projects'].values())
+    print(f'완료: 프로젝트 {len(site["projects"])}개, 노션 글 {len(index)}개, 고도화 첫 페이지 {adv}개, README {len(readmes)}개')
 
 
 if __name__ == '__main__':

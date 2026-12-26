@@ -19,6 +19,9 @@
 - 글자: 발표 자료 ↗
   주소: https://github.com/kwu-kdt-ai/seoul_bike/releases/tag/v1.0
 노션_첫_페이지_id: 3288f1a411a480cea1bce63bf223a52c
+고도화_첫_페이지_id:
+- 4408f1a411a48019ae75e8653dc9872e
+- 4408f1a411a480408053d33b91a88e1f
 일정_DB_id:
 - 3288f1a411a48081a4b7000b01a12b4d
 DB_이름:

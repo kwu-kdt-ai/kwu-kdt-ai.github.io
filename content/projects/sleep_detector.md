@@ -21,6 +21,8 @@
 - 글자: 발표 자료 ↗
   주소: https://github.com/kwu-kdt-ai/sleep_detector/releases/tag/v1.1
 노션_첫_페이지_id: 5758f1a411a483edb971017795de5808
+고도화_첫_페이지_id:
+- 4408f1a411a48056b8cfed1184b5d3ee
 일정_DB_id:
 - 68d8f1a411a48350962587a2298e3db8
 DB_이름:
