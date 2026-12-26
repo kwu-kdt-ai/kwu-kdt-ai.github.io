@@ -1,5 +1,4 @@
 
-<blockquote class="n-quote"><p>수요 예측 학습에 쓴 2024년 데이터의 출처, 테이블 구성, 칼럼, 전처리 기준 정리</p></blockquote>
 <h2>1️⃣ 개요</h2>
 <div class="n-tw"><table class="n-table"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>분석 기간</td><td>2024.01.01 ~ 2024.12.31 (lag 피처용으로 2023.12.25 ~ 12.31 패딩)</td></tr><tr><td>분석 지역</td><td>마포구, 강서구(마곡지구), 송파구, 영등포구(여의도)</td></tr><tr><td>원천 대여 이력</td><td>2024년 따릉이 대여 및 반납 이력 약 2,820만 행 (1인 이용권 중심 정제)</td></tr><tr><td>적재 대여 이력</td><td><code>rent_history_2024</code> 대여소 × 1시간 집계 4,411,115행</td></tr><tr><td>학습 단위</td><td>시간(<code>datetime_hr</code>) × 대여소(<code>station_id</code>)</td></tr><tr><td>최종 학습 테이블</td><td><code>demand_prediction_master_2024</code> 약 441만 행</td></tr><tr><td>분할</td><td>시간순 Train 60%, Val 20%, Test 20% (Test 882,241행)</td></tr></tbody></table></div>
 <h3>범위 기준</h3>
@@ -48,7 +47,8 @@
     rh --&gt; dpm
     kh --&gt; dpm</pre>
 <div class="n-tw"><table class="n-table"><thead><tr><th>통합 테이블</th><th>결합 원천</th><th>만드는 방법</th></tr></thead><tbody><tr><td><code>env_master_2024</code></td><td>시간별 기온, 강수량, 적설량, 미세먼지(PM10)</td><td>  • 지역별 1시간 평균으로 리샘플링<br/>  • 측정 일시와 지역 기준 병합</td></tr><tr><td><code>pop_master_2024</code></td><td>유동 인구, 생활 인구</td><td>  • 생활인구는 성별 5세 단위 값을 10대 ~ 60대 이상 연령대로 합산<br/>  • 유동인구는 분기별 요일, 시간대 값을 1시간 단위로 나눠 추정<br/>  • 2024년 전체 시간 × 자치구 뼈대에 병합</td></tr><tr><td><code>infra_master</code></td><td>대여소 위치, 지하철, 공원, 학교, 대학교, 직장, 하천</td><td>  • 좌표를 미터 단위 좌표계(EPSG:5179)로 변환<br/>  • 대여소 반경 안의 시설 수와 가장 가까운 지하철역, 하천까지 거리 계산</td></tr><tr><td><code>demand_prediction_master_2024</code></td><td>통합 테이블 3개, 대여 이력, 공휴일</td><td>  • 2023년 패딩과 2024년 이력을 합친 뒤 시간, 대여소 기준 병합<br/>  • 기상과 인구는 시간과 자치구 기준으로 결합</td></tr></tbody></table></div>
-<details class="n-toggle"><summary>인프라 반경 기준</summary><div class="n-tb"><div class="n-tw"><table class="n-table"><thead><tr><th>칼럼</th><th>대상</th><th>반경</th></tr></thead><tbody><tr><td><code>subway_cnt_300m</code></td><td>지하철역 출입구</td><td>300m</td></tr><tr><td><code>biz_cnt_300m</code></td><td>직장(사업체)</td><td>300m</td></tr><tr><td><code>edu_cnt_500m</code></td><td>학교(초, 중, 고)와 대학교</td><td>500m</td></tr><tr><td><code>park_cnt_500m</code></td><td>공원</td><td>500m</td></tr><tr><td><code>river_cnt_1km</code></td><td>하천</td><td>1km</td></tr><tr><td><code>dist_subway</code>, <code>dist_river</code></td><td>가장 가까운 지하철역, 하천</td><td>최근접 거리</td></tr></tbody></table></div></div></details>
+<h3>인프라 반경 기준</h3>
+<div class="n-tw"><table class="n-table"><thead><tr><th>칼럼</th><th>대상</th><th>반경</th></tr></thead><tbody><tr><td><code>subway_cnt_300m</code></td><td>지하철역 출입구</td><td>300m</td></tr><tr><td><code>biz_cnt_300m</code></td><td>직장(사업체)</td><td>300m</td></tr><tr><td><code>edu_cnt_500m</code></td><td>학교(초, 중, 고)와 대학교</td><td>500m</td></tr><tr><td><code>park_cnt_500m</code></td><td>공원</td><td>500m</td></tr><tr><td><code>river_cnt_1km</code></td><td>하천</td><td>1km</td></tr><tr><td><code>dist_subway</code>, <code>dist_river</code></td><td>가장 가까운 지하철역, 하천</td><td>최근접 거리</td></tr></tbody></table></div>
 <ul>
 <li>수집 스크립트 실행 순서는 <a class="n-link" href="#seoul_bike/n/43e8f1a411a480de981fd9aa7a726b3f">데이터 보관소</a>의 데이터 흐름 참고</li>
 </ul>
@@ -93,12 +93,13 @@
 </li>
 </ul>
 <p><span style="background:rgba(120,120,120,.12);">⚠ 유동인구 시간 단위 값은 실제 측정값이 아니라 분기, 요일, 시간대 비율로 나눈 추정치</span></p>
-<details class="n-toggle"><summary>좌표 보정 대여소 14곳</summary><div class="n-tb"><ul>
+<h3>좌표 보정 대여소 14곳</h3>
+<ul>
 <li>ST-2, ST-415, ST-423, ST-989</li>
 <li>ST-1066, ST-1068, ST-1073, ST-1074, ST-1090</li>
 <li>ST-1091, ST-1255, ST-1318, ST-1412, ST-1415</li>
 <li>보정 좌표는 <code>ml/baseline.ipynb</code>와 <code>data/total_master.py</code>의 <code>HARDCODED_COORDS</code>에 같은 값으로 기록</li>
-</ul></div></details>
+</ul>
 <h2>7️⃣ 데이터 품질 이슈</h2>
 <div class="n-tw"><table class="n-table"><thead><tr><th>날짜</th><th>문제</th><th>해결</th></tr></thead><tbody><tr><td>07.07</td><td>대설이 온 2월 21일 적설량이 0으로 적재</td><td>기상청 응답 헤더를 읽어 칼럼 위치를 찾는 방식으로 수집 코드 수정 (1월 1일 ~ 11일의 0은 실제 무강설로 확인)</td></tr><tr><td>07.07</td><td>강수량 일 통계 API로는 시간 단위 분석 불가</td><td>시간 자료 API로 교체</td></tr><tr><td>07.07</td><td>실시간 미세먼지에서 일부 자치구 누락</td><td>조회 건수(<code>numOfRows</code>)를 100으로 늘려 4개 구 모두 수집</td></tr><tr><td>07.08</td><td>대여 이력 규모가 커서 SQL 실행이 멈춤</td><td>대여소별 1시간 집계, 긴 형태(long format)로 적재 후 필요할 때만 피벗</td></tr><tr><td>07.09</td><td>인프라 마스터 반경 계산 실패</td><td>지하철 위경도를 숫자로 바꾸는 로직을 통합 코드에 추가 (07.11)</td></tr><tr><td>07.13</td><td>대여 이력 적재에 2 ~ 3시간 소요</td><td>한 PC에서 적재한 뒤 SQL 덤프로 공유</td></tr><tr><td>07.18</td><td>중복 값이 있으면 다음 날짜로 넘어가던 대여 이력 수집 코드</td><td>수정 후 2024년 대여 이력 재적재, sql 파일로 공유</td></tr><tr><td>07.28</td><td>하천, 지하철 테이블을 다시 수집하면 스키마와 키가 사라짐</td><td>테이블이 있으면 기존 행만 지우고 다시 넣는 방식으로 수정</td></tr></tbody></table></div>
 <h2>8️⃣ 이름 규칙</h2>

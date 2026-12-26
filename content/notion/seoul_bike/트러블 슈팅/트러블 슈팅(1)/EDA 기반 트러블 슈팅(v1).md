@@ -3,11 +3,10 @@ id: dca8f1a411a482a8a16f0123916ce1b0
 제목: EDA 기반 트러블 슈팅(v1)
 아이콘: /notion/icons/search_gray.svg
 상위_페이지_id: 43e8f1a411a480a68558de9a9d4b73cd
-순서: 690
+순서: 740
 형식: html
 ---
 
-<blockquote class="n-quote"><p>외부 요인 수치보다 직전 수요 흐름과 시간 주기가 예측에 더 중요</p></blockquote>
 <h2>한눈에 보기</h2>
 <pre class="mermaid">flowchart LR
   subgraph P["문제"]
@@ -41,10 +40,11 @@ id: dca8f1a411a482a8a16f0123916ce1b0
 <li>시간 및 월을 원 위의 점으로 보고 sin/cos 두 좌표로 변환</li>
 <li>23시와 0시가 원 위에서 바로 옆 점이 되어 거리가 가까워짐</li>
 </ul>
-<details class="n-toggle"><summary><h4>구현 코드</h4></summary><div class="n-tb"><pre><code class="language-python">df['hour_sin'] = np.sin(2 * np.pi * df['hour'] / 24)
+<h4>구현 코드</h4>
+<pre><code class="language-python">df['hour_sin'] = np.sin(2 * np.pi * df['hour'] / 24)
 df['hour_cos'] = np.cos(2 * np.pi * df['hour'] / 24)
 df['month_sin'] = np.sin(2 * np.pi * df['month'] / 12)
-df['month_cos'] = np.cos(2 * np.pi * df['month'] / 12)</code></pre></div></details>
+df['month_cos'] = np.cos(2 * np.pi * df['month'] / 12)</code></pre>
 <h3>결과</h3>
 <ul>
 <li>야간 ⇒ 새벽 수요가 끊기지 않고 이어진 흐름으로 학습</li>
@@ -69,7 +69,8 @@ df['month_cos'] = np.cos(2 * np.pi * df['month'] / 12)</code></pre></div></detai
   C["pm10_grade ≥ 3"] --&gt; D
   D --&gt;|예| Y["is_bad_weather = 1"]
   D --&gt;|아니오| N["is_bad_weather = 0"]</pre>
-<details class="n-toggle"><summary><h4>구현 코드</h4></summary><div class="n-tb"><pre><code class="language-python">df['is_rush_hour'] = df['hour'].isin([7, 8, 9, 18, 19, 20]).astype(int)
+<h4>구현 코드</h4>
+<pre><code class="language-python">df['is_rush_hour'] = df['hour'].isin([7, 8, 9, 18, 19, 20]).astype(int)
 
 df['pm10_grade'] = pd.cut(
     df['pm10'], bins=[-np.inf, 30, 80, 150, np.inf], labels=[1, 2, 3, 4]
@@ -84,7 +85,7 @@ df['flow_to_living_ratio'] = (df['flwpop_tot'] / df['lvgpop_tot']).replace([np.i
 df['infra_density_score'] = (
     df['subway_cnt_300m'] + df['biz_cnt_300m'] + df['edu_cnt_500m']
     + df['park_cnt_500m'] + df['river_cnt_1km']
-)</code></pre></div></details>
+)</code></pre>
 <h3>결과</h3>
 <ul>
 <li>악천후 및 출퇴근처럼 수요가 크게 바뀌는 조건을 모델이 명확하게 포착</li>
@@ -110,7 +111,8 @@ df['infra_density_score'] = (
   L24["lag24h&lt;br&gt;어제 같은 시각"] --&gt; F["모델 입력"]
   M --&gt; F
   L1 --&gt; F</pre>
-<details class="n-toggle"><summary><h4>구현 코드</h4></summary><div class="n-tb"><pre><code class="language-python">shifts = [1, 2, 3, 24, 168]
+<h4>구현 코드</h4>
+<pre><code class="language-python">shifts = [1, 2, 3, 24, 168]
 for h in shifts:
     temp_df = lag_base_df.copy()
     # 시간 인덱스를 h시간 뒤로 밀어 과거 값을 현재 행에 맞춤
@@ -121,7 +123,7 @@ for h in shifts:
 
 for col in rent_target_cols:
     l1, l2, l3 = f'{col}_lag1h', f'{col}_lag2h', f'{col}_lag3h'
-    df[f'{col}_roll3h_mean'] = df[[l1, l2, l3]].mean(axis=1)</code></pre></div></details>
+    df[f'{col}_roll3h_mean'] = df[[l1, l2, l3]].mean(axis=1)</code></pre>
 <h3>결과</h3>
 <ul>
 <li>변동이 큰 상황에서도 수요 관성을 참고해 안정적으로 예측</li>

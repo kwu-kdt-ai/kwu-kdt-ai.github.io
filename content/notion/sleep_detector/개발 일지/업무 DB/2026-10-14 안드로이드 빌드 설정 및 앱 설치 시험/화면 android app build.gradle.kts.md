@@ -2,7 +2,7 @@
 id: 6408f1a411a482f8b00a815faf570757
 제목: 화면 android/app/build.gradle.kts
 상위_페이지_id: 0498f1a411a482f49eb2813b8520dccf
-순서: 1300
+순서: 1350
 형식: html
 ---
 

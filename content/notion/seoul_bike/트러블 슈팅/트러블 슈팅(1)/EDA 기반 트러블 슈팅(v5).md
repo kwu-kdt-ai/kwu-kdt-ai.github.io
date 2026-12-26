@@ -3,11 +3,10 @@ id: 4788f1a411a483cc9fa781a04f85a387
 제목: EDA 기반 트러블 슈팅(v5)
 아이콘: /notion/icons/search_gray.svg
 상위_페이지_id: 43e8f1a411a480a68558de9a9d4b73cd
-순서: 730
+순서: 780
 형식: html
 ---
 
-<blockquote class="n-quote"><p>사람이 규칙을 짜서 곱한 변수보다 과거 데이터의 통계 평균(타겟 인코딩)이 더 안정적</p></blockquote>
 <h2>한눈에 보기</h2>
 <pre class="mermaid">flowchart LR
   B["Baseline&lt;br&gt;RMSLE 0.724"] --&gt;|"시너지 변수"| S["0.644"]
@@ -34,11 +33,12 @@ id: 4788f1a411a483cc9fa781a04f85a387
   W["is_weekend&lt;br&gt;주말 1 및 평일 0"] --&gt; S
   B["biz_cnt_300m"] --&gt; SB["synergy_biz_weekday"]
   H["is_biz_hour&lt;br&gt;평일 9~18시"] --&gt; SB</pre>
-<details class="n-toggle"><summary><h4>구현 코드</h4></summary><div class="n-tb"><pre><code class="language-python">df['is_biz_hour'] = (df['hour'].between(9, 18) &amp; (df['is_weekend'] == 0)).astype(int)
+<h4>구현 코드</h4>
+<pre><code class="language-python">df['is_biz_hour'] = (df['hour'].between(9, 18) &amp; (df['is_weekend'] == 0)).astype(int)
 df['synergy_biz_weekday'] = df['biz_cnt_300m'] * df['is_biz_hour']
 
 df['leisure_infra_cnt'] = df['park_cnt_500m'] + df['river_cnt_1km']
-df['synergy_leisure_weekend'] = df['leisure_infra_cnt'] * df['is_weekend']</code></pre></div></details>
+df['synergy_leisure_weekend'] = df['leisure_infra_cnt'] * df['is_weekend']</code></pre>
 <h3>데이터 확인</h3>
 <div class="n-tw"><table class="n-table"><thead><tr><th>구분</th><th>평균 대여량</th></tr></thead><tbody><tr><th>평일 및 일반 지역</th><td>2.1건</td></tr><tr><th>평일 및 여가 인프라 인근</th><td>3.4건</td></tr><tr><th>주말 및 여가 인프라 인근</th><td>7.8건</td></tr></tbody></table></div>
 <ul>
@@ -79,7 +79,8 @@ df['synergy_leisure_weekend'] = df['leisure_infra_cnt'] * df['is_weekend']</code
   P --&gt;|아니오| F{"대여소 및 시간대&lt;br&gt;평균이 있는가"}
   F --&gt;|예| V2["그 평균 사용"]
   F --&gt;|아니오| V3["전체 평균 사용"]</pre>
-<details class="n-toggle"><summary><h4>구현 코드</h4></summary><div class="n-tb"><pre><code class="language-python"># 미래 데이터 참조 방지: 시간순 앞 60%(학습 구간)만으로 평균 계산
+<h4>구현 코드</h4>
+<pre><code class="language-python"># 미래 데이터 참조 방지: 시간순 앞 60%(학습 구간)만으로 평균 계산
 train_only_df = df_sorted.iloc[:train_end].copy()
 group_cols = ['station_id', 'day_of_week', 'hour']
 
@@ -91,7 +92,7 @@ for target in TARGET_COLUMNS:
     # 값이 없으면 대여소 및 시간대 평균 ⇒ 전체 평균 순서로 채움
     fallback_mean = train_only_df.groupby(['station_id', 'hour'])[target].mean().reset_index()
     ...
-    df_sorted[col] = df_sorted[col].fillna(train_only_df[target].mean())</code></pre></div></details>
+    df_sorted[col] = df_sorted[col].fillna(train_only_df[target].mean())</code></pre>
 <h3>결과</h3>
 <ul>
 <li>검증 RMSLE 0.724 (Baseline) ⇒ 0.644 (시너지 변수) ⇒ 0.582 (타겟 인코딩)으로 피처가 고도화될수록 단계적으로 감소</li>

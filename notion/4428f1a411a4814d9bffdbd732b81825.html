@@ -1,0 +1,31 @@
+
+<h2>안건</h2>
+<ul>
+<li>강사 중간 점검과 개선 항목 분담</li>
+<li>피처 중요도, 인구 변화량 피처 해석</li>
+</ul>
+<h2>결정 사항</h2>
+<ul>
+<li>반복적으로 중요도가 낮은 피처 6개 삭제: <code>biz_cnt_300m</code>, <code>park_cnt_500m</code>, <code>snowfall</code>, <code>is_holiday</code>, <code>is_weekend</code>, <code>pm10_grade</code></li>
+<li>처리 방법을 각자 검토할 피처 9개 지정</li>
+<li><code>population_dynamic_flux</code>를 이동 흐름으로 설명하던 부분은 제외하고 인구 ratio 피처만 사용</li>
+<li>데이터 분할은 시간순 Train/Val/Test 6:2:2</li>
+<li>주말 출석은 강제 없이 본인 할당량만, 앙상블은 토요일, 최종 모델 테스트는 일요일까지</li>
+</ul>
+<h2>담당</h2>
+<ul>
+<li>권덕윤: 168시간 lag, 24시간 rolling 평균 및 표준편차, 타깃 인코딩 확장 (피드백 5번)</li>
+<li>김세호: 전처리 단계 파생 변수 정리</li>
+<li>박은비: 새싹 따릉이 관련 개선 (피드백 6번)</li>
+<li>장수연: 피드백 1, 2번, 통합 코드 배포</li>
+<li>전지혜: 트러블 슈팅 전체 EDA</li>
+</ul>
+<h2>다음 할 일</h2>
+<ul>
+<li>주말 출석: 권덕윤 토요일, 박은비 토요일과 일요일, 전지혜 금요일</li>
+<li>진행 내용 노션 정리</li>
+</ul>
+<hr/>
+<ul>
+<li>피드백 원문: <a class="n-link" href="#seoul_bike/n/43e8f1a411a48037bad8e9741e2d7390">중간 점검(1)</a></li>
+</ul>

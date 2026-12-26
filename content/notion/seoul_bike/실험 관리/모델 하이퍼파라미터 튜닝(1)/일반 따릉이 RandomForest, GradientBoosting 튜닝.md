@@ -3,7 +3,7 @@ id: 8358f1a411a483b1a3d701d537a79f29
 제목: 일반 따릉이 RandomForest, GradientBoosting 튜닝
 아이콘: /notion/icons/gear_gray.svg
 상위_페이지_id: 43e8f1a411a480958334c7453156858b
-순서: 230
+순서: 290
 형식: html
 ---
 

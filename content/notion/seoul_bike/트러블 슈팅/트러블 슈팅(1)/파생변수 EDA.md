@@ -3,11 +3,10 @@ id: 21f8f1a411a483c9aa7f818095e9e7db
 제목: 파생변수 EDA
 아이콘: /notion/icons/search_gray.svg
 상위_페이지_id: 43e8f1a411a480a68558de9a9d4b73cd
-순서: 740
+순서: 790
 형식: html
 ---
 
-<blockquote class="n-quote"><p>v1 ~ v5 파생변수가 어떻게 쌓여 최종 피처 81개가 되었는지, 비슷한 피처가 왜 다른 결과를 냈는지 정리</p></blockquote>
 <h2>최종 피처 구성</h2>
 <pre class="mermaid">flowchart LR
   BASE["기본 피처 25개&lt;br&gt;위치, 인프라, 기상, 인구, 시간"] --&gt; FC["최종 피처&lt;br&gt;81개"]
@@ -51,5 +50,6 @@ id: 21f8f1a411a483c9aa7f818095e9e7db
 <li>버전과 상관없이 "과거 실제 수요"를 담은 피처가 최종까지 살아남음</li>
 <li>이진 플래그 및 곱셈 시너지는 전체 중요도는 낮지만, v3 및 v4처럼 특정 구간 오차를 줄인 기록이 있고, 최종 레포 피처 목록에도 남아 있음</li>
 </ul>
-<details class="n-toggle"><summary><h4>피처 중요도 그래프 (Supabase 저장본)</h4></summary><div class="n-tb"><figure class="n-img"><img alt="" loading="lazy" src="https://(프로젝트).(Supabase)/storage/v1/object/public/mlflow-artifacts/556999428113252672/f06c5523be574b71aa5cd83e7e3ea777/artifacts/feature_importances/XGBoost_general_rent_cnt_3_feature_importance.png"/><figcaption class="n-cap">XGBoost 일반 대여 Top 10</figcaption></figure>
-<figure class="n-img"><img alt="" loading="lazy" src="https://(프로젝트).(Supabase)/storage/v1/object/public/mlflow-artifacts/556999428113252672/f883836775db43dea550594569e8b61e/artifacts/feature_importances/RandomForest_sprout_rtn_cnt.png"/><figcaption class="n-cap">RandomForest 새싹 반납 Top 10 및 Bottom 10</figcaption></figure></div></details>
+<h4>피처 중요도 그래프 (Supabase 저장본)</h4>
+<figure class="n-img"><img alt="" loading="lazy" src="https://(프로젝트).(Supabase)/storage/v1/object/public/mlflow-artifacts/556999428113252672/f06c5523be574b71aa5cd83e7e3ea777/artifacts/feature_importances/XGBoost_general_rent_cnt_3_feature_importance.png"/><figcaption class="n-cap">XGBoost 일반 대여 Top 10</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="https://(프로젝트).(Supabase)/storage/v1/object/public/mlflow-artifacts/556999428113252672/f883836775db43dea550594569e8b61e/artifacts/feature_importances/RandomForest_sprout_rtn_cnt.png"/><figcaption class="n-cap">RandomForest 새싹 반납 Top 10 및 Bottom 10</figcaption></figure>

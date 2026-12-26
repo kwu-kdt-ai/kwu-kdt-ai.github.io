@@ -1,5 +1,4 @@
 
-<blockquote class="n-quote"><p>2024년 따릉이 대여 및 반납 이력에 환경, 인구, 인프라 데이터를 결합해 대여소별 다음 1시간 수요를 예측하고, 관리자 지시서부터 기사 재배치까지 잇는 웹 서비스 기획</p></blockquote>
 <h2>1️⃣ 개요</h2>
 <div class="n-tw"><table class="n-table"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><th>프로젝트명</th><td>서울시 따릉이 데이터 분석 및 대여소 배치 예측 웹 서비스 (seoul_bike)</td></tr><tr><th>한 줄 소개</th><td>따릉이 수요 예측과 관리자, 기사, 일반 회원 맞춤 화면으로 재배치 운영을 돕는 서비스</td></tr><tr><th>서비스 대상</th><td>  • 따릉이 운영 관리자<br/>  • 재배치 기사<br/>  • 일반 회원</td></tr><tr><th>팀</th><td>  • 권덕윤 (팀원)<br/>  • 김세호 (팀원)<br/>  • 박은비 (팀원)<br/>  • 장수연 (팀장)<br/>  • 전지혜 (팀원)</td></tr><tr><th>기간</th><td>  • 개발: 2026.07.06 ~ 08.02 (4주)<br/>  • 최종 발표: 2026.08.03</td></tr><tr><th>결과물</th><td>  • 역할별 웹 서비스 (일반 회원, 기사, 관리자)<br/>  • 타깃별 챔피언 모델 4개<br/>  • README와 발표 자료 (GitHub v1.0)</td></tr><tr><th>소스 코드</th><td><a href="https://github.com/kwu-kdt-ai/seoul_bike/tree/v1.0">GitHub kwu-kdt-ai/seoul_bike v1.0</a></td></tr></tbody></table></div>
 <h2>2️⃣ 배경과 문제</h2>
@@ -42,7 +41,8 @@ sprout_rtn_cnt     새싹 자전거 반납 건수</code></pre>
     C --&gt; D["4️⃣ 모델링&lt;br/&gt;Baseline ⇒ 튜닝 ⇒ 앙상블"]
     D --&gt; E["5️⃣ 서빙&lt;br/&gt;챔피언 모델 4개"]
     E --&gt; F["6️⃣ 웹 서비스&lt;br/&gt;재고 판정, 예측, 지시서"]</pre>
-<details class="n-toggle"><summary>단계별 세부 계획</summary><div class="n-tb"><ul>
+<h3>단계별 세부 계획</h3>
+<ul>
 <li>전처리
 <ul>
 <li>파일과 중간 병합 단계마다 이상치, 결측치 즉시 정제</li>
@@ -75,7 +75,7 @@ sprout_rtn_cnt     새싹 자전거 반납 건수</code></pre>
 <li>MLflow 챔피언 모델과 best_params.json을 Supabase Storage에서 내려받아 로드</li>
 </ul>
 </li>
-</ul></div></details>
+</ul>
 <h2>7️⃣ 주요 기능</h2>
 <div class="n-tw"><table class="n-table"><thead><tr><th>역할</th><th>화면</th><th>기능</th></tr></thead><tbody><tr><td>일반 회원</td><td>  • 대여소 지도<br/>  • 대여 및 반납 이력</td><td>  • 핀맵과 목록 (거리순, 여유순), 대여소 검색<br/>  • QR 스캔 또는 자전거 번호 입력으로 대여, 반납, 고장 신고<br/>  • 즐겨찾기<br/>  • 연도, 월별 이력과 탄소 저감량</td></tr><tr><td>기사</td><td>  • 지시서 목록<br/>  • 경로 지도</td><td>  • 배정된 지시서 조회와 수행 처리 (QR 또는 번호 입력)<br/>  • 수거, 배치, 고장 수거 대여소 지도<br/>  • 마커를 누르면 카카오 길 안내</td></tr><tr><td>관리자</td><td>  • 관제 지도<br/>  • 지시서 관리<br/>  • 고장 신고 관리<br/>  • 데이터 분석</td><td>  • 자치구, 행정동 필터와 대여소 현황<br/>  • AI 추천 지시서 일괄 발송, 수동 작성과 기사 지정<br/>  • 여러 고장 신고를 대여소 단위 수거 지시서로 묶어 발송<br/>  • Sankey, 콤보, 히트맵 시각화</td></tr><tr><td>공통</td><td>  • 로그인 및 회원가입<br/>  • 헤더<br/>  • 프로필 및 설정</td><td>  • 날씨 요약 팝업 (현재와 1시간 전 비교)<br/>  • 역할별 알림<br/>  • 비밀번호 변경, 로그아웃</td></tr></tbody></table></div>
 <h3>서비스 흐름</h3>
@@ -92,9 +92,9 @@ sprout_rtn_cnt     새싹 자전거 반납 건수</code></pre>
 <li>재고 갱신: 스케줄러는 외부 피처만 갱신하고, 재고는 대여와 반납 트랜잭션으로만 갱신</li>
 </ul>
 <h2>8️⃣ 기술 스택</h2>
-<div class="n-tw"><table class="n-table"><thead><tr><th>영역</th><th>기술</th><th>용도</th></tr></thead><tbody><tr><td>백엔드</td><td>  • FastAPI, Uvicorn, Pydantic<br/>  • SQLAlchemy, Alembic<br/>  • MySQL (PyMySQL)</td><td>REST API 서버, ORM, 관계형 데이터베이스</td></tr><tr><td>인증</td><td>  • PyJWT<br/>  • pwdlib (argon2)</td><td>역할별 로그인 토큰과 비밀번호 암호화</td></tr><tr><td>머신러닝</td><td>  • scikit-learn, XGBoost, LightGBM<br/>  • Optuna<br/>  • pandas, NumPy, GeoPandas</td><td>수요 예측 모델 학습, 하이퍼파라미터 튜닝, 공간 데이터 처리</td></tr><tr><td>MLOps</td><td>  • MLflow<br/>  • Supabase Storage, boto3</td><td>실험 기록, 챔피언 모델과 아티팩트 보관</td></tr><tr><td>스케줄링</td><td>APScheduler</td><td>  • 30분마다 실시간 데이터 수집<br/>  • 매일 01:10 전일 예측과 실제 비교</td></tr><tr><td>프론트엔드</td><td>  • HTML, CSS, JavaScript<br/>  • Bootstrap 5.3.3, Pretendard<br/>  • Chart.js, Kakao Maps API, html5-qrcode</td><td>역할별 화면, 시각화, 지도, QR 스캔</td></tr><tr><td>배포</td><td>Railway</td><td>Procfile 배포 설정</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th>영역</th><th>기술</th><th>용도</th></tr></thead><tbody><tr><td>백엔드</td><td>  • FastAPI, Uvicorn, Pydantic<br/>  • SQLAlchemy, Alembic<br/>  • MySQL (PyMySQL)</td><td>REST API 서버, ORM, 관계형 데이터베이스</td></tr><tr><td>인증</td><td>  • PyJWT<br/>  • pwdlib (argon2)</td><td>역할별 로그인 토큰과 비밀번호 암호화</td></tr><tr><td>머신러닝</td><td>  • scikit-learn, XGBoost, LightGBM<br/>  • Optuna<br/>  • pandas, NumPy, GeoPandas</td><td>수요 예측 모델 학습, 하이퍼파라미터 튜닝, 공간 데이터 처리</td></tr><tr><td>MLOps</td><td>  • MLflow<br/>  • Supabase Storage, boto3</td><td>실험 기록, 챔피언 모델과 아티팩트 보관</td></tr><tr><td>스케줄링</td><td>APScheduler</td><td>  • 30분마다 실시간 데이터 수집<br/>  • 매일 01:10 전일 예측과 실제 비교</td></tr><tr><td>프론트엔드</td><td>  • HTML, CSS, JavaScript<br/>  • Bootstrap 5.3.3, Pretendard<br/>  • Chart.js, Kakao Maps API, html5-qrcode</td><td>역할별 화면, 시각화, 지도, QR 스캔</td></tr><tr><td>배포</td><td>Railway</td><td>  • Procfile 배포 설정<br/>  • 무료 한도 초과로 배포 실패, 고도화 단계에서 배포 예정</td></tr></tbody></table></div>
 <ul>
-<li><span style="background:rgba(120,120,120,.12);">⚠ 08.02 배포 시도 기록은 있으나 발표 시점 배포 주소는 저장소와 슬랙에서 확인되지 않음</span></li>
+<li><span style="background:rgba(120,120,120,.12);">⚠ 08.02 Railway 배포는 데이터 양이 무료 한도를 넘어 실패 ⇒ 배포는 고도화 단계에서 진행 예정</span></li>
 </ul>
 <h2>9️⃣ 결과 요약</h2>
 <div class="n-tw"><table class="n-table"><thead><tr><th>타깃</th><th>최종 모델</th><th>Test RMSLE</th><th>RMSE</th><th>MAE</th></tr></thead><tbody><tr><td>일반 대여</td><td>Custom Stacking</td><td>0.48941</td><td>2.352</td><td>1.412</td></tr><tr><td>일반 반납</td><td>Custom Stacking</td><td>0.47058</td><td>2.242</td><td>1.350</td></tr><tr><td>새싹 대여</td><td>LightGBM (튜닝)</td><td>0.13473</td><td>0.263</td><td>0.060</td></tr><tr><td>새싹 반납</td><td>RandomForest (튜닝)</td><td>0.13567</td><td>0.228</td><td>0.070</td></tr></tbody></table></div>

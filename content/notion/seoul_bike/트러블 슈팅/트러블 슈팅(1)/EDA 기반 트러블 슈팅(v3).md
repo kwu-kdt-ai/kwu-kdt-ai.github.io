@@ -3,11 +3,10 @@ id: da08f1a411a4824bbd8981d54466a1b5
 제목: EDA 기반 트러블 슈팅(v3)
 아이콘: /notion/icons/search_gray.svg
 상위_페이지_id: 43e8f1a411a480a68558de9a9d4b73cd
-순서: 710
+순서: 760
 형식: html
 ---
 
-<blockquote class="n-quote"><p>변수를 나열하는 것보다 변수 사이의 관계(교집합)와 과거의 실제 행동을 직접 알려 주는 것이 효과적</p></blockquote>
 <h2>한눈에 보기</h2>
 <div class="n-tw"><table class="n-table"><thead><tr><th>피처</th><th>계산 방식</th><th>결과</th></tr></thead><tbody><tr><th><code>is_riverside_park</code></th><td>500m 안에 공원이 있고 1km 안에 하천이 있으면 1</td><td>평균 대여 4.15건 ⇒ 7.82건 (약 2배)</td></tr><tr><th><code>{target}_lag168h</code></th><td>168시간(1주일) 전 같은 대여소 수요</td><td>Gain 기준 중요도 Top 4</td></tr></tbody></table></div>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/da08f1a411a4824bbd8981d54466a1b5_21b8f1a4.png"/></figure>
@@ -28,9 +27,10 @@ id: da08f1a411a4824bbd8981d54466a1b5
   B["river_cnt_1km &gt; 0&lt;br&gt;1km 안 하천"] --&gt; C
   C --&gt;|예| Y["is_riverside_park = 1&lt;br&gt;평균 대여 7.82건"]
   C --&gt;|아니오| N["is_riverside_park = 0&lt;br&gt;평균 대여 4.15건"]</pre>
-<details class="n-toggle"><summary><h4>구현 코드</h4></summary><div class="n-tb"><pre><code class="language-python">df['is_riverside_park'] = (
+<h4>구현 코드</h4>
+<pre><code class="language-python">df['is_riverside_park'] = (
     (df['park_cnt_500m'] &gt; 0) &amp; (df['river_cnt_1km'] &gt; 0)
-).astype(int)</code></pre></div></details>
+).astype(int)</code></pre>
 <h3>결과</h3>
 <ul>
 <li>2024년 전체 실제 대여 이력 기준, 공원 인근이나 강변 중 하나만 해당하는 일반 지역은 평균 4.15건, 수변공원 교집합 지역은 평균 7.82건</li>
@@ -56,13 +56,14 @@ id: da08f1a411a4824bbd8981d54466a1b5
   W1["지난주 화요일 18시&lt;br&gt;실제 대여량"] --&gt;|"168시간 뒤로 이동"| W2["이번 주 화요일 18시&lt;br&gt;lag168h 값"]
   W2 --&gt; M["모델 입력"]
   D["day_of_week 및 month&lt;br&gt;범주형 이름표"] -.-&gt;|"중요도 15위 밖"| M</pre>
-<details class="n-toggle"><summary><h4>구현 코드</h4></summary><div class="n-tb"><pre><code class="language-python">shifts = [1, 2, 3, 24, 168]   # 168 = 24시간 × 7일
+<h4>구현 코드</h4>
+<pre><code class="language-python">shifts = [1, 2, 3, 24, 168]   # 168 = 24시간 × 7일
 for h in shifts:
     temp_df = lag_base_df.copy()
     temp_df.index = temp_df.index.set_levels(
         temp_df.index.levels[1] + pd.Timedelta(hours=h), level=1
     )
-    temp_df.columns = [f'{col}_lag{h}h' for col in rent_target_cols]</code></pre></div></details>
+    temp_df.columns = [f'{col}_lag{h}h' for col in rent_target_cols]</code></pre>
 <h3>결과</h3>
 <ul>
 <li>범주형 방식에서는 밀려나 있던 시간 이동 변수가 트리 모델 Gain 기준 중요도 Top 4로 진입</li>

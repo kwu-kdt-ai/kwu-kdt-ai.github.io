@@ -3,11 +3,10 @@ id: d3a8f1a411a4836abd2a81172a1392d9
 제목: EDA 기반 트러블 슈팅(앙상블)
 아이콘: /notion/icons/search_gray.svg
 상위_페이지_id: 43e8f1a411a48098b583e0c551768727
-순서: 760
+순서: 810
 형식: html
 ---
 
-<blockquote class="n-quote"><p>더 정교한 방법이 항상 더 좋은 성능은 아님, 테스트 데이터는 마지막에 한 번만 평가</p></blockquote>
 <h2>한눈에 보기</h2>
 <pre class="mermaid">flowchart LR
   SP["시계열 순서 분할&lt;br&gt;Train 60, Val 20, Test 20"] --&gt; TU["Optuna 튜닝&lt;br&gt;best_params를 MLflow에 기록"]
@@ -36,7 +35,8 @@ id: d3a8f1a411a4836abd2a81172a1392d9
 <li><code>TransformedTargetRegressor</code>로 감싸 <code>log1p</code> 학습 ⇒ <code>expm1</code> 복원 자동화, 복원값이 음수가 되지 않도록 0 아래는 잘라 냄</li>
 <li>하이퍼파라미터는 직접 입력하지 않고 튜닝 실험에서 MLflow API로 <code>best_params</code>를 불러와 재사용</li>
 </ul>
-<details class="n-toggle"><summary><h4>구현 코드</h4></summary><div class="n-tb"><pre><code class="language-python">def inverse_log_clip(x):
+<h4>구현 코드</h4>
+<pre><code class="language-python">def inverse_log_clip(x):
     return np.clip(np.expm1(x), 0, None)
 
 voting_core = VotingRegressor(estimators=voting_base_estimators, n_jobs=-1)
@@ -46,7 +46,7 @@ voting_model = TransformedTargetRegressor(
     func=np.log1p,
     inverse_func=inverse_log_clip
 )
-voting_model.fit(X_train, y_train_raw)</code></pre></div></details>
+voting_model.fit(X_train, y_train_raw)</code></pre>
 <h3>결과</h3>
 <ul>
 <li>검증 RMSLE 일반 대여 0.506, 일반 반납 0.480, 새싹 대여 0.190, 새싹 반납 0.193</li>
@@ -72,7 +72,8 @@ voting_model.fit(X_train, y_train_raw)</code></pre></div></details>
   M --&gt;|"아니오, 맨 앞 구간"| X["메타모델 학습에서 제외"]
   M --&gt;|예| R["Ridge 메타모델 학습"]
   R --&gt; P["base 모델은 전체 학습 데이터로 다시 학습해 예측"]</pre>
-<details class="n-toggle"><summary><h4>구현 코드</h4></summary><div class="n-tb"><pre><code class="language-python">class ManualStackingRegressor(BaseEstimator, RegressorMixin):
+<h4>구현 코드</h4>
+<pre><code class="language-python">class ManualStackingRegressor(BaseEstimator, RegressorMixin):
     def fit(self, X, y):
         X = X.reset_index(drop=True)
         y = np.asarray(y)
@@ -96,7 +97,7 @@ voting_model.fit(X_train, y_train_raw)</code></pre></div></details>
             name: build_base_model(name, self.target_name).fit(X, y)
             for name in self.base_model_names
         }
-        return self</code></pre></div></details>
+        return self</code></pre>
 <h3>결과</h3>
 <ul>
 <li>검증 RMSLE 일반 대여 0.503, 일반 반납 0.478, 새싹 대여 0.190, 새싹 반납 0.193</li>
@@ -116,12 +117,13 @@ voting_model.fit(X_train, y_train_raw)</code></pre></div></details>
 <li>차이가 오차 범위 안이라면 학습 시간이 긴 Stacking보다 단순한 Voting 우선</li>
 <li>이후 튜닝 리더보드에서 새싹 반납은 RandomForest가 단일 최고 성능 ⇒ 앙상블 base에 없던 RandomForest까지 포함해 타깃별 챔피언을 다시 선정</li>
 </ul>
-<details class="n-toggle"><summary><h4>챔피언 선정 코드</h4></summary><div class="n-tb"><pre><code class="language-python">SINGLE_CANDIDATE_MODELS = ["LightGBM", "XGBoost", "RandomForest"]
+<h4>챔피언 선정 코드</h4>
+<pre><code class="language-python">SINGLE_CANDIDATE_MODELS = ["LightGBM", "XGBoost", "RandomForest"]
 
 # Voting 및 Stacking 결과에 단일 모델 3종 결과를 합쳐 타깃별 RMSLE 최저 모델 선택
 champion_df = pd.DataFrame(champion_results)
 champion_idx = champion_df.groupby("target")["RMSLE"].idxmin()
-champion_table = champion_df.loc[champion_idx].sort_values("target").reset_index(drop=True)</code></pre></div></details>
+champion_table = champion_df.loc[champion_idx].sort_values("target").reset_index(drop=True)</code></pre>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/d3a8f1a411a4836abd2a81172a1392d9_c878f1a4.png"/></figure>
 <hr/>
 <h2>4. 테스트 데이터는 한 번만</h2>

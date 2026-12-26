@@ -3,7 +3,7 @@ id: 43e8f1a411a480429812cc5d0cfa9cd7
 제목: Base 모델 Ridge, Lasso, ElasticNet
 아이콘: /notion/icons/layers_gray.svg
 상위_페이지_id: 43e8f1a411a48055b074e9be99ee1034
-순서: 420
+순서: 480
 형식: html
 ---
 

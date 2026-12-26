@@ -3,7 +3,7 @@ id: 63b8f1a411a483e1b4238106e419c3e8
 제목: Ridge, Lasso, ElasticNet 하이퍼파라미터 튜닝
 아이콘: /notion/icons/gear_gray.svg
 상위_페이지_id: 43e8f1a411a4800b85bafde3d2f2d707
-순서: 310
+순서: 370
 형식: html
 ---
 

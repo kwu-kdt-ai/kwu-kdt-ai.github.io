@@ -3,11 +3,10 @@ id: 4428f1a411a48153a471ced13adfd0ea
 제목: ML 설계서
 아이콘: /notion/icons/science_gray.svg
 상위_페이지_id: 43e8f1a411a480fa9df9e95817d771b5
-순서: 520
+순서: 580
 형식: html
 ---
 
-<blockquote class="n-quote"><p>대여소별 다음 1시간 대여, 반납 수요를 예측하는 머신러닝 설계 (문제 정의부터 피처, 모델 선정, 실험 관리, 서빙까지)</p></blockquote>
 <h2>1️⃣ 문제 정의</h2>
 <div class="n-tw"><table class="n-table"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>예측 단위</td><td>시간(<code>datetime_hr</code>) × 대여소(<code>station_id</code>)</td></tr><tr><td>타깃</td><td>  • 일반 대여 <code>general_rent_cnt</code><br/>  • 일반 반납 <code>general_rtn_cnt</code><br/>  • 새싹 대여 <code>sprout_rent_cnt</code><br/>  • 새싹 반납 <code>sprout_rtn_cnt</code></td></tr><tr><td>학습 데이터</td><td><code>demand_prediction_master_2024</code> 약 441만 행</td></tr><tr><td>최종 피처</td><td>  • 81개<br/>  • 기본 25, 파생 20, 시계열 28, 타깃 간 4, 타깃 인코딩 4</td></tr><tr><td>데이터 분할</td><td>  • 시간순 Train 60%, Val 20%, Test 20%<br/>  • Test 882,241행</td></tr><tr><td>주 지표</td><td>RMSLE (보조 지표 RMSE, MAE)</td></tr><tr><td>최종 산출물</td><td>타깃별 챔피언 모델 4개 (MLflow 기록, Supabase 저장)</td></tr></tbody></table></div>
 <ul>
@@ -43,8 +42,10 @@ id: 4428f1a411a48153a471ced13adfd0ea
 </ul>
 <h2>4️⃣ 피처 설계</h2>
 <div class="n-tw"><table class="n-table"><thead><tr><th>피처 그룹</th><th>주요 피처</th><th>만든 이유</th></tr></thead><tbody><tr><td>시간 주기</td><td>  • <code>hour_sin</code>, <code>hour_cos</code><br/>  • <code>month_sin</code>, <code>month_cos</code></td><td>23시 ⇒ 0시, 12월 ⇒ 1월의 연속성 반영</td></tr><tr><td>도메인 플래그</td><td>  • <code>is_rush_hour</code>, <code>is_bad_weather</code><br/>  • <code>is_extreme_temp</code>, <code>is_season_change</code><br/>  • <code>is_long_weekend</code>, <code>day_type</code></td><td>출퇴근, 악천후, 환절기, 연휴 수요 차이</td></tr><tr><td>시계열</td><td>  • <code>{target}_lag1h</code>, <code>lag24h</code>, <code>lag168h</code><br/>  • <code>roll3h_mean</code>, <code>rolling_std_3h</code><br/>  • <code>roll24h_mean</code>, <code>roll24h_std</code></td><td>직전 수요 흐름과 출렁임, 1주일 반복 패턴</td></tr><tr><td>인프라 시너지</td><td>  • <code>subway_last_mile_synergy</code><br/>  • <code>synergy_biz_weekday</code><br/>  • <code>synergy_leisure_weekend</code><br/>  • <code>is_riverside_park</code></td><td>심야 막차 귀가, 평일 통근, 주말 레저 수요</td></tr><tr><td>인구 변화</td><td>  • <code>pop_spike_ratio</code><br/>  • <code>population_dynamic_flux</code><br/>  • <code>flow_to_living_ratio</code></td><td>일시적 인구 밀집과 시간대별 인구 변화</td></tr><tr><td>타깃 인코딩</td><td><code>{target}_station_dow_hour_mean</code></td><td>대여소 × 요일 × 시간대 평균 수요</td></tr><tr><td>타깃 간 피처</td><td>  • <code>{type}_rtn_to_rent_ratio_1h</code><br/>  • <code>{type}_net_diff_1h</code></td><td>1시간 전 대여와 반납 회전율, 순증감</td></tr></tbody></table></div>
-<details class="n-toggle"><summary>파생 변수 계산식</summary><div class="n-tb"><div class="n-tw"><table class="n-table"><thead><tr><th>피처</th><th>계산</th></tr></thead><tbody><tr><td><code>subway_last_mile_synergy</code></td><td>심야(23 ~ 01시) 여부 × 반경 300m 지하철역 수</td></tr><tr><td><code>pop_spike_ratio</code></td><td>현재 유동인구 ÷ 직전 24시간 평균 유동인구</td></tr><tr><td><code>population_dynamic_flux</code></td><td>1시간 전 대비 생활인구 변화량 (이동 흐름이 아닌 단순 차분)</td></tr><tr><td><code>flow_to_living_ratio</code></td><td>유동인구 ÷ 생활인구</td></tr><tr><td><code>infra_density_score</code></td><td>반경 내 지하철, 직장, 학교, 공원, 하천 수 합계</td></tr><tr><td><code>is_riverside_park</code></td><td>반경 500m 공원과 반경 1km 하천이 모두 있으면 1</td></tr><tr><td><code>is_rush_hour</code></td><td>7 ~ 9시, 18 ~ 20시면 1</td></tr><tr><td><code>is_bad_weather</code></td><td>강수, 강설이 있거나 미세먼지 등급 3(나쁨) 이상이면 1</td></tr><tr><td><code>is_extreme_temp</code></td><td>기온 0도 이하 또는 30도 이상이면 1</td></tr><tr><td><code>is_season_change</code></td><td>3월, 5월, 9월, 11월이면 1</td></tr><tr><td><code>is_long_weekend</code></td><td>공휴일과 주말이 겹치면 1</td></tr><tr><td><code>day_type</code></td><td>평일 0, 주말 1, 공휴일 2</td></tr><tr><td><code>synergy_biz_weekday</code></td><td>평일 업무 시간(9 ~ 18시) 여부 × 반경 300m 직장 수</td></tr><tr><td><code>synergy_leisure_weekend</code></td><td>주말 여부 × (반경 내 공원 수 + 하천 수)</td></tr><tr><td><code>{target}_roll3h_mean</code></td><td>1 ~ 3시간 전 값의 평균 (표준편차는 <code>rolling_std_3h</code>)</td></tr><tr><td><code>{target}_roll24h_mean</code></td><td>대여소별로 1시간 밀어 낸 뒤 24시간 평균 (표준편차는 <code>roll24h_std</code>)</td></tr><tr><td><code>{type}_rtn_to_rent_ratio_1h</code></td><td>1시간 전 반납 ÷ (1시간 전 대여 + 1)</td></tr><tr><td><code>{type}_net_diff_1h</code></td><td>1시간 전 반납 − 1시간 전 대여</td></tr></tbody></table></div></div></details>
-<details class="n-toggle"><summary>최종 피처 구성 (81개)</summary><div class="n-tb"><pre><code class="language-python">FEATURE_COLUMNS = (
+<h3>파생 변수 계산식</h3>
+<div class="n-tw"><table class="n-table"><thead><tr><th>피처</th><th>계산</th></tr></thead><tbody><tr><td><code>subway_last_mile_synergy</code></td><td>심야(23 ~ 01시) 여부 × 반경 300m 지하철역 수</td></tr><tr><td><code>pop_spike_ratio</code></td><td>현재 유동인구 ÷ 직전 24시간 평균 유동인구</td></tr><tr><td><code>population_dynamic_flux</code></td><td>1시간 전 대비 생활인구 변화량 (이동 흐름이 아닌 단순 차분)</td></tr><tr><td><code>flow_to_living_ratio</code></td><td>유동인구 ÷ 생활인구</td></tr><tr><td><code>infra_density_score</code></td><td>반경 내 지하철, 직장, 학교, 공원, 하천 수 합계</td></tr><tr><td><code>is_riverside_park</code></td><td>반경 500m 공원과 반경 1km 하천이 모두 있으면 1</td></tr><tr><td><code>is_rush_hour</code></td><td>7 ~ 9시, 18 ~ 20시면 1</td></tr><tr><td><code>is_bad_weather</code></td><td>강수, 강설이 있거나 미세먼지 등급 3(나쁨) 이상이면 1</td></tr><tr><td><code>is_extreme_temp</code></td><td>기온 0도 이하 또는 30도 이상이면 1</td></tr><tr><td><code>is_season_change</code></td><td>3월, 5월, 9월, 11월이면 1</td></tr><tr><td><code>is_long_weekend</code></td><td>공휴일과 주말이 겹치면 1</td></tr><tr><td><code>day_type</code></td><td>평일 0, 주말 1, 공휴일 2</td></tr><tr><td><code>synergy_biz_weekday</code></td><td>평일 업무 시간(9 ~ 18시) 여부 × 반경 300m 직장 수</td></tr><tr><td><code>synergy_leisure_weekend</code></td><td>주말 여부 × (반경 내 공원 수 + 하천 수)</td></tr><tr><td><code>{target}_roll3h_mean</code></td><td>1 ~ 3시간 전 값의 평균 (표준편차는 <code>rolling_std_3h</code>)</td></tr><tr><td><code>{target}_roll24h_mean</code></td><td>대여소별로 1시간 밀어 낸 뒤 24시간 평균 (표준편차는 <code>roll24h_std</code>)</td></tr><tr><td><code>{type}_rtn_to_rent_ratio_1h</code></td><td>1시간 전 반납 ÷ (1시간 전 대여 + 1)</td></tr><tr><td><code>{type}_net_diff_1h</code></td><td>1시간 전 반납 − 1시간 전 대여</td></tr></tbody></table></div>
+<h3>최종 피처 구성 (81개)</h3>
+<pre><code class="language-python">FEATURE_COLUMNS = (
     BASE_FEATURES          # 25개: 위경도, 인프라, 기상, 연령대별 인구, 요일, 월, 시
     + V1_V4_FEATURES       # 11개: 시간 주기, 출퇴근, 악천후, 인구 비율, 인프라 밀집도 등
     + V3_FEATURES          # 1개: is_riverside_park
@@ -57,7 +58,7 @@ id: 4428f1a411a48153a471ced13adfd0ea
 <ul>
 <li>v1 ~ v5는 팀원별 파생 변수 실험 버전 (MLflow run 이름 접두사로 구분)</li>
 <li>버전별 추가 과정은 <a class="n-link" href="#seoul_bike/n/43e8f1a411a480a68558de9a9d4b73cd">트러블 슈팅(1)</a>의 v1 ~ v5 기록 참고</li>
-</ul></div></details>
+</ul>
 <h3>피처 정리 기준</h3>
 <ul>
 <li>8개 알고리즘의 피처 중요도를 정규화해 평균 낸 뒤 0.01 미만 변수 제거</li>
@@ -111,7 +112,8 @@ model = TransformedTargetRegressor(
 </li>
 </ul>
 <p><span style="background:rgba(120,120,120,.12);">⚠ 기본 </span><span style="background:rgba(120,120,120,.12);"><code>StackingRegressor</code></span><span style="background:rgba(120,120,120,.12);">는 </span><span style="background:rgba(120,120,120,.12);"><code>TimeSeriesSplit</code></span><span style="background:rgba(120,120,120,.12);">과 함께 쓰면 첫 구간에 OOF 예측이 없어 동작하지 않고 미래 데이터가 섞일 위험 ⇒ 폴드를 직접 돌며 OOF를 만들고, OOF가 없는 첫 구간은 메타 모델 학습에서 제외</span></p>
-<details class="n-toggle"><summary>ManualStackingRegressor 핵심 코드</summary><div class="n-tb"><pre><code class="language-python">class ManualStackingRegressor(BaseEstimator, RegressorMixin):
+<h3>ManualStackingRegressor 핵심 코드</h3>
+<pre><code class="language-python">class ManualStackingRegressor(BaseEstimator, RegressorMixin):
     def fit(self, X, y):
         oof_preds = {name: np.full(len(X), np.nan) for name in self.base_model_names}
         for name in self.base_model_names:
@@ -128,7 +130,7 @@ model = TransformedTargetRegressor(
             name: build_base_model(name, self.target_name).fit(X, y)
             for name in self.base_model_names
         }
-        return self</code></pre></div></details>
+        return self</code></pre>
 <h2>7️⃣ 실험 관리</h2>
 <div class="n-tw"><table class="n-table"><thead><tr><th>실험</th><th>기간</th><th>run 수</th><th>저장 내용</th></tr></thead><tbody><tr><td><code>bike_demand_prediction_baseline</code></td><td>07.17 ~ 07.20</td><td>42</td><td>  • 8개 모델 × 4개 타깃 피처 중요도 그래프<br/>  • 모델 파일</td></tr><tr><td><code>bike_demand_prediction_tuning</code></td><td>07.18 ~ 07.27</td><td>135</td><td>  • 모델 × 타깃별 <code>best_params.json</code><br/>  • 피처 중요도 그래프</td></tr><tr><td><code>bike_demand_prediction_ensemble</code></td><td>07.25 ~ 07.26</td><td>-</td><td>  • Voting, Stacking 결과<br/>  • <code>Champion_Summary</code><br/>  • 타깃별 <code>FinalTest</code> 모델</td></tr></tbody></table></div>
 <h3>기록 규칙</h3>
@@ -139,13 +141,14 @@ model = TransformedTargetRegressor(
 <li><code>Champion_Summary</code> run에 타깃별 챔피언 모델 이름과 Val RMSLE 기록</li>
 <li>모델 파일과 그래프는 Supabase Storage <code>mlflow-artifacts</code> 버킷에 <code>experiment_id/run_id/artifacts</code> 경로로 저장</li>
 </ul>
-<details class="n-toggle"><summary>MLflow 구조 변경 과정 (07.18)</summary><div class="n-tb"><ul>
+<h4>MLflow 구조 변경 과정 (07.18)</h4>
+<ul>
 <li>기존: 실험 하나에 태그와 run 이름으로만 단계를 구분 ⇒ 단계별 RMSLE 비교가 어려움</li>
 <li>변경: baseline, tuning, ensemble 3개 실험으로 분리</li>
 <li>산출물 저장소를 Supabase Storage로 옮겨 앙상블 단계에서 API로 모델을 바로 불러오도록 구성</li>
 <li>학습 시 피처 중요도 그래프를 함께 자동 저장</li>
 <li>팀 MLflow 서버는 학교 특정 PC에서만 열 수 있어, 야간 학습은 원격 데스크톱으로 진행</li>
-</ul></div></details>
+</ul>
 <h2>8️⃣ 서빙 설계</h2>
 <pre class="mermaid">flowchart LR
     A["1️⃣ MLflow 환경 설정"] --&gt; B["2️⃣ 챔피언 모델 4개 로드&lt;br/&gt;FinalTest run 기준"]

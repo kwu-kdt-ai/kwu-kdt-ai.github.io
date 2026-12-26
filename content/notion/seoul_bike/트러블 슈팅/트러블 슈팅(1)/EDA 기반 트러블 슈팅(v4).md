@@ -3,11 +3,10 @@ id: 6d78f1a411a483b9a1790158187ad606
 제목: EDA 기반 트러블 슈팅(v4)
 아이콘: /notion/icons/search_gray.svg
 상위_페이지_id: 43e8f1a411a480a68558de9a9d4b73cd
-순서: 720
+순서: 770
 형식: html
 ---
 
-<blockquote class="n-quote"><p>시간 맥락과 공간 맥락을 결합하고, 절대 수치 대신 평소 대비 변화를 담아 예측 정확도 향상</p></blockquote>
 <h2>한눈에 보기</h2>
 <div class="n-tw"><table class="n-table"><thead><tr><th>피처</th><th>계산 방식</th><th>결과</th></tr></thead><tbody><tr><th><code>subway_last_mile_synergy</code></th><td>300m 안 지하철역 수 × 심야 여부(23, 0, 1시)</td><td>심야 예측 0.76건 ⇒ 1.25건 (실제 1.27건)</td></tr><tr><th><code>pop_spike_ratio</code></th><td>현재 유동인구 ÷ 직전 24시간 평균 유동인구</td><td>인구 급증 구간 RMSLE 0.482 ⇒ 0.364</td></tr><tr><th><code>population_dynamic_flux</code></th><td>생활인구의 직전 시간 대비 변화량</td><td>노이즈로 분류, 제거 결정</td></tr></tbody></table></div>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/6d78f1a411a483b9a1790158187ad606_d488f1a4.png"/></figure>
@@ -24,8 +23,9 @@ id: 6d78f1a411a483b9a1790158187ad606
 <li>심야 여부와 역 개수를 교차 결합한 <code>subway_last_mile_synergy</code> 설계</li>
 <li>v1 시계열 피처(주기성 및 lag)가 기본 흐름을 잡고, 그 위에 심야 맥락 변수를 얹어 학습</li>
 </ul>
-<details class="n-toggle"><summary><h4>구현 코드</h4></summary><div class="n-tb"><pre><code class="language-python">is_late_night = df['hour'].isin([23, 0, 1]).astype(int)
-df['subway_last_mile_synergy'] = df['subway_cnt_300m'] * is_late_night</code></pre></div></details>
+<h4>구현 코드</h4>
+<pre><code class="language-python">is_late_night = df['hour'].isin([23, 0, 1]).astype(int)
+df['subway_last_mile_synergy'] = df['subway_cnt_300m'] * is_late_night</code></pre>
 <h3>결과</h3>
 <pre class="mermaid">flowchart LR
   B["베이스라인&lt;br&gt;0.76건"] --&gt;|"v1 시계열 학습"| V1["1.15건"]
@@ -56,11 +56,12 @@ df['subway_last_mile_synergy'] = df['subway_cnt_300m'] * is_late_night</code></p
   R --&gt; H{"1보다&lt;br&gt;큰가"}
   H --&gt;|예| U["평소보다 붐빔"]
   H --&gt;|아니오| D["평소 수준 이하"]</pre>
-<details class="n-toggle"><summary><h4>구현 코드</h4></summary><div class="n-tb"><pre><code class="language-python">daily_avg_flwpop = df.groupby('station_id')['flwpop_tot'].transform(
+<h4>구현 코드</h4>
+<pre><code class="language-python">daily_avg_flwpop = df.groupby('station_id')['flwpop_tot'].transform(
     lambda x: x.shift(1).rolling(window=24, min_periods=1).mean()
 )
 pop_spike_ratio = df['flwpop_tot'] / daily_avg_flwpop
-df['pop_spike_ratio'] = pop_spike_ratio.replace([np.inf, -np.inf], np.nan).fillna(0)</code></pre></div></details>
+df['pop_spike_ratio'] = pop_spike_ratio.replace([np.inf, -np.inf], np.nan).fillna(0)</code></pre>
 <h3>결과</h3>
 <ul>
 <li>2024년 하반기 테스트 데이터
@@ -84,8 +85,9 @@ df['pop_spike_ratio'] = pop_spike_ratio.replace([np.inf, -np.inf], np.nan).filln
 <ul>
 <li>노이즈로 분류해 제거하기로 결정 ⇒ 평소 대비 변화는 <code>pop_spike_ratio</code>로 충분</li>
 </ul>
-<details class="n-toggle"><summary><h4>구현 코드</h4></summary><div class="n-tb"><pre><code class="language-python"># 대여소별 생활인구의 직전 시간 대비 차이
-df['population_dynamic_flux'] = df.groupby('station_id')['lvgpop_tot'].diff().fillna(0)</code></pre></div></details>
+<h4>구현 코드</h4>
+<pre><code class="language-python"># 대여소별 생활인구의 직전 시간 대비 차이
+df['population_dynamic_flux'] = df.groupby('station_id')['lvgpop_tot'].diff().fillna(0)</code></pre>
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><p>최종 레포(<code>serving/constant.py</code>)에는 <code>population_dynamic_flux</code>가 직전 시간 대비 차이로 계산되어 피처로 남아 있음</p></div></div>
 <h2>최종 모델에서 다시 확인</h2>
 <p>MLflow 실험이 Supabase에 남긴 피처 중요도 그래프 기준</p>
@@ -100,7 +102,8 @@ df['population_dynamic_flux'] = df.groupby('station_id')['lvgpop_tot'].diff().fi
 <li>단순한 인프라 개수나 총인구에 머물지 않고, 시간 및 공간 맥락을 결합한 변수가 모델의 빈 곳을 채움</li>
 <li>무작정 변수를 늘리기보다 노이즈는 제거하고 시간 맥락 및 상대적 변화량에 집중하는 방향으로 튜닝</li>
 </ul>
-<details class="n-toggle"><summary><h3>정리 전 메모</h3></summary><div class="n-tb"><ul>
+<h3>정리 전 메모</h3>
+<ul>
 <li>파생변수 총정리 V4
 <ul>
 <li>FLUX는 기획 과정에서 부족함을 느껴 구현하지 못했지만, RATIO는 분모로 사용한 하루 평균 유동인구(대여소별 기준선)라는 아이디어가 인상적이었음</li>
@@ -111,4 +114,4 @@ df['population_dynamic_flux'] = df.groupby('station_id')['lvgpop_tot'].diff().fi
 <li>단순한 인프라 개수나 총 인구수에 갇히지 않고 모델에게 맥락을 학습시키려는 의도</li>
 <li>subway_last_mile_synergy: 심야 대중교통 단절로 따릉이 수요 증가 예상, 새싹보다 일반 따릉이 수요에 영향이 있을 것으로 예상</li>
 <li>발표용 한 마디: "저희는 무분별하게 변수를 늘리기보다, 모델의 성능을 저해하는 노이즈 변수는 과감히 제거하고, 실제 예측력에 핵심적인 기여를 하는 시간적 맥락과 상대적 변화량에 집중하여 모델을 더 빠르고 정확하게 튜닝했습니다."</li>
-</ul></div></details>
+</ul>

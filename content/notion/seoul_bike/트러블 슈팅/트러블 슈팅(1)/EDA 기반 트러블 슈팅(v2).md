@@ -3,11 +3,10 @@ id: 5dc8f1a411a48312bf7f81a5aab693a2
 제목: EDA 기반 트러블 슈팅(v2)
 아이콘: /notion/icons/search_gray.svg
 상위_페이지_id: 43e8f1a411a480a68558de9a9d4b73cd
-순서: 700
+순서: 750
 형식: html
 ---
 
-<blockquote class="n-quote"><p>수요의 평균 흐름에 출렁임(변동성)을 더하자 4개 타깃 모두에서 중요도 1위, 기온 및 계절 플래그는 기존 변수로 충분</p></blockquote>
 <h2>한눈에 보기</h2>
 <pre class="mermaid">flowchart LR
   subgraph P["시도"]
@@ -46,10 +45,11 @@ id: 5dc8f1a411a48312bf7f81a5aab693a2
   L --&gt; S["표준편차&lt;br&gt;rolling_std_3h"]
   M --&gt; Q1["수요가 어느 방향으로&lt;br&gt;움직이는지"]
   S --&gt; Q2["수요가 얼마나&lt;br&gt;출렁이는지"]</pre>
-<details class="n-toggle"><summary><h4>구현 코드</h4></summary><div class="n-tb"><pre><code class="language-python">for col in rent_target_cols:
+<h4>구현 코드</h4>
+<pre><code class="language-python">for col in rent_target_cols:
     l1, l2, l3 = f'{col}_lag1h', f'{col}_lag2h', f'{col}_lag3h'
     df[f'{col}_roll3h_mean'] = df[[l1, l2, l3]].mean(axis=1)
-    df[f'{col}_rolling_std_3h'] = df[[l1, l2, l3]].std(axis=1).fillna(0)</code></pre></div></details>
+    df[f'{col}_rolling_std_3h'] = df[[l1, l2, l3]].std(axis=1).fillna(0)</code></pre>
 <h3>결과</h3>
 <ul>
 <li><code>rolling_std_3h</code>가 4개 타깃(일반/새싹, 대여/반납) 모두에서 중요도 1위</li>
@@ -72,9 +72,10 @@ id: 5dc8f1a411a48312bf7f81a5aab693a2
 <ul>
 <li>극단값 플래그 <code>is_extreme_temp</code> 추가 ⇒ 수요가 급감하는 기온 기준을 모델에 직접 표시</li>
 </ul>
-<details class="n-toggle"><summary><h4>구현 코드</h4></summary><div class="n-tb"><pre><code class="language-python">df['is_extreme_temp'] = (
+<h4>구현 코드</h4>
+<pre><code class="language-python">df['is_extreme_temp'] = (
     (df['temperature'] &lt;= 0) | (df['temperature'] &gt;= 30)
-).astype(int)</code></pre></div></details>
+).astype(int)</code></pre>
 <h3>결과</h3>
 <ul>
 <li>예상과 달리 <code>is_extreme_temp</code> 중요도는 전체 피처 중 최하위권</li>
@@ -109,12 +110,13 @@ id: 5dc8f1a411a48312bf7f81a5aab693a2
 <div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><p>최종 레포(<code>serving/constant.py</code>)에는 <code>is_season_change</code>와 <code>month_sin</code>이 피처로 남아 있고, 환절기 월은 3, 5, 9, 11월로 계산됨</p></div></div>
 <hr/>
 <h2>4. 날짜 유형</h2>
-<details class="n-toggle"><summary><h4>구현 코드</h4></summary><div class="n-tb"><pre><code class="language-python">df['is_long_weekend'] = (df['is_holiday'] &amp; df['is_weekend']).astype(int)
+<h4>구현 코드</h4>
+<pre><code class="language-python">df['is_long_weekend'] = (df['is_holiday'] &amp; df['is_weekend']).astype(int)
 
 df['day_type'] = np.where(
     df['is_holiday'] == 1, 2,
     np.where(df['is_weekend'] == 1, 1, 0)
-)</code></pre></div></details>
+)</code></pre>
 <ul>
 <li><code>day_type</code> 및 <code>is_long_weekend</code>는 데이터 안에서 해당 날짜 비중이 작거나 다른 변수에 묻혀 중요도 낮음</li>
 <li>달력 정보보다 대여소별로 수요가 얼마나 출렁이는지가 급격한 수요 변화를 잡는 데 더 유효</li>

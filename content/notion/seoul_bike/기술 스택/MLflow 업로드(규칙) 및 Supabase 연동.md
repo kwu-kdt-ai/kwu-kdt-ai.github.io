@@ -3,7 +3,7 @@ id: 43e8f1a411a4806aa66dc2346e62b9f3
 제목: MLflow 업로드(규칙) 및 Supabase 연동
 아이콘: /notion/icons/cloud_gray.svg
 상위_페이지_id: 43e8f1a411a480c68ca9f1cd298fdf6b
-순서: 100
+순서: 160
 형식: html
 ---
 

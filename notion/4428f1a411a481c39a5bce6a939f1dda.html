@@ -1,0 +1,25 @@
+
+<h2>안건</h2>
+<ul>
+<li>베이스라인 완료 후 하이퍼파라미터 튜닝과 앙상블</li>
+<li>파생 변수 주제</li>
+</ul>
+<h2>결정 사항</h2>
+<ul>
+<li>조별로 튜닝과 앙상블을 나누고 조 안에서 더블 체크</li>
+<li>MLflow 기록 표준: 태그(author, model_group, target), 파라미터, 지표(rmsle, rmse, mae)</li>
+<li>코드의 author 값은 본인 이름, 개인 실험 파일은 <code>experiment_(이니셜).ipynb</code></li>
+<li>목표치를 정해 두고 튜닝, 점수가 정체되는 시점을 기록한 뒤 앙상블로 이동</li>
+<li>파생 변수는 노션에서 겹치지 않게 정하고 별도 폴더에 저장, run 이름 접두사로 작성자 구분</li>
+</ul>
+<h2>담당</h2>
+<ul>
+<li>권덕윤: Ridge, Lasso, ElasticNet 튜닝 및 선형-비선형 Blending</li>
+<li>김세호, 박은비: RandomForest, GradientBoosting 튜닝 및 Stacking</li>
+<li>장수연, 전지혜: LightGBM, XGBoost 튜닝 및 Soft Voting</li>
+</ul>
+<h2>다음 할 일</h2>
+<ul>
+<li>17:30 파생 변수 주제 공유, 18:00 전체 코드 수합</li>
+<li>튜닝 결과와 파라미터 노션 정리</li>
+</ul>
