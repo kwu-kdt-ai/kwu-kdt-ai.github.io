@@ -1,53 +1,175 @@
 
-<h2>기대 효과</h2>
+<blockquote class="n-quote"><p>4주 프로젝트를 마치며 정리한 성과, 한계, 트러블 슈팅, 받은 피드백과 팀원별 회고</p></blockquote>
+<h2>1️⃣ 한눈에 보기</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody><tr><td>잘한 점</td><td>  • 시간순 6:2:2 분할과 Train 구간 타깃 인코딩으로 데이터 누수 차단<br/>  • MLflow 팀 서버에 모델, 타깃, 피처 세트, 지표를 체계적으로 기록<br/>  • 자료형 축소와 메모리 정리로 대용량 데이터 처리<br/>  • 4개 역할을 로그인부터 화면까지 분리하고 예측을 의사결정 화면에 반영<br/>  • 지시서 칸반 구조(대기 ⇒ 수행 ⇒ 완료)와 긴급 태그로 실무 흐름 반영</td></tr><tr><td>아쉬운 점</td><td>  • 전체적인 시간 부족, 데이터 수집 단계부터 지연<br/>  • 노션에 정리한 EDA와 가설 검증 내용을 PPT에 충분히 넣지 못함<br/>  • 코드를 통합하며 원본 코드와 과정 근거가 남지 않음<br/>  • 데이터 연결, 백엔드, 서빙을 짧은 기간에 한 사람이 진행해 교차 검토 부족<br/>  • 시연 영상 화질 (촬영 거리) ⇒ 원본 영상 함께 제출</td></tr><tr><td>다음에 할 일</td><td>  • 데이터 수집을 미리 시작하고 수집 ⇒ 정제 ⇒ 적재를 마일스톤으로 분리<br/>  • 과정을 생략하거나 합치지 않고 GitHub와 노션에 기록<br/>  • Optuna trial 100회 이상, 오차가 큰 상위 k개 사례 분석<br/>  • 부가 기능보다 핵심 기능에 먼저 시간 투입</td></tr></tbody></table></div>
+<h2>2️⃣ 성과</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>항목</th><th>결과</th></tr></thead><tbody><tr><td>일반 대여</td><td>Test RMSLE 0.48941 (Custom Stacking)</td></tr><tr><td>일반 반납</td><td>Test RMSLE 0.47058 (Custom Stacking)</td></tr><tr><td>새싹 대여</td><td>Test RMSLE 0.13473 (LightGBM 튜닝)</td></tr><tr><td>새싹 반납</td><td>Test RMSLE 0.13567 (RandomForest 튜닝)</td></tr><tr><td>서비스</td><td>역할별 화면 10개, API 40개, 30분 주기 실시간 수집</td></tr></tbody></table></div>
+<ul>
+<li>일반 대여 Validation RMSLE: Voting 0.50631 ⇒ 튜닝 XGBoost 0.50504 ⇒ Stacking 0.50337</li>
+</ul>
+<h2>3️⃣ 기대 효과</h2>
 <ul>
 <li>대여소별 시간대 수요를 미리 예측해, 실시간 재고만 보던 재배치 지시를 선제적으로 발송</li>
 <li>과포화 및 고갈 대여소를 자동으로 걸러 보여 주어, 전체 대여소를 일일이 확인하던 시간 단축</li>
-<li>피처 중요도, 시간대, 요일별 수요, 탄소 절감량을 대시보드로 제공해 감에 의존하던 배차를 근거 기반으로 전환</li>
-<li>MLflow, Supabase 기반으로 코드 배포 없이 모델 재학습, 교체 가능</li>
+<li>피처 중요도, 시간대와 요일별 수요, 탄소 절감량 대시보드로 감에 의존하던 배차를 근거 기반으로 전환</li>
+<li>MLflow와 Supabase 기반으로 코드 배포 없이 모델 재학습 및 교체</li>
 </ul>
-<h2>개선할 점</h2>
+<h2>4️⃣ 한계와 개선 방향</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>한계</th><th>개선 방향</th></tr></thead><tbody><tr><td>실시간 유동 및 생활 인구 예보가 없어 가장 최근 실측값으로 대신 사용</td><td>실시간 인구 예측 API 연동</td></tr><tr><td>실시간 재고 데이터(<code>rt_bike_status</code>)가 일반과 새싹을 구분하지 않아 합계 기준으로만 판정</td><td>종류별 실시간 재고 소스 확보</td></tr><tr><td>서빙의 24시간 이동평균이 달력 시간 기준이라 학습의 행 기준 계산과 조금 다름</td><td>학습과 서빙 계산 방식 통일</td></tr><tr><td>새싹 자전거는 앙상블보다 단일 모델이 나음</td><td>새싹 데이터에 맞는 별도 앙상블 전략</td></tr><tr><td>4개 자치구, 1인 이용권으로 범위 축소</td><td>분석 자치구 확대, 다인용 이용권 지원</td></tr><tr><td>실시간 재고는 스냅샷이라 대여소 간 이동 흐름 확인 불가</td><td>이동 흐름은 대여 이력 기반으로 분석</td></tr></tbody></table></div>
+<h2>5️⃣ 트러블 슈팅</h2>
+<pre class="mermaid">flowchart LR
+    A["1️⃣ 데이터&lt;br/&gt;메모리 초과, 수집 오류"] --&gt; B["2️⃣ 모델&lt;br/&gt;누수, 음수 예측, 튜닝 시간"]
+    B --&gt; C["3️⃣ 협업&lt;br/&gt;환경 차이, 기록 충돌"]
+    C --&gt; D["4️⃣ 서비스&lt;br/&gt;재고 덮어쓰기"]</pre>
+<div class="n-tw"><table class="n-table"><thead><tr><th>문제</th><th>해결</th></tr></thead><tbody><tr><td>전체 데이터를 한 번에 병합한 뒤 정제하다 메모리 초과 및 에러 전파 발생</td><td>파일 및 중간 병합 단계마다 바로 정제</td></tr><tr><td>기본 <code>StackingRegressor</code>와 <code>TimeSeriesSplit</code>을 함께 쓰면 미래 데이터가 과거 폴드에 섞임</td><td><code>ManualStackingRegressor</code> 직접 구현</td></tr><tr><td>저수요 구간에서 예측값이 음수로 나옴</td><td><code>log1p</code> 및 <code>expm1</code> 변환에 0 하한을 둔 역변환 함수 적용</td></tr><tr><td>실시간 수집 스케줄러가 재고를 덮어쓰면서 대여, 반납 결과가 사라짐</td><td>스케줄러는 외부 피처만 갱신, 재고는 대여와 반납 트랜잭션으로만 갱신</td></tr><tr><td>팀원별 로컬 환경이 달라 병합할 때마다 코드가 깨짐</td><td><code>best_params.json</code>과 모델 파일을 Supabase Storage 한 곳에 두고 내려받아 사용</td></tr><tr><td>Optuna로 전체 변수 공간을 한 번에 탐색하니 trial당 시간이 너무 길어짐</td><td>모델별 탐색 전략을 3 ~ 4개로 나누고 trial을 30 ~ 80회로 제한</td></tr></tbody></table></div>
+<details class="n-toggle"><summary>기간 중 기록된 주요 문제</summary><div class="n-tb"><div class="n-tw"><table class="n-table"><thead><tr><th>날짜</th><th>문제</th><th>해결</th></tr></thead><tbody><tr><td>07.07</td><td>대설이 온 날 적설이 0으로 적재</td><td>기상청 응답 헤더로 컬럼 위치를 찾도록 수집 코드 수정</td></tr><tr><td>07.08</td><td>대여 이력 규모가 커서 SQL 실행이 멈춤</td><td>대여소별 1시간 단위로 집계해 긴 형태로 적재</td></tr><tr><td>07.11</td><td>인프라 마스터 반경 계산 실패</td><td>지하철 위경도 숫자 변환 누락 확인 후 통합 코드에 추가</td></tr><tr><td>07.13</td><td>대여 이력 적재에 2 ~ 3시간 소요</td><td>한 PC에서 적재한 뒤 SQL 덤프로 공유</td></tr><tr><td>07.16</td><td>전처리에서 지운 변수를 병합 때 참조해 KeyError</td><td>원본 변수는 남기고 파생 변수만 삭제</td></tr><tr><td>07.18</td><td>실험 하나에 태그로만 구분해 단계별 비교 어려움</td><td>baseline, tuning, ensemble 실험 3개로 분리</td></tr><tr><td>07.18</td><td>대여 이력 중복 값이 있으면 다음 날짜로 넘어가는 수집 오류</td><td>수집 코드 수정 후 재적재</td></tr><tr><td>07.19</td><td>XGBoost 모델이 MLflow에 저장되지 않음</td><td><code>serialization_format="cloudpickle"</code> 적용</td></tr><tr><td>07.27</td><td>전체 자치구 이동 흐름도가 끊겨 보임</td><td>대여 상위 7곳과 자치구별 탭으로 표시</td></tr><tr><td>07.29</td><td>AI 지시서 발송 후 목록이 남아 중복 발송</td><td>발송 처리 로직 수정</td></tr></tbody></table></div></div></details>
+<h2>6️⃣ 받은 피드백</h2>
 <ul>
-<li>실시간 유동 및 생활 인구 예보가 없어 가장 최근 실측값으로 대신 사용 ⇒ 실시간 인구 예측 API 연동 필요</li>
-<li>실시간 재고 데이터가 일반/새싹 자전거를 구분하지 않아 합계 기준으로만 판정</li>
-<li>서빙의 24시간 이동평균 및 표준편차가 달력 시간 기준이라 학습 노트북의 행 기준 계산과 조금 다름</li>
-<li>새싹 자전거는 앙상블보다 단일 모델이 나아 별도 앙상블 전략 필요</li>
-</ul>
-<h2>트러블 슈팅</h2>
-<div class="n-tw"><table class="n-table"><thead><tr><th>문제</th><th>해결</th></tr></thead><tbody><tr><td>전체 데이터를 한 번에 병합한 뒤 정제하다 메모리 초과 및 에러 전파 발생</td><td>파일 및 중간 병합 단계마다 바로 정제</td></tr><tr><td>기본 <code>StackingRegressor</code>와 <code>TimeSeriesSplit</code>을 함께 쓰면 미래 데이터가 과거 폴드에 섞임</td><td><code>ManualStackingRegressor</code> 직접 구현</td></tr><tr><td>저수요 구간에서 예측값이 음수로 나옴</td><td><code>log1p</code> 및 <code>expm1</code> 변환에 0 하한을 둔 역변환 함수 적용</td></tr><tr><td>실시간 수집 스케줄러가 재고를 덮어쓰면서 대여/반납 결과가 사라짐</td><td>스케줄러는 외부 피처만 갱신, 재고는 대여/반납 트랜잭션으로만 갱신</td></tr><tr><td>팀원별 로컬 환경이 달라 병합할 때마다 코드가 깨짐</td><td><code>best_params.json</code> 및 모델 파일을 Supabase Storage 한 곳에 두고 내려받아 사용</td></tr><tr><td>Optuna로 전체 변수 공간을 한 번에 탐색하니 trial당 시간이 너무 길어짐</td><td>모델별 탐색 전략을 3 ~ 4개로 나누고 trial을 30 ~ 80회로 제한</td></tr></tbody></table></div>
-<h2>팀원 회고</h2>
-<h3>권덕윤</h3>
+<li>중간 점검(1) 07.16
 <ul>
-<li>대여소 ID 등 다범주 변수에 타깃 인코딩을 적용해 예측 성능을 높이고 모델 및 API 연동 구현 지원</li>
-<li>자주 바뀐 UI 요구사항에 맞춰 역할별 권한(RBAC) 로직을 함께 수정</li>
-<li>역할별로 볼 수 있는 데이터를 고려해 화면을 설계하는 시각을 얻음</li>
-<li>다른 파트와의 연동 지점을 미리 파악해 충돌을 줄이겠다는 다짐</li>
+<li>타깃 변환, <code>TimeSeriesSplit</code> 검증, Voting과 Stacking, 168시간 lag와 대여소 × 요일 × 시간 타깃 인코딩</li>
 </ul>
-<h3>김세호</h3>
+</li>
+<li>중간 점검(2) 07.22
 <ul>
-<li>데이터 수집, 정제, DB 연동의 난이도를 낮게 보고 시작해 초반에 어려움을 겪음</li>
-<li>공식 문서를 보며 스스로 디버깅해 맡은 기능을 완성</li>
-<li>수집, 정제, 적재 단계를 잘게 나누고 생길 수 있는 오류를 미리 공부하겠다는 다짐</li>
+<li>날짜와 대여소 수 일관성, 관리자와 기사 화면 반응형, 예측 결과 시각화 보강</li>
 </ul>
-<h3>박은비</h3>
+</li>
+<li>최종 발표 08.03
 <ul>
-<li>SHP 형식을 익혀 면적 형태의 공간 데이터 수집 및 가공</li>
-<li>날씨, 인구, 대여 기록처럼 시간 기준이 다른 데이터를 합치며 데이터 품질의 중요성을 느낀</li>
-<li>데이터 가공부터 모델 구동까지 전 과정을 경험</li>
-<li>웹 기능 구현에 시간을 쓰며 데이터 분석 대시보드 고도화가 부족했던 점 ⇒ 다음에는 핵심 기능에 먼저 집중</li>
+<li>Baseline 대비 개선 정도를 한눈에 표시, 시연 영상 설명, EDA와 가설 검증 추가</li>
+<li>Optuna trial 100회 이상, 예측 오차 상위 k개 분석, 과정 기록</li>
 </ul>
-<h3>장수연 (팀장)</h3>
+</li>
+<li>상세 내용
+<ul>
+<li><a class="n-link" href="#seoul_bike/n/43e8f1a411a48037bad8e9741e2d7390">중간 점검(1)</a></li>
+<li><a class="n-link" href="#seoul_bike/n/43e8f1a411a48087a0a6fbc4de626e48">중간 점검(2)</a></li>
+<li><a class="n-link" href="#seoul_bike/n/43e8f1a411a480088199e2c557474929">프로젝트 발표 및 전체 피드백</a></li>
+</ul>
+</li>
+</ul>
+<h2>7️⃣ 팀원 회고</h2>
+<details class="n-toggle"><summary><h3>권덕윤</h3></summary><div class="n-tb"><ul>
+<li>성과
+<ul>
+<li>대여소 ID 등 다범주 변수에 타깃 인코딩을 적용해 예측 성능 개선</li>
+<li>대여소 ID와 시간대를 받아 예측 수요를 돌려주는 <code>/predict</code> 엔드포인트 뼈대 구현</li>
+</ul>
+</li>
+<li>어려움
+<ul>
+<li>사이드바, 필터, 헤더 탭, 하단 탭바 등 자주 바뀐 UI 요구사항</li>
+<li>4개 역할(user, driver, district_admin, seoul_admin)별 권한 범위를 화면에 맞춰 함께 수정</li>
+</ul>
+</li>
+<li>배움
+<ul>
+<li>화면, 계정 테이블, 권한, 모델 서빙 API가 하나로 이어진다는 점</li>
+<li>역할별로 볼 수 있는 데이터를 고려해 화면을 설계하는 시각</li>
+</ul>
+</li>
+<li>다짐
+<ul>
+<li>다른 파트와의 연동 지점을 미리 파악해 충돌 줄이기</li>
+</ul>
+</li>
+</ul></div></details>
+<details class="n-toggle"><summary><h3>김세호</h3></summary><div class="n-tb"><ul>
+<li>성과
+<ul>
+<li>데이터 수집과 DB 적재 과정의 반복 오류를 공식 문서와 레퍼런스로 직접 해결</li>
+</ul>
+</li>
+<li>어려움
+<ul>
+<li>데이터 수집, 정제, DB 연동 작업 규모를 초기에 낮게 보고 시작</li>
+</ul>
+</li>
+<li>다짐
+<ul>
+<li>수집 ⇒ 정제 ⇒ 적재 단계를 마일스톤으로 잘게 나누기</li>
+<li>DB 구조와 연동 오류 사례를 미리 공부하기</li>
+</ul>
+</li>
+</ul></div></details>
+<details class="n-toggle"><summary><h3>박은비</h3></summary><div class="n-tb"><ul>
+<li>성과
+<ul>
+<li>SHP 형식을 익혀 면 형태의 하천, 공원 공간 데이터 수집 및 가공</li>
+<li>데이터 가공부터 모델 구동까지 전 과정 경험</li>
+</ul>
+</li>
+<li>어려움
+<ul>
+<li>날씨, 인구, 대여 기록처럼 시간 기준이 다른 데이터의 통합과 오류 데이터 선별</li>
+</ul>
+</li>
+<li>배움
+<ul>
+<li>데이터 준비 과정과 데이터 품질의 중요성</li>
+<li>모델별 연산 시간과 주요 변수 영향력에 대한 이해</li>
+</ul>
+</li>
+<li>아쉬움
+<ul>
+<li>관리자용 데이터 분석 대시보드(예측 대비 실제, 재배치 필요 지점)를 고도화하지 못한 점 ⇒ 다음에는 핵심 기능에 먼저 집중</li>
+</ul>
+</li>
+</ul></div></details>
+<details class="n-toggle"><summary><h3>장수연 (팀장)</h3></summary><div class="n-tb"><ul>
+<li>성과
 <ul>
 <li>데이터 분석 및 모델링 과정에서 팀원을 돕고 빈 역할까지 맡아 프로젝트 마무리</li>
-<li>관리자 화면 실시간 데이터 연동에서 생긴 문제를 끝까지 해결해 핵심 기능 구현</li>
-<li>팀원들의 나뉘어 있던 작업과 코드를 하나의 파이프라인으로 합치고 GitHub 및 Notion 문서화 담당</li>
-<li>많은 데이터와 큰 목표 때문에 생긴 일정 지연 및 인력 관리의 어려움 ⇒ 체계적인 자원 관리의 중요성을 배움</li>
-<li>분석 지역 확대, 다인용 이용권 지원, 튜닝 실험 다양화로 더 발전시키겠다는 다짐</li>
+<li>관리자 화면 실시간 데이터 연동 문제를 끝까지 해결해 핵심 기능 구현</li>
+<li>나뉘어 있던 작업과 코드를 하나의 파이프라인으로 합치고 GitHub와 노션 문서화</li>
 </ul>
-<h3>전지혜</h3>
+</li>
+<li>어려움
 <ul>
-<li>파생 변수와 앙상블로 모델 성능을 높이고 RMSLE 기준으로 개선 결과를 시각화</li>
-<li>메모리 관리 등 데이터 엔지니어링 기반이 시스템 안정성을 좌우한다는 것을 느낌</li>
-<li>시각화 자료의 전달력을 높이도록 분석 역량을 더 키울 필요</li>
-<li>대용량 데이터 처리와 환경 최적화 등 파이프라인 구축 역량을 키우겠다는 다짐</li>
+<li>많은 데이터와 큰 목표로 생긴 일정 지연과 인력 관리</li>
+</ul>
+</li>
+<li>배움
+<ul>
+<li>체계적인 자원 관리의 중요성</li>
+</ul>
+</li>
+<li>다짐
+<ul>
+<li>분석 지역 확대, 다인용 이용권 지원, 튜닝 실험 다양화</li>
+</ul>
+</li>
+</ul></div></details>
+<details class="n-toggle"><summary><h3>전지혜</h3></summary><div class="n-tb"><ul>
+<li>성과
+<ul>
+<li>파생 변수와 앙상블 실험의 성능 변화 추적</li>
+<li><code>log1p</code>, <code>expm1</code> 변환 기반 RMSLE 산출과 개선 결과 시각화</li>
+</ul>
+</li>
+<li>어려움
+<ul>
+<li>대용량 데이터 적재 시 메모리 과부하, 같은 실험 환경 유지, pkl 버전 호환 ⇒ 디렉터리 구조와 이름 규칙 정비</li>
+</ul>
+</li>
+<li>배움
+<ul>
+<li>전체 업무 흐름 이해의 필요성</li>
+<li>메모리 관리 등 데이터 엔지니어링 기반이 시스템 안정성을 좌우한다는 점</li>
+</ul>
+</li>
+<li>다짐
+<ul>
+<li>분석 결과를 전달하는 시각화 역량 강화</li>
+<li>대용량 데이터 처리와 환경 최적화 등 파이프라인 구축 역량 키우기</li>
+</ul>
+</li>
+</ul></div></details>
+<h3>관련 문서</h3>
+<ul>
+<li><a class="n-link" href="#seoul_bike/n/4428f1a411a481a59fd9da4d88e2681b">결과보고서</a></li>
+<li><a class="n-link" href="#seoul_bike/n/43e8f1a411a480a68558de9a9d4b73cd">트러블 슈팅(1)</a></li>
+<li><a class="n-link" href="#seoul_bike/n/43e8f1a411a48098b583e0c551768727">트러블 슈팅(2)</a></li>
+<li><a class="n-link" href="#seoul_bike/n/43e8f1a411a481228dc8e9a1dd8f996b">개발 일지</a></li>
 </ul>

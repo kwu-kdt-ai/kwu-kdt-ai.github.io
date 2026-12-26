@@ -1,4 +1,5 @@
 
+<blockquote class="n-quote"><p>웹 화면, FastAPI 서버, MySQL, 모델 저장소, 스케줄러가 맞물려 돌아가는 v1.0 서비스 구조</p></blockquote>
 <h2>1️⃣ 전체 구조</h2>
 <pre class="mermaid">flowchart LR
     subgraph WEB["웹 화면 (HTML, CSS, JavaScript)"]
@@ -6,67 +7,127 @@
         D["기사&lt;br/&gt;지시서 목록, 경로 지도"]
         A["관리자&lt;br/&gt;관제 지도, 지시서, 고장 신고, 데이터 분석"]
     end
-    subgraph SRV["API 서버 (FastAPI, Railway)"]
-        R["라우터&lt;br/&gt;/auth, /station, /predict&lt;br/&gt;/user, /driver, /admin, /analytics"]
-        P["1️⃣ 재고 판정&lt;br/&gt;실시간 재고, 순감소량"]
+    subgraph SRV["API 서버 (FastAPI, Uvicorn)"]
+        R["라우터 8개&lt;br/&gt;/auth, /station, /predict, /user&lt;br/&gt;/driver, /admin, /analytics, /config"]
+        P["1️⃣ 재고 판정&lt;br/&gt;정원 대비 비율, 시간대별 순감소량"]
         M["2️⃣ 수요 예측&lt;br/&gt;챔피언 모델 4개"]
         S["3️⃣ 스케줄러&lt;br/&gt;APScheduler"]
     end
-    DB[("MySQL&lt;br/&gt;서비스 테이블, 피처 마스터")]
-    SB[("Supabase Storage&lt;br/&gt;모델, 그래프, best_params")]
-    EXT["공공 API&lt;br/&gt;따릉이 실시간, 기상, 미세먼지"]
-    KAKAO["카카오 맵&lt;br/&gt;지도, 카카오내비"]
+    DB[("MySQL seoul_bike&lt;br/&gt;서비스, 머신러닝, 수집 테이블")]
+    MLF[("MLflow 추적 서버&lt;br/&gt;final_test run 기록")]
+    SB[("Supabase Storage&lt;br/&gt;모델 파일, 그래프, best_params")]
+    EXT["공공 API&lt;br/&gt;기상청 초단기실황, 에어코리아&lt;br/&gt;따릉이 실시간 대여정보"]
+    KAKAO["카카오맵&lt;br/&gt;지도 표시, 길찾기 링크"]
     WEB -- "JWT 인증 요청" --&gt; R
     R --&gt; P
     R --&gt; M
     P --&gt; DB
     M --&gt; DB
-    SB -- "서버 시작 시 모델 로드" --&gt; M
+    MLF -- "서버 시작 시 run 조회" --&gt; M
+    SB -- "모델 아티팩트 로드" --&gt; M
     S -- "30분마다 수집" --&gt; EXT
     S --&gt; DB
     WEB --&gt; KAKAO</pre>
-<div class="n-tw"><table class="n-table"><thead><tr><th>구성</th><th>기술</th><th>역할</th></tr></thead><tbody><tr><td>웹 화면</td><td>  • HTML, CSS, JavaScript<br/>  • Bootstrap, Chart.js<br/>  • Kakao Maps API, html5-qrcode</td><td>역할별 화면, 지도, 그래프, QR 스캔 (FastAPI가 <code>static/</code> 화면을 함께 제공)</td></tr><tr><td>API 서버</td><td>  • FastAPI, Uvicorn<br/>  • Pydantic</td><td>인증, 대여소, 예측, 지시서, 통계 API</td></tr><tr><td>데이터베이스</td><td>  • MySQL<br/>  • SQLAlchemy</td><td>회원, 대여소, 재고, 대여, 지시서, 고장 신고, 학습용 마스터</td></tr><tr><td>모델 저장소</td><td>  • MLflow<br/>  • Supabase Storage, boto3</td><td>챔피언 모델 파일, 피처 중요도 그래프, <code>best_params.json</code></td></tr><tr><td>스케줄러</td><td>APScheduler</td><td>30분마다 실시간 데이터 수집, 매일 새벽 1시 10분 모델 모니터링 배치</td></tr><tr><td>배포</td><td>Railway</td><td>서버와 데이터베이스</td></tr></tbody></table></div>
-<h2>2️⃣ 서비스 흐름</h2>
-<pre class="mermaid">flowchart LR
-    A["접속&lt;br/&gt;일반 회원, 관리자"] --&gt; B["API 호출"]
-    B --&gt; C["재고 상태 판정&lt;br/&gt;GET /station/*"]
-    B --&gt; D["수요 예측&lt;br/&gt;GET /predict/stations/{station_id}"]
-    C --&gt; E["지도, 대시보드 표시"]
-    D --&gt; E
-    E --&gt; F["관리자 지시서 발송&lt;br/&gt;AI 추천 또는 수동"]
-    F --&gt; G["기사 재배치&lt;br/&gt;카카오내비 길 안내"]
-    G --&gt; H[("DB 반영&lt;br/&gt;station_stock, dispatch")]</pre>
+<div class="n-tw"><table class="n-table"><thead><tr><th>구성</th><th>기술</th><th>역할</th></tr></thead><tbody><tr><td>웹 화면</td><td>  • HTML, CSS, 바닐라 JavaScript<br/>  • Bootstrap 5.3.3, Chart.js 4.4.4<br/>  • Kakao Maps API, html5-qrcode</td><td>  • 역할별 화면, 지도, 그래프, QR 스캔<br/>  • FastAPI가 <code>/static</code> 경로로 함께 제공</td></tr><tr><td>API 서버</td><td>  • FastAPI, Uvicorn<br/>  • Pydantic</td><td>  • 인증, 대여소, 대여 및 반납, 예측, 지시서, 통계 API 40개</td></tr><tr><td>데이터베이스</td><td>  • MySQL (PyMySQL)<br/>  • SQLAlchemy ORM</td><td>  • 회원, 대여소, 재고, 대여, 지시서, 고장 신고<br/>  • 학습용 마스터, 실시간 수집 기록, 모니터링 결과</td></tr><tr><td>모델 저장소</td><td>  • MLflow<br/>  • Supabase Storage (S3 호환), boto3</td><td>  • 타깃별 챔피언 모델 파일<br/>  • 피처 중요도 그래프, <code>best_params.json</code></td></tr><tr><td>스케줄러</td><td>  • APScheduler (Asia/Seoul)</td><td>  • 30분마다 실시간 데이터 수집<br/>  • 매일 01:10 모델 모니터링 배치</td></tr><tr><td>인증</td><td>  • PyJWT (HS256)<br/>  • pwdlib (argon2)</td><td>  • 로그인 시 액세스 토큰 발급, 역할별 접근 제어<br/>  • 비밀번호 해시 저장</td></tr><tr><td>배포 설정</td><td>  • Railway (Procfile)</td><td>  • Uvicorn 서버 실행 명령 정의</td></tr></tbody></table></div>
 <ul>
-<li>1️⃣ 접속: 일반 회원은 대여소 지도, 관리자는 관제 지도 조회</li>
-<li>2️⃣ 재고 판정: 실시간 재고, 거치대 수 대비 비율, 이력 기반 시간대별 평균 순감소량으로 고갈, 과포화 판정</li>
-<li>3️⃣ 수요 예측: 실시간 피처와 챔피언 모델로 다음 1시간 대여, 반납 건수 계산</li>
-<li>4️⃣ 지시서 발송: 관리자가 AI 추천 또는 수동으로 재배치 지시서 발송</li>
-<li>5️⃣ 재배치: 기사가 지시서 확인 후 길 안내를 받아 수거와 배치 완료</li>
-<li>6️⃣ DB 반영: 지시서 완료 시 대여소 재고와 지시서 상태 갱신</li>
+<li>기술별 버전과 실행 환경은 <a class="n-link" href="#seoul_bike/n/43e8f1a411a480c68ca9f1cd298fdf6b">기술 스택</a>, <a class="n-link" href="#seoul_bike/n/4428f1a411a4814cbf11c27ed3042ae8">백엔드 개발환경</a>, <a class="n-link" href="#seoul_bike/n/4428f1a411a4811dad97ed3b3d19b84c">프론트엔드 개발환경</a>에 정리</li>
 </ul>
-<p><span style="background:rgba(120,120,120,.12);">⚠️ 대여소 재고(</span><span style="background:rgba(120,120,120,.12);"><code>station_stock</code></span><span style="background:rgba(120,120,120,.12);">)는 대여, 반납, 지시서 완료 때만 갱신 (실시간 수집 스케줄러는 덮어쓰지 않음)</span></p>
-<h2>3️⃣ 예측 요청 흐름</h2>
+<h2>2️⃣ 폴더 구성</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>폴더</th><th>계층</th><th>역할</th></tr></thead><tbody><tr><td><code>static/</code></td><td>화면</td><td>역할별 HTML 10개, 화면별 CSS와 JS</td></tr><tr><td><code>routers/</code></td><td>API</td><td>라우터 8개 (admin, analytics, auth, config, driver, predict, station, user)</td></tr><tr><td><code>schema/</code></td><td>API</td><td>Pydantic 요청 및 응답 스키마</td></tr><tr><td><code>auth/</code></td><td>API</td><td>JWT 발급 및 검증, 비밀번호 해시, 역할 확인</td></tr><tr><td><code>serving/</code></td><td>서빙</td><td>모델 로드, 피처 생성, 재고 판정, 스케줄러, 모니터링 배치</td></tr><tr><td><code>models/</code></td><td>데이터</td><td>SQLAlchemy 테이블 모델 30개</td></tr><tr><td><code>database/</code></td><td>데이터</td><td>DB 연결과 ORM Base</td></tr><tr><td><code>data/</code></td><td>데이터</td><td>수집, 테이블 생성, 시딩, 정비 스크립트</td></tr><tr><td><code>ml/</code></td><td>머신러닝</td><td><code>baseline.ipynb</code>, <code>ensemble.ipynb</code></td></tr><tr><td><code>main.py</code></td><td>진입점</td><td>서버 시작 처리, 라우터 등록, 정적 파일 제공</td></tr></tbody></table></div>
+<h2>3️⃣ 서비스 흐름</h2>
+<pre class="mermaid">flowchart LR
+    A["1️⃣ 접속&lt;br/&gt;역할별 로그인"] --&gt; B["2️⃣ 재고 판정&lt;br/&gt;GET /station/stations"]
+    B --&gt; C["3️⃣ 지도, 목록 표시&lt;br/&gt;고갈, 부족, 적정, 과포화"]
+    C --&gt; D["4️⃣ 지시서 발송&lt;br/&gt;AI 자동 추천 또는 수동"]
+    D --&gt; E["5️⃣ 기사 수행&lt;br/&gt;시작 ⇒ 완료"]
+    E --&gt; F[("6️⃣ DB 반영&lt;br/&gt;station_stock, dispatch")]
+    C --&gt; G["일반 회원 대여, 반납&lt;br/&gt;재고 즉시 반영"]
+    G --&gt; F</pre>
+<ul>
+<li>1️⃣ 접속: 일반 회원은 대여소 지도, 관리자는 관제 지도, 기사는 지시서 목록으로 이동</li>
+<li>2️⃣ 재고 판정: 대여소별 현재 재고를 정원과 비교하고, 2024년 이력의 시간대별 평균 순감소량을 함께 반영</li>
+<li>3️⃣ 화면 표시: 관리자는 재고 상태 4단계, 일반 회원은 대여 난이도 기준 3단계(여유, 보통, 혼잡)로 확인</li>
+<li>4️⃣ 지시서 발송: 관리자가 AI 자동 추천 목록에서 고르거나 직접 작성해 담당 기사에게 발송</li>
+<li>5️⃣ 기사 수행: 기사가 지시서를 시작하고, QR 스캔 또는 따릉이 ID 입력으로 완료 처리</li>
+<li>6️⃣ DB 반영: 지시서 완료 시 수거 대여소 재고 감소, 배치 대여소 재고 증가</li>
+</ul>
+<div class="n-tw"><table class="n-table"><thead><tr><th>재고 상태</th><th>판정 기준 (<code>serving/station_stock.py</code>)</th></tr></thead><tbody><tr><td>과포화</td><td>  • 정원의 90% 이상<br/>  • 단, 그 시간대 평균 순감소량이 1대 이상이면 곧 빠질 대여소로 보고 제외</td></tr><tr><td>고갈</td><td>  • 0대 또는 정원의 10% 이하</td></tr><tr><td>부족</td><td>  • 정원의 30% 이하</td></tr><tr><td>적정</td><td>  • 그 밖의 경우 (정원 정보가 없을 때 포함)</td></tr></tbody></table></div>
+<p><span style="background:rgba(120,120,120,.12);">⚠ 대여소 재고(</span><span style="background:rgba(120,120,120,.12);"><code>station_stock</code></span><span style="background:rgba(120,120,120,.12);">)는 대여, 반납, 지시서 완료 때만 갱신 (실시간 수집 스케줄러가 덮어쓰면 방금 일어난 대여와 반납이 되돌아가는 문제가 있었음)</span></p>
+<p><span style="background:rgba(120,120,120,.12);">⚠ AI 자동 추천은 v1.0에서 관리자 화면(</span><span style="background:rgba(120,120,120,.12);"><code>admin-dispatch.js</code></span><span style="background:rgba(120,120,120,.12);">)이 실시간 재고로 계산하는 규칙 기반 추천이며, 수요 예측 API를 호출하지 않음</span></p>
+<h2>4️⃣ 서버 시작 흐름</h2>
+<pre class="mermaid">flowchart LR
+    A["1️⃣ MLflow 환경 설정&lt;br/&gt;Supabase S3 연동"] --&gt; B["2️⃣ 챔피언 모델 로드&lt;br/&gt;타깃별 최신 final_test run"]
+    B --&gt; C["3️⃣ 타깃 인코딩 캐시&lt;br/&gt;학습 구간 앞 60%"]
+    C --&gt; D["4️⃣ 스케줄러 시작&lt;br/&gt;수집, 모니터링 배치"]
+    D --&gt; E["5️⃣ 요청 처리&lt;br/&gt;라우터 8개, /static"]</pre>
+<ul>
+<li>챔피언 모델과 타깃 인코딩 캐시는 <code>app.state</code>에 한 번 올려 두고 요청마다 재사용</li>
+<li>모델은 MLflow 실험 <code>bike_demand_prediction_ensemble</code>에서 <code>stage = final_test</code> 태그와 타깃 태그로 가장 최근 run을 찾아 불러옴</li>
+<li>서버 종료 시 스케줄러 함께 종료</li>
+</ul>
+<h2>5️⃣ 예측 요청 흐름</h2>
+<pre class="mermaid">sequenceDiagram
+    participant C as 호출 측
+    participant API as FastAPI 서버
+    participant DB as MySQL
+    participant M as 챔피언 모델 4개
+    C-&gt;&gt;API: GET /predict/stations/{station_id}
+    API-&gt;&gt;DB: station_loc, infra_master 조회
+    API-&gt;&gt;DB: rt_weather, rt_air 최근 관측치 조회
+    API-&gt;&gt;DB: 대여 이력 구간 조회 (lag, rolling)
+    API-&gt;&gt;API: 다음 1시간 피처 1행 생성
+    API-&gt;&gt;M: 타깃별 predict
+    M--&gt;&gt;API: 일반, 새싹 대여 및 반납 건수
+    API--&gt;&gt;C: 예측 결과 (반올림, 음수는 0)</pre>
+<details class="n-toggle"><summary>피처 구성</summary><div class="n-tb"><ul>
+<li>정적 속성: <code>station_loc</code> 좌표와 <code>infra_master</code> 인프라 피처</li>
+<li>기상: 실시간 수집 기록에서 대상 시각과 가장 가까운 관측치 사용, 2시간보다 오래된 값은 쓰지 않고 이력 또는 기본값으로 대체</li>
+<li>적설량: 실시간 소스가 없어 0으로 고정</li>
+<li>lag 및 rolling: <code>demand_prediction_master_2024</code> 구간을 쓰고, 2024년 이후 구간은 <code>rt_bike_status</code> 스냅샷 증감으로 추정</li>
+<li>타깃 인코딩: 대여소, 요일, 시간별 평균 (서버 시작 때 만든 캐시)</li>
+<li>피처 순서는 <code>serving/constant.py</code>의 <code>FEATURE_COLUMNS</code>와 학습 노트북이 같아야 함</li>
+</ul></div></details>
+<details class="n-toggle"><summary>응답 예시</summary><div class="n-tb"><pre><code class="language-json">{
+  "station_id": "ST-0000",
+  "target_datetime": "2026-08-03T15:00:00",
+  "general_rent_cnt": 3,
+  "sprout_rent_cnt": 0,
+  "general_rtn_cnt": 2,
+  "sprout_rtn_cnt": 0
+}</code></pre></div></details>
+<p><span style="background:rgba(120,120,120,.12);">⚠ 예측 API는 v1.0 화면에서 직접 호출하지 않음 (모델 결과는 데이터 분석 화면의 "실제 대여량 vs AI 예측량"에서 야간 배치 결과로 확인)</span></p>
+<h2>6️⃣ 스케줄러</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>작업</th><th>주기</th><th>내용</th></tr></thead><tbody><tr><td>실시간 수집</td><td>30분마다 (서버 시작 60초 뒤 첫 실행)</td><td><code>rt_weather</code>, <code>rt_air</code>, <code>rt_bike_status</code> 적재</td></tr><tr><td>모델 모니터링 배치</td><td>매일 01:10 (서버 시작 90초 뒤 1회)</td><td>전일 실제 대여량 추정치와 챔피언 모델 backtest 예측치 비교 ⇒ <code>demand_prediction_forecast</code> 저장</td></tr></tbody></table></div>
+<pre class="mermaid">flowchart LR
+    T1["30분마다"] --&gt; R["collect_rt.py&lt;br/&gt;기상, 미세먼지, 거치 현황"]
+    R --&gt; RT[("rt_weather, rt_air&lt;br/&gt;rt_bike_status")]
+    T2["매일 01:10"] --&gt; F["모니터링 배치&lt;br/&gt;자치구별 표본 대여소 backtest"]
+    RT --&gt; F
+    F --&gt; D[("demand_prediction_forecast")]
+    D --&gt; A["데이터 분석 화면&lt;br/&gt;실제 대여량 vs AI 예측량"]</pre>
+<ul>
+<li>실제 대여량: 30분 간격 거치 스냅샷에서 연속 두 시점 사이 감소한 대수로 추정</li>
+<li>예측치: 자치구별 실제 대여량 상위 대여소만 backtest한 뒤 자치구 실제 합계 비율로 확대</li>
+<li>수집 주기는 환경 변수 <code>RT_COLLECT_INTERVAL_MINUTES</code>로 조정 (기본 30분)</li>
+</ul>
+<h2>7️⃣ 인증과 권한</h2>
 <pre class="mermaid">sequenceDiagram
     participant W as 웹 화면
     participant API as FastAPI 서버
     participant DB as MySQL
-    participant M as 챔피언 모델 4개
-    Note over API,M: 서버 시작 시 Supabase에서 챔피언 모델 로드, 스케줄러 시작
-    W-&gt;&gt;API: GET /predict/stations/{station_id}
-    API-&gt;&gt;DB: station_loc, infra_master 조회
-    API-&gt;&gt;DB: 실시간 기상, 최근 인구, 대여 이력 lag 조회
-    API-&gt;&gt;API: 다음 1시간 피처 1행 생성
-    API-&gt;&gt;M: 타깃별 예측
-    M--&gt;&gt;API: 일반 및 새싹 대여, 반납 건수
-    API--&gt;&gt;W: 예측 결과 (음수는 0으로)</pre>
-<h2>4️⃣ 스케줄러 흐름</h2>
-<pre class="mermaid">flowchart LR
-    T1["30분마다"] --&gt; R["collect_rt.py&lt;br/&gt;rt_weather, rt_air, rt_bike_status 적재"]
-    T2["매일 새벽 1시 10분"] --&gt; F["모델 모니터링 배치&lt;br/&gt;전일 실제 대여량 추정 vs 백테스트 예측"]
-    R --&gt; F
-    F --&gt; D[("demand_prediction_forecast")]
-    D --&gt; A["데이터 분석 화면&lt;br/&gt;실제 대여량 vs AI 예측량"]</pre>
-<h2>5️⃣ 데이터 수집 및 학습 흐름</h2>
+    W-&gt;&gt;API: POST /auth/login (아이디, 비밀번호, 역할)
+    API-&gt;&gt;DB: 아이디, 역할, 활성 계정 확인
+    API--&gt;&gt;W: 액세스 토큰 (60분), 이름, 담당 자치구
+    W-&gt;&gt;W: 브라우저에 토큰 보관
+    W-&gt;&gt;API: Authorization: Bearer 토큰
+    API-&gt;&gt;API: 토큰 검증, 역할 확인
+    API--&gt;&gt;W: 응답 (권한 없으면 403)</pre>
+<ul>
+<li>역할 3종: <code>admin</code>(관리자), <code>driver</code>(기사), <code>user</code>(일반 회원)</li>
+<li>토큰이 없거나 만료되면 401 ⇒ 화면이 토큰을 지우고 로그인 화면으로 이동</li>
+<li>탈퇴한 계정(<code>is_active = false</code>)은 토큰이 있어도 거부</li>
+</ul>
+<h2>8️⃣ 데이터 수집 및 학습 흐름</h2>
 <pre class="mermaid">flowchart LR
     S1["1️⃣ 기본 세팅&lt;br/&gt;대여소, 공휴일"] --&gt; S3["3️⃣ 대여 이력&lt;br/&gt;2023 패딩, 2024"]
     S2["2️⃣ 외부 요인&lt;br/&gt;인프라, 기상, 인구"] --&gt; S6
@@ -75,7 +136,26 @@
     S4 --&gt; S5
     S5 --&gt; S6["6️⃣ 최종 마스터&lt;br/&gt;total_master.py"]
     S6 --&gt; ML["학습&lt;br/&gt;Baseline ⇒ 튜닝 ⇒ 앙상블"]
-    ML --&gt; SB[("Supabase&lt;br/&gt;챔피언 모델")]</pre>
+    ML --&gt; MLF[("MLflow, Supabase&lt;br/&gt;챔피언 모델")]</pre>
 <ul>
 <li>수집 순서는 <a href="https://github.com/kwu-kdt-ai/seoul_bike/blob/v1.0/data/collection_guide.txt"><code>data/collection_guide.txt</code></a> 기준 (앞 단계 테이블을 뒤 단계에서 조회)</li>
+<li>데이터 종류와 출처는 <a class="n-link" href="#seoul_bike/n/43e8f1a411a480de981fd9aa7a726b3f">데이터 보관소</a>에 정리</li>
+</ul>
+<h2>9️⃣ 배포 설정</h2>
+<pre><code>web: uvicorn main:app --host 0.0.0.0 --port $PORT</code></pre>
+<ul>
+<li>08.02 Railway 배포용 <code>Procfile</code> 추가 (v1.0 저장소)</li>
+<li>README v1.0 인프라 구성: Railway(서버), MySQL, Supabase Storage(MLflow 아티팩트)</li>
+<li>비밀 값(DB 접속 정보, JWT 키, 공공 API 키, Supabase 키)은 <code>.env</code>로 관리</li>
+</ul>
+<p><span style="background:rgba(120,120,120,.12);">⚠ 08.02 배포 시도가 실패한 기록이 있고, 08.03 발표 전 배포 완료 여부는 기록에서 확인되지 않음</span></p>
+<p><span style="background:rgba(120,120,120,.12);">⚠ CORS는 로컬 개발 단계 설정으로 전체 허용 상태 (코드 주석상 운영 배포 시 실제 도메인으로 좁혀야 함)</span></p>
+<h2>🔟 작업 기록</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>날짜</th><th>내용</th></tr></thead><tbody><tr><td>07.06</td><td>공통 환경 배포: MySQL <code>seoul_bike</code>(utf8mb4), requirements, <code>.env</code> 템플릿, 폴더 구조, JWT 모듈, ORM Base, DB 연결 코드</td></tr><tr><td>07.08</td><td>GitHub 저장소 생성, FastAPI 뼈대(auth, database, models, routers, schema)와 수집 스크립트 첫 업로드</td></tr><tr><td>07.18</td><td>MLflow 산출물 저장소를 Supabase Storage로 변경, 하이퍼파라미터는 JSON으로 저장</td></tr><tr><td>07.28</td><td>백엔드, 모델 서빙, 카카오맵 연동 완료 후 통합 코드로 저장소 새 시작 (라우터 8개, serving 폴더)</td></tr><tr><td>08.01</td><td>실시간 대여소 흐름 서빙 추가, 분석 API 개편</td></tr><tr><td>08.02</td><td>Railway 배포용 Procfile 추가</td></tr><tr><td>08.03</td><td>README 정리 후 v1.0 태그</td></tr></tbody></table></div>
+<h2>관련 문서</h2>
+<ul>
+<li><a class="n-link" href="#seoul_bike/n/4428f1a411a4817b9c72ff9c3161f820">DB 설계서</a></li>
+<li><a class="n-link" href="#seoul_bike/n/43e8f1a411a480cabdd7f718b440e3a2">API 명세서</a></li>
+<li><a class="n-link" href="#seoul_bike/n/4428f1a411a48113827be9798bca8985">화면 설계서</a></li>
+<li><a class="n-link" href="#seoul_bike/n/4428f1a411a48197b4c2feebca24d532">기능 명세서</a></li>
 </ul>

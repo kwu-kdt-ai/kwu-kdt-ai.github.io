@@ -3,7 +3,7 @@ id: 21f8f1a411a483c9aa7f818095e9e7db
 제목: 파생변수 EDA
 아이콘: /notion/icons/search_gray.svg
 상위_페이지_id: 43e8f1a411a480a68558de9a9d4b73cd
-순서: 700
+순서: 740
 형식: html
 ---
 

@@ -1,14 +1,17 @@
 
+<blockquote class="n-quote"><p>일반 회원, 관리자, 기사 3개 역할의 v1.0 웹 화면 구성과 화면별 기능, 호출 API</p></blockquote>
 <h2>1️⃣ 개발 방향</h2>
 <ul>
 <li>HTML, CSS, 바닐라 JavaScript 기반, FastAPI 서버가 <code>static/</code> 화면을 함께 제공</li>
-<li>라이브러리: Bootstrap 5.3.3, Chart.js, Kakao Maps API, html5-qrcode, Pretendard 웹폰트</li>
 <li>일반 회원, 관리자, 기사 3가지 역할별로 화면과 작업 흐름 분리</li>
-<li>모바일에서는 지도를 덜 가리는 하단 바텀 시트와 카메라 QR 스캐너 제공</li>
+<li>JS는 페이지별로 분리하고, 공통 기능은 공통 스크립트 3개로 묶음</li>
+<li>모바일에서는 지도를 덜 가리는 하단 바텀 시트, 햄버거 메뉴, 카메라 QR 스캐너 제공</li>
 </ul>
+<div class="n-tw"><table class="n-table"><thead><tr><th>라이브러리</th><th>버전</th><th>용도</th></tr></thead><tbody><tr><td>Bootstrap</td><td>5.3.3</td><td>레이아웃, 모달, 반응형</td></tr><tr><td>Bootstrap Icons</td><td>1.11.3</td><td>아이콘</td></tr><tr><td>Chart.js</td><td>4.4.4</td><td>데이터 분석 그래프</td></tr><tr><td>chartjs-chart-sankey</td><td>0.12.1</td><td>대여소 간 이동 흐름</td></tr><tr><td>html5-qrcode</td><td>2.3.8</td><td>카메라 QR 스캔</td></tr><tr><td>Pretendard</td><td>1.3.9</td><td>웹폰트</td></tr><tr><td>Kakao Maps JS SDK</td><td>-</td><td>지도, 맵핀 (앱 키는 <code>/config/kakao-js-key</code>로 받음)</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th>공통 스크립트</th><th>역할</th></tr></thead><tbody><tr><td><code>api.js</code></td><td>백엔드 호출 창구, 토큰 첨부, 401 시 토큰 삭제 후 로그인 화면 이동, 입력값 이스케이프</td></tr><tr><td><code>header.js</code></td><td>역할별 헤더와 메뉴, 날씨 팝업, 알림</td></tr><tr><td><code>kakao-map.js</code></td><td>카카오맵 SDK 로드</td></tr></tbody></table></div>
 <h2>2️⃣ 화면 흐름</h2>
 <pre class="mermaid">flowchart LR
-    L["로그인, 회원가입&lt;br/&gt;index.html"] --&gt; R{"역할"}
+    L["로그인, 회원가입&lt;br/&gt;index.html"] --&gt; R{"역할 선택"}
     R --&gt;|"일반 회원"| U1["대여소 지도&lt;br/&gt;user-dashboard.html"]
     U1 --&gt; U2["대여, 반납 이력&lt;br/&gt;user-rental.html"]
     R --&gt;|"관리자"| A1["관제 지도&lt;br/&gt;admin-dashboard.html"]
@@ -20,16 +23,64 @@
     U1 --&gt; S["프로필, 설정&lt;br/&gt;settings.html"]
     A1 --&gt; S
     D1 --&gt; S</pre>
-<h2>3️⃣ 역할별 화면</h2>
+<h2>3️⃣ 화면 목록</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>역할</th><th>화면</th><th>파일</th><th>호출 API</th></tr></thead><tbody><tr><td>공통</td><td>로그인, 회원가입</td><td><code>index.html</code></td><td>  • <code>POST /auth/login</code><br/>  • <code>POST /auth/signup</code><br/>  • <code>GET /station/public/summary</code></td></tr><tr><td>일반 회원</td><td>대여소 지도</td><td><code>user-dashboard.html</code></td><td>  • <code>GET /station/stations</code><br/>  • <code>POST /station/rentals</code>, <code>PATCH /station/rentals/{id}/return</code><br/>  • <code>GET /station/rentals/active</code><br/>  • <code>GET</code>, <code>POST</code>, <code>DELETE /station/favorites</code><br/>  • <code>POST /station/reports</code></td></tr><tr><td>일반 회원</td><td>대여, 반납 이력</td><td><code>user-rental.html</code></td><td>  • <code>GET /station/rentals/me</code></td></tr><tr><td>관리자</td><td>관제 지도</td><td><code>admin-dashboard.html</code></td><td>  • <code>GET /station/districts</code><br/>  • <code>GET /station/stations</code></td></tr><tr><td>관리자</td><td>지시서 관리</td><td><code>admin-dispatch.html</code></td><td>  • <code>GET</code>, <code>POST /admin/dispatch</code><br/>  • <code>GET /admin/drivers</code><br/>  • <code>GET /station/districts</code>, <code>GET /station/stations</code></td></tr><tr><td>관리자</td><td>고장 신고 관리</td><td><code>admin-reports.html</code></td><td>  • <code>GET /admin/reports</code><br/>  • <code>POST /admin/reports/dispatch</code><br/>  • <code>GET /admin/drivers</code><br/>  • <code>GET /station/districts</code>, <code>GET /station/stations</code></td></tr><tr><td>관리자</td><td>데이터 분석</td><td><code>admin-analytics.html</code></td><td>  • <code>/analytics/*</code> 11개 (날씨 요약 제외)<br/>  • <code>GET /station/districts</code>, <code>GET /station/stations</code></td></tr><tr><td>기사</td><td>지시서 목록</td><td><code>driver-dashboard.html</code></td><td>  • <code>GET /driver/orders</code><br/>  • <code>PATCH /driver/orders/{id}</code>, <code>PATCH /driver/orders/batch</code><br/>  • <code>GET /station/stations</code></td></tr><tr><td>기사</td><td>경로 지도</td><td><code>driver-map.html</code></td><td>  • <code>GET /driver/orders</code><br/>  • <code>GET /station/districts</code>, <code>GET /station/stations</code></td></tr><tr><td>공통</td><td>프로필, 설정</td><td><code>settings.html</code></td><td>  • <code>GET /auth/me</code><br/>  • <code>PATCH /user/login-id</code>, <code>PATCH /user/password</code><br/>  • <code>DELETE /user/me</code><br/>  • 역할별 활동 통계용 대여 이력, 지시서 조회</td></tr></tbody></table></div>
+<h2>4️⃣ 역할별 화면</h2>
 <h3>일반 회원</h3>
-<div class="n-tw"><table class="n-table"><thead><tr><th>화면</th><th>파일</th><th>주요 기능</th></tr></thead><tbody><tr><td>대여소 지도</td><td><code>user-dashboard.html</code></td><td>  • 맵핀과 목록으로 대여소 위치와 일반 및 새싹 재고 확인<br/>  • 거리순, 여유순 정렬<br/>  • 혼잡도(여유, 보통, 혼잡) 필터<br/>  • 대여소 검색과 즐겨찾기<br/>  • 대여, 반납, 고장 신고 (QR 스캔 또는 따릉이 ID 입력)</td></tr><tr><td>대여, 반납 이력</td><td><code>user-rental.html</code></td><td>  • 연, 월별 대여 및 반납 이력 조회<br/>  • 이용 횟수, 이용 시간, 이동 거리, 탄소 저감량</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th>화면</th><th>주요 기능</th></tr></thead><tbody><tr><td>대여소 지도</td><td>  • 맵핀과 목록으로 대여소 위치와 일반, 새싹 재고 확인<br/>  • 거리순, 여유순 정렬<br/>  • 혼잡도(전체, 여유, 보통, 혼잡) 필터<br/>  • 대여소 검색, 즐겨찾기 추가 및 삭제, 즐겨찾기만 보기<br/>  • 대여, 반납 (QR 스캔 또는 따릉이 ID 입력), 대여 중에는 "반납하기"로 전환<br/>  • 고장 신고 (QR 스캔 또는 따릉이 ID 입력 후 고장 내용 작성)</td></tr><tr><td>대여, 반납 이력</td><td>  • 연도와 월을 골라 대여 및 반납 이력 조회<br/>  • 이용 횟수, 이용 시간, 이용 거리, 탄소 저감량 요약</td></tr></tbody></table></div>
 <h3>관리자</h3>
-<div class="n-tw"><table class="n-table"><thead><tr><th>화면</th><th>파일</th><th>주요 기능</th></tr></thead><tbody><tr><td>관제 지도</td><td><code>admin-dashboard.html</code></td><td>  • 자치구, 행정동 필터<br/>  • 맵핀과 목록으로 전체 대여소 재고 현황<br/>  • 맵핀 클릭 시 해당 대여소 지시서 작성으로 이동</td></tr><tr><td>지시서 관리</td><td><code>admin-dispatch.html</code></td><td>  • 대기, 수행 중, 완료 상태별 조회<br/>  • AI 자동 추천 지시서 선택 후 일괄 발송<br/>  • 수동 지시서 작성 (수거 및 배치 대여소, 일반 및 새싹 수량, 담당 기사, 긴급 여부)</td></tr><tr><td>고장 신고 관리</td><td><code>admin-reports.html</code></td><td>  • 미배정, 대기, 수행 중, 완료 상태별 조회<br/>  • 같은 대여소의 미배정 신고를 하나의 수거 지시서로 묶어 발송</td></tr><tr><td>데이터 분석</td><td><code>admin-analytics.html</code></td><td>  • 금일 대여량, 긴급 출동, 과포화, 누적 탄소 절감량 요약<br/>  • 대여소 간 이동 흐름(Sankey), 요일별 및 시간대별 대여량, 재고 상태 분포<br/>  • 변수 중요도, 실제 대여량과 AI 예측량 비교<br/>  • 공간 히트맵, 만성 불균형 대여소, 자치구별 랭킹, 배차 처리 효율</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th>화면</th><th>주요 기능</th></tr></thead><tbody><tr><td>관제 지도</td><td>  • 자치구, 행정동 필터<br/>  • 맵핀과 목록으로 전체 대여소 재고 현황<br/>  • 맵핀 클릭 시 해당 대여소 지시서 작성으로 이동</td></tr><tr><td>지시서 관리</td><td>  • 전체, 대기, 수행 중, 완료 상태별 조회<br/>  • AI 자동 추천 목록에서 선택 후 일괄 발송<br/>  • 수동 지시서 작성 (자치구, 행정동, 수거 및 배치 대여소, 일반 및 새싹 수량, 담당 기사, 긴급 여부)<br/>  • 담당 기사 대기 인원 표시</td></tr><tr><td>고장 신고 관리</td><td>  • 전체, 미배정, 대기, 수행 중, 완료 상태별 조회<br/>  • 같은 대여소의 미배정 신고를 하나의 수거 지시서로 묶어 담당 기사에게 발송</td></tr><tr><td>데이터 분석</td><td>  • 자치구 필터<br/>  • 요약: 금일 총 대여량, 긴급 출동 요망, 과포화 수거 요망, 누적 탄소 절감량<br/>  • 주요 거점 간 자전거 이동 흐름(Sankey), 요일별 대여량 패턴, 대여소 재고 상태 분포<br/>  • 시간대별 실제 대여량, 기후 복합 요인 분석<br/>  • 예측 모델 주요 변수 중요도, 실제 대여량 vs AI 예측량 비교<br/>  • 대여소 공간 히트맵, 만성 불균형 대여소, 자치구별 대여량 랭킹, 배차 처리 효율</td></tr></tbody></table></div>
 <h3>기사</h3>
-<div class="n-tw"><table class="n-table"><thead><tr><th>화면</th><th>파일</th><th>주요 기능</th></tr></thead><tbody><tr><td>지시서 목록</td><td><code>driver-dashboard.html</code></td><td>  • 본인에게 배정된 지시서 상태별 조회 (긴급, 고장 수거, 일반 구분)<br/>  • 수행 시작과 완료 처리 (QR 스캔 또는 따릉이 ID 입력)<br/>  • 같은 대여소의 고장 수거 지시서 일괄 처리</td></tr><tr><td>경로 지도</td><td><code>driver-map.html</code></td><td>  • 오늘 방문할 수거, 배치, 고장 수거 대여소 표시<br/>  • 대여소 선택 후 카카오내비 길 안내</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th>화면</th><th>주요 기능</th></tr></thead><tbody><tr><td>지시서 목록</td><td>  • 본인에게 배정된 지시서를 긴급, 고장 수거, 일반 3개 묶음으로 조회<br/>  • 대기 지시서 "수행 시작", 진행 중 지시서 완료 처리 (QR 스캔 또는 따릉이 ID 입력)<br/>  • 같은 대여소의 고장 수거 지시서는 하나로 묶어 일괄 처리</td></tr><tr><td>경로 지도</td><td>  • 오늘 방문할 수거, 배치, 고장 수거 대여소 표시<br/>  • 대여소 선택 후 "카카오내비로 길안내" 버튼 (카카오맵 길찾기 링크로 연결)</td></tr></tbody></table></div>
 <h3>공통</h3>
-<div class="n-tw"><table class="n-table"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>로그인, 회원가입 (<code>index.html</code>)</td><td>  • 역할별 로그인<br/>  • 회원가입은 일반 회원만 가능 (관리자와 기사는 DB에서 역할 지정)</td></tr><tr><td>헤더 날씨</td><td>오늘 평균과 어제 평균 기온, 강수량, 미세먼지 비교 팝업</td></tr><tr><td>알림</td><td>  • 일반 회원: 최근 반납 완료 내역 5건<br/>  • 관리자: 고갈, 과포화 대여소와 미배정 고장 신고<br/>  • 기사: 완료되지 않은 내 지시서</td></tr><tr><td>프로필, 설정 (<code>settings.html</code>)</td><td>  • 기본 정보, 활동 현황, 이용 통계<br/>  • 아이디와 비밀번호 변경<br/>  • 회원 탈퇴, 로그아웃</td></tr></tbody></table></div>
-<h2>4️⃣ 화면 캐처</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>로그인, 회원가입</td><td>  • 일반 회원, 관리자, 기사 역할 카드를 고른 뒤 로그인<br/>  • 회원가입은 일반 회원만 가능 (아이디, 8 ~ 16자 영문, 숫자, 특수문자 비밀번호, 이름, 이메일, 개인정보 수집 동의 필수)<br/>  • 로그인 화면에 대여소 수, 총 자전거 수, 금일 대여량 공개 요약</td></tr><tr><td>헤더 날씨</td><td>  • 오늘 평균과 어제 평균 기온, 강수량, 미세먼지 비교 팝업</td></tr><tr><td>알림</td><td>  • 일반 회원: 최근 반납 완료 내역 5건<br/>  • 관리자: 고갈 대여소 긴급 보충, 과포화 대여소 수거, 미배정 고장 신고<br/>  • 기사: 완료되지 않은 내 지시서 (긴급 건 강조)</td></tr><tr><td>프로필, 설정</td><td>  • 일반 회원: 기본 정보, 이용 통계(이용 시간, 거리, 탄소 절감량), 아이디와 비밀번호 변경, 회원 탈퇴<br/>  • 관리자: 연락처, 활동 현황(오늘 처리 지시서, 누적 발송 지시서), 비밀번호 변경<br/>  • 기사: 담당 자치구, 작업 활동 현황(오늘 완료 지시서, 누적 수거 및 배치 대수, 업무 상태), 비밀번호 변경</td></tr></tbody></table></div>
+<h2>5️⃣ 상태 표시 기준</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>백엔드 재고 상태</th><th>관리자 화면</th><th>일반 회원 혼잡도</th></tr></thead><tbody><tr><td>고갈</td><td>고갈 (긴급 보충)</td><td>혼잡</td></tr><tr><td>부족</td><td>부족</td><td>보통</td></tr><tr><td>적정</td><td>적정</td><td>여유</td></tr><tr><td>과포화</td><td>과포화 (수거 필요)</td><td>여유</td></tr></tbody></table></div>
+<ul>
+<li>일반 회원 혼잡도는 자전거를 빌리기 쉬운 정도 기준이라, 자전거가 넘치는 과포화 대여소도 "여유"로 표시</li>
+<li>재고 상태 판정 기준은 <a class="n-link" href="#seoul_bike/n/4428f1a411a4811c8caedc97edcd4195">시스템 아키텍처도</a>에 정리</li>
+</ul>
+<h2>6️⃣ 화면 동작 규칙</h2>
+<ul>
+<li>QR 스캔: 화면 폭 1400px 미만(모바일, 태블릿)은 카메라 스캔, 그보다 넓은 데스크톱은 따릉이 ID 직접 입력</li>
+<li>대여: 한 회원은 동시에 한 대만 대여 가능, 대여 중에는 어느 대여소에서나 반납</li>
+<li>기사: 진행 중인 지시서가 있으면 다른 지시서 시작 불가</li>
+<li>긴급 여부는 관리자가 지시서 작성 시 켠 긴급 토글로만 판단</li>
+</ul>
+<details class="n-toggle"><summary>AI 자동 추천 계산 방식 (<code>admin-dispatch.js</code>)</summary><div class="n-tb"><ul>
+<li>이미 대기 또는 진행 중인 지시서가 걸린 대여소는 제외 (중복 발송 방지)</li>
+<li>고갈, 부족 대여소를 부족 목록으로, 과포화 대여소를 여유 목록으로 분류</li>
+<li>필요 대수: 정원에서 현재 대수를 뺀 값 (최소 3대)</li>
+<li>보낼 수 있는 대수: 현재 대수에서 정원의 절반을 뺀 값</li>
+<li>고갈 대여소를 먼저, 같은 자치구의 과포화 대여소를 우선 짝지음</li>
+<li>수량은 일반 70%, 나머지 새싹으로 나눔</li>
+<li>담당 기사는 수거 대여소 자치구에서 진행 중 지시서가 없는 기사 가운데 배정 횟수가 적은 순으로 지정</li>
+<li>한 번에 최대 12건 추천</li>
+</ul></div></details>
+<h2>7️⃣ 기획과 구현 비교</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>항목</th><th>07.20 기획</th><th>v1.0 구현</th></tr></thead><tbody><tr><td>역할</td><td>시민, 기사, 자치구 관리자, 중앙 관리자 4개</td><td>일반 회원, 기사, 관리자 3개 (관리자는 자치구 필터로 조회)</td></tr><tr><td>화면 기술</td><td>React (첫 README 기획)</td><td>바닐라 JavaScript, Bootstrap</td></tr><tr><td>기사 상태</td><td>대기중 ⇒ 이동중 ⇒ 상차완료 ⇒ 하차완료</td><td>대기 ⇒ 수행 중 ⇒ 완료</td></tr><tr><td>고장 신고</td><td>시민, 기사 모두 신고</td><td>일반 회원만 신고, 관리자가 수거 지시서로 변환</td></tr><tr><td>설정 화면</td><td>역할별 설정과 프로필</td><td><code>settings.html</code> 하나로 통합</td></tr></tbody></table></div>
+<h2>8️⃣ 작업 기록</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>날짜</th><th>내용</th></tr></thead><tbody><tr><td>07.20</td><td>역할별 화면 기능 명세 예시 공유, GitHub 화면 브랜치 분담 시작</td></tr><tr><td>07.21</td><td>로그인 화면 시안 공유, JS는 페이지별 또는 기능별로 분리하기로 결정</td></tr><tr><td>07.22</td><td>전체 수정사항 전달 (모의 데이터 <code>mock_data.js</code> 연결, 반응형, 모바일 햄버거 메뉴, AI 자동 추천 탭), 2차 중간점검 UI 피드백</td></tr><tr><td>07.23</td><td>상세 수정사항 2차 (기사 경로 지도 신설, 지시서 상태 탭, 설정과 프로필 통합), 권덕윤 역할별 정적 화면 일괄 추가 (PR #2)</td></tr><tr><td>07.26</td><td>데이터 분석 화면을 제외한 프론트엔드 모바일 화면까지 진행</td></tr><tr><td>07.28</td><td>통합 코드로 백엔드 API 연동, 모바일 지도 반응형, 모바일 QR 대여와 데스크톱 ID 입력 대여</td></tr><tr><td>07.29</td><td>관리자 분석 화면과 사용자 대시보드 기능 추가, 박은비 서비스 플로우 차트 공유</td></tr><tr><td>08.01</td><td>기사 지시 카드 버튼 "지시 시작" ⇒ "수행 시작", 고장 신고가 긴급 알림으로 뜨는 문제 수정 요청</td></tr><tr><td>08.02</td><td>관리자, 기사 알림 배지 색상 통일, 고장 수거 지시서 개선, 관리자 대시보드 화면 개선</td></tr></tbody></table></div>
+<details class="n-toggle"><summary>07.22 강사 UI 피드백</summary><div class="n-tb"><ul>
+<li>잘한 점
+<ul>
+<li>역할을 로그인부터 화면까지 명확히 분리</li>
+<li>예측 모델이 실제 의사결정 화면에 반영된 구성</li>
+<li>지시서 관리의 칸반 구조(대기 ⇒ 수행 ⇒ 완료)와 긴급 태그</li>
+<li>이용자 화면의 모바일, 데스크톱 반응형 대응</li>
+</ul>
+</li>
+<li>개선할 점
+<ul>
+<li>날짜와 데이터 일관성 점검</li>
+<li>화면마다 대여소 수 불일치</li>
+<li>관리자와 기사 화면 반응형 대응 점검</li>
+<li>예측 결과 시각화 보강 (예측 vs 실제, 시간대별 곡선, 예측 근거)</li>
+</ul>
+</li>
+</ul></div></details>
+<h2>9️⃣ 화면 캡처</h2>
 <ul>
 <li>역할별 데스크톱과 모바일 화면은 <a class="n-link" href="#seoul_bike/n/43e8f1a411a4800b9637de3ceca0c8e3">프로젝트 프론트엔드</a>에 정리</li>
+<li>기능 단위 정리는 <a class="n-link" href="#seoul_bike/n/4428f1a411a48197b4c2feebca24d532">기능 명세서</a>, 호출 API 세부 내용은 <a class="n-link" href="#seoul_bike/n/43e8f1a411a480cabdd7f718b440e3a2">API 명세서</a> 참고</li>
 </ul>

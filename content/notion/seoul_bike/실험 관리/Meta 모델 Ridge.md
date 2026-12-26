@@ -3,7 +3,7 @@ id: 43e8f1a411a48083ba6dfaa13e678ec4
 제목: Meta 모델 Ridge
 아이콘: /notion/icons/layers_gray.svg
 상위_페이지_id: 43e8f1a411a48055b074e9be99ee1034
-순서: 420
+순서: 430
 형식: html
 ---
 

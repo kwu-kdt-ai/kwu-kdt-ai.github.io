@@ -3,7 +3,7 @@ id: 5dc8f1a411a48312bf7f81a5aab693a2
 제목: EDA 기반 트러블 슈팅(v2)
 아이콘: /notion/icons/search_gray.svg
 상위_페이지_id: 43e8f1a411a480a68558de9a9d4b73cd
-순서: 660
+순서: 700
 형식: html
 ---
 

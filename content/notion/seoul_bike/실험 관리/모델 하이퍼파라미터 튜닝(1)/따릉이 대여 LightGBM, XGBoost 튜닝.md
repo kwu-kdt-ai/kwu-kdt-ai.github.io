@@ -3,7 +3,7 @@ id: 4ae8f1a411a4834eae4401a9e0f2c5f3
 제목: 따릉이 대여 LightGBM, XGBoost 튜닝
 아이콘: /notion/icons/gear_gray.svg
 상위_페이지_id: 43e8f1a411a480958334c7453156858b
-순서: 190
+순서: 200
 형식: html
 ---
 

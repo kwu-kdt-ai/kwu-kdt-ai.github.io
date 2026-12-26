@@ -1,23 +1,70 @@
 
+<blockquote class="n-quote"><p>07.06 ~ 08.03 4주 동안의 주차별 목표, 날짜별 진행, 마일스톤과 일정 관리 방식</p></blockquote>
 <h2>1️⃣ 전체 일정</h2>
-<ul>
-<li>개발 기간: 2026.07.06 ~ 2026.08.02 (4주)</li>
-<li>중간 점검(1): 07.16</li>
-<li>중간 점검(2): 07.22</li>
-<li>최종 발표: 08.03</li>
-</ul>
-<pre class="mermaid">flowchart LR
-    W1["1️⃣ 1주차 (07.06 ~ 07.11)&lt;br/&gt;데이터 수집, 전처리, 병합"] --&gt; W2["2️⃣ 2주차 (07.13 ~ 07.19)&lt;br/&gt;Baseline, 피처 엔지니어링, 튜닝"]
-    W2 --&gt; W3["3️⃣ 3주차 (07.20 ~ 07.26)&lt;br/&gt;앙상블, ERD, 화면, 백엔드, 서빙"]
-    W3 --&gt; W4["4️⃣ 4주차 (07.27 ~ 08.02)&lt;br/&gt;디버깅, README, 발표 준비"]</pre>
+<div class="n-tw"><table class="n-table"><thead><tr><th>구분</th><th>날짜</th><th>내용</th></tr></thead><tbody><tr><td>개발 기간</td><td>07.06 ~ 08.02</td><td>4주</td></tr><tr><td>중간 점검(1)</td><td>07.16 13:40</td><td>머신러닝 중간 점검</td></tr><tr><td>중간 점검(2)</td><td>07.22 오후</td><td>풀스택 화면 중간 점검</td></tr><tr><td>최종 산출물 점검</td><td>07.29</td><td>README와 노션 제출 준비</td></tr><tr><td>최종 발표</td><td>08.03</td><td>발표와 전체 피드백</td></tr></tbody></table></div>
+<pre class="mermaid">gantt
+    title 따릉이 프로젝트 일정
+    dateFormat YYYY-MM-DD
+    axisFormat %m/%d
+
+    section 1️⃣ 데이터
+    수집 및 ORM 구현          :a1, 2026-07-06, 4d
+    전처리 및 병합            :a2, 2026-07-08, 4d
+
+    section 2️⃣ 모델링
+    Baseline 및 데이터 분할   :b1, 2026-07-13, 2d
+    1차 튜닝 및 파생 변수     :b2, 2026-07-14, 3d
+    중간 점검(1)              :milestone, m1, 2026-07-16, 0d
+    피드백 반영 및 2차 튜닝   :b3, 2026-07-16, 4d
+
+    section 3️⃣ 앙상블 및 웹
+    앙상블 파이프라인         :c1, 2026-07-18, 9d
+    ERD 및 권한 설계          :c2, 2026-07-20, 1d
+    역할별 화면 구현          :c3, 2026-07-21, 6d
+    중간 점검(2)              :milestone, m2, 2026-07-22, 0d
+
+    section 4️⃣ 마무리
+    백엔드, 서빙, 지도 연동   :d1, 2026-07-26, 3d
+    디버깅 및 사용성 개선     :d2, 2026-07-27, 6d
+    README 및 발표 자료       :d3, 2026-07-27, 7d
+    최종 발표                 :milestone, m3, 2026-08-03, 0d</pre>
 <h2>2️⃣ 주차별 계획</h2>
-<div class="n-tw"><table class="n-table"><thead><tr><th>주차</th><th>기간</th><th>목표</th><th>주요 작업</th><th>마감 기준</th></tr></thead><tbody><tr><td>1주차</td><td>07.06 ~ 07.11</td><td>학습 데이터 완성</td><td>  • 프로젝트 폴더와 데이터베이스 생성<br/>  • 대여 이력, 환경, 인구, 인프라 수집 및 ORM 구현<br/>  • 데이터별 전처리<br/>  • 인구, 인프라, 따릉이, 전체 데이터 병합</td><td>피처 마스터 <code>demand_prediction_master_2024</code> 적재</td></tr><tr><td>2주차</td><td>07.13 ~ 07.19</td><td>Baseline과 1, 2차 튜닝</td><td>  • 시간순 3분할, 피처와 타깃 분리<br/>  • 평가 지표와 Baseline 코드<br/>  • MLflow 팀 서버, Supabase Storage 연동<br/>  • 피처 엔지니어링과 EDA<br/>  • 중간 점검(1) 피드백 반영<br/>  • 모델별 1, 2차 하이퍼파라미터 튜닝</td><td>모델 × 타깃별 <code>best_params.json</code> 기록</td></tr><tr><td>3주차</td><td>07.20 ~ 07.26</td><td>앙상블과 웹 서비스</td><td>  • Voting, Stacking 앙상블<br/>  • ERD와 역할별 접근 권한 합의<br/>  • 역할별 화면 구현과 중간 점검(2) 피드백 반영<br/>  • FastAPI 백엔드, 모델 서빙, 카카오 맵, 프론트와 백엔드 연결</td><td>실제 API로 역할별 화면 동작</td></tr><tr><td>4주차</td><td>07.27 ~ 08.02</td><td>마무리와 발표</td><td>  • 전체 디버깅과 사용성 개선<br/>  • README 작성<br/>  • 발표 PPT와 시연 영상</td><td>발표 자료와 시연 영상 완성</td></tr></tbody></table></div>
-<h2>3️⃣ 마일스톤</h2>
-<div class="n-tw"><table class="n-table"><thead><tr><th>날짜</th><th>마일스톤</th><th>확인 내용</th></tr></thead><tbody><tr><td>07.11</td><td>데이터 병합 완료</td><td>시간 × 대여소 학습 테이블 생성</td></tr><tr><td>07.16</td><td>중간 점검(1)</td><td>타깃 변환, 시계열 검증, 앙상블, 시계열 피처 피드백</td></tr><tr><td>07.17</td><td>Baseline 통합</td><td>8개 모델 × 4개 타깃 MLflow 기록</td></tr><tr><td>07.22</td><td>중간 점검(2)</td><td>반응형, 데이터 분석 시각화, 관리자 통합 피드백</td></tr><tr><td>07.26</td><td>앙상블 완료</td><td>Voting과 Stacking 완료, Test 데이터로 최종 평가</td></tr><tr><td>07.28</td><td>서비스 연동</td><td>프론트엔드와 백엔드, 모델 서빙 연결</td></tr><tr><td>07.29</td><td>최종 산출물 점검</td><td>README와 노션 제출 준비</td></tr><tr><td>08.02</td><td>최종 점검</td><td>디버깅 완료, 시연 영상과 발표 자료</td></tr><tr><td>08.03</td><td>최종 발표</td><td>발표와 전체 피드백</td></tr></tbody></table></div>
-<h2>4️⃣ 일정 관리 방식</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>주차</th><th>목표</th><th>주요 작업</th><th>마감 기준</th></tr></thead><tbody><tr><td>1주차<br/>07.06 ~ 07.11</td><td>학습 데이터 완성</td><td>  • MySQL <code>seoul_bike</code> DB와 공통 코드 배포<br/>  • 따릉이, 환경, 인구, 인프라 수집 및 ORM 구현<br/>  • 데이터별 전처리<br/>  • 인구, 인프라, 따릉이, 전체 데이터 병합</td><td>대여소 × 1시간 피처 마스터 적재</td></tr><tr><td>2주차<br/>07.13 ~ 07.19</td><td>Baseline과 1, 2차 튜닝</td><td>  • 시간순 3분할, 피처와 타깃 분리<br/>  • 평가 지표와 Baseline 코드<br/>  • MLflow 팀 서버, Supabase Storage 연동<br/>  • 파생 변수 실험과 EDA<br/>  • 중간 점검(1) 피드백 반영<br/>  • 모델별 1, 2차 하이퍼파라미터 튜닝</td><td>모델 × 타깃별 <code>best_params.json</code> 기록</td></tr><tr><td>3주차<br/>07.20 ~ 07.26</td><td>앙상블과 웹 화면</td><td>  • Voting, Stacking 앙상블<br/>  • ERD와 역할별 접근 권한 합의<br/>  • GitHub 브랜치 협업 시작<br/>  • 역할별 화면 구현과 중간 점검(2) 피드백 반영</td><td>  • Test 데이터 최종 평가<br/>  • 모의 데이터로 역할별 화면 동작</td></tr><tr><td>4주차<br/>07.27 ~ 08.03</td><td>서비스 연동과 발표</td><td>  • FastAPI 백엔드, 모델 서빙, 카카오 맵, 화면 연결<br/>  • 전체 디버깅과 사용성 개선<br/>  • README와 회고 작성<br/>  • 발표 PPT와 시연 영상</td><td>  • 실제 API로 역할별 화면 동작<br/>  • v1.0 태그와 발표 자료</td></tr></tbody></table></div>
+<h2>3️⃣ 날짜별 진행</h2>
+<details class="n-toggle"><summary><h3>1주차 (07.06 ~ 07.11)</h3></summary><div class="n-tb"><div class="n-tw"><table class="n-table"><thead><tr><th>날짜</th><th>진행</th></tr></thead><tbody><tr><td>07.06</td><td>프로젝트 시작, DB 생성, requirements와 .env 템플릿, JWT 및 ORM 공통 코드 배포</td></tr><tr><td>07.07</td><td>대상 자치구 4곳 확정, 수집 통합본 배포, 환경 데이터 수집 오류 수정</td></tr><tr><td>07.08</td><td>GitHub 저장소 생성, 데이터 재분담, 시간 단위 1시간 통일, 전처리 시작</td></tr><tr><td>07.09</td><td>개인별 할 일 노션 공유, 인프라 6종 전처리 및 병합</td></tr><tr><td>07.11</td><td>환경, 대여소 위치, 인프라, 인구 통합 코드 완성</td></tr></tbody></table></div>
 <ul>
-<li>노션 프로젝트 일정 데이터베이스에 날짜별 작업, 담당자, 상태 기록</li>
+<li>계획: 수집과 전처리 07.07 ~ 07.08, 머신러닝 베이스라인 파이프라인 07.08, ERD 07.09 (07.07 공지)</li>
+</ul></div></details>
+<details class="n-toggle"><summary><h3>2주차 (07.13 ~ 07.19)</h3></summary><div class="n-tb"><div class="n-tw"><table class="n-table"><thead><tr><th>날짜</th><th>진행</th></tr></thead><tbody><tr><td>07.13</td><td>DB 덤프 재적재, 수요 예측 마스터 스키마 공유, 타깃 4개 Baseline 분담</td></tr><tr><td>07.14</td><td>Baseline 완료, 튜닝 및 앙상블 팀 편성, MLflow 기록 표준 공유</td></tr><tr><td>07.15</td><td>팀 운영 규칙 공지, 1차 튜닝과 파생 변수 실험</td></tr><tr><td>07.16</td><td>중간 점검(1), 피드백 항목 분담, 반복적으로 중요도가 낮은 피처 삭제</td></tr><tr><td>07.17</td><td>2024년 대여 이력 SQL 덤프 생성, 튜닝 대상 7종 정리</td></tr><tr><td>07.18</td><td>MLflow 실험 3단계 분리, Supabase Storage 연동, 대여 이력 재적재, 2차 튜닝</td></tr><tr><td>07.19</td><td>튜닝 오류 수정, 앙상블 코드 작성</td></tr></tbody></table></div>
+<ul>
+<li>주말(07.17 ~ 07.19)은 강의실 11:00 ~ 17:00 이용, 본인 할당량만 완료</li>
+</ul></div></details>
+<details class="n-toggle"><summary><h3>3주차 (07.20 ~ 07.26)</h3></summary><div class="n-tb"><div class="n-tw"><table class="n-table"><thead><tr><th>날짜</th><th>진행</th></tr></thead><tbody><tr><td>07.20</td><td>GitHub 브랜치 협업 시작, ERD 초안과 권한 설계, 화면 기능 명세 공유</td></tr><tr><td>07.21</td><td>로그인 시안 공유, 역할별 HTML 작업</td></tr><tr><td>07.22</td><td>헤더 통일, 1차 화면 수정 목록, 역할 코드 확정, 중간 점검(2)</td></tr><tr><td>07.23</td><td>2차 화면 수정 목록, 기사 경로 지도와 프로필 통합</td></tr><tr><td>07.26</td><td>Voting과 Stacking 완료, Test 데이터로 최종 모델 평가</td></tr></tbody></table></div></div></details>
+<details class="n-toggle"><summary><h3>4주차 (07.27 ~ 08.03)</h3></summary><div class="n-tb"><div class="n-tw"><table class="n-table"><thead><tr><th>날짜</th><th>진행</th></tr></thead><tbody><tr><td>07.27</td><td>관리자 데이터 분석 탭 (Sankey 흐름도), README 초안</td></tr><tr><td>07.28</td><td>백엔드, 모델 서빙, 카카오 맵 연동 완료, 통합 코드 GitHub 업로드, 발표 자료 분담</td></tr><tr><td>07.29</td><td>팀원별 수행 업무 제출 (10:30), 최종 산출물 중간 점검, 버그 수정</td></tr><tr><td>07.30</td><td>README 검사, 회고 작성 요청</td></tr><tr><td>08.01</td><td>실시간 연동 수정, 실시간 대여소 흐름 서빙과 분석 API 개편</td></tr><tr><td>08.02</td><td>회고 마감 (12:00), README 정리, PPT 제작, 시연 영상</td></tr><tr><td>08.03</td><td>v1.0 태그 (03:03), 최종 발표</td></tr></tbody></table></div></div></details>
+<h2>4️⃣ 마일스톤</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>날짜</th><th>마일스톤</th><th>확인 내용</th></tr></thead><tbody><tr><td>07.11</td><td>데이터 병합 완료</td><td>대여소 × 1시간 학습 테이블 생성</td></tr><tr><td>07.16</td><td>중간 점검(1)</td><td>타깃 변환, 시계열 검증, 앙상블, 시계열 피처 피드백</td></tr><tr><td>07.17</td><td>Baseline 통합</td><td>8개 모델 × 4개 타깃 MLflow 기록</td></tr><tr><td>07.22</td><td>중간 점검(2)</td><td>반응형, 데이터 분석 시각화, 관리자 통합 피드백</td></tr><tr><td>07.26</td><td>앙상블 완료</td><td>Voting과 Stacking 완료, Test 데이터 최종 평가</td></tr><tr><td>07.28</td><td>서비스 연동</td><td>프론트엔드와 백엔드, 모델 서빙 연결</td></tr><tr><td>07.29</td><td>최종 산출물 점검</td><td>README와 노션 제출 준비</td></tr><tr><td>08.03</td><td>최종 발표</td><td>v1.0 태그, 발표와 전체 피드백</td></tr></tbody></table></div>
+<h2>5️⃣ 계획 대비 변경</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>항목</th><th>계획</th><th>실제</th></tr></thead><tbody><tr><td>ERD 설계</td><td>07.09</td><td>07.20 초안 합의, 07.28 대여 기능 추가로 수정</td></tr><tr><td>앙상블</td><td>07.15 시작, 07.18까지 완료</td><td>07.18 파이프라인 구축 시작, 07.26 완료</td></tr><tr><td>최종 모델 테스트</td><td>07.19</td><td>07.26 Test 평가</td></tr><tr><td>화면 HTML</td><td>07.21 ~ 07.22 완성</td><td>07.23 2차 수정까지 진행</td></tr><tr><td>백엔드</td><td>07.27 ~ 07.28</td><td>07.28 새벽 완료</td></tr><tr><td>배포</td><td>08.01 자정</td><td>08.02 배포 실패 후 발표 준비 우선</td></tr></tbody></table></div>
+<ul>
+<li><span style="background:rgba(120,120,120,.12);">⚠ 08.02 이후 실제 배포 여부는 슬랙과 저장소 기록으로 확인되지 않음</span></li>
+<li>일정 지연 원인
+<ul>
+<li>대여 이력 규모가 커서 적재와 학습에 오랜 시간 소요 (트리 모델 기본 학습 10 ~ 12시간)</li>
+<li>MLflow 팀 서버가 학교 PC에서만 열려 집에서 업로드 불가 ⇒ 07.18 원격 데스크톱 도입</li>
+</ul>
+</li>
+</ul>
+<h2>6️⃣ 일정 관리 방식</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>구분</th><th>방식</th></tr></thead><tbody><tr><td>일일 공유</td><td>매일 18:20까지 당일 작업 공유, 미완료 작업은 22:00까지 마무리</td></tr><tr><td>코드 통합</td><td>팀장이 밤이나 새벽에 통합본 배포, 07.20부터 GitHub 브랜치와 PR</td></tr><tr><td>작업 기록</td><td>노션 일정 DB에 날짜별 작업, 담당자, 상태 기록</td></tr><tr><td>주간 정리</td><td>개발 일지에 주차별 작업과 피드백 정리</td></tr></tbody></table></div>
+<ul>
 <li>같은 작업이 여러 날 이어지면 날짜마다 행을 나눠 진행 흐름 표시</li>
 <li>작업마다 할 일과 완료 기준 체크리스트 정리</li>
-<li>주차별 작업 내용은 개발 일지에 기록</li>
+</ul>
+<h3>관련 문서</h3>
+<ul>
+<li><a class="n-link" href="#seoul_bike/n/3288f1a411a480758c71cad770200331">프로젝트 일정 및 문서</a></li>
+<li><a class="n-link" href="#seoul_bike/n/4428f1a411a4815bb241ead55a95eaf8">데일리 스크럼</a></li>
+<li><a class="n-link" href="#seoul_bike/n/43e8f1a411a481228dc8e9a1dd8f996b">개발 일지</a></li>
+<li><a class="n-link" href="#seoul_bike/n/43e8f1a411a48037bad8e9741e2d7390">중간 점검(1)</a></li>
+<li><a class="n-link" href="#seoul_bike/n/43e8f1a411a48087a0a6fbc4de626e48">중간 점검(2)</a></li>
 </ul>

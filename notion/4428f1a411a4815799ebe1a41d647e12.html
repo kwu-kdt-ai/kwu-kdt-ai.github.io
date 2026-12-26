@@ -1,0 +1,28 @@
+
+<h2>정리 기준</h2>
+<pre class="mermaid">flowchart LR
+  A["1️⃣ README v1.0&lt;br&gt;개선사항"] --&gt; D["백로그"]
+  B["2️⃣ 08.03&lt;br&gt;발표 피드백"] --&gt; D
+  C["3️⃣ 발표 후 돌아보기&lt;br&gt;팀원 회고"] --&gt; D
+  D --&gt; E["데이터"]
+  D --&gt; F["머신러닝"]
+  D --&gt; G["웹 서비스"]
+  D --&gt; H["운영"]</pre>
+<ul>
+<li><span style="background:rgba(120,120,120,.12);">⚠ 팀 프로젝트 기간(07.06 ~ 08.03)에 남긴 과제만 정리, 이후 진행 여부는 다루지 않음</span></li>
+</ul>
+<h2>데이터</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>항목</th><th>내용</th><th>근거</th></tr></thead><tbody><tr><td>실시간 인구 예보</td><td>실시간 유동 및 생활 인구 예보가 없어 가장 최근 실측값으로 대신 사용 ⇒ 실시간 인구 예측 API 연동</td><td>README v1.0 개선사항</td></tr><tr><td>종류별 실시간 재고</td><td><code>rt_bike_status</code>가 일반과 새싹을 구분하지 않아 합계로만 판정 ⇒ 종류별 재고 소스 확보 시 새싹 전용 재배치 판단</td><td>README v1.0 개선사항</td></tr><tr><td>분석 지역 확대</td><td>4개 자치구로 줄였던 분석 범위 확대</td><td>README v1.0 팀장 회고</td></tr><tr><td>수집 일정 앞당기기</td><td>데이터 수집부터 미리 시작하고 수집 ⇒ 정제 ⇒ 적재를 단계별 마일스톤으로 관리</td><td>  • 08.03 발표 후 돌아보기<br/>  • 김세호 회고</td></tr></tbody></table></div>
+<h2>머신러닝</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>항목</th><th>내용</th><th>근거</th></tr></thead><tbody><tr><td>롤링 계산 통일</td><td>서빙의 24시간 이동평균과 표준편차는 달력 시간 기준, 학습은 행 기준 ⇒ 두 경로를 같은 로직으로 통일</td><td>README v1.0 개선사항</td></tr><tr><td>새싹 앙상블 전략</td><td>새싹 대여 및 반납은 튜닝한 단일 모델이 앙상블보다 나아 챔피언에서 제외 ⇒ 새싹 데이터에 맞는 앙상블 재설계</td><td>README v1.0 개선사항</td></tr><tr><td>Optuna trial 확대</td><td>데이터 수를 줄이더라도 trial을 100회 이상으로 늘려 튜닝</td><td>08.03 발표 피드백</td></tr><tr><td>오차 상위 k개 분석</td><td>예측이 가장 안 맞은 상위 k개 사례를 뽑아 원인 분석</td><td>08.03 발표 피드백</td></tr><tr><td>튜닝 실험 다양화</td><td>하이퍼파라미터 튜닝 실험을 더 다양하게 구성</td><td>README v1.0 팀장 회고</td></tr></tbody></table></div>
+<h2>웹 서비스</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>항목</th><th>내용</th><th>근거</th></tr></thead><tbody><tr><td>다인용 이용권</td><td>1인 1대 대여 기준 ⇒ 단체권 2대 대여 지원</td><td>  • 07.28 회의 (향후 계획으로 발표)<br/>  • README v1.0 팀장 회고</td></tr><tr><td>데이터 분석 대시보드</td><td>관리자 화면에 예측과 실제 비교, 시간대별 곡선, 예측 근거, 재배치 필요 지점 시각화 보강</td><td>  • 07.22 중간 점검(2) 피드백<br/>  • 박은비 회고</td></tr><tr><td>예측 결과 활용 화면</td><td>화면이 실시간 현황 위주라 예측 결과가 잘 드러나지 않음 ⇒ 예측 기반 재배치 효과를 화면에 표시</td><td>07.29 산출물 점검</td></tr><tr><td>미래 혼잡도 조회</td><td>날짜를 골라 미래 혼잡도를 보여 주는 예측 대시보드 (다른 팀 사례)</td><td>08.03 발표 후 돌아보기</td></tr></tbody></table></div>
+<h2>운영</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>항목</th><th>내용</th><th>근거</th></tr></thead><tbody><tr><td>과정 기록</td><td>코드를 통합하면서 원본 코드와 과정 근거가 사라짐 ⇒ 과정을 생략하거나 합치지 않고 GitHub와 노션에 기록</td><td>08.03 발표 피드백</td></tr><tr><td>개선 결과 표시</td><td>MLflow 실험을 보여 줄 때 베이스라인 대비 개선 모델을 박스와 개선 비율로 표시</td><td>08.03 발표 피드백</td></tr><tr><td>발표 구성 보강</td><td>  • 시연 영상을 보여 주며 설명<br/>  • 데이터 수집, 전처리, EDA 흐름<br/>  • 가설 수립과 검증(트러블 슈팅)<br/>  • 피처 엔지니어링(GIS) 과정<br/>  • RMSLE를 평가 지표로 고른 이유<br/>  • 팀원 소개에 사진</td><td>08.03 발표 피드백</td></tr><tr><td>노션 내용 반영</td><td>노션에 정리한 내용을 발표 자료에 더 담기</td><td>08.03 발표 후 돌아보기</td></tr><tr><td>교차 검토</td><td>데이터 연결, 백엔드, 모델 서빙을 한 명이 맡아 검토가 부족 ⇒ 파트 간 교차 검토</td><td>07.29 산출물 점검</td></tr><tr><td>핵심 기능 우선</td><td>부가 기능보다 서비스 핵심 가치에 시간을 먼저 투입</td><td>박은비 회고</td></tr></tbody></table></div>
+<h2>관련 문서</h2>
+<ul>
+<li><a class="n-link" href="#seoul_bike/n/4428f1a411a481a59fd9da4d88e2681b">결과보고서</a></li>
+<li><a class="n-link" href="#seoul_bike/n/43e8f1a411a4806dbda5e6333fb842d8">회고</a></li>
+<li><a class="n-link" href="#seoul_bike/n/43e8f1a411a480088199e2c557474929">프로젝트 발표 및 전체 피드백</a></li>
+<li><a class="n-link" href="#seoul_bike/n/4428f1a411a481f2b3c0cf1bd31ffaca">회의록</a></li>
+</ul>

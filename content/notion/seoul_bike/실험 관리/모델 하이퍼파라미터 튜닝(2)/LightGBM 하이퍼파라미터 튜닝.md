@@ -3,7 +3,7 @@ id: e6f8f1a411a48285a862810ef73a8b97
 제목: LightGBM 하이퍼파라미터 튜닝
 아이콘: /notion/icons/gear_gray.svg
 상위_페이지_id: 43e8f1a411a4800b85bafde3d2f2d707
-순서: 280
+순서: 290
 형식: html
 ---
 

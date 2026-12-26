@@ -1,38 +1,119 @@
 
-<h2>0️⃣ 한눈에 보기</h2>
-<blockquote class="n-quote"><p>2024년 따릉이 대여 및 반납 이력에 환경, 인구, 인프라 데이터를 결합해 대여소별 다음 1시간 수요를 예측하고, 관리자와 기사의 재배치 업무까지 이어 주는 웹 서비스</p></blockquote>
-<div class="n-tw"><table class="n-table"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>서비스 대상</td><td>  • 서울시 따릉이 운영 관리자<br/>  • 재배치 기사<br/>  • 일반 회원</td></tr><tr><td>핵심 아이디어</td><td>  • 실시간 재고와 시간대별 순감소량으로 고갈, 과포화 판정<br/>  • 챔피언 모델 4개로 다음 1시간 일반 및 새싹 대여, 반납 건수 예측<br/>  • 예측과 재고를 근거로 재배치 지시서 추천</td></tr><tr><td>주요 성과</td><td>  • 일반 대여 RMSLE 0.50631(Voting 기준선) ⇒ 0.48941(Test, Stacking)<br/>  • 새싹 대여 RMSLE 0.19034(Voting 기준선) ⇒ 0.13473(Test, LightGBM)<br/>  • 역할별 화면 10개와 API 41개 구현, Railway 배포</td></tr></tbody></table></div>
-<h2>1️⃣ 프로젝트 정보</h2>
-<div class="n-tw"><table class="n-table"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>프로젝트명</td><td>서울시 따릉이 데이터 분석 및 대여소 배치 예측 웹 서비스 (seoul_bike)</td></tr><tr><td>팀</td><td>5명: 권덕윤(팀원), 김세호(팀원), 박은비(팀원), 장수연(팀장), 전지혜(팀원)</td></tr><tr><td>기간</td><td>  • 개발: 2026.07.06 ~ 2026.08.02 (4주)<br/>  • 최종 발표: 2026.08.03</td></tr><tr><td>분석 지역</td><td>  • 마포구<br/>  • 강서구 (마곡지구)<br/>  • 송파구<br/>  • 영등포구 (여의도)</td></tr><tr><td>분석 데이터</td><td>2024년 따릉이 대여 및 반납 이력 약 2,820만 행 (1인 이용권 중심 정제)</td></tr><tr><td>소스 코드</td><td><a href="https://github.com/kwu-kdt-ai/seoul_bike/tree/v1.0">GitHub kwu-kdt-ai/seoul_bike v1.0</a></td></tr><tr><td>결과물</td><td>  • 역할별 웹 서비스 (일반 회원, 기사, 관리자)<br/>  • 수요 예측 챔피언 모델 4개<br/>  • 발표 자료 (GitHub Releases v1.0)</td></tr></tbody></table></div>
-<h3>주요 기술</h3>
-<div class="n-tw"><table class="n-table"><thead><tr><th>영역</th><th>기술</th><th>용도</th></tr></thead><tbody><tr><td>백엔드</td><td>  • FastAPI, Uvicorn<br/>  • SQLAlchemy, Alembic<br/>  • MySQL (PyMySQL)</td><td>REST API 서버, ORM, 관계형 데이터베이스</td></tr><tr><td>인증</td><td>  • PyJWT<br/>  • pwdlib (argon2)</td><td>역할별 로그인 토큰과 비밀번호 암호화</td></tr><tr><td>머신러닝</td><td>  • scikit-learn, XGBoost, LightGBM<br/>  • Optuna</td><td>수요 예측 모델 학습과 하이퍼파라미터 튜닝</td></tr><tr><td>MLOps</td><td>  • MLflow<br/>  • Supabase Storage, boto3</td><td>실험 기록, 챔피언 모델과 아티팩트 보관</td></tr><tr><td>스케줄링</td><td>APScheduler</td><td>30분마다 실시간 데이터 수집, 새벽 모델 모니터링 배치</td></tr><tr><td>프론트엔드</td><td>  • HTML, CSS, JavaScript<br/>  • Bootstrap 5.3.3, Chart.js<br/>  • Kakao Maps API, html5-qrcode</td><td>역할별 화면, 시각화, 지도, QR 스캔</td></tr><tr><td>배포</td><td>Railway</td><td>서버와 데이터베이스 배포</td></tr></tbody></table></div>
-<h2>2️⃣ 문제 정의</h2>
+<blockquote class="n-quote"><p>2024년 따릉이 대여 및 반납 이력에 환경, 인구, 인프라 데이터를 결합해 대여소별 다음 1시간 수요를 예측하고, 관리자 지시서부터 기사 재배치까지 잇는 웹 서비스 기획</p></blockquote>
+<h2>1️⃣ 개요</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><th>프로젝트명</th><td>서울시 따릉이 데이터 분석 및 대여소 배치 예측 웹 서비스 (seoul_bike)</td></tr><tr><th>한 줄 소개</th><td>따릉이 수요 예측과 관리자, 기사, 일반 회원 맞춤 화면으로 재배치 운영을 돕는 서비스</td></tr><tr><th>서비스 대상</th><td>  • 따릉이 운영 관리자<br/>  • 재배치 기사<br/>  • 일반 회원</td></tr><tr><th>팀</th><td>  • 권덕윤 (팀원)<br/>  • 김세호 (팀원)<br/>  • 박은비 (팀원)<br/>  • 장수연 (팀장)<br/>  • 전지혜 (팀원)</td></tr><tr><th>기간</th><td>  • 개발: 2026.07.06 ~ 08.02 (4주)<br/>  • 최종 발표: 2026.08.03</td></tr><tr><th>결과물</th><td>  • 역할별 웹 서비스 (일반 회원, 기사, 관리자)<br/>  • 타깃별 챔피언 모델 4개<br/>  • README와 발표 자료 (GitHub v1.0)</td></tr><tr><th>소스 코드</th><td><a href="https://github.com/kwu-kdt-ai/seoul_bike/tree/v1.0">GitHub kwu-kdt-ai/seoul_bike v1.0</a></td></tr></tbody></table></div>
+<h2>2️⃣ 배경과 문제</h2>
+<ul>
+<li>배경
 <ul>
 <li>따릉이 이용량 증가로 대여소 간 수급 불균형 발생</li>
 <li>특정 시간대와 지역에서 반복되는 고갈 및 과포화</li>
-<li>실시간 재고만 보고 판단하는 재배치 ⇒ 이미 비었거나 가득 찬 뒤에야 대응</li>
 </ul>
-<p>⇒ 대여소별 미래 수요를 미리 예측해 재배치를 선제적으로 지시할 수 있는 도구 필요</p>
-<h3>분석 지역 선정 이유</h3>
+</li>
+<li>문제
 <ul>
-<li>따릉이 대여 건수가 가장 많은 자치구 두 곳 (마포구, 송파구)</li>
-<li>상업지구와 생활지구의 차이가 뚜렷한 두 곳 (강서구 마곡지구, 영등포구 여의도)</li>
+<li>실시간 재고만 보고 내리는 재배치 지시 ⇒ 이미 비었거나 가득 찬 뒤에야 대응</li>
+<li>관리자가 전체 대여소를 일일이 확인해야 하는 수동 순회</li>
+<li>감에 의존하는 배차 판단</li>
 </ul>
-<h2>3️⃣ 목표</h2>
-<div class="n-tw"><table class="n-table"><thead><tr><th>목표</th><th>내용</th></tr></thead><tbody><tr><td>1️⃣ 수요 예측</td><td>시간 × 대여소 단위로 일반 대여, 일반 반납, 새싹 대여, 새싹 반납 4개 타깃 예측</td></tr><tr><td>2️⃣ 성능 개선</td><td>Baseline 대비 튜닝과 앙상블로 RMSLE 단계적 개선, Test 구간 1회 평가로 검증</td></tr><tr><td>3️⃣ 재배치 지원</td><td>예측과 재고 판정을 근거로 관리자 지시서 추천, 기사 길 안내까지 연결</td></tr><tr><td>4️⃣ 서비스 구현</td><td>일반 회원, 기사, 관리자 역할별 화면과 API를 실제 데이터베이스와 연동해 배포</td></tr></tbody></table></div>
-<h2>4️⃣ 분석 전략</h2>
+</li>
+<li>해결 방향
+<ul>
+<li>대여소별 미래 수요를 미리 예측해 재배치를 선제적으로 지시하는 도구</li>
+<li>예측 기준: 반납 &gt; 대여면 자전거가 쌓여 수거 필요, 반납 &lt; 대여면 부족해 배치 필요</li>
+</ul>
+</li>
+</ul>
+<h2>3️⃣ 분석 범위</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>항목</th><th>범위</th><th>이유</th></tr></thead><tbody><tr><td>지역</td><td>  • 마포구<br/>  • 강서구 (마곡지구)<br/>  • 송파구<br/>  • 영등포구 (여의도)</td><td>  • 대여 건수가 가장 많은 자치구 두 곳 (마포구, 송파구)<br/>  • 상업지구와 생활지구 차이가 뚜렷한 두 곳 (마곡지구, 여의도)</td></tr><tr><td>데이터</td><td>  • 2024년 대여 및 반납 이력 약 2,820만 행<br/>  • 4개 구 대여 이력 약 440만 건</td><td>집중 분석을 위해 4개 구로 범위 축소</td></tr><tr><td>이용권</td><td>  • 1인 이용권 중심 정제<br/>  • 1인 1대 대여 기준</td><td>이용권 종류별 이용 패턴 차이 제거 (단체권은 향후 계획)</td></tr><tr><td>시간 단위</td><td>대여소 × 1시간</td><td>환경, 인구, 대여 데이터의 시간 기준 통일</td></tr></tbody></table></div>
+<h2>4️⃣ 목표</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>목표</th><th>내용</th><th>달성 기준</th></tr></thead><tbody><tr><td>1️⃣ 수요 예측</td><td>일반 대여, 일반 반납, 새싹 대여, 새싹 반납 4개 타깃 예측</td><td>타깃별 챔피언 모델 선정</td></tr><tr><td>2️⃣ 성능 개선</td><td>Baseline ⇒ Optuna 튜닝 ⇒ Voting과 Stacking 앙상블</td><td>RMSLE 단계적 개선, Test 구간 1회 평가</td></tr><tr><td>3️⃣ 재배치 지원</td><td>재고 판정과 예측을 근거로 지시서 추천, 기사 길 안내 연결</td><td>AI 추천 지시서 일괄 발송</td></tr><tr><td>4️⃣ 서비스 구현</td><td>역할별 화면과 API를 실제 데이터베이스에 연동</td><td>화면 10개, API 40개</td></tr></tbody></table></div>
+<h2>5️⃣ 데이터 계획</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>분류</th><th>데이터</th><th>출처</th></tr></thead><tbody><tr><td>따릉이</td><td>  • 대여 및 반납 이력<br/>  • 대여소 위치<br/>  • 실시간 대여 및 거치 현황</td><td>서울 열린데이터광장</td></tr><tr><td>환경</td><td>  • 기온, 강수량, 적설량<br/>  • 미세먼지 (PM10)<br/>  • 실시간 기상</td><td>  • 기상청 API허브<br/>  • 공공데이터포털<br/>  • 서울 열린데이터광장</td></tr><tr><td>인구</td><td>  • 유동 인구<br/>  • 생활 인구</td><td>서울 열린데이터광장</td></tr><tr><td>인프라</td><td>  • 공원, 하천<br/>  • 학교, 대학교<br/>  • 직장<br/>  • 지하철역 출입구</td><td>  • 서울 열린데이터광장<br/>  • 공공데이터포털<br/>  • 브이월드 (하천)</td></tr><tr><td>달력</td><td>공휴일, 요일, 주말</td><td>holidays 라이브러리</td></tr></tbody></table></div>
+<pre><code>예측 타깃
+general_rent_cnt   일반 자전거 대여 건수
+general_rtn_cnt    일반 자전거 반납 건수
+sprout_rent_cnt    새싹 자전거 대여 건수
+sprout_rtn_cnt     새싹 자전거 반납 건수</code></pre>
+<h2>6️⃣ 분석 전략</h2>
 <pre class="mermaid">flowchart LR
-    A["1️⃣ 데이터 수집&lt;br/&gt;대여 이력, 환경, 인구, 인프라"] --&gt; B["2️⃣ 전처리 및 병합&lt;br/&gt;시간 × 대여소 마스터"]
+    A["1️⃣ 데이터 수집&lt;br/&gt;따릉이, 환경, 인구, 인프라"] --&gt; B["2️⃣ 전처리 및 병합&lt;br/&gt;대여소 × 1시간 마스터"]
     B --&gt; C["3️⃣ 피처 엔지니어링&lt;br/&gt;lag, 이동평균, 타깃 인코딩"]
     C --&gt; D["4️⃣ 모델링&lt;br/&gt;Baseline ⇒ 튜닝 ⇒ 앙상블"]
     D --&gt; E["5️⃣ 서빙&lt;br/&gt;챔피언 모델 4개"]
     E --&gt; F["6️⃣ 웹 서비스&lt;br/&gt;재고 판정, 예측, 지시서"]</pre>
-<h2>5️⃣ 주요 기능</h2>
-<div class="n-tw"><table class="n-table"><thead><tr><th>역할</th><th>기능</th></tr></thead><tbody><tr><td>일반 회원</td><td>  • 대여소 지도와 재고 확인<br/>  • QR 스캔 또는 따릉이 ID로 대여, 반납, 고장 신고<br/>  • 즐겨찾기와 대여 이력, 탄소 저감량</td></tr><tr><td>기사</td><td>  • 배정된 지시서 조회와 수행 처리<br/>  • 오늘 방문할 대여소 경로 지도, 카카오내비 길 안내</td></tr><tr><td>관리자</td><td>  • 관제 지도와 자치구, 행정동 필터<br/>  • AI 추천 지시서 일괄 발송과 수동 지시서 작성<br/>  • 고장 신고를 대여소 단위 수거 지시서로 묶기<br/>  • 데이터 분석 대시보드</td></tr><tr><td>공통</td><td>  • 날씨 요약 팝업<br/>  • 역할별 알림<br/>  • 프로필, 설정, 로그아웃</td></tr></tbody></table></div>
-<h2>6️⃣ 기대 효과</h2>
+<details class="n-toggle"><summary>단계별 세부 계획</summary><div class="n-tb"><ul>
+<li>전처리
+<ul>
+<li>파일과 중간 병합 단계마다 이상치, 결측치 즉시 정제</li>
+<li>대여 이력은 chunksize로 나눠 읽고 32비트 자료형으로 줄여 메모리 초과 방지</li>
+</ul>
+</li>
+<li>피처 엔지니어링
+<ul>
+<li>1시간, 24시간, 168시간 전 대여 및 반납 건수 (lag)</li>
+<li>3시간, 24시간 이동평균과 표준편차</li>
+<li>대여소 × 요일 × 시간 타깃 인코딩 (Train 구간만 사용해 누수 차단)</li>
+<li>50개 이상 변수 ⇒ 8개 알고리즘 중요도 평균 0.01 미만 제거</li>
+</ul>
+</li>
+<li>모델링
+<ul>
+<li>시간순 Train, Validation, Test 6:2:2 분할</li>
+<li>8개 모델 Baseline ⇒ 6개 모델 Optuna 튜닝 ⇒ Voting(기준선)과 Stacking</li>
+<li>Stacking은 TimeSeriesSplit 폴드를 직접 순회하는 OOF 예측으로 누수 차단</li>
+</ul>
+</li>
+<li>평가
+<ul>
+<li>주 지표 RMSLE, 보조 지표 RMSE와 MAE</li>
+<li>log1p로 학습하고 expm1로 복원할 때 0 하한 적용</li>
+</ul>
+</li>
+<li>서빙
+<ul>
+<li>MLflow 챔피언 모델과 best_params.json을 Supabase Storage에서 내려받아 로드</li>
+</ul>
+</li>
+</ul></div></details>
+<h2>7️⃣ 주요 기능</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>역할</th><th>화면</th><th>기능</th></tr></thead><tbody><tr><td>일반 회원</td><td>  • 대여소 지도<br/>  • 대여 및 반납 이력</td><td>  • 핀맵과 목록 (거리순, 여유순), 대여소 검색<br/>  • QR 스캔 또는 자전거 번호 입력으로 대여, 반납, 고장 신고<br/>  • 즐겨찾기<br/>  • 연도, 월별 이력과 탄소 저감량</td></tr><tr><td>기사</td><td>  • 지시서 목록<br/>  • 경로 지도</td><td>  • 배정된 지시서 조회와 수행 처리 (QR 또는 번호 입력)<br/>  • 수거, 배치, 고장 수거 대여소 지도<br/>  • 마커를 누르면 카카오 길 안내</td></tr><tr><td>관리자</td><td>  • 관제 지도<br/>  • 지시서 관리<br/>  • 고장 신고 관리<br/>  • 데이터 분석</td><td>  • 자치구, 행정동 필터와 대여소 현황<br/>  • AI 추천 지시서 일괄 발송, 수동 작성과 기사 지정<br/>  • 여러 고장 신고를 대여소 단위 수거 지시서로 묶어 발송<br/>  • Sankey, 콤보, 히트맵 시각화</td></tr><tr><td>공통</td><td>  • 로그인 및 회원가입<br/>  • 헤더<br/>  • 프로필 및 설정</td><td>  • 날씨 요약 팝업 (현재와 1시간 전 비교)<br/>  • 역할별 알림<br/>  • 비밀번호 변경, 로그아웃</td></tr></tbody></table></div>
+<h3>서비스 흐름</h3>
+<pre class="mermaid">flowchart LR
+    A["1️⃣ 접속"] --&gt; B["2️⃣ API 호출"]
+    B --&gt; C["3️⃣ 재고 판정과 수요 예측"]
+    C --&gt; D["4️⃣ 화면 표시"]
+    D --&gt; E["5️⃣ 지시서 발송"]
+    E --&gt; F["6️⃣ 기사 재배치"]
+    F --&gt; G["7️⃣ DB 반영"]</pre>
+<ul>
+<li>재고 판정: 실시간 재고, 정원 대비 비율, 시간대별 평균 순감소량으로 고갈과 과포화 구분</li>
+<li>수요 예측: 실시간 기상, 인구, 인프라 피처와 챔피언 모델로 다음 1시간 대여 및 반납 건수 추론</li>
+<li>재고 갱신: 스케줄러는 외부 피처만 갱신하고, 재고는 대여와 반납 트랜잭션으로만 갱신</li>
+</ul>
+<h2>8️⃣ 기술 스택</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>영역</th><th>기술</th><th>용도</th></tr></thead><tbody><tr><td>백엔드</td><td>  • FastAPI, Uvicorn, Pydantic<br/>  • SQLAlchemy, Alembic<br/>  • MySQL (PyMySQL)</td><td>REST API 서버, ORM, 관계형 데이터베이스</td></tr><tr><td>인증</td><td>  • PyJWT<br/>  • pwdlib (argon2)</td><td>역할별 로그인 토큰과 비밀번호 암호화</td></tr><tr><td>머신러닝</td><td>  • scikit-learn, XGBoost, LightGBM<br/>  • Optuna<br/>  • pandas, NumPy, GeoPandas</td><td>수요 예측 모델 학습, 하이퍼파라미터 튜닝, 공간 데이터 처리</td></tr><tr><td>MLOps</td><td>  • MLflow<br/>  • Supabase Storage, boto3</td><td>실험 기록, 챔피언 모델과 아티팩트 보관</td></tr><tr><td>스케줄링</td><td>APScheduler</td><td>  • 30분마다 실시간 데이터 수집<br/>  • 매일 01:10 전일 예측과 실제 비교</td></tr><tr><td>프론트엔드</td><td>  • HTML, CSS, JavaScript<br/>  • Bootstrap 5.3.3, Pretendard<br/>  • Chart.js, Kakao Maps API, html5-qrcode</td><td>역할별 화면, 시각화, 지도, QR 스캔</td></tr><tr><td>배포</td><td>Railway</td><td>Procfile 배포 설정</td></tr></tbody></table></div>
+<ul>
+<li><span style="background:rgba(120,120,120,.12);">⚠ 08.02 배포 시도 기록은 있으나 발표 시점 배포 주소는 저장소와 슬랙에서 확인되지 않음</span></li>
+</ul>
+<h2>9️⃣ 결과 요약</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>타깃</th><th>최종 모델</th><th>Test RMSLE</th><th>RMSE</th><th>MAE</th></tr></thead><tbody><tr><td>일반 대여</td><td>Custom Stacking</td><td>0.48941</td><td>2.352</td><td>1.412</td></tr><tr><td>일반 반납</td><td>Custom Stacking</td><td>0.47058</td><td>2.242</td><td>1.350</td></tr><tr><td>새싹 대여</td><td>LightGBM (튜닝)</td><td>0.13473</td><td>0.263</td><td>0.060</td></tr><tr><td>새싹 반납</td><td>RandomForest (튜닝)</td><td>0.13567</td><td>0.228</td><td>0.070</td></tr></tbody></table></div>
+<ul>
+<li>일반 대여 Validation RMSLE: Voting 0.50631 ⇒ 튜닝 XGBoost 0.50504 ⇒ Stacking 0.50337</li>
+<li><span style="background:rgba(68,131,97,.14);">✅ 새싹 타깃은 앙상블보다 튜닝된 단일 모델이 나아 단일 모델을 챔피언으로 선정</span></li>
+<li>서비스: 역할별 화면 10개, API 40개 (v1.0 코드 기준)</li>
+</ul>
+<h2>🔟 기대 효과</h2>
 <ul>
 <li>실시간 재고만으로 판단하던 재배치 지시를 예측 기반으로 선제 발송</li>
-<li>과포화, 고갈 대여소 자동 필터링으로 수동 순회 확인 시간 단축</li>
-<li>피처 중요도, 시간대별 수요, 탄소 절감량 대시보드로 근거 기반 배차</li>
-<li>MLflow와 Supabase로 코드 배포 없이 모델 교체 가능</li>
+<li>과포화, 고갈 대여소 자동 필터링으로 수동 순회 시간 단축</li>
+<li>피처 중요도, 시간대와 요일별 수요, 탄소 절감량 대시보드로 근거 기반 배차</li>
+<li>MLflow와 Supabase로 코드 배포 없이 모델 재학습 및 교체</li>
+</ul>
+<h3>관련 문서</h3>
+<ul>
+<li><a class="n-link" href="#seoul_bike/n/4428f1a411a48165ba7afcd1aa91d736">일정 계획</a></li>
+<li><a class="n-link" href="#seoul_bike/n/43e8f1a411a48042a6e4df226bc9caed">역할 분담표</a></li>
+<li><a class="n-link" href="#seoul_bike/n/43e8f1a411a480c38019d5dea474baf7">프로젝트 주제</a></li>
+<li><a class="n-link" href="#seoul_bike/n/4428f1a411a481a59fd9da4d88e2681b">결과보고서</a></li>
 </ul>

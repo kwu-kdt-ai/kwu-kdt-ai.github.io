@@ -3,7 +3,7 @@ id: 8488f1a411a4826a8ea78192f0a0b3fe
 제목: Baseline 기본 모델
 아이콘: /notion/icons/layers_gray.svg
 상위_페이지_id: 43e8f1a411a4800b85bafde3d2f2d707
-순서: 270
+순서: 280
 형식: html
 ---
 

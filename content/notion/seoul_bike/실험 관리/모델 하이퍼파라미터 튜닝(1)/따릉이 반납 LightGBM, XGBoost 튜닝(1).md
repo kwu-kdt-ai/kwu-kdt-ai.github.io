@@ -3,7 +3,7 @@ id: 05a8f1a411a483b3922e0103258e0948
 제목: 따릉이 반납 LightGBM, XGBoost 튜닝(1)
 아이콘: /notion/icons/gear_gray.svg
 상위_페이지_id: 43e8f1a411a480958334c7453156858b
-순서: 200
+순서: 210
 형식: html
 ---
 

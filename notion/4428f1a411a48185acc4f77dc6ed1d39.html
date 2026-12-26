@@ -1,36 +1,61 @@
 
+<blockquote class="n-quote"><p>타깃 4개 수요 예측 모델의 베이스라인, 튜닝, 앙상블, 최종 Test 성능 비교와 해석</p></blockquote>
 <h2>1️⃣ 평가 개요</h2>
-<div class="n-tw"><table class="n-table"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>평가 대상</td><td>타깃 4개(일반 대여, 일반 반납, 새싹 대여, 새싹 반납)별 모델</td></tr><tr><td>주 지표</td><td>RMSLE (보조 지표 RMSE, MAE)</td></tr><tr><td>검증 방식</td><td>  • 모델 선택은 Val 구간 기준<br/>  • 최종 성능은 학습에 쓰지 않은 마지막 20% Test 구간으로 한 번만 평가</td></tr><tr><td>기록</td><td>MLflow <code>baseline</code>, <code>tuning</code>, <code>ensemble</code> 실험</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><th>평가 대상</th><td>타깃 4개(일반 대여, 일반 반납, 새싹 대여, 새싹 반납)별 모델</td></tr><tr><th>주 지표</th><td>RMSLE (보조 지표 RMSE, MAE)</td></tr><tr><th>데이터 분할</th><td>  • Train 2,646,723행 (2024.01.01 ~ 08.10)<br/>  • Val 882,241행 (08.10 ~ 10.18)<br/>  • Test 882,241행 (10.18 ~ 연말)</td></tr><tr><th>검증 방식</th><td>  • 모델 선택은 Val 구간 기준<br/>  • 최종 성능은 학습에 쓰지 않은 마지막 20% Test 구간으로 한 번만 평가</td></tr><tr><th>기록</th><td>MLflow <code>baseline</code>, <code>tuning</code>, <code>ensemble</code> 실험</td></tr></tbody></table></div>
 <pre class="mermaid">flowchart LR
-    A["1️⃣ Baseline&lt;br/&gt;8개 모델"] --&gt; B["2️⃣ Optuna 튜닝&lt;br/&gt;6개 모델"]
+    A["1️⃣ 베이스라인&lt;br/&gt;8개 모델"] --&gt; B["2️⃣ Optuna 튜닝&lt;br/&gt;6개 모델"]
     B --&gt; C["3️⃣ 앙상블&lt;br/&gt;Voting, Stacking"]
-    C --&gt; D["4️⃣ Test 1회 평가&lt;br/&gt;타깃별 챔피언"]</pre>
-<h2>2️⃣ Baseline (Val)</h2>
-<div class="n-tw"><table class="n-table"><thead><tr><th>모델</th><th>일반 대여</th><th>일반 반납</th><th>새싹 대여</th><th>새싹 반납</th></tr></thead><tbody><tr><td>RandomForest</td><td>0.52536</td><td>0.49540</td><td>0.19451</td><td>0.19419</td></tr><tr><td>LightGBM</td><td>0.51319</td><td><b>0.48288</b></td><td>0.19220</td><td>0.19352</td></tr><tr><td>XGBoost</td><td><b>0.51257</b></td><td>0.48658</td><td><b>0.19181</b></td><td>0.19402</td></tr><tr><td>GradientBoosting</td><td>0.51378</td><td>0.48495</td><td>0.19222</td><td><b>0.19340</b></td></tr><tr><td>Ridge</td><td>0.61654</td><td>0.58356</td><td>0.19537</td><td>0.19663</td></tr><tr><td>LinearRegression</td><td>0.61654</td><td>0.58356</td><td>0.19537</td><td>0.19663</td></tr><tr><td>Lasso</td><td>0.62655</td><td>0.59631</td><td>0.21164</td><td>0.20660</td></tr><tr><td>ElasticNet</td><td>0.60624</td><td>0.57904</td><td>0.20849</td><td>0.20453</td></tr></tbody></table></div>
+    C --&gt; D["4️⃣ 챔피언 선정&lt;br/&gt;Val RMSLE 최저"]
+    D --&gt; E["5️⃣ Test 1회 평가"]</pre>
+<h2>2️⃣ 베이스라인 (Val)</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>모델</th><th>일반 대여</th><th>일반 반납</th><th>새싹 대여</th><th>새싹 반납</th></tr></thead><tbody><tr><th>RandomForest</th><td>0.52536</td><td>0.49540</td><td>0.19451</td><td>0.19419</td></tr><tr><th>LightGBM</th><td>0.51319</td><td><b>0.48288</b></td><td>0.19220</td><td>0.19352</td></tr><tr><th>XGBoost</th><td><b>0.51257</b></td><td>0.48658</td><td><b>0.19181</b></td><td>0.19402</td></tr><tr><th>GradientBoosting</th><td>0.51378</td><td>0.48495</td><td>0.19222</td><td><b>0.19340</b></td></tr><tr><th>Ridge</th><td>0.61654</td><td>0.58356</td><td>0.19537</td><td>0.19663</td></tr><tr><th>LinearRegression</th><td>0.61654</td><td>0.58356</td><td>0.19537</td><td>0.19663</td></tr><tr><th>Lasso</th><td>0.62655</td><td>0.59631</td><td>0.21164</td><td>0.20660</td></tr><tr><th>ElasticNet</th><td>0.60624</td><td>0.57904</td><td>0.20849</td><td>0.20453</td></tr></tbody></table></div>
 <ul>
 <li>값은 RMSLE, 굵게 표시한 값이 타깃별 최저</li>
 <li>트리 계열 모델 4개가 비슷한 수준, 선형 모델은 일반 타깃에서 RMSLE 0.58 ~ 0.63으로 뒤처짐</li>
 <li>선형 모델은 일반 대여 RMSE가 300 ~ 1,300대로 크게 튀는 예측이 있어 챔피언 후보에서 제외</li>
+<li>Ridge와 LinearRegression은 거의 같은 결과 (07.15 실험 중에도 같은 현상 공유)</li>
+<li>새싹 타깃은 수요 자체가 작아 모델 간 RMSLE 차이가 0.01 안팎</li>
 </ul>
+<details class="n-toggle"><summary>RMSE, MAE 전체 결과</summary><div class="n-tb"><div class="n-tw"><table class="n-table"><thead><tr><th>모델</th><th>일반 대여 RMSE</th><th>일반 대여 MAE</th><th>일반 반납 RMSE</th><th>일반 반납 MAE</th><th>새싹 대여 RMSE</th><th>새싹 대여 MAE</th><th>새싹 반납 RMSE</th><th>새싹 반납 MAE</th></tr></thead><tbody><tr><td>RandomForest</td><td>3.167</td><td>1.823</td><td>2.975</td><td>1.706</td><td>0.390</td><td>0.116</td><td>0.340</td><td>0.117</td></tr><tr><td>LightGBM</td><td>3.153</td><td>1.778</td><td>2.920</td><td>1.653</td><td>0.391</td><td>0.111</td><td>0.340</td><td>0.115</td></tr><tr><td>XGBoost</td><td>3.113</td><td>1.769</td><td>2.952</td><td>1.674</td><td>0.387</td><td>0.110</td><td>0.338</td><td>0.115</td></tr><tr><td>GradientBoosting</td><td>3.140</td><td>1.781</td><td>2.947</td><td>1.670</td><td>0.389</td><td>0.111</td><td>0.340</td><td>0.115</td></tr><tr><td>Ridge</td><td>937.071</td><td>8.401</td><td>349.137</td><td>4.997</td><td>0.452</td><td>0.106</td><td>0.468</td><td>0.104</td></tr><tr><td>LinearRegression</td><td>937.094</td><td>8.401</td><td>349.135</td><td>4.997</td><td>0.452</td><td>0.106</td><td>0.468</td><td>0.104</td></tr><tr><td>Lasso</td><td>320.013</td><td>5.442</td><td>375.183</td><td>4.661</td><td>0.443</td><td>0.123</td><td>0.389</td><td>0.125</td></tr><tr><td>ElasticNet</td><td>1320.024</td><td>10.480</td><td>1859.663</td><td>9.945</td><td>0.438</td><td>0.122</td><td>0.386</td><td>0.124</td></tr></tbody></table></div></div></details>
 <h2>3️⃣ 하이퍼파라미터 튜닝 (일반 대여, Val)</h2>
-<div class="n-tw"><table class="n-table"><thead><tr><th>모델</th><th>튜닝 전</th><th>튜닝 후</th><th>변화</th></tr></thead><tbody><tr><td>XGBoost</td><td>0.51257</td><td><b>0.50504</b></td><td>▼ 0.00753</td></tr><tr><td>LightGBM</td><td>0.51319</td><td>0.50778</td><td>▼ 0.00540</td></tr><tr><td>RandomForest</td><td>0.52536</td><td>0.51667</td><td>▼ 0.00869</td></tr><tr><td>Lasso</td><td>0.62655</td><td>0.59835</td><td>▼ 0.02820</td></tr><tr><td>Ridge</td><td>0.61654</td><td>0.61654</td><td>변화 없음</td></tr><tr><td>ElasticNet</td><td>0.60624</td><td>0.61820</td><td>▲ 0.01196</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th>모델</th><th>튜닝 전</th><th>튜닝 후</th><th>변화</th><th>개선율</th></tr></thead><tbody><tr><th>XGBoost</th><td>0.51257</td><td><b>0.50504</b></td><td>▼ 0.00753</td><td>1.47%</td></tr><tr><th>LightGBM</th><td>0.51319</td><td>0.50778</td><td>▼ 0.00540</td><td>1.05%</td></tr><tr><th>RandomForest</th><td>0.52536</td><td>0.51667</td><td>▼ 0.00869</td><td>1.65%</td></tr><tr><th>Lasso</th><td>0.62655</td><td>0.59835</td><td>▼ 0.02820</td><td>4.50%</td></tr><tr><th>Ridge</th><td>0.61654</td><td>0.61654</td><td>변화 없음</td><td>0%</td></tr><tr><th>ElasticNet</th><td>0.60624</td><td>0.61820</td><td>▲ 0.01196</td><td>-1.97%</td></tr></tbody></table></div>
 <ul>
-<li>탐색 횟수: XGBoost 3개 전략 × 50 trials, LightGBM 4개 전략 × 40 ~ 80 trials, 선형 모델 각 4개 전략 × 30 trials</li>
-<li>트리 모델은 튜닝으로 개선, ElasticNet은 튜닝 후 오히려 악화</li>
+<li>탐색 횟수
+<ul>
+<li>XGBoost: 3개 전략 × 50 trials</li>
+<li>LightGBM: 4개 전략 × 40 ~ 80 trials</li>
+<li>Ridge, Lasso, ElasticNet: 각 4개 전략 × 30 trials</li>
 </ul>
+</li>
+<li>트리 모델은 튜닝으로 개선, ElasticNet은 튜닝 후 오히려 악화</li>
+<li>개선율은 튜닝 전 RMSLE 대비 감소 비율</li>
+</ul>
+<details class="n-toggle"><summary>최적 성능을 낸 탐색 범위</summary><div class="n-tb"><div class="n-tw"><table class="n-table"><thead><tr><th>모델</th><th>주요 하이퍼파라미터</th><th>탐색 범위</th></tr></thead><tbody><tr><th>XGBoost</th><td><code>n_estimators</code>, <code>max_depth</code>, <code>learning_rate</code></td><td>200 ~ 500, 8 ~ 11, 0.005 ~ 0.05</td></tr><tr><th>LightGBM</th><td><code>n_estimators</code>, <code>max_depth</code>, <code>learning_rate</code></td><td>1000 ~ 5000, 3 ~ 6, 0.005 ~ 0.05</td></tr><tr><th>RandomForest</th><td><code>n_estimators</code>, <code>max_depth</code>, <code>max_features</code>, <code>min_samples_split</code></td><td>500, 19, sqrt, 3</td></tr><tr><th>Lasso</th><td><code>alpha</code></td><td>0.01 ~ 5.0 (log)</td></tr><tr><th>Ridge</th><td><code>alpha</code></td><td>0.01 ~ 1.0 (log), <code>max_iter</code> 3000</td></tr><tr><th>ElasticNet</th><td><code>alpha</code>, <code>l1_ratio</code></td><td>1e-4 ~ 1.0 (log), 0.1 ~ 0.9, <code>max_iter</code> 3000</td></tr></tbody></table></div></div></details>
+<div class="n-tw"><table class="n-table"><thead><tr><th>담당</th><th>모델</th><th>주요 결과</th></tr></thead><tbody><tr><th>권덕윤</th><td>RandomForest</td><td><code>max_depth</code>와 샘플 분할 조건 최적화</td></tr><tr><th>김세호</th><td>Ridge, Lasso, ElasticNet</td><td>선형 모델의 한계 분석</td></tr><tr><th>박은비</th><td>XGBoost</td><td>최적 파라미터 탐색으로 베이스라인 대비 오차 개선</td></tr><tr><th>장수연</th><td>LightGBM</td><td>트리 구조와 학습률 최적화, 새싹 대여 단일 챔피언</td></tr></tbody></table></div>
 <h2>4️⃣ 앙상블 (Val)</h2>
-<div class="n-tw"><table class="n-table"><thead><tr><th>타깃</th><th>Voting</th><th>Stacking</th><th>변화</th></tr></thead><tbody><tr><td>일반 대여</td><td>0.50631</td><td><b>0.50337</b></td><td>▼ 0.00294</td></tr><tr><td>일반 반납</td><td>0.48015</td><td><b>0.47799</b></td><td>▼ 0.00216</td></tr><tr><td>새싹 대여</td><td>0.19034</td><td><b>0.19027</b></td><td>▼ 0.00007</td></tr><tr><td>새싹 반납</td><td><b>0.19307</b></td><td>0.19309</td><td>▲ 0.00002 (거의 동률)</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th>타깃</th><th>Voting</th><th>Stacking</th><th>변화</th><th>개선율</th></tr></thead><tbody><tr><th>일반 대여</th><td>0.50631</td><td><b>0.50337</b></td><td>▼ 0.00294</td><td>0.58%</td></tr><tr><th>일반 반납</th><td>0.48015</td><td><b>0.47799</b></td><td>▼ 0.00216</td><td>0.45%</td></tr><tr><th>새싹 대여</th><td>0.19034</td><td><b>0.19027</b></td><td>▼ 0.00007</td><td>0.04%</td></tr><tr><th>새싹 반납</th><td><b>0.19307</b></td><td>0.19309</td><td>▲ 0.00002</td><td>거의 동률</td></tr></tbody></table></div>
 <ul>
 <li>Voting: LightGBM + XGBoost 평균 (비교 기준선)</li>
 <li>Stacking: <code>ManualStackingRegressor</code>, TimeSeriesSplit OOF 예측 위에 메타 모델 Ridge</li>
+<li>일반 타깃은 Stacking이 Voting보다 꾸준히 낮은 RMSLE</li>
 <li>새싹 타깃은 Voting과 Stacking 차이가 거의 없어 튜닝된 단일 모델과 함께 비교</li>
+<li>개선율은 Voting 대비 Stacking의 RMSLE 감소 비율</li>
 </ul>
 <h2>5️⃣ 최종 Test 평가</h2>
-<div class="n-tw"><table class="n-table"><thead><tr><th>타깃</th><th>챔피언 모델</th><th>RMSLE</th><th>RMSE</th><th>MAE</th></tr></thead><tbody><tr><td>일반 대여</td><td>Stacking</td><td>0.48941</td><td>2.352</td><td>1.412</td></tr><tr><td>일반 반납</td><td>Stacking</td><td>0.47058</td><td>2.242</td><td>1.350</td></tr><tr><td>새싹 대여</td><td>LightGBM (단일, 튜닝)</td><td>0.13473</td><td>0.263</td><td>0.060</td></tr><tr><td>새싹 반납</td><td>RandomForest (단일, 튜닝)</td><td>0.13567</td><td>0.228</td><td>0.070</td></tr></tbody></table></div>
+<pre class="mermaid">flowchart LR
+    A["베이스라인 최고&lt;br/&gt;XGBoost 0.51257"] --&gt; B["Voting&lt;br/&gt;0.50631"]
+    B --&gt; C["튜닝 XGBoost&lt;br/&gt;0.50504"]
+    C --&gt; D["Stacking&lt;br/&gt;0.50337"]
+    D --&gt; E["Test&lt;br/&gt;0.48941"]</pre>
+<div class="n-tw"><table class="n-table"><thead><tr><th>단계 (일반 대여, Val)</th><th>RMSLE</th><th>베이스라인 최고 대비</th></tr></thead><tbody><tr><th>베이스라인 최고 (XGBoost)</th><td>0.51257</td><td>기준</td></tr><tr><th>Voting</th><td>0.50631</td><td>▼ 1.22%</td></tr><tr><th>튜닝 XGBoost</th><td>0.50504</td><td>▼ 1.47%</td></tr><tr><th>Stacking</th><td><b>0.50337</b></td><td>▼ 1.79%</td></tr></tbody></table></div>
+<div class="n-tw"><table class="n-table"><thead><tr><th>타깃</th><th>챔피언 모델</th><th>RMSLE</th><th>RMSE</th><th>MAE</th></tr></thead><tbody><tr><th>일반 대여</th><td>Stacking</td><td>0.48941</td><td>2.352</td><td>1.412</td></tr><tr><th>일반 반납</th><td>Stacking</td><td>0.47058</td><td>2.242</td><td>1.350</td></tr><tr><th>새싹 대여</th><td>LightGBM (단일, 튜닝)</td><td>0.13473</td><td>0.263</td><td>0.060</td></tr><tr><th>새싹 반납</th><td>RandomForest (단일, 튜닝)</td><td>0.13567</td><td>0.228</td><td>0.070</td></tr></tbody></table></div>
 <p><span style="background:rgba(68,131,97,.14);">✅ 일반 대여 기준 Voting 0.50631 ⇒ 튜닝 XGBoost 0.50504 ⇒ Stacking 0.50337 (Val) 순서로 단계적 개선, Test 0.48941</span></p>
 <ul>
-<li>Test는 Val 과적합을 막기 위해 챔피언 확정 후 한 번만 평가</li>
+<li>챔피언은 Voting, Stacking, 튜닝된 단일 LightGBM, XGBoost, RandomForest 중 타깃별 Val RMSLE 최저로 선정</li>
+<li>챔피언 구성을 Train으로 다시 학습한 뒤 Test를 한 번만 평가 (Test 결과로 다시 튜닝하지 않음)</li>
 <li>새싹 타깃은 앙상블보다 튜닝된 단일 모델이 더 나아 단일 모델을 챔피언으로 선정</li>
+<li>일반 대여 Test RMSE 2.352, MAE 1.412 ⇒ 시간당 대여 건수 기준 평균 1 ~ 2대 수준의 오차</li>
+<li>Val과 Test는 기간이 달라 두 수치의 차이를 개선 폭으로 해석하지 않음</li>
 </ul>
 <h2>6️⃣ 피처 중요도 (튜닝된 XGBoost, Top 5)</h2>
 <div class="n-tw"><table class="n-table"><thead><tr><th>순위</th><th>일반 대여</th><th>일반 반납</th><th>새싹 대여</th><th>새싹 반납</th></tr></thead><tbody><tr><td>1</td><td>타깃 인코딩 (약 0.26)</td><td>타깃 인코딩 (약 0.35)</td><td>타깃 인코딩 (약 0.09)</td><td>타깃 인코딩 (약 0.17)</td></tr><tr><td>2</td><td>lag1h</td><td>lag1h</td><td>새싹 반납 roll3h_mean</td><td>roll24h_mean</td></tr><tr><td>3</td><td>lag24h</td><td>lag24h</td><td>새싹 반납 roll24h_mean</td><td>새싹 대여 roll3h_mean</td></tr><tr><td>4</td><td>lag168h</td><td>lag168h</td><td>새싹 반납 lag1h</td><td>새싹 대여 lag1h</td></tr><tr><td>5</td><td>일반 반납 lag1h</td><td>roll3h_mean</td><td>새싹 반납 rolling_std_3h</td><td>temperature</td></tr></tbody></table></div>
@@ -40,10 +65,29 @@
 <li>새싹 타깃은 반대편 타깃(대여와 반납)의 이동평균과 lag가 상위권</li>
 <li>기상 변수는 precipitation, temperature, month 정도만 Top 10 진입</li>
 </ul>
-<h2>7️⃣ 한계와 개선 방향</h2>
+<h2>7️⃣ 실험 중 문제와 해결</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>날짜</th><th>문제</th><th>해결</th></tr></thead><tbody><tr><th>07.16</th><td>파생 변수 추가 후 피처 71개, 성능 하락</td><td>피처 중요도로 제거 대상 선정, RandomForest는 기본 파라미터 유지</td></tr><tr><th>07.16</th><td>RMSLE가 0.09 ~ 0.19로 비정상적으로 낮게 나옴</td><td>오류로 판단해 재확인 후 재실행</td></tr><tr><th>07.17</th><td>RandomForest 약 12시간, GradientBoosting 10시간 이상 학습</td><td>탐색 범위를 나눠 실행, 원격 데스크톱으로 야간 학습</td></tr><tr><th>07.18</th><td>튜닝 파일이 베이스라인을 실행해 MLflow에 잘못 업로드</td><td>기록 삭제 후 튜닝 파일로 재실행</td></tr><tr><th>07.18</th><td>RandomForest 튜닝이 RMSLE 0으로 2분 만에 종료</td><td>코드 재작성 (트리 수 100 ~ 1000, <code>max_features</code>에 None 추가, 탐색 50회)</td></tr><tr><th>07.18</th><td>튜닝 4개 동시 실행 시 메모리 부족</td><td>2개씩 나눠 실행</td></tr><tr><th>07.18</th><td>RandomForest 튜닝 결과 RMSLE 비정상</td><td>원인인 데이터 누락을 07.19에 수정</td></tr><tr><th>07.19</th><td>XGBoost 모델이 MLflow에 저장되지 않음</td><td><code>serialization_format="cloudpickle"</code>로 저장</td></tr></tbody></table></div>
+<h2>8️⃣ 한계와 개선 방향</h2>
+<ul>
+<li>한계
 <ul>
 <li>서빙 시점에는 실시간 인구 예보가 없어 최근 실측값으로 근사</li>
 <li>서빙의 24시간 이동평균은 달력 시간 기준, 학습은 행 기준이라 미세한 차이 존재</li>
 <li>새싹 타깃에 맞는 별도 앙상블 전략 재설계 필요</li>
-<li>최종 발표 피드백: Optuna trial 100회 이상, 예측이 가장 맞지 않는 Top k 분석</li>
+</ul>
+</li>
+<li>최종 발표 피드백
+<ul>
+<li>Optuna trial 100회 이상으로 튜닝</li>
+<li>예측이 가장 맞지 않는 Top k 대여소, 시간대 분석</li>
+<li>MLflow 결과를 보여 줄 때 베이스라인 대비 개선 모델을 강조 표시와 개선 비율로 비교</li>
+<li>RMSLE를 평가 지표로 고른 이유를 함께 설명</li>
+</ul>
+</li>
+</ul>
+<h2>9️⃣ 관련 문서</h2>
+<ul>
+<li><a class="n-link" href="#seoul_bike/n/4428f1a411a48153a471ced13adfd0ea">ML 설계서</a></li>
+<li><a class="n-link" href="#seoul_bike/n/4428f1a411a481a59fd9da4d88e2681b">결과보고서</a></li>
+<li><a class="n-link" href="#seoul_bike/n/43e8f1a411a480088199e2c557474929">프로젝트 발표 및 전체 피드백</a></li>
 </ul>

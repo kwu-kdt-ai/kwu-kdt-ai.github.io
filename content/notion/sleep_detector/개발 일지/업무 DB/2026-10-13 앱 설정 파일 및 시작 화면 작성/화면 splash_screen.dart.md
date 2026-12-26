@@ -2,7 +2,7 @@
 id: 5ad8f1a411a483899cbe01c5934e8812
 제목: 화면 splash_screen.dart
 상위_페이지_id: dfb8f1a411a482d090f38112db5313cd
-순서: 1060
+순서: 1110
 형식: html
 ---
 
