@@ -6,7 +6,9 @@
 content/notion/<프로젝트>/ 의 글 파일(앞머리 + HTML 본문)로 저장하고,
 노션에 올린 그림은 notion/img/ 에 내려받아 사이트 주소로 연결합니다.
 
-설정: tools/notion_sync.yml (프로젝트 · 제외할 페이지 · 제외할 그림 · 이름 바꾸기)
+고도화 문서(노션 AI 페이지 아래)는 content/notion/<프로젝트>/고도화/ 에 따로 저장 (사이트의 "고도화" 탭)
+
+설정: tools/notion_sync.yml (프로젝트 · 고도화 · 제외할 페이지 · 제외할 그림 · 이름 바꾸기)
 상태: tools/notion_state.json (그림 블록 → 파일 이름, 자동으로 고쳐짐)
 
 안전장치
@@ -14,6 +16,7 @@ content/notion/<프로젝트>/ 의 글 파일(앞머리 + HTML 본문)로 저장
   - 읽은 글 수가 지금 있는 글 수의 70% 아래로 줄면 지우지 않고 멈춤
   - 키 · 비밀번호 · 이메일 · 전화번호 · 서버 주소는 (가림)으로 바꿔서 저장
 """
+import collections
 import hashlib
 import html
 import json
@@ -39,6 +42,7 @@ API = 'https://api.notion.com/v1'
 VERSION = '2025-09-03'
 MAX_DELETE = 20  # 한 번에 이보다 많이 지우면 멈춤
 MIN_KEEP_RATIO = 0.7
+ADV_DIR = '고도화'  # content/notion/<프로젝트>/고도화/
 
 BG = {
     'gray': 'rgba(120,120,120,.12)', 'brown': 'rgba(159,107,83,.13)', 'orange': 'rgba(217,115,13,.13)',
@@ -606,6 +610,9 @@ class Sync:
         self.skipped_imgs = []
         self.new_imgs = {}    # 파일 이름 → 임시 경로
         self.img_map = dict(state.get('그림', {}))
+        # 예전 이름 규칙(블록 id 앞 8자리)으로 여러 그림이 한 파일에 겹친 경우: 다시 받기
+        self.shared_imgs = {fn for fn, n in collections.Counter(self.img_map.values()).items() if n > 1}
+        self.img_map = {k: v for k, v in self.img_map.items() if v not in self.shared_imgs}
         self.used_imgs = set()
         self.titles = {}
         self.names = cfg.get('이름_바꾸기') or {}
@@ -625,6 +632,7 @@ class Sync:
         self.ds_names = {}
         self.embeds = set()
         self.roots = set()
+        self.adv_roots = set()  # 고도화 문서 첫 페이지 (content/notion/<프로젝트>/고도화/)
         self.review_imgs = set(nid(x) for x in state.get('확인할_그림', []))
         self.seed = '그림' not in state
         self.seed_by_pos = []
@@ -664,7 +672,10 @@ class Sync:
         ext = os.path.splitext(urlparse(url).path)[1].lower()
         if ext not in ('.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg'):
             ext = '.png'
-        fn = f'{page_id}_{bid[:8]}{ext}'
+        # 블록 id 앞부분은 같은 시기에 만든 블록끼리 겹치므로 뒷부분으로 이름 짓기
+        fn = f'{page_id}_{bid[-12:]}{ext}'
+        if fn in self.img_map.values():
+            fn = f'{page_id}_{bid}{ext}'
         path = os.path.join(self.tmp, fn)
         for attempt in range(4):
             try:
@@ -738,6 +749,8 @@ class Sync:
         """본문 HTML. 노션에서 안 바뀐 글은 지난번 본문을 그대로 쓰고 하위 페이지 · DB 만 다시 확인"""
         prev = self.prev.get(pid) or {}
         old = self.old_body(pid) if edited and prev.get('수정') == edited else None
+        if old is not None and any(f'/notion/img/{fn}' in old for fn in self.shared_imgs):
+            old = None  # 겹친 그림 파일을 쓰던 글은 다시 읽기
         self.kid_stack.append([])
         if old is not None:
             self.reused += 1
@@ -835,6 +848,19 @@ class Sync:
         body = self.render_page(ctx, root, p.get('last_edited_time', ''))
         self.add_page(ctx, root, title, '', body, icon=page_icon(p), order=0)
 
+    def run_advanced(self, proj, root, order):
+        """고도화 문서 첫 페이지와 그 아래 글 (팀 프로젝트 기록과 따로 보관)"""
+        if root in self.pages or root in self.skip_pages:
+            return
+        ctx = Ctx(self, proj)
+        self.adv_roots.add(root)
+        p = self.api.page(root)
+        title = title_of_props(p.get('properties', {}))
+        self.pages[root] = None  # 자리 맡기
+        body = self.render_page(ctx, root, p.get('last_edited_time', ''))
+        del self.pages[root]
+        self.add_page(ctx, root, title, '', body, icon=page_icon(p), order=order)
+
     # ── 파일로 쓰기 ──
     def files(self):
         """글 → {상대 경로: 내용}"""
@@ -843,6 +869,8 @@ class Sync:
 
         def path_of(pid, seen=()):
             e = by_id[pid]
+            if pid in self.adv_roots:  # 고도화 문서는 프로젝트 폴더 아래 고도화/ 에 따로
+                return f'{e["proj"]}/{ADV_DIR}/{safe_name(e["title"])}.md'
             if pid in self.roots:  # 첫 페이지 아래 글은 프로젝트 폴더 바로 아래 (지난번 배치 유지)
                 return f'{e["proj"]}/{safe_name(e["title"])}.md'
             name = safe_name(e['title'])
@@ -917,14 +945,28 @@ def main():
     if blocked:  # 먼저 모든 첫 페이지를 읽을 수 있는지 확인
         sys.exit('멈춤 (아무것도 바꾸지 않음): 노션 연결(통합)이 이 프로젝트 첫 페이지를 못 읽어요: '
                  + ', '.join(blocked) + '. 노션 페이지 오른쪽 위 ··· → 연결에서 통합을 추가해 주세요.')
+    adv = {proj: [nid(x) for x in (ids or [])] for proj, ids in (cfg.get('고도화') or {}).items() if proj in projects}
+    adv_blocked = {}  # 못 읽은 고도화 첫 페이지: 건너뛰고 그 프로젝트의 고도화 글은 지우지 않음
+    for proj, ids in adv.items():
+        for root in ids:
+            if not api.page(root, ok404=True):
+                adv_blocked.setdefault(proj, []).append(root)
+    for proj, ids in adv_blocked.items():
+        print(f'고도화 건너뜀 ({proj}): 노션 연결(통합)이 이 페이지를 못 읽어요: {", ".join(ids)}', flush=True)
     try:
         for proj, root in projects.items():
             sync.run_project(proj, root)
+        for proj, ids in adv.items():
+            for i, root in enumerate(ids):
+                if root not in adv_blocked.get(proj, []):
+                    sync.run_advanced(proj, root, order=i + 1)
     except SyncError as e:
         sys.exit(f'멈춤 (아무것도 바꾸지 않음): {e}')
 
     files = sync.files()
     old = existing_files(projects)
+    for proj in adv_blocked:  # 못 읽은 고도화 글은 지우지 않음
+        old = {rel: full for rel, full in old.items() if not rel.startswith(f'{proj}/{ADV_DIR}/')}
     if old and len(files) < len(old) * MIN_KEEP_RATIO:
         sys.exit(f'멈춤 (아무것도 바꾸지 않음): 읽은 글 {len(files)}개가 지금 있는 글 {len(old)}개의 '
                  f'{int(MIN_KEEP_RATIO * 100)}%보다 적어요. 노션 연결이나 권한을 확인해 주세요.')
@@ -1008,6 +1050,8 @@ def main():
         f'건너뛴 빈 행 {len(sync.skipped_rows)}개 · 제외한 그림 {len(sync.skipped_imgs)}개 · 확인 기다리는 그림 {len(sync.review_imgs)}개'
         + (f' · 위치로 짝 맞춘 그림 {len(sync.seed_by_pos)}개' if sync.seed else ''),
         f'가린 곳: {sync.redacted or "없음"}',
+        f'고도화 첫 페이지 {len(sync.adv_roots)}개 읽음'
+        + (f' · 못 읽어서 건너뜀 {sum(len(v) for v in adv_blocked.values())}개 (노션 연결 확인 필요)' if adv_blocked else ''),
     ]
     known = set()
     for proj in projects:

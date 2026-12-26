@@ -1,0 +1,155 @@
+
+<blockquote class="n-quote"><p>사용자 앱과 기사 앱을 새로 만들고, 앱과 웹에 AI 기능을 더하는 고도화 작업의 전체 기획안, 역할 분담, 일정표</p><p>화면 디자인 규칙(색, 글꼴, 컴포넌트, 화면별 디자인 항목, 기능별 화면 흐름)은 <code>seoul_bike 디자인 가이드(12.24).md</code>에 있으니 이 문서에서는 다시 적지 않음</p></blockquote>
+<hr/>
+<h2>1. 개요</h2>
+<h3>목표</h3>
+<ul>
+<li>팀 프로젝트 v1.0(웹 서비스)을 바탕으로 사용자와 기사가 쓰는 안드로이드 앱 두 개 제작</li>
+<li>수요 예측 모델 결과를 사용자도 볼 수 있게 하고, 딥러닝 고장 판별과 RAG 및 에이전트 챗봇을 더해 AI 서비스로 확장</li>
+<li>앱과 웹(사용자, 기사, 관리자)이 한 서비스처럼 보이도록 디자인 통일</li>
+</ul>
+<h3>결과물</h3>
+<ul>
+<li>사용자 앱, 기사 앱 (Flutter, 안드로이드 APK)</li>
+<li>새 기능이 들어간 웹 (사용자 웹, 기사 웹, 관리자 웹)</li>
+<li>새 API와 AI 모델 (고장 사진 판별, 챗봇)</li>
+<li>GitHub Releases의 APK와 README 고도화 구역</li>
+</ul>
+<h3>바뀌지 않는 것</h3>
+<ul>
+<li>서버 구조 (FastAPI, TiDB, JWT 인증, Oracle VM 자동 배포)</li>
+<li>기존 웹 화면의 디자인</li>
+<li>v1.0 팀 릴리스 태그</li>
+</ul>
+<hr/>
+<h2>2. 기능 목록</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>기능</th><th>사용자 앱</th><th>기사 앱</th><th>사용자 웹</th><th>기사 웹</th><th>관리자 웹</th></tr></thead><tbody><tr><td>1. 카카오 및 구글 로그인</td><td>O</td><td>O (계정 연결 후)</td><td>O</td><td>O (계정 연결 후)</td><td></td></tr><tr><td>2. 재고 예측 보기</td><td>O</td><td></td><td>O</td><td></td><td></td></tr><tr><td>3. 이용 중 화면</td><td>O</td><td></td><td>O</td><td></td><td></td></tr><tr><td>4. 고장 신고 사진과 AI 판별</td><td>O</td><td>O (사진 보기)</td><td>O</td><td>O (사진 보기)</td><td>O (확인과 수정)</td></tr><tr><td>5. RAG와 에이전트 챗봇</td><td>O</td><td></td><td>O</td><td></td><td></td></tr><tr><td>6. 푸시 알림 (재고 부족, 새 지시서)</td><td>O</td><td>O</td><td>알림 종 목록</td><td>알림 종 목록</td><td>O (발송 안내)</td></tr><tr><td>7. 출근길 재고 알림</td><td>O</td><td></td><td>O (설정)</td><td></td><td></td></tr><tr><td>8. 최단 경로</td><td></td><td>O</td><td></td><td>O</td><td></td></tr><tr><td>9. 오늘 작업 요약</td><td></td><td>O</td><td></td><td>O</td><td>O (기사별 현황)</td></tr><tr><td>10. 예측과 실제 비교</td><td></td><td></td><td></td><td></td><td>O</td></tr></tbody></table></div>
+<ul>
+<li>기능별 화면 구성과 흐름은 디자인 가이드 4장, 5장, 6장 참고</li>
+</ul>
+<hr/>
+<h2>3. 기능별 구현 계획</h2>
+<h3>3-1. 카카오 및 구글 로그인</h3>
+<ul>
+<li>앱이 받은 카카오, 구글 ID 토큰을 서버가 검증한 뒤 기존과 같은 JWT 발급 (Supabase Auth는 쓰지 않음)</li>
+<li>DB: <code>social_account</code> 테이블 새로 만들기 (account_id, provider, provider_sub, email, created_at), <code>account.password_hash</code> 빈 값 허용으로 변경 (Alembic 폴더가 없어 TiDB에서 직접 변경)</li>
+<li>API
+<ul>
+<li><code>POST /auth/google</code>, <code>POST /auth/kakao</code> (앱, ID 토큰)</li>
+<li><code>POST /auth/kakao/code</code> (웹, 인가 코드)</li>
+<li><code>POST /auth/link</code> (설정에서 계정 연결)</li>
+<li>토큰 재발급 엔드포인트 (앱 로그인 유지, 지금 JWT는 60분)</li>
+</ul>
+</li>
+<li>규칙: 소셜 첫 로그인은 일반 회원 자동 가입, 기사는 사번 로그인 후 계정 연결한 경우만 소셜 로그인 가능, 관리자는 소셜 로그인 없음</li>
+<li>준비: Google Cloud OAuth 클라이언트 (안드로이드, 웹), 카카오 콘솔에서 카카오 로그인과 OpenID Connect 켜기, 패키지 이름과 키 해시 등록</li>
+</ul>
+<h3>3-2. 재고 예측 보기</h3>
+<ul>
+<li>이미 있는 <code>GET /predict/stations/{station_id}</code> (다음 1시간 대여, 반납 건수 예측)를 활용</li>
+<li>1시간 뒤 예상 재고 = 지금 재고 + 예측 반납 − 예측 대여 ⇒ 거치대 수로 상태(여유, 보통, 혼잡, 가득) 계산</li>
+<li>새 API: 대여소 상세용 예상 재고 응답 (지금 대수, 예상 대수, 예상 상태)</li>
+<li>같은 계산을 이용 중 화면, 챗봇, 출근길 알림에서 함께 사용</li>
+</ul>
+<h3>3-3. 이용 중 화면</h3>
+<ul>
+<li>API: 지금 이용 중인 대여 조회, 지금 위치 기준 반납 가능한 가까운 대여소 (빈 거치대 수, 예상 상태 포함)</li>
+<li>앱을 다시 열었을 때 이용 중 상태를 서버에서 받아 화면 복원</li>
+</ul>
+<h3>3-4. 고장 신고 사진과 AI 판별</h3>
+<ul>
+<li>사진 저장: 이미 모델 파일 저장소로 쓰는 Supabase Storage에 고장 사진용 공간 추가</li>
+<li>DB: 신고 테이블에 사진 주소, AI 판별 결과, 판별 확률, 최종 고장 종류, 판별 출처(AI, 사용자 수정, 관리자 수정) 칼럼 추가</li>
+<li>모델: 고장 종류 분류 (예: 타이어, 체인, 브레이크, 안장, 잠금장치, 기타)
+<ul>
+<li>사전 학습 모델(EfficientNet, MobileNet 계열) 전이 학습</li>
+<li>데이터는 직접 촬영과 공개 이미지로 수집, 관리자가 고친 결과는 다음 학습 자료로 재사용</li>
+<li>Oracle VM에서 CPU로 돌릴 수 있게 작은 모델로 서빙</li>
+</ul>
+</li>
+<li>API: 사진 올리기와 판별 결과 받기, 관리자 고장 종류 수정</li>
+<li>고장 종류 목록이 정해지면 디자인 쪽에 바로 공유 (칩 디자인에 필요)</li>
+</ul>
+<h3>3-5. RAG와 에이전트 챗봇</h3>
+<ul>
+<li>RAG: 이용 안내 내용(대여 방법, 반납과 임시 잠금, 안전 수칙, 요금 안내, 이용 대상)과 자주 묻는 질문을 문서로 정리해 임베딩, 벡터 검색 후 답변과 참고 자료 반환</li>
+<li>에이전트: 질문이 실시간 상황이면 도구 호출
+<ul>
+<li>근처 대여소 검색 (위치, 최소 대수 조건)</li>
+<li>대여소 지금 재고 조회</li>
+<li>대여소 예상 재고 조회 (3-2 재사용)</li>
+</ul>
+</li>
+<li>응답 형식: 답변 글, 참고 자료 목록, 대여소 카드 목록, 진행 단계 (디자인 가이드의 "실시간 재고 확인 중" 표시용)</li>
+<li>API: 대화 엔드포인트 하나 (스트리밍 여부는 개발하면서 결정)</li>
+</ul>
+<h3>3-6. 푸시 알림과 출근길 알림</h3>
+<ul>
+<li>Firebase 프로젝트 만들고 앱에 FCM 연결, 서버는 Firebase Admin으로 발송</li>
+<li>DB: 기기 토큰 테이블, 알림 설정 테이블 (즐겨찾기 대여소별 재고 부족 알림, 출근길 알림의 대여소와 요일과 시간), 알림 기록 테이블 (앱과 웹 알림 목록용)</li>
+<li>발송 시점
+<ul>
+<li>새 지시서: 관리자가 지시서를 보낼 때 담당 기사에게</li>
+<li>재고 부족: 기존 APScheduler 작업에 예상 재고 확인을 붙여 기준 아래로 떨어질 때</li>
+<li>출근길: 정해 둔 요일과 시간에 예상 재고를 계산해 발송</li>
+</ul>
+</li>
+<li>웹은 휴대폰 푸시 대신 알림 기록 테이블을 읽어 알림 종 목록에 표시</li>
+</ul>
+<h3>3-7. 최단 경로 (기사 앱)</h3>
+<ul>
+<li>입력: 기사 지금 위치, 처리할 대여소들 (수거, 배치, 고장 수거)</li>
+<li>계산: 대여소 수가 적으니 가까운 곳부터 고르는 방식으로 시작해 2-opt로 순서 개선, 수거 뒤 배치 순서와 트럭 적재 대수 조건은 2단계로 추가</li>
+<li>거리: 처음엔 직선 거리, 이후 카카오모빌리티 길찾기 API로 실제 도로 거리 적용 검토 (키 발급과 무료 사용량 확인 필요)</li>
+<li>API: 방문 순서, 구간 거리, 총 거리와 예상 시간 반환, 다시 계산 요청</li>
+</ul>
+<h3>3-8. 오늘 작업 요약</h3>
+<ul>
+<li>API: 기사별 오늘 처리한 지시서 수, 옮긴 자전거 대수, 이동 거리</li>
+<li>관리자 지시서 관리 화면의 기사별 현황에도 같은 API 사용</li>
+</ul>
+<h3>3-9. 예측과 실제 비교 (관리자 웹)</h3>
+<ul>
+<li>DB: 예측 기록 테이블 (대여소, 예측한 시간, 예측 대수, 실제 대수)</li>
+<li>스케줄러가 예측할 때마다 기록하고, 한 시간 뒤 실시간 재고로 실제 대수 채우기</li>
+<li>데이터가 쌓여야 그래프가 의미 있으므로 <b>1주차에 기록부터 먼저 시작</b></li>
+<li>API: 기간과 대상별 예측과 실제, 평균 오차, 오차 큰 대여소 목록, 기준 초과 여부</li>
+</ul>
+<h3>3-10. 앱 구조</h3>
+<ul>
+<li>저장소 안 <code>app/</code> 폴더에 Flutter 작업
+<ul>
+<li>공통 패키지: 테마(디자인 토큰), API 클라이언트, 카카오 지도 위젯, 공통 컴포넌트</li>
+<li>사용자 앱, 기사 앱: 공통 패키지를 가져다 쓰는 앱 두 개</li>
+</ul>
+</li>
+<li>서버 Docker 이미지에서 <code>app/</code> 폴더 제외</li>
+</ul>
+<hr/>
+<h3>역할 분담</h3>
+<div class="n-tw"><table class="n-table"><thead><tr><th>구분</th><th>디자인 (전지혜)</th><th>개발 (장수연)</th></tr></thead><tbody><tr><th>맡는 일</th><td>  • 앱 두 개 화면 디자인<br/>  • 웹 새 기능 부분 디자인 (사용자, 기사, 관리자)<br/>  • 공통 컴포넌트와 디자인 토큰 정리<br/>  • 스플래시</td><td>  • 백엔드 API와 DB<br/>  • Flutter 앱 두 개 구현<br/>  • 웹 새 기능 구현<br/>  • AI 모델 (고장 판별, 챗봇)<br/>  • 앱 아이콘, 배포, README</td></tr><tr><th>넘기는 것</th><td>  • 차수별 디자인 파일 링크<br/>  • 화면 PNG</td><td>  • 고장 종류 목록, 챗봇 응답 예시 등 디자인에 필요한 정보<br/>  • 구현 화면 캡처</td></tr><tr><th>확인하는 것</th><td>  • 구현 화면이 디자인과 맞는지</td><td>  • 디자인이 기능 흐름과 맞는지</td></tr></tbody></table></div>
+<h3>디자인 전달 흐름</h3>
+<pre class="mermaid">flowchart LR
+    A["1️⃣ 디자인 1차&lt;br/&gt;12월 31일"] --&gt; B["테마와 로그인 화면 반영"]
+    C["2️⃣ 디자인 2차&lt;br/&gt;1월 5일"] --&gt; D["지도, 이용 중, 지시서 화면 반영"]
+    E["3️⃣ 디자인 3차&lt;br/&gt;1월 8일"] --&gt; F["고장 신고 AI, 최단 경로, 챗봇, 알림 화면 반영"]
+    G["4️⃣ 디자인 마무리&lt;br/&gt;1월 14일"] --&gt; H["나머지 화면과 관리자 웹 반영"]</pre>
+<ul>
+<li>디자인이 넘어오기 전에는 같은 기능의 백엔드와 모델을 먼저 개발</li>
+<li>디자인이 늦어지면 기존 웹 모습으로 임시 화면을 만들고 나중에 교체</li>
+</ul>
+<h3>일정표</h3>
+<div class="n-tw"><table class="n-table"><thead><tr><th>기간</th><th>디자인</th><th>개발</th></tr></thead><tbody><tr><th>12.24 ~ 12.31</th><td>  • 공통 스타일과 컴포넌트 모음<br/>  • 스플래시<br/>  • 로그인과 회원가입</td><td>  • 이슈와 마일스톤 생성<br/>  • Flutter 뼈대, 공통 패키지, API 클라이언트, 지도 위젯<br/>  • 소셜 로그인 서버와 DB 변경<br/>  • 예상 재고 API, 예측 기록 시작<br/>  • 고장 종류 확정과 사진 수집<br/>  • 챗봇용 이용 안내 문서 정리</td></tr><tr><th>1.1 ~ 1.5</th><td>  • 대여소 지도, 상세와 재고 예측, QR, 이용 중<br/>  • 지시서 목록, 오늘 작업 요약<br/>  • 웹의 같은 기능 부분</td><td>  • 1차 디자인 반영 (테마, 로그인 화면)<br/>  • 카카오와 구글 콘솔 설정, 실제 로그인 확인<br/>  • 이용 중 API, 오늘 작업 요약 API<br/>  • 고장 판별 모델 1차 학습<br/>  • Firebase 프로젝트와 기기 토큰 저장</td></tr><tr><th>1.6 ~ 1.8</th><td>  • 고장 신고 사진과 AI 판별 (관리자 포함)<br/>  • 최단 경로<br/>  • 챗봇<br/>  • 알림과 출근길 알림</td><td>  • 2차 디자인 반영 (지도, 이용 중, 지시서 화면, 웹)<br/>  • 최단 경로 계산 API<br/>  • 사진 업로드와 판별 API<br/>  • RAG 검색과 에이전트 도구</td></tr><tr><th>1.9 ~ 1.14</th><td>  • 이력, 설정, 메뉴<br/>  • 관리자 예측 비교와 지시서 관리<br/>  • 상태 화면<br/>  • 피드백 반영</td><td>  • 3차 디자인 반영 (고장 신고, 경로 지도, 챗봇, 알림)<br/>  • 푸시 발송 (지시서, 재고 부족, 출근길)<br/>  • 관리자 고장 신고 확인 API, 예측 비교 API</td></tr><tr><th>1.15 ~ 1.21</th><td>  • 구현 화면 확인과 수정 요청</td><td>  • 마무리 디자인 반영 (나머지 화면, 관리자 웹)<br/>  • 전체 흐름 테스트<br/>  • develop ⇒ main 배포<br/>  • APK 릴리스와 README 고도화 구역</td></tr></tbody></table></div>
+<h3>작업 방식</h3>
+<ul>
+<li>기능마다 GitHub 이슈를 먼저 열고, 작업 브랜치에서 개발한 뒤 PR 본문에 closes #이슈번호로 연결</li>
+<li>develop에서 feature/기능 브랜치를 만들고 develop으로 PR (팀 CONTRIBUTING 규칙 그대로)</li>
+<li>PR마다 타입 라벨(feat, fix, docs 등) 하나 필수 (PR 라벨 검사 통과 조건)</li>
+<li>main 병합은 차수 마무리 때 develop에서 릴리스 PR로 진행</li>
+<li>이슈는 마일스톤 세 개로 묶기 (1주차 12월 31일, 2주차 1월 8일, 3주차 1월 14일)</li>
+</ul>
+<p><span style="background:rgba(212,76,71,.13);">📢 디자인은 차수마다 디자인 이슈 하나로 주고받고, 피드백은 이슈 댓글로 남기기 (카카오톡은 개인적인 질문이나 급한 연락에만 사용)</span></p>
+<p><span style="background:rgba(212,76,71,.13);">📢 기능이 애매한 부분은 디자인 쪽에서 짐작하지 않고 이슈로 질문, 개발 쪽은 하루 안에 답변</span></p>
+<h3>처음 열 이슈 목록</h3>
+<div class="n-tw"><table class="n-table"><thead><tr><th>이슈 제목</th><th>라벨</th><th>마일스톤</th></tr></thead><tbody><tr><td>Flutter 앱 뼈대와 공통 패키지</td><td>feat</td><td>1주차</td></tr><tr><td>카카오 및 구글 로그인 서버</td><td>feat</td><td>1주차</td></tr><tr><td>예상 재고 API와 예측 기록 시작</td><td>feat</td><td>1주차</td></tr><tr><td>고장 사진 데이터 수집과 판별 모델 1차</td><td>feat</td><td>1주차</td></tr><tr><td>로그인 화면 (앱 두 개, 웹)</td><td>feat</td><td>2주차</td></tr><tr><td>대여소 지도, 상세, 이용 중 화면</td><td>feat</td><td>2주차</td></tr><tr><td>지시서 목록과 오늘 작업 요약</td><td>feat</td><td>2주차</td></tr><tr><td>최단 경로 계산과 경로 지도</td><td>feat</td><td>2주차</td></tr><tr><td>고장 신고 사진과 AI 판별 연결</td><td>feat</td><td>2주차</td></tr><tr><td>RAG와 에이전트 챗봇</td><td>feat</td><td>3주차</td></tr><tr><td>푸시 알림과 출근길 알림</td><td>feat</td><td>3주차</td></tr><tr><td>관리자 웹 고장 신고 확인과 예측 비교</td><td>feat</td><td>3주차</td></tr><tr><td>APK 배포와 README 고도화</td><td>docs</td><td>3주차</td></tr></tbody></table></div>
+<p><span style="background:rgba(120,120,120,.12);">⚠ 연말연시로 작업이 어려운 날이 있으면 이슈나 카카오톡으로 미리 일정 조정</span></p>

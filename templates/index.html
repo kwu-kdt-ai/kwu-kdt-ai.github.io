@@ -367,7 +367,8 @@ function own(n,x){var c=OWN[n]||OWN['전체'];return '<span class="own" style="b
 function st(s){if(!s)return '';var c=ST[s]||ST['시작 전'];return '<span class="st" style="background:'+c[0]+';color:'+c[1]+'"><i style="background:'+c[1]+'"></i>'+esc(s)+'</span>'}
 function icoIn(i){return i.charAt(0)==='/'?'<img src="'+esc(i)+'" alt="">':esc(i)}  /* 이모지 또는 노션 기본 아이콘 그림 주소 */
 function ico(e){return e.i?'<span class="ico">'+icoIn(e.i)+'</span>':''}
-function plink(p,id){return '#'+p+'/n/'+id}
+function tabOf(p,id){var c=id,n=0;if(!IX||!IX[c])return 'n';while(IX[c].parent&&IX[IX[c].parent]&&n++<20)c=IX[c].parent;return (PROJ[p].adv||[]).indexOf(c)>=0?'g':'n'}  /* 고도화 문서면 고도화 탭 */
+function plink(p,id){return '#'+p+'/'+tabOf(p,id)+'/'+id}
 function title(e){return esc(e.t||'제목 없음')}
 function linked(k){return IX[k].n||(KIDS[k]||[]).length}
 function ext(a){return ' href="'+esc(a)+'" target="_blank" rel="noopener"'}
@@ -385,8 +386,8 @@ function home(){
 }
 
 /* ---------- project shell ---------- */
-var TABS=[['ov','개요'],['readme','README'],['n','노션 기록']];
-function shell(k){var p=PROJ[k],v=$('#v-'+k);
+var TABS=[['ov','개요'],['readme','README'],['n','노션 기록'],['g','고도화']];
+function shell(k){var p=PROJ[k],v=$('#v-'+k),tabs=TABS.filter(function(t){return t[0]!=='g'||p.adv.length});
   var info='';
   if(p.title)info+='<tr><td class="k">소개</td><td>'+esc(p.title)+'</td></tr>';
   if(p.period)info+='<tr><td class="k">기간</td><td>'+esc(p.period).replace(/\s*(\([^)]*\))\s*$/,' <span class="pd">$1</span>')+'</td></tr>';
@@ -395,10 +396,11 @@ function shell(k){var p=PROJ[k],v=$('#v-'+k);
   v.innerHTML='<div class="phead"><div class="in">'+
    '<div class="ph"><div class="ptitle"><img src="assets/'+k+'.png" alt=""><h1>'+k+'</h1></div>'+
    '<table class="pinfo">'+info+'</table></div>'+
-   '<nav class="tabs">'+TABS.map(function(t){return '<a href="#'+k+(t[0]==='ov'?'':'/'+t[0])+'" data-t="'+t[0]+'">'+t[1]+'</a>'}).join('')+'<i class="ink"></i></nav></div></div>'+
+   '<nav class="tabs">'+tabs.map(function(t){return '<a href="#'+k+(t[0]==='ov'?'':'/'+t[0])+'" data-t="'+t[0]+'">'+t[1]+'</a>'}).join('')+'<i class="ink"></i></nav></div></div>'+
    '<section class="panel" data-t="ov"><div class="wrap"><div class="doc">'+p.ov+'</div></div></section>'+
    '<section class="panel" data-t="readme"><div class="wrap">'+(p.readmes.length>1?'<nav class="rtabs">'+p.readmes.map(function(r,i){return '<a href="#'+k+'/readme'+(i?'/'+r[0]:'')+'" data-r="'+r[0]+'">'+esc(r[1])+'</a>'}).join('')+'</nav>':'')+'<article class="md"><div class="loading">불러오는 중…</div></article></div></section>'+
-   '<section class="panel" data-t="n"><div class="nwrap"></div></section>';
+   '<section class="panel" data-t="n"><div class="nwrap"></div></section>'+
+   (p.adv.length?'<section class="panel" data-t="g"><div class="nwrap"></div></section>':'');
 }
 
 /* ---------- DB (노션 페이지 안의 표 · 달력) ---------- */
@@ -481,13 +483,19 @@ function dbBlock(box,ds,name,proj){
 }
 
 /* ---------- 노션 기록 ---------- */
-function showPage(proj,id){
-  var main=$('#v-'+proj+' .nwrap');
+function showPage(proj,id,tab){
+  tab=tab||'n';var main=$('#v-'+proj+' .panel[data-t="'+tab+'"] .nwrap'),adv=PROJ[proj].adv;
   loadIx().then(function(){
+    if(id&&IX[id]&&tabOf(proj,id)!==tab){location.replace(plink(proj,id));return}  /* 팀 프로젝트 기록과 고도화 문서는 각자 탭에서 */
+    if(tab==='g'&&(!id||!IX[id])){
+      if(adv.length!==1){advHome(proj,main);return}
+      id=adv[0];
+    }
     var root=PROJ[proj].root;if(!id||!IX[id])id=root;
     var e=IX[id];
     var chain=[],c=e.parent;while(c&&IX[c]&&chain.length<8){chain.unshift(c);c=IX[c].parent}
     var crumb=chain.map(function(k){return '<a href="'+plink(proj,k)+'">'+ico(IX[k])+title(IX[k])+'</a><span>/</span>'}).join('');
+    if(tab==='g'&&adv.length>1)crumb='<a href="#'+proj+'/g">고도화</a><span>/</span>'+crumb;
     var props='';
     if(e.w.length)props+='<tr><td class="k">담당자</td><td>'+e.w.map(function(w){return own(w)}).join('')+'</td></tr>';
     if(e.d)props+='<tr><td class="k">날짜</td><td>'+fmtD(e)+'</td></tr>';
@@ -499,6 +507,10 @@ function showPage(proj,id){
     get('notion/'+id+'.html').then(function(h){if(main.getAttribute('data-id')!==id)return;body.innerHTML=h;enhance(body,proj);runMermaid(body)}).catch(function(){body.innerHTML='<div class="nempty">페이지를 불러오지 못했습니다.</div>'});
   });
 }
+function advHome(proj,main){  /* 고도화 첫 화면: 고도화 문서 목록 */
+  main.setAttribute('data-id','');fx(main);
+  main.innerHTML='<h1 class="ntitle">고도화</h1><div class="notion">'+PROJ[proj].adv.map(function(c){return '<a class="n-page" href="'+plink(proj,c)+'">'+title(IX[c])+'</a>'}).join('')+'</div>';
+  pageIcons($('.notion',main))}
 function appendKids(body,proj,id){var k=KIDS[id]||[];if(!k.length||IX[k[0]].ds)return;
   body.insertAdjacentHTML('beforeend',k.map(function(c){return '<a class="n-page" href="'+plink(proj,c)+'">'+title(IX[c])+'</a>'}).join(''));pageIcons(body)}
 function enhance(body,proj){
@@ -518,7 +530,7 @@ function enhance(body,proj){
   pageIcons(body);
 }
 function pageIcons(body){  /* 하위 페이지 링크 앞에 노션 페이지 아이콘 (없으면 기본 문서 모양) */
-  $$('a.n-page',body).forEach(function(a){if(a.querySelector('.nic'))return;var m=/\/n\/([0-9a-f]{32})/.exec(a.getAttribute('href')||''),e=m&&IX[m[1]];
+  $$('a.n-page',body).forEach(function(a){if(a.querySelector('.nic'))return;var m=/\/[ng]\/([0-9a-f]{32})/.exec(a.getAttribute('href')||''),e=m&&IX[m[1]];
     if(e&&e.i){a.classList.add('hasic');a.insertAdjacentHTML('afterbegin','<span class="nic">'+icoIn(e.i)+'</span>')}})}
 document.addEventListener('click',function(ev){var im=ev.target;if(im.tagName==='IMG'&&im.closest('.n-img')){var z=document.createElement('div');z.className='zoom';z.innerHTML='<img src="'+im.src+'" alt="">';z.onclick=function(){z.remove()};document.body.appendChild(z)}});
 
@@ -556,7 +568,7 @@ function route(){
   nav.setAttribute('data-t',tab);ink(nav,!!was&&was!==tab);
   $$('.panel',v).forEach(function(p){p.classList.toggle('on',p.getAttribute('data-t')===tab)});
   var panel=$('.panel[data-t="'+tab+'"]',v);
-  if(tab==='n')showPage(proj,parts[2]);
+  if(tab==='n'||tab==='g')showPage(proj,parts[2],tab);
   if(tab==='readme')loadReadme(proj,parts[2],$('.md',panel));
   var tabs=$(".tabs",v),top=tabs.getBoundingClientRect().top+window.scrollY-$(".top").offsetHeight;
   if(window.scrollY>top||(tab!=='ov'&&parts[2]))window.scrollTo({top:Math.max(0,top),behavior:RM?'auto':'smooth'});

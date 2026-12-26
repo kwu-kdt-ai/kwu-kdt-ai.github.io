@@ -1,0 +1,82 @@
+
+<h3>기능 목록</h3>
+<p><span style="background:rgba(120,120,120,.12);">⚠ Oracle 무료 VM 메모리가 작으므로 판별 모델과 챗봇을 함께 올릴 때 메모리 사용량 확인</span></p>
+<div class="n-tw"><table class="n-table"><thead><tr><th>기능</th><th>사용자 앱</th><th>기사 앱</th><th>사용자 웹</th><th>기사 웹</th><th>관리자 웹</th></tr></thead><tbody><tr><td>1️⃣ 카카오 및 구글 로그인</td><td>O</td><td>O (계정 연결 후)</td><td>O</td><td>O (계정 연결 후)</td><td></td></tr><tr><td>2️⃣ 재고 예측 보기</td><td>O</td><td></td><td>O</td><td></td><td></td></tr><tr><td>3️⃣ 이용 중 화면</td><td>O</td><td></td><td>O</td><td></td><td></td></tr><tr><td>4️⃣ 고장 신고 사진과 AI 판별</td><td>O</td><td>O (사진 보기)</td><td>O</td><td>O (사진 보기)</td><td>O (확인과 수정)</td></tr><tr><td>5️⃣ RAG와 에이전트 챗봇</td><td>O</td><td></td><td>O</td><td></td><td></td></tr><tr><td>6️⃣ 푸시 알림 (재고 부족, 새 지시서)</td><td>O</td><td>O</td><td>알림 목록</td><td>알림 목록</td><td>O (발송 안내)</td></tr><tr><td>7️⃣ 출근길 재고 알림</td><td>O</td><td></td><td>O (설정)</td><td></td><td></td></tr><tr><td>8️⃣ 최단 경로</td><td></td><td>O</td><td></td><td>O</td><td></td></tr><tr><td>9️⃣ 오늘 작업 요약</td><td></td><td>O</td><td></td><td>O</td><td>O (기사별 현황)</td></tr><tr><td>🔟 예측과 실제 비교</td><td></td><td></td><td></td><td></td><td>O</td></tr></tbody></table></div>
+<details class="n-toggle"><summary><h3>1️⃣ 카카오 및 구글 로그인</h3></summary><div class="n-tb"><ul>
+<li>앱이 받은 카카오와 구글 ID 토큰을 서버가 검증한 뒤 기존과 같은 JWT 발급 (Supabase Auth는 사용하지 않음)</li>
+<li>social_account 테이블 추가 (account_id, provider, provider_sub, email, created_at)</li>
+<li>account.password_hash를 빈 값 허용으로 변경 (Alembic 폴더가 없어 TiDB에서 직접 변경)</li>
+<li>소셜 첫 로그인은 일반 회원으로 자동 가입, 기사는 사번 로그인 후 계정을 연결한 경우에만 소셜 로그인 가능, 관리자는 소셜 로그인 제외</li>
+<li>카카오 이메일은 선택 동의라 비어 있을 수 있으므로 provider_sub로 사용자 식별</li>
+</ul>
+<pre><code>POST /auth/google        앱, ID 토큰
+POST /auth/kakao         앱, ID 토큰
+POST /auth/kakao/code    웹, 인가 코드
+POST /auth/link          설정에서 계정 연결
+토큰 재발급 엔드포인트    앱 로그인 유지 (지금 JWT는 60분)</code></pre>
+<ul>
+<li>준비할 것: Google Cloud OAuth 클라이언트(안드로이드, 웹), 카카오 콘솔의 카카오 로그인과 OpenID Connect 켜기, 패키지 이름과 키 해시 등록</li>
+</ul>
+<p><span style="background:rgba(120,120,120,.12);">⚠ password_hash 변경은 운영 DB를 직접 바꾸는 작업이므로 백업 후 진행</span></p></div></details>
+<details class="n-toggle"><summary><h3>2️⃣ 재고 예측 보기</h3></summary><div class="n-tb"><ul>
+<li>이미 있는 GET /predict/stations/{station_id} (다음 1시간 대여와 반납 건수 예측) 활용</li>
+<li>거치대 수 기준으로 예상 재고 상태(여유, 보통, 혼잡, 가득) 계산</li>
+<li>대여소 상세용 새 API로 지금 대수, 예상 대수, 예상 상태 반환</li>
+<li>같은 계산을 이용 중 화면, 챗봇, 출근길 알림에서 함께 사용</li>
+</ul>
+<pre><code>1시간 뒤 예상 재고 = 지금 재고 + 예측 반납 − 예측 대여</code></pre></div></details>
+<details class="n-toggle"><summary><h3>3️⃣ 이용 중 화면</h3></summary><div class="n-tb"><ul>
+<li>지금 이용 중인 대여 조회 API와 현재 위치 기준 반납 가능한 가까운 대여소 API (빈 거치대 수, 예상 상태 포함)</li>
+<li>앱을 다시 열면 서버에서 이용 중 상태를 받아 화면 복원</li>
+</ul></div></details>
+<details class="n-toggle"><summary><h3>4️⃣ 고장 신고 사진과 AI 판별</h3></summary><div class="n-tb"><ul>
+<li>모델 저장소로 쓰는 Supabase Storage에 고장 사진 공간 추가</li>
+<li>신고 테이블에 사진 주소, AI 판별 결과, 판별 확률, 최종 고장 종류, 판별 출처(AI, 사용자 수정, 관리자 수정) 칼럼 추가</li>
+<li>고장 종류 분류 모델은 EfficientNet 또는 MobileNet 계열 사전 학습 모델을 전이 학습 (타이어, 체인, 브레이크, 안장, 페달, 잠금장치와 단말기, 바구니와 핸들, 기타)</li>
+<li>데이터는 직접 촬영과 공개 이미지로 모으고, 관리자가 고친 결과는 다음 학습 자료로 재사용</li>
+<li>Oracle VM에서 CPU로 돌릴 수 있는 작은 모델로 서빙</li>
+<li>사진 업로드와 판별 결과 API, 관리자 고장 종류 수정 API</li>
+</ul>
+<pre class="mermaid">flowchart LR
+    A["사용자 앱&lt;br/&gt;사진 촬영"] --&gt; B["AI 판별&lt;br/&gt;고장 종류 추천"]
+    B --&gt; C["사용자 확인 및 수정"]
+    C --&gt; D["관리자 웹&lt;br/&gt;확인 및 수정"]
+    D --&gt; E["기사 앱&lt;br/&gt;수거 지시"]
+    D -.-&gt;|"수정 결과 재학습"| B</pre>
+<p><span style="background:rgba(120,120,120,.12);">⚠ 데이터가 부족하면 정확도가 낮으므로 처음에는 "AI 추천"으로만 보여 주고 사용자와 관리자가 고칠 수 있게 설계</span></p>
+<p><span style="background:rgba(212,76,71,.13);">📢 고장 종류 목록이 정해지면 칩 디자인에 필요하므로 지혜 님께 바로 공유</span></p></div></details>
+<details class="n-toggle"><summary><h3>5️⃣ RAG와 에이전트 챗봇</h3></summary><div class="n-tb"><ul>
+<li>대여 방법, 반납과 임시 잠금, 안전 수칙, 요금 안내, 이용 대상, 자주 묻는 질문을 문서로 정리해 임베딩</li>
+<li>벡터 검색 후 답변과 참고 자료를 함께 반환</li>
+<li>실시간 상황을 묻는 질문은 에이전트가 도구 호출 (근처 대여소 검색, 대여소 지금 재고 조회, 대여소 예상 재고 조회)</li>
+<li>응답은 답변 글, 참고 자료 목록, 대여소 카드 목록, 진행 단계로 구성 ("실시간 재고 확인 중" 표시용)</li>
+<li>대화 엔드포인트 하나로 운영하며 스트리밍 여부는 개발하면서 결정</li>
+</ul>
+<pre class="mermaid">flowchart LR
+    Q["질문"] --&gt; R{"실시간 상황인가"}
+    R --&gt;|"아니요"| RAG["이용 안내 문서 검색"] --&gt; A["답변과 참고 자료"]
+    R --&gt;|"예"| T["도구 호출&lt;br/&gt;근처 대여소, 지금 재고, 예상 재고"] --&gt; C["답변과 대여소 카드"]</pre></div></details>
+<details class="n-toggle"><summary><h3>6️⃣ 푸시 알림과 7️⃣ 출근길 재고 알림</h3></summary><div class="n-tb"><ul>
+<li>Firebase 프로젝트를 만들어 앱에 FCM을 연결하고 서버는 Firebase Admin으로 발송</li>
+<li>기기 토큰, 알림 설정(즐겨찾기 대여소별 재고 부족 알림, 출근길 알림의 대여소와 요일과 시간), 알림 기록 테이블 추가</li>
+<li>새 지시서는 관리자가 지시서를 보낼 때 담당 기사에게 발송</li>
+<li>재고 부족은 기존 APScheduler 작업에 예상 재고 확인을 붙여 기준 아래로 떨어질 때 발송</li>
+<li>출근길 알림은 정해 둔 요일과 시간에 예상 재고를 계산해 발송</li>
+<li>웹은 휴대폰 푸시 대신 알림 기록 테이블을 읽어 알림 목록에 표시</li>
+</ul></div></details>
+<details class="n-toggle"><summary><h3>8️⃣ 최단 경로 (기사 앱)</h3></summary><div class="n-tb"><ul>
+<li>기사의 현재 위치와 처리할 대여소(수거, 배치, 고장 수거)를 받아 방문 순서 계산</li>
+<li>가까운 곳부터 고르는 방식으로 시작해 2-opt로 순서 개선, 수거 뒤 배치 순서와 트럭 적재 대수 조건은 2단계에 추가</li>
+<li>처음에는 직선 거리를 쓰고, 이후 카카오모빌리티 길찾기 API로 실제 도로 거리 적용 검토 (키 발급과 무료 사용량 확인 필요)</li>
+<li>방문 순서, 구간 거리, 총 거리와 예상 시간 반환, 다시 계산 요청 지원</li>
+</ul></div></details>
+<details class="n-toggle"><summary><h3>9️⃣ 오늘 작업 요약</h3></summary><div class="n-tb"><ul>
+<li>기사별 오늘 처리한 지시서 수, 옮긴 자전거 대수, 이동 거리를 돌려주는 API</li>
+<li>관리자 지시서 관리 화면의 기사별 현황에도 같은 API 사용</li>
+</ul></div></details>
+<details class="n-toggle"><summary><h3>🔟 예측과 실제 비교 (관리자 웹)</h3></summary><div class="n-tb"><ul>
+<li>예측 기록 테이블 추가 (대여소, 예측한 시간, 예측 대수, 실제 대수)</li>
+<li>스케줄러가 예측할 때마다 기록하고, 한 시간 뒤 실시간 재고로 실제 대수 기록</li>
+<li>기간과 대상별 예측과 실제, 평균 오차, 오차 큰 대여소 목록, 기준 초과 여부 API</li>
+</ul>
+<p><span style="background:rgba(120,120,120,.12);">⚠ 기록이 쌓여야 그래프가 의미 있으므로 1주차에 예측 기록부터 시작</span></p></div></details>
