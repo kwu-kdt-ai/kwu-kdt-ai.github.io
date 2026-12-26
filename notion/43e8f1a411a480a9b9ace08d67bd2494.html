@@ -21,7 +21,7 @@
     H --&gt; S</pre>
 <h2>1. DB · ORM 구조</h2>
 <ul>
-<li>MySQL (배포는 MySQL 호환 TiDB Cloud) + PyMySQL 드라이버</li>
+<li>MySQL + PyMySQL 드라이버</li>
 <li>SQLAlchemy ORM으로 테이블을 파이썬 클래스로 매핑, Alembic으로 스키마 변경 이력 관리</li>
 <li>서비스용 테이블(<code>account</code>, <code>rental</code>, <code>dispatch</code> 등)과 머신러닝용 대용량 테이블을 분리해 조회 부하 격리</li>
 </ul>

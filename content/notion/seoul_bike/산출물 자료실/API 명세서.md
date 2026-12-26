@@ -7,9 +7,8 @@ id: 43e8f1a411a480cabdd7f718b440e3a2
 형식: html
 ---
 
-<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><p>FastAPI 기반 REST API · 전체 명세는 Swagger 문서([배포 주소]/docs)에서 확인 · 로그인 후 JWT 액세스 토큰으로 역할별 접근 제어</p></div></div>
+<div class="n-callout" style="background:rgba(120,120,120,.12);"><div class="n-ci">📌</div><div class="n-cb"><p>FastAPI 기반 REST API, 전체 명세는 서버 실행 후 Swagger 문서(/docs)에서 확인하고 로그인 후 JWT 액세스 토큰으로 역할별 접근 제어</p></div></div>
 <ul>
-<li>Swagger 문서 <a href="https://seoul-bike.168-110-15-196.sslip.io/docs">seoul-bike.168-110-15-196.sslip.io/docs</a></li>
 <li>라우터 코드 <a href="https://github.com/kwu-kdt-ai/seoul_bike/tree/main/routers">routers/</a></li>
 </ul>
 <h2>인증 <code>auth.py</code></h2>

@@ -1,0 +1,102 @@
+
+<p>↗️ <a href="https://seoul-bike.168-110-15-196.sslip.io/">배포 서버</a></p>
+<p>↗️ <a href="https://seoul-bike.168-110-15-196.sslip.io/docs">API 문서</a></p>
+<h1>구조</h1>
+<hr/>
+<pre class="mermaid">flowchart LR
+    D["개발자"] --&gt;|"main 병합"| G["GitHub Actions&lt;br/&gt;deploy-oracle.yml"]
+    G --&gt;|"update.sh 실행"| C
+    U["사용자"] --&gt;|"HTTPS"| C
+    subgraph VM["Oracle 무료 VM"]
+        C["Caddy&lt;br/&gt;인증서 발급 및 주소별 연결"] --&gt; S["따릉이 서버&lt;br/&gt;FastAPI, Docker"]
+        C --&gt; SD["졸음 가드 서버"]
+    end
+    S --&gt; DB[("TiDB Cloud")]
+    S --&gt; M["Supabase Storage&lt;br/&gt;챔피언 모델"]</pre>
+<h1>구성</h1>
+<hr/>
+<ul>
+<li>Oracle Cloud 무료 VM에 Docker로 서버 실행</li>
+<li>main 병합 시 GitHub Actions가 VM의 deploy/<a href="http://update.sh/">update.sh</a>를 실행해 자동 재배포</li>
+<li>Caddy가 인증서를 자동으로 발급 및 갱신하고, http 접속은 https로 전환</li>
+<li>DB는 TiDB Cloud 무료 플랜(MySQL 호환)을 쓰며 기존 PyMySQL 코드 그대로 연결</li>
+<li>예측 모델은 Supabase Storage의 챔피언 모델을 서버 시작 시 불러와 사용</li>
+<li>같은 VM에서 졸음 가드 서버도 함께 운영하며 Caddy가 주소별로 연결</li>
+</ul>
+<p><span style="background:rgba(120,120,120,.12);">⚠ main에 병합하면 바로 VM에 배포되어 약 30초간 서비스가 멈추므로 병합 시점 주의</span></p>
+<h1>설정</h1>
+<hr/>
+<h3>1️⃣ 처음 설치</h3>
+<ul>
+<li>VM에서 deploy/setup_<a href="http://oracle.sh/">oracle.sh</a> 한 번 실행 (Docker 설치, VM 방화벽 80번과 443번 열기, 빌드 및 실행)</li>
+<li>Oracle 콘솔 VCN 기본 보안 목록에 TCP 80번과 443번 수신 규칙 추가 (소스 0.0.0.0/0)</li>
+</ul>
+<h3>2️⃣ 자동 배포</h3>
+<ul>
+<li>GitHub 저장소 Actions 설정에 변수 DEPLOY_HOST(VM 공인 IP)와 시크릿 DEPLOY_SSH_KEY(VM SSH 개인 키) 등록</li>
+<li>DEPLOY_HOST가 비어 있으면 자동 배포를 건너뜀</li>
+</ul>
+<h3>3️⃣ HTTPS와 도메인</h3>
+<ul>
+<li>.env의 SITE_DOMAIN에 주소를 넣으면 Caddy가 HTTPS로 서비스하고, 비워 두면 HTTP(80번)만 사용</li>
+<li>도메인을 바꾸면 카카오 개발자 콘솔의 Web 사이트 도메인에도 새 주소를 등록해야 지도가 표시됨</li>
+</ul>
+<h3>4️⃣ 환경 변수</h3>
+<pre><code class="language-bash"># DB (클라우드 DB는 DB_SSL=true)
+DB_HOST=
+DB_PORT=
+DB_USER=
+DB_PASSWORD=
+DB_NAME=
+DB_SSL=true
+
+# 로그인과 지도
+SECRET_KEY=
+KAKAO_JAVASCRIPT_API_KEY=
+
+# 실시간 수집
+ASOS_WEATHER_KEY=
+AIR_KOREA_KEY=
+RT_BIKE_STATUS_KEY=
+WEATHER_HUB_KEY=
+
+# HTTPS
+SITE_DOMAIN=seoul-bike.168-110-15-196.sslip.io</code></pre><div class="n-cap">VM의 ~/seoul_bike/.env</div>
+<h3>5️⃣ 계정</h3>
+<ul>
+<li>회원가입은 일반 회원(user)만 가능</li>
+<li>관리자와 기사 계정은 일반 회원으로 가입한 뒤 DB account 테이블의 role을 admin 또는 driver로 변경</li>
+<li>기사는 district_id도 지정 (1 마포구, 2 강서구, 3 송파구, 4 영등포구)</li>
+</ul>
+<h1>진행 기록</h1>
+<hr/>
+<div class="n-tw"><table class="n-table"><thead><tr><th>날짜</th><th>한 일</th></tr></thead><tbody><tr><td>12.11</td><td>  • 협업 규칙(CONTRIBUTING), PR 템플릿, PR 라벨 자동 검사 추가<br/>  • 고장 신고 화면 XSS 및 지시서 시작 500 오류 수정<br/>  • 대여 이력 표본 수집 모드 추가<br/>  • MLflow 서버 없이 Storage에서 챔피언 모델 로드</td></tr><tr><td>12.12 ~ 12.13</td><td>  • Oracle 무료 VM 배포 및 TiDB Cloud 전환<br/>  • 수집 스크립트 연결 끊김 대응과 날씨 수집 재시도 개선<br/>  • 마스터 테이블 적재 방식을 TiDB 메모리 한도에 맞게 변경<br/>  • Caddy로 HTTPS 적용</td></tr><tr><td>12.18 ~ 12.21</td><td>  • README 개발 기간과 팀 표 정리<br/>  • 배포 브랜치를 main으로 변경하고 배포 주소 변경<br/>  • README를 현재 코드 기준으로 갱신</td></tr></tbody></table></div>
+<h1>배포 서버 화면</h1>
+<hr/>
+<ul>
+<li>배포 서버에 실제로 로그인해서 찍은 화면 (2026-12-22 기준)</li>
+<li>배포 DB에 아직 지시서, 고장 신고, 대여 이력이 없어 해당 목록은 빈 상태</li>
+</ul>
+<details class="n-toggle"><summary><h4>배포 서버 화면 캡처</h4></summary><div class="n-tb"><div class="n-tabs"><div class="n-tabbar"><button class="on">일반 회원</button><button class="">관리자</button><button class="">기사</button><button class="">로그인 · 회원가입</button><button class="">모바일</button></div><div class="n-tab on"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/4408f1a411a48019ae75e8653dc9872e_4428f1a4.png"/><figcaption class="n-cap">첫 접속 시 이용안내 팝업 · 이용 대상 · 요금 · 대여 방법 · 안전 수칙</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/4408f1a411a48019ae75e8653dc9872e_4428f1a4.png"/><figcaption class="n-cap">대여소 지도 · 실시간 대여소 현황 703곳</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/4408f1a411a48019ae75e8653dc9872e_4428f1a4.png"/><figcaption class="n-cap">대여소 상세 · 일반 · 새싹 자전거 재고와 대여하기 · 고장 신고 버튼</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/4408f1a411a48019ae75e8653dc9872e_4428f1a4.png"/><figcaption class="n-cap">대여 · 반납 이력 (빈 상태)</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/4408f1a411a48019ae75e8653dc9872e_4428f1a4.png"/><figcaption class="n-cap">일반 회원 프로필 · 기본 정보와 이용 통계</figcaption></figure></div><div class="n-tab"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/4408f1a411a48019ae75e8653dc9872e_4428f1a4.png"/><figcaption class="n-cap">관제 지도 · 전체 대여소 재고 현황</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/4408f1a411a48019ae75e8653dc9872e_4428f1a4.png"/><figcaption class="n-cap">대여소 상세 · 지시서 쓰기로 이동</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/4408f1a411a48019ae75e8653dc9872e_4428f1a4.png"/><figcaption class="n-cap">지시서 관리 (빈 상태)</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/4408f1a411a48019ae75e8653dc9872e_4428f1a4.png"/><figcaption class="n-cap">AI 자동 추천 지시서</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/4408f1a411a48019ae75e8653dc9872e_4428f1a4.png"/><figcaption class="n-cap">지시서 작성</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/4408f1a411a48019ae75e8653dc9872e_4428f1a4.png"/><figcaption class="n-cap">고장 신고 관리 (빈 상태)</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/4408f1a411a48019ae75e8653dc9872e_4428f1a4.png"/><figcaption class="n-cap">데이터 분석 · 요약 지표와 이동 흐름</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/4408f1a411a48019ae75e8653dc9872e_4428f1a4.png"/><figcaption class="n-cap">요일별 대여량 · 재고 상태 분포 · 시간대별 대여량 · 기후 복합 요인</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/4408f1a411a48019ae75e8653dc9872e_4428f1a4.png"/><figcaption class="n-cap">변수 중요도 · 실제 vs AI 예측 · 대여소 히트맵 · 만성 불균형 대여소</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/4408f1a411a48019ae75e8653dc9872e_4428f1a4.png"/><figcaption class="n-cap">자치구별 대여량 랭킹 · 배차 처리 효율</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/4408f1a411a48019ae75e8653dc9872e_4428f1a4.png"/><figcaption class="n-cap">관리자 프로필</figcaption></figure></div><div class="n-tab"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/4408f1a411a48019ae75e8653dc9872e_4428f1a4.png"/><figcaption class="n-cap">지시서 목록 (빈 상태)</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/4408f1a411a48019ae75e8653dc9872e_4428f1a4.png"/><figcaption class="n-cap">경로 지도</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/4408f1a411a48019ae75e8653dc9872e_4428f1a4.png"/><figcaption class="n-cap">기사 프로필</figcaption></figure></div><div class="n-tab"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/4408f1a411a48019ae75e8653dc9872e_4428f1a4.png"/><figcaption class="n-cap">로그인 · 서비스 소개와 대여소 · 대여 건수 통계</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/4408f1a411a48019ae75e8653dc9872e_4428f1a4.png"/><figcaption class="n-cap">회원가입</figcaption></figure></div><div class="n-tab"><figure class="n-img"><img alt="" loading="lazy" src="/notion/img/4408f1a411a48019ae75e8653dc9872e_4428f1a4.png"/><figcaption class="n-cap">로그인</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/4408f1a411a48019ae75e8653dc9872e_4428f1a4.png"/><figcaption class="n-cap">일반 회원 · 대여소 현황 바텀 시트</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/4408f1a411a48019ae75e8653dc9872e_4428f1a4.png"/><figcaption class="n-cap">일반 회원 · 햄버거 메뉴</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/4408f1a411a48019ae75e8653dc9872e_4428f1a4.png"/><figcaption class="n-cap">기사 · 지시서 목록</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/4408f1a411a48019ae75e8653dc9872e_4428f1a4.png"/><figcaption class="n-cap">기사 · 경로 지도</figcaption></figure>
+<figure class="n-img"><img alt="" loading="lazy" src="/notion/img/4408f1a411a48019ae75e8653dc9872e_4428f1a4.png"/><figcaption class="n-cap">기사 · 햄버거 메뉴</figcaption></figure></div></div></div></details>
