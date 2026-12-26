@@ -10,6 +10,16 @@ id: 3b28f1a411a480ddb50be5a51174ca36
 형식: html
 ---
 
+<h2>진행 기록</h2>
+<ul>
+<li>탐색 범위를 바꿔 3~4개를 실행하는 방식으로 RandomForest 튜닝 분담</li>
+<li>튜닝 파일이 베이스라인을 실행해 MLflow에 잘못 업로드 ⇒ 기록 삭제 후 파일명을 tuning으로 변경</li>
+<li>RMSLE 0, 2분 만에 학습이 끝나는 문제 ⇒ 코드 재작성 (트리 수 100~1000, <code>max_features</code>에 None 추가, 탐색 50회)</li>
+</ul>
+<h2>결과물</h2>
+<ul>
+<li>README 튜닝 결과 표 RandomForest 항목 (RMSLE 0.52536 ⇒ 0.51667)</li>
+</ul>
 <h2>할 일</h2>
 <ul>
 <li>통합 베이스라인으로 RandomForest 2차 튜닝</li>

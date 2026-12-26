@@ -10,6 +10,16 @@ id: 3b28f1a411a480dba0c8fd23fd46b5b0
 형식: html
 ---
 
+<h2>진행 기록</h2>
+<ul>
+<li>MLflow 산출물 저장소를 Supabase Storage로 변경해 앙상블 때 API로 모델을 바로 불러오는 구조로 전환 (07.18 공지)</li>
+<li>기본 모델과 피처 중요도 그림을 Supabase에 자동 저장</li>
+<li>튜닝 최적 파라미터는 태그 대신 JSON 파일(<code>log_dict</code>)로 저장하도록 통일</li>
+</ul>
+<h2>결과물</h2>
+<ul>
+<li>Supabase 버킷의 모델 파일과 <code>best_params.json</code> (README v1.0 트러블슈팅에 기재)</li>
+</ul>
 <h2>할 일</h2>
 <ul>
 <li>Supabase Storage에 <code>mlflow-artifacts</code> 버킷 연결</li>

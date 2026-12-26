@@ -3,7 +3,7 @@ id: a138f1a411a48260938b01db217cd3ad
 제목: 새싹 따릉이 RandomForest, GradientBoosting 튜닝
 아이콘: /notion/icons/gear_gray.svg
 상위_페이지_id: 43e8f1a411a480958334c7453156858b
-순서: 200
+순서: 230
 형식: html
 ---
 

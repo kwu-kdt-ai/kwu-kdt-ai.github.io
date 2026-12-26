@@ -3,7 +3,7 @@ id: 84a8f1a411a482098a0d81f0e70dede4
 제목: 따릉이 전체 Ridge, Lasso, ElasticNet 튜닝
 아이콘: /notion/icons/gear_gray.svg
 상위_페이지_id: 43e8f1a411a480958334c7453156858b
-순서: 220
+순서: 250
 형식: html
 ---
 

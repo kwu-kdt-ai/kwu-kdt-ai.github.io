@@ -3,16 +3,70 @@
 <ul>
 <li>07.15 시작, 07.23까지 같은 담당자가 이어서 진행</li>
 <li>07.27부터 장수연 님이 함께 진행</li>
-<li>다음 작업: <a class="n-link" href="#seoul_bike/n/3b28f1a411a48045a524f048a7c5ff8d">피처 엔지니어링 기반 트러블 슈팅 및 EDA</a> (07.16)</li>
+<li>다음 작업: <a class="n-link" href="#seoul_bike/n/3b28f1a411a48092987bdc0a6bd53b1b">피처 엔지니어링 기반 트러블 슈팅 및 EDA</a> (07.27 ~ 07.29)</li>
+</ul>
+<h2>진행 기록</h2>
+<ul>
+<li>07.15
+<ul>
+<li>오후 분담에서 장수연과 함께 트러블슈팅용 EDA 담당</li>
+<li>새벽 공지로 EDA 노션과 파생 변수 전체 정리 노션 공유, 각자 노션에 남긴 댓글 확인 요청</li>
+</ul>
+</li>
+<li>07.16
+<ul>
+<li>중간점검 피드백 분담에서 트러블 슈팅 전체 EDA 담당</li>
+<li><code>population_dynamic_flux</code>를 이동 흐름으로 설명한 부분의 타당성 문제 제기 ⇒ 단순 변화량이라는 설명 후 인구는 ratio 피처만 쓰기로 정리</li>
+<li>파생 변수 트러블 슈팅 기록을 어느 페이지에 넣을지 조율</li>
+</ul>
+</li>
+<li>07.21
+<ul>
+<li>EDA는 노션 "트러블 슈팅(1)"에 이어서 정리하고, 당일 작업은 "풀스택(1)"에 기록하기로 정리</li>
+<li><code>feature/eda</code> 브랜치에 개인 EDA 노트북과 <code>ml/common_utils.py</code> 추가</li>
+</ul>
+</li>
+<li>07.22
+<ul>
+<li>슬랙과 저장소에 별도 기록 없음</li>
+</ul>
+</li>
+<li>07.23
+<ul>
+<li>MLflow에 올라간 베이스라인 전체 결과를 바탕으로 시각화 자료 재작성</li>
+<li>베이스라인 기준을 파생 변수 생성 후 기본 모델로 맞춰 정리</li>
+</ul>
+</li>
+</ul>
+<h2>결과물</h2>
+<ul>
+<li>노션 문서 "EDA"</li>
+<li>노션 문서 "트러블 슈팅(1)"</li>
+<li>개인 EDA 노트북 <code>ml(전지혜).ipynb</code> (<code>feature/eda</code> 브랜치 07-21 커밋, 현재 태그 <code>archive/eda</code>)</li>
 </ul>
 <h2>할 일</h2>
 <ul>
-<li>피처 엔지니어링 결과를 EDA로 확인하며 가설 세우기</li>
-<li>시간 주기, 도메인 플래그, lag 피처가 수요를 설명하는지 확인</li>
+<li>트러블 슈팅용 EDA 시작 (장수연과 분담)</li>
+<li>모델 공통 피처 중요도 코드로 파생 변수 중요도 분석 후 노션 정리</li>
+<li>파생 변수 실험은 run 접두사 v2로 구분</li>
 <li>부딪힌 문제와 해결 과정을 트러블 슈팅(1)에 기록</li>
+<li>중간 점검(1) 후 트러블 슈팅 전체 EDA 담당</li>
+<li>인구 변화량 피처(<code>population_dynamic_flux</code>)를 이동 흐름으로 설명하기 어렵다는 문제 제기 ⇒ 인구는 ratio 피처만 사용</li>
+<li>파생 변수 트러블 슈팅 기록 위치 조율</li>
+<li>트러블 슈팅(1) EDA 이어서 진행</li>
+<li>로그인 및 회원가입 화면 작업과 병행</li>
+<li>심야 수요 과소예측 원인 확인</li>
+<li>심야 × 지하철역 시너지(<code>subway_last_mile_synergy</code>), 평소 대비 유동 인구 비율(<code>pop_spike_ratio</code>) 점검</li>
+<li>MLflow에 올라간 베이스라인 전체 결과로 시각화 자료 다시 작성</li>
+<li>베이스라인 기준은 파생 변수 생성 후 기본 모델</li>
+<li>트러블 슈팅(1) 기록 정리</li>
 </ul>
 <h2>완료 기준</h2>
 <ul class="n-todo">
+<li>⬜ 버전별 가설, 해결, 결과가 문서에 정리됨</li>
+<li>⬜ 남은 문제 목록 공유</li>
 <li>⬜ 첫 번째 EDA 가설과 검증 결과 정리</li>
+<li>⬜ 추가 피처의 중요도와 성능 변화 확인</li>
+<li>⬜ 심야 시간대 예측값과 실제값 비교</li>
 <li>⬜ 다음 피처 개선 방향 정리</li>
 </ul>

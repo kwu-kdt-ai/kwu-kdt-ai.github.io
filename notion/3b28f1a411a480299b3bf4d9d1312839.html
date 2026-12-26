@@ -2,7 +2,31 @@
 <h2>진행 흐름</h2>
 <ul>
 <li>07.21 시작, 07.22까지 같은 담당자가 이어서 진행</li>
-<li>다음 작업: <a class="n-link" href="#seoul_bike/n/3b28f1a411a48043ab1efb83978735a9">관리자(admin) 페이지 구현</a> (07.22)</li>
+<li>07.23 중간 점검(2) 피드백을 반영한 수정으로 이어짐</li>
+</ul>
+<h2>진행 기록</h2>
+<ul>
+<li>07.21
+<ul>
+<li>다음 날까지 기능 없이 화면 HTML을 완성하라는 강사 지시에 맞춰 진행</li>
+<li>JS는 페이지별 또는 기능별로 분리하는 규칙 공유</li>
+<li>장수연이 모의 데이터 <code>mock_data.js</code> 구조 공유 (district, account, station, dispatch_order, demand_prediction 등)</li>
+</ul>
+</li>
+<li>07.22
+<ul>
+<li>관리자 화면 1차 수정 목록 작성 (모바일 탭 추가, 관제 지도 탭별 데이터 표시, 행정동과 자치구 확대 축소, AI 자동 추천 탭)</li>
+<li>지시서 관리 화면 수정안 작성 (구간이동과 자치구 내 탭, 긴급 알림 발송 옵션, 4개 자치구 필터 칩)</li>
+<li>역할 코드 명칭 확정 (<code>seoul_admin</code> 중앙 관리자, <code>district_admin</code> 자치구 관리자)</li>
+</ul>
+</li>
+</ul>
+<h2>결과물</h2>
+<ul>
+<li><code>mock_data.js</code></li>
+<li><code>feature/user-page</code> 브랜치 관리자 화면 (분석, 대시보드, 배차, 프로필, 07-23 커밋)</li>
+<li>관리자 화면 1차 수정 목록</li>
+<li>지시서 관리 화면 수정 프롬프트</li>
 </ul>
 <h2>할 일</h2>
 <ul>
@@ -15,5 +39,6 @@
 <ul class="n-todo">
 <li>⬜ 관리자 화면 4개 레이아웃 완성</li>
 <li>⬜ 모의 데이터로 화면 동작 확인</li>
+<li>⬜ 중간 점검(2)에서 보여 줄 수 있는 상태</li>
 <li>⬜ 모바일에서도 지도와 목록이 깨지지 않음</li>
 </ul>

@@ -1,0 +1,13 @@
+
+<h2>오늘의 목표</h2>
+<blockquote class="n-quote"><p>중간 점검(1) 피드백 반영과 피처 정리</p></blockquote>
+<h2>멤버별 스크럼</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>이름</th><th>어제 한 일</th><th>오늘 할 일</th><th>막힌 점</th></tr></thead><tbody><tr><th>권덕윤</th><td>  • LinearRegression 튜닝 결과 MLflow 업로드<br/>  • 파생 변수 검토 노션 정리</td><td>  • 피드백 5번 반영: 168시간 lag, 24시간 이동 평균과 표준편차<br/>  • 대여소, 요일, 시간 기준 타깃 인코딩 (학습 구간 60%만 사용해 누수 방지)</td><td>-</td></tr><tr><th>김세호</th><td>-</td><td>  • 전처리 단계 파생 변수 정리 (pm10_grade, is_bad_weather, infra_density_score, 유동과 생활인구 비율을 한 번에 계산)<br/>  • 남은 피처 정리: 환경 6개, 인프라 8개, 인구 17개<br/>  • 전처리, 마스터, 파생 변수 수정본 노션 정리</td><td>  • 전처리에서 지운 원본 변수를 마스터 병합 때 참조해 KeyError ⇒ 원본 변수는 남기고 파생 변수만 삭제</td></tr><tr><th>박은비</th><td>  • GradientBoosting 실험과 RandomForest, GradientBoosting MLflow 적재</td><td>  • 피드백 6번 반영<br/>  • 타깃 간 상호작용 피처 (1시간 전 대여 대비 반납 비율, 반납과 대여 차이)<br/>  • MultiOutputRegressor, RegressorChain 방식 검토</td><td>-</td></tr><tr><th>장수연</th><td>  • Ridge, Lasso, ElasticNet 튜닝 완료<br/>  • 일반, 새싹 대여 LightGBM, XGBoost 튜닝</td><td>  • 피드백 1, 2번 반영<br/>  • 통합 코드(기본 모델, 튜닝 모델)와 2023년 대여 이력 수집 스크립트 공유<br/>  • 피처 중요도 기반 삭제 대상 정리와 파생 변수 통합</td><td>  • 파생 변수 추가 후 피처 71개로 성능 하락 ⇒ 중요도 낮은 피처 삭제<br/>  • RMSLE가 0.09~0.19로 비정상적으로 낮게 나옴 ⇒ 오류로 보고 재확인</td></tr><tr><th>전지혜</th><td>  • 트러블 슈팅용 EDA</td><td>  • 트러블 슈팅 전체 EDA<br/>  • 파생 변수 관련 트러블 슈팅 기록 정리</td><td>  • 인구 변화량 피처(population_dynamic_flux)를 이동 흐름으로 설명하기 어려움 ⇒ 인구 ratio 피처만 사용</td></tr></tbody></table></div>
+<h2>팀 공지</h2>
+<ul>
+<li>13:40 중간 점검(1) 진행, 개선 항목은 담당을 나눠 반영</li>
+<li>통합 코드 사용 전 2023년 대여 이력 적재, .env와 models 파일 교체, <code>collect_common.py</code> 수정본 적용</li>
+<li>앙상블 시간이 부족하면 주말(07.17~07.19)에 이어서 진행, 강의실은 11:00~17:00 이용 가능</li>
+<li>주말은 본인 할당량만 진행, 앙상블은 토요일, 최종 모델 테스트는 일요일까지</li>
+<li>진행한 내용은 노션에 반드시 정리</li>
+</ul>

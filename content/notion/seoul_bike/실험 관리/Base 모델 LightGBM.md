@@ -3,7 +3,7 @@ id: 43e8f1a411a48047924efcb979736036
 제목: Base 모델 LightGBM
 아이콘: /notion/icons/layers_gray.svg
 상위_페이지_id: 43e8f1a411a48055b074e9be99ee1034
-순서: 350
+순서: 380
 형식: html
 ---
 

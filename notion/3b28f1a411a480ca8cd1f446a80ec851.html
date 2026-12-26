@@ -6,6 +6,18 @@
 <li>3️⃣ LightGBM, XGBoost, 선형 모델을 Base로 묶기 (Voting 기준선, Stacking 확장)</li>
 <li>4️⃣ Stacking 누수 차단을 위한 Out-Of-Fold 예측 사용</li>
 </ul>
+<h2>진행 기록</h2>
+<ul>
+<li>중간점검 피드백 중 1번, 2번 반영 담당</li>
+<li>반복적으로 중요도가 낮은 피처(biz_cnt_300m, park_cnt_500m, snowfall, is_holiday, is_weekend, pm10_grade) 삭제 결정</li>
+<li>전체 통합 코드 공유 (통합(1) 기본 모델, 통합(2) 하이퍼파라미터 튜닝 모델)</li>
+<li>권덕윤이 작성한 168시간 lag, 24시간 이동 평균과 표준편차, 타깃 인코딩 코드를 통합</li>
+</ul>
+<h2>결과물</h2>
+<ul>
+<li><code>collect_rent_history_2023.py</code></li>
+<li>노트북 <code>baseline_MultiOutputRegressor</code>, <code>baseline_RegressorChain</code>, <code>ensemble_baseline.ipynb</code></li>
+</ul>
 <h2>할 일</h2>
 <ul>
 <li><code>TransformedTargetRegressor</code>로 타깃 <code>log1p</code> 변환, 0 하한 역변환 함수 적용</li>

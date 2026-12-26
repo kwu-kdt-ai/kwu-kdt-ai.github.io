@@ -3,7 +3,7 @@ id: 43e8f1a411a4807193a0e810051d052a
 제목: Base 모델 XGBoost
 아이콘: /notion/icons/layers_gray.svg
 상위_페이지_id: 43e8f1a411a48055b074e9be99ee1034
-순서: 360
+순서: 390
 형식: html
 ---
 

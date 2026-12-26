@@ -10,6 +10,16 @@ id: 3b28f1a411a48087a19fc9a6bc41b89f
 형식: html
 ---
 
+<h2>진행 기록</h2>
+<ul>
+<li>탐색 범위를 광범위, 미세 조정, 과적합 방지 3세트로 나눠 튜닝</li>
+<li>튜닝 1~4를 동시에 돌리다 학교 PC 메모리 부족으로 멈춰 1, 2만 나눠 실행</li>
+<li>배포된 <code>tuning.ipynb</code>에서 튜닝 부분만 수정하고 하이퍼파라미터는 JSON으로 저장</li>
+</ul>
+<h2>결과물</h2>
+<ul>
+<li>MLflow 실험 <code>bike_demand_prediction_tuning</code> 기록 (README 기준 Lasso RMSLE 0.62655 ⇒ 0.59835)</li>
+</ul>
 <h2>할 일</h2>
 <ul>
 <li>통합 베이스라인으로 Ridge, Lasso, ElasticNet 2차 튜닝</li>

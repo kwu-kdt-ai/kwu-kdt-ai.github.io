@@ -1,13 +1,31 @@
 
+<h2>진행 기록</h2>
+<ul>
+<li>화면별 1차 수정 목록 작성 (로그인, 헤더, 일반 회원, 관리자, 기사의 하드코딩 데이터를 모의 데이터로 교체)</li>
+<li>모의 데이터를 <code>mock_data.js</code> 한 파일에서 관리하도록 정리</li>
+<li>통합 화면 파일 <code>static.zip</code> 두 차례 갱신</li>
+</ul>
+<h2>결과물</h2>
+<ul>
+<li><code>mock_data.js</code></li>
+<li>프론트엔드 <code>static.zip</code> (07.22 갱신본)</li>
+</ul>
 <h2>할 일</h2>
 <ul>
-<li>일반 회원, 기사, 관리자, 헤더 화면을 하나의 프론트엔드 폴더로 통합</li>
-<li>모든 화면이 같은 모의 데이터를 쓰도록 연결</li>
-<li>화면 간 이동과 로그인 역할별 진입 경로 확인</li>
+<li>화면별 하드코딩 데이터를 <code>mock_data.js</code> 모의 데이터로 교체
+<ul>
+<li>로그인: 따릉이 현황 영역</li>
+<li>헤더: 날씨, 알림, 프로필, 역할 표시</li>
+<li>일반 회원: 실시간 현황, 대여 및 반납 이력, 탄소 절감</li>
+<li>관리자와 기사: 전체 탭</li>
+</ul>
+</li>
+<li>역할 코드 확정 (<code>user</code>, <code>driver</code>, <code>district_admin</code>, <code>seoul_admin</code>)</li>
+<li>팀원 작업분을 합친 통합 화면 파일(static) 배포</li>
 </ul>
 <h2>완료 기준</h2>
 <ul class="n-todo">
-<li>⬜ 전체 화면이 한 프로젝트에서 열림</li>
-<li>⬜ 모의 데이터로 화면 간 이동이 끊기지 않음</li>
+<li>⬜ 모든 화면이 <code>mock_data.js</code> 한 곳의 데이터를 사용</li>
+<li>⬜ 역할별 화면이 같은 역할 코드로 연결</li>
 <li>⬜ 중간 점검(2)에서 전체 흐름을 보여 줄 수 있는 상태</li>
 </ul>

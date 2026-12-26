@@ -3,7 +3,7 @@ id: 43e8f1a411a480cabdd7f718b440e3a2
 제목: API 명세서
 아이콘: /notion/icons/code_gray.svg
 상위_페이지_id: 43e8f1a411a480fa9df9e95817d771b5
-순서: 560
+순서: 530
 형식: html
 ---
 

@@ -5,6 +5,18 @@
 <li>이전 작업: <a class="n-link" href="#seoul_bike/n/3b28f1a411a48092a180d070d4408d99">피처 엔지니어링</a> (07.15)</li>
 <li>같은 날 중간 점검(1) 피드백 반영과 피처 중요도 기반 삭제 피처 관리를 함께 진행</li>
 </ul>
+<h2>진행 기록</h2>
+<ul>
+<li>파생 변수 추가 후 피처가 71개로 늘며 성능이 떨어져 중요도가 반복해서 낮은 피처(<code>biz_cnt_300m</code>, <code>park_cnt_500m</code>, <code>snowfall</code> 등) 삭제</li>
+<li>박은비가 타깃 간 상호작용 피처(1시간 전 대여 대비 반납 비율, 반납과 대여 차이) 추가</li>
+<li>김세호가 전처리 단계 의존 변수를 정리하고, 지운 원본 변수를 병합 때 참조해 생긴 KeyError를 원본 유지 방식으로 수정</li>
+<li><code>population_dynamic_flux</code>를 이동 흐름으로 보기 어렵다는 논의 끝에 인구 ratio 피처만 사용</li>
+</ul>
+<h2>결과물</h2>
+<ul>
+<li>베이스라인 노트북 분리: <code>baseline_MultiOutputRegressor</code>, <code>baseline_RegressorChain</code>, <code>ensemble_baseline.ipynb</code> (07-16 커밋)</li>
+<li>노션 "파생 변수 전체 정리"</li>
+</ul>
 <h2>할 일</h2>
 <ul>
 <li>07.15 결과에서 문제가 된 파생 변수 다시 생성</li>

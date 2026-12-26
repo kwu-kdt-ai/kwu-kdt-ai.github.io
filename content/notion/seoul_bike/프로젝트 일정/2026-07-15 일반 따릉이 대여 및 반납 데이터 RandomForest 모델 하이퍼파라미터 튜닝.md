@@ -15,6 +15,16 @@ id: 3b28f1a411a4807caaa2ce55794e816a
 <li>07.14 김세호 님이 시작한 작업을 이어받아 마무리</li>
 <li>이전 작업: <a class="n-link" href="#seoul_bike/n/3b28f1a411a4806ba3b2e7be0b76148c">일반 따릉이 대여 및 반납 데이터 RandomForest 모델 하이퍼파라미터 튜닝</a> (07.14)</li>
 </ul>
+<h2>진행 기록</h2>
+<ul>
+<li>일반 따릉이 RandomForest, GradientBoosting 튜닝 결과 MLflow 적재 완료</li>
+<li>GradientBoosting 실험을 마친 뒤 분할 데이터(pkl)와 실험 노트북 공유</li>
+<li>남은 모델 실행과 파생 변수 작업으로 이어서 진행</li>
+</ul>
+<h2>결과물</h2>
+<ul>
+<li>분할 데이터(pkl)와 실험 노트북</li>
+</ul>
 <h2>할 일</h2>
 <ul>
 <li>일반 따릉이 대여 및 반납 타깃에 RandomForest 1차 튜닝 마무리</li>

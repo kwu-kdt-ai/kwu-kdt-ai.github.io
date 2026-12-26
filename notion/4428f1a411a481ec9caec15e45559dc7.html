@@ -1,0 +1,13 @@
+
+<h2>오늘의 목표</h2>
+<blockquote class="n-quote"><p>베이스라인 점검과 모델별 튜닝 착수</p></blockquote>
+<h2>멤버별 스크럼</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>이름</th><th>어제 한 일</th><th>오늘 할 일</th><th>막힌 점</th></tr></thead><tbody><tr><th>권덕윤</th><td>  • 2024년 대여 이력 1월분으로 ml 실행 테스트</td><td>  • Ridge, Lasso, ElasticNet 튜닝<br/>  • 선형과 비선형 모델 Blending</td><td>-</td></tr><tr><th>김세호</th><td>  • 일반 대여 예측 기본 모델 (LightGBM)</td><td>  • RandomForest, GradientBoosting 튜닝 및 Stacking<br/>  • 파생 변수 제안 (출퇴근 시간 플래그, 체감온도, 악천후 여부, 지하철 막차 시너지 등)</td><td>-</td></tr><tr><th>박은비</th><td>  • 일반 반납 예측 기본 모델 (XGBoost)</td><td>  • RandomForest, GradientBoosting 튜닝 및 Stacking<br/>  • 학습 모델 7종 정의 공유</td><td>-</td></tr><tr><th>장수연</th><td>  • DB 덤프 배포<br/>  • 수요 예측 마스터 테이블 스키마 공유</td><td>  • 베이스라인 파이프라인(<code>ml_baseline_pipeline.ipynb</code>) 마무리와 MLflow 연동 점검<br/>  • LightGBM, XGBoost 튜닝 및 Soft Voting<br/>  • MLflow 기록 표준 가이드와 피처 중요도 계산 코드 공유</td><td>  • 15:39 이후 실행 기록이 장수연 이름으로 저장 ⇒ 해당 기록 삭제 후 author 확인하고 재실행 요청</td></tr><tr><th>전지혜</th><td>  • 새싹 대여 예측 기본 모델<br/>  • MLflow 연동 코드 로직 노션 정리</td><td>  • LightGBM, XGBoost 튜닝 및 Soft Voting (장수연과 같은 팀)<br/>  • 파생 변수 중요도 분석 노션 정리</td><td>-</td></tr></tbody></table></div>
+<h2>팀 공지</h2>
+<ul>
+<li>튜닝 팀당 한 명이 타깃 2개 담당, 팀 내 더블 체크 필수</li>
+<li>개인 작업은 <code>ml</code> 폴더의 <code>experiment_(이니셜).ipynb</code>에서 진행, 코드의 author 값은 본인 이름</li>
+<li>MLflow에는 가장 좋은 결과만 업로드, 파일과 run 이름은 모델_타깃_날짜_시각 형식</li>
+<li>17:30 파생 변수 주제 공유, 18:00 전체 코드 수합, 파생 변수 run 이름 앞에 v1(장수연), v2(전지혜), v3(박은비), v4(김세호) 부여</li>
+<li>튜닝, 앙상블, 파생 변수 내용과 튜닝 결과 파라미터는 노션 정리 필수</li>
+</ul>

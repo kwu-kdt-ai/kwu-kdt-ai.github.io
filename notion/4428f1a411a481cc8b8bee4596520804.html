@@ -1,0 +1,13 @@
+
+<h2>오늘의 목표</h2>
+<blockquote class="n-quote"><p>베이스라인 완성과 모델별 튜닝 실행</p></blockquote>
+<h2>멤버별 스크럼</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>이름</th><th>어제 한 일</th><th>오늘 할 일</th><th>막힌 점</th></tr></thead><tbody><tr><th>권덕윤</th><td>  • 168시간 lag, 24시간 이동 평균과 표준편차 코드<br/>  • 대여소, 요일, 시간 기준 타깃 인코딩 코드</td><td>  • RandomForest 튜닝 (탐색 범위를 바꿔 3~4회 실행)</td><td>  • 튜닝 파일이 베이스라인을 실행해 MLflow에 잘못 업로드 ⇒ 기록 삭제 후 파일명을 tuning으로 변경<br/>  • RandomForest 튜닝이 2분 만에 RMSLE 0으로 종료 ⇒ 코드 재작성 (트리 수 100~1000, 탐색 50회)<br/>  • 튜닝 파라미터가 MLflow 화면에 노출 ⇒ JSON 파일 저장으로 수정</td></tr><tr><th>김세호</th><td>  • 전처리 단계 파생 변수 정리<br/>  • 전처리, 마스터, 파생 변수 수정본 노션 정리</td><td>  • Ridge, Lasso, ElasticNet 탐색 범위 3세트 튜닝 (광범위, 미세 조정, 과적합 방지)<br/>  • 앙상블 파이프라인 코드(ensemble 노트북) 작성<br/>  • 강의실 PC 원격 데스크톱 사용 안내</td><td>  • 튜닝 4개 동시 실행으로 강의실 PC 메모리 부족 ⇒ 2개씩 나눠 실행</td></tr><tr><th>박은비</th><td>  • 타깃 간 상호작용 피처<br/>  • MultiOutputRegressor, RegressorChain 방식 검토</td><td>  • XGBoost 튜닝<br/>  • 크롬 원격 데스크톱 설정과 야간 원격 학습</td><td>-</td></tr><tr><th>장수연</th><td>  • 2024년 대여 이력 테이블 SQL 덤프<br/>  • <code>baseline.ipynb</code>, <code>ensemble.ipynb</code> 두 노트북으로 정리</td><td>  • 중간 점검(1) 반영 베이스라인 완성 및 MLflow 업로드<br/>  • MLflow 실험 단계별 3개 분리와 Supabase Storage 연동<br/>  • 튜닝 기본 파일(<code>tuning.ipynb</code>) 배포와 LightGBM 튜닝</td><td>  • 2024년 대여 이력 수집 코드가 중복 값에서 다음 날짜로 넘어가 누락 ⇒ 수정 후 재적재, sql 파일로 저장<br/>  • MLflow 접속은 되지만 모델이 갱신되지 않음 ⇒ 강의실에서 점검<br/>  • 테스트 실행 기록이 Supabase에 대량 누적 ⇒ run ID로 불러오므로 삭제하지 않고 유지</td></tr><tr><th>전지혜</th><td>-</td><td>-</td><td>-</td></tr></tbody></table></div>
+<h2>팀 공지</h2>
+<ul>
+<li>MLflow 실험을 baseline, tuning, ensemble 3개로 나눠 사용</li>
+<li>2024년 대여 이력 재적재 방법은 노션 참고</li>
+<li>과제 기한은 다음 날 08:00, 결과 파일은 장수연에게 전달</li>
+<li>튜닝 기본 파일은 노션 규칙에 맞춰 튜닝 부분만 수정, 하이퍼파라미터는 JSON으로 Supabase에 저장</li>
+<li>여러 개를 동시에 돌릴 때는 파일을 나누고 run 이름 끝에 숫자 부여</li>
+</ul>

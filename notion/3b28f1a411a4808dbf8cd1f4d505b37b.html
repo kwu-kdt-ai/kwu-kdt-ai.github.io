@@ -3,6 +3,17 @@
 <ul>
 <li>6️⃣ 타깃 4개(일반 대여, 새싹 대여, 일반 반납, 새싹 반납)는 서로 상관이 높음 ⇒ MultiOutput 또는 타깃 간 피처화 검토, 같은 시각 반납량은 미래 정보라 과거 시점(lag)만 사용</li>
 </ul>
+<h2>진행 기록</h2>
+<ul>
+<li>1차 중간점검 피드백 개선 항목 중 6번을 맡아 진행</li>
+<li>타깃 간 상호작용 피처 추가 (1시간 전 대여 대비 반납 비율, 반납과 대여 차이)</li>
+<li>타깃을 함께 예측하는 MultiOutputRegressor, RegressorChain 방식 검토</li>
+</ul>
+<h2>결과물</h2>
+<ul>
+<li><code>baseline_MultiOutputRegressor</code> 노트북</li>
+<li><code>baseline_RegressorChain</code> 노트북</li>
+</ul>
 <h2>할 일</h2>
 <ul>
 <li>타깃 간 상관관계 확인</li>

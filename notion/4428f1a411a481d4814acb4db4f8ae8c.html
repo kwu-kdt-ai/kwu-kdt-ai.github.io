@@ -1,0 +1,13 @@
+
+<h2>오늘의 목표</h2>
+<blockquote class="n-quote"><p>적재 데이터 전처리 및 1시간 단위 통일</p></blockquote>
+<h2>멤버별 스크럼</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>이름</th><th>어제 한 일</th><th>오늘 할 일</th><th>막힌 점</th></tr></thead><tbody><tr><th>권덕윤</th><td>  • 직장 데이터 적재 오류 수정<br/>  • 2024년 환경 데이터 수집 코드 실행</td><td>  • 환경 hourly 테이블 결측치, 이상값 전처리<br/>  • 시간별 통합 환경 테이블(env_master_2024) 모델 작성</td><td>-</td></tr><tr><th>김세호</th><td>  • 실시간 환경 데이터 점검<br/>  • 사업체 적재 코드 수정<br/>  • 적설, 강수 수집 코드 수정</td><td>  • 실시간 수집 코드(collect_rt) 오류 수정<br/>  • 인구 데이터 1시간 단위 전처리 (population_master_1hr)<br/>  • 마포구 인구 그래프 시각화</td><td>  • 실시간 미세먼지 모델에 pm25 컬럼 없음 ⇒ models 수정 후 DB 초기화로 해결<br/>  • Jupyter에서 MySQL 접속 실패 ⇒ cryptography 설치, 호스트 127.0.0.1 지정으로 해결</td></tr><tr><th>박은비</th><td>  • 서울시 하천 SHP 정리<br/>  • 서울시 경계 SHP 공유</td><td>  • 직장, 대학교 위경도 카카오 API로 보완<br/>  • 인프라 데이터 정리</td><td>  • 카카오 API 주소 미등록으로 위경도 null ⇒ 주소 처리 보완으로 해결</td></tr><tr><th>장수연</th><td>  • 통합본 배포 및 대상 자치구 확정<br/>  • 2024년 환경 데이터 병합<br/>  • 적설 수집 API 교체</td><td>  • seoul_bike 저장소 세팅 및 팀원 초대<br/>  • ml 노트북 배포 및 데이터 재분담<br/>  • 인프라 적재 코드를 ml 노트북 df 기반으로 변경</td><td>  • 2024년 대여 이력 규모로 SQL 실행 멈춤 ⇒ 대여소별 1시간 단위 집계 방식으로 변경<br/>  • 하천, 사업체 파일 경로 오류 ⇒ 경로 수정으로 해결</td></tr><tr><th>전지혜</th><td>  • 수집 코드 하나의 파일로 합치기<br/>  • 인구 데이터 전처리</td><td>-</td><td>-</td></tr></tbody></table></div>
+<h2>팀 공지</h2>
+<ul>
+<li>새 GitHub 저장소 seoul_bike 초대 메일 수락 필요</li>
+<li>requirements 재설치 후 ml(1) 노트북은 환경 설정 셀만 실행</li>
+<li>데이터 적재 확인 후 전처리 시작, 변수명 규칙 준수, 시간 단위는 1시간으로 통일</li>
+<li>데이터프레임은 _df, 컬럼 목록은 _cols 접미사 사용</li>
+<li>개인별 할 일 목록은 다음 날 노션에 공유 예정</li>
+</ul>
