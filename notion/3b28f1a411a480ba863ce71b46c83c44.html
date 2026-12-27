@@ -1,7 +1,7 @@
 
 <h2>진행 흐름</h2>
 <ul>
-<li>07.06 김세호 님 작업을 이어서 장수연 님과 함께 진행</li>
+<li>07.06 김세호 님 작업을 이어서 장수연이 진행</li>
 <li>이전 작업: <a class="n-link" href="#seoul_bike/n/3b28f1a411a4806aae51e1f3778f6f10">2024년 환경 데이터 수집 및 ORM 구현</a> (07.06)</li>
 <li>다음 작업: <a class="n-link" href="#seoul_bike/n/3b28f1a411a48055bb5bc9169d02611b">2024년 환경 데이터 수집 및 ORM 구현</a> (07.08, 권덕윤 님이 이어받아 마무리)</li>
 </ul>
@@ -22,6 +22,30 @@
 <li>기상청 API허브에서 2024년 시간별 기온, 강수량, 적설량, 미세먼지(PM10) 수집 방법 확인</li>
 <li><code>models/models.py</code>에 <code>hourly_temp_2024</code>, <code>hourly_precip_2024</code>, <code>hourly_snow_2024</code>, <code>hourly_air_2024</code> 테이블 ORM 클래스 정의</li>
 <li><code>collect_env_2024.py</code>에 항목별 수집 및 적재 코드 작성</li>
+</ul>
+<p></p>
+<h2>진행 기록</h2>
+<ul>
+<li>데이터 재분담으로 환경 데이터 담당</li>
+<li>환경 hourly 테이블의 결측치와 이상값 정리를 당일 목표로 진행</li>
+<li>시간별 통합 환경 테이블 <code>env_master_2024</code> 모델 작성</li>
+</ul>
+<h2>결과물</h2>
+<ul>
+<li><code>collect_env_2024.py</code></li>
+<li>테이블 <code>env_master_2024</code></li>
+</ul>
+<h2>할 일</h2>
+<ul>
+<li>남은 환경 데이터 항목 수집 및 적재 코드 완성 (<code>collect_env_2024.py</code>)</li>
+<li>기온, 강수량, 적설량, 미세먼지(PM10) 4종 테이블 적재</li>
+<li>비정상 측정값(-9) 등 원천 데이터 상태 확인</li>
+</ul>
+<h2>완료 기준</h2>
+<ul class="n-todo">
+<li>⬜ 환경 데이터 4종 테이블 모두 적재 완료</li>
+<li>⬜ 2024년 1월 ~ 12월 시간별 데이터 확인</li>
+<li>⬜ 수집 코드가 전체 코드 병합에 반영</li>
 </ul>
 <h2>완료 기준</h2>
 <ul class="n-todo">

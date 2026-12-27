@@ -1,2 +1,30 @@
 
+<h2>최종 모델</h2>
+<p>테스트 데이터 기준 성능</p>
+<div class="n-tw"><table class="n-table"><thead><tr><th>타깃</th><th>최종 모델</th><th>RMSLE</th><th>RMSE</th><th>MAE</th></tr></thead><tbody><tr><td><code>general_rent_cnt</code></td><td>Custom Stacking</td><td>0.48941</td><td>2.352</td><td>1.412</td></tr><tr><td><code>general_rtn_cnt</code></td><td>Custom Stacking</td><td>0.47058</td><td>2.242</td><td>1.350</td></tr><tr><td><code>sprout_rent_cnt</code></td><td>LightGBM 단일</td><td>0.13473</td><td>0.263</td><td>0.060</td></tr><tr><td><code>sprout_rtn_cnt</code></td><td>RandomForest 단일</td><td>0.13567</td><td>0.228</td><td>0.070</td></tr></tbody></table></div>
+<h2>결정 이유</h2>
+<ul>
+<li>일반 따릉이 대여와 반납
+<ul>
+<li>검증 RMSLE(<code>general_rent_cnt</code>)가 Custom Stacking 0.50337로 Voting 0.50631, 단일 튜닝 최고 XGBoost 0.50504보다 낮음</li>
+<li>Custom Stacking 구성: Base LightGBM + XGBoost, 메타 모델 Ridge</li>
+<li><code>StackingRegressor</code>와 <code>TimeSeriesSplit</code> 조합의 데이터 누수를 피하려고 폴드를 직접 순회하는 <code>ManualStackingRegressor</code> 구현</li>
+</ul>
+</li>
+<li>새싹 따릉이 대여와 반납
+<ul>
+<li>새싹 타깃은 앙상블보다 단일 모델 성능이 우수 ⇒ 대여는 LightGBM, 반납은 RandomForest 단일 모델 채택</li>
+<li>새싹 타깃용 별도 앙상블 전략은 이후 개선 과제로 남김</li>
+</ul>
+</li>
+</ul>
+<h2>검증 방법</h2>
+<ul>
+<li>시간순 정렬 후 6:2:2로 train, val, test 분할</li>
+<li>모델 비교와 선택은 val로만 진행하고, test는 최종 후보 확정 후 한 번만 평가</li>
+<li>07.26 보팅과 스태킹 완료 후 test 데이터로 최종 평가</li>
+<li>지표: 주 지표 RMSLE, 보조 지표 RMSE와 MAE</li>
+</ul>
+<h2>MLflow 기록</h2>
+<p>테스트 평가 실행 기록 (<code>FinalTest_{target}</code>, <code>ensemble</code> 노트북에서 실행)</p>
 <figure class="n-img"><img alt="" loading="lazy" src="/notion/img/43e8f1a411a480d48fd8f07c55bee46e_43e8f1a4.png"/></figure>

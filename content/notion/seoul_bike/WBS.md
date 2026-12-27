@@ -10,7 +10,7 @@ id: 4428f1a411a481db92ccc01ab0611949
 <h2>개요</h2>
 <ul>
 <li>팀 프로젝트 기간 07.06 ~ 08.03의 작업을 4단계, 작업 패키지 21개, 작업 88개로 분해</li>
-<li>작업과 담당, 기간은 <a class="n-link" href="#seoul_bike/n/3288f1a411a480758c71cad770200331">프로젝트 일정 및 문서</a> DB의 행 기준 (같은 작업이 여러 날 이어진 행은 하나로 합친 기간)</li>
+<li>작업과 담당, 기간은 <a class="n-link" href="#seoul_bike/n/3288f1a411a480758c71cad770200331">프로젝트 일정</a> DB의 행 기준 (같은 작업이 여러 날 이어진 행은 하나로 합친 기간)</li>
 <li>주차별 목표와 마일스톤, 계획 대비 변경은 <a class="n-link" href="#seoul_bike/n/4428f1a411a48165ba7afcd1aa91d736">일정 계획</a>에 정리</li>
 </ul>
 <div class="n-tw"><table class="n-table"><thead><tr><th>단계</th><th>기간</th><th>작업 패키지</th><th>작업 수</th></tr></thead><tbody><tr><td>1️⃣ 데이터 수집</td><td>07.06 ~ 07.18</td><td>공통 환경, 따릉이, 환경, 인구, 인프라 및 달력, 병합 및 적재</td><td>33</td></tr><tr><td>2️⃣ 모델링</td><td>07.13 ~ 07.29</td><td>Baseline, MLflow 및 Supabase, 피처 엔지니어링 및 EDA, 중간 점검(1) 피드백 반영, 1차 및 2차 튜닝, 앙상블</td><td>33</td></tr><tr><td>3️⃣ 웹 서비스</td><td>07.20 ~ 08.01</td><td>설계 및 협업 환경, 역할별 화면 구현, 중간 점검(2) 피드백 반영, 백엔드 및 연동, 디버깅 및 사용성 개선</td><td>17</td></tr><tr><td>4️⃣ 발표 준비</td><td>07.27 ~ 08.03</td><td>README, 발표 자료, 시연 영상</td><td>5</td></tr></tbody></table></div>
@@ -86,7 +86,7 @@ id: 4428f1a411a481db92ccc01ab0611949
 </ul>
 <h2>관련 문서</h2>
 <ul>
-<li><a class="n-link" href="#seoul_bike/n/3288f1a411a480758c71cad770200331">프로젝트 일정 및 문서</a></li>
+<li><a class="n-link" href="#seoul_bike/n/3288f1a411a480758c71cad770200331">프로젝트 일정</a></li>
 <li><a class="n-link" href="#seoul_bike/n/4428f1a411a48165ba7afcd1aa91d736">일정 계획</a></li>
 <li><a class="n-link" href="#seoul_bike/n/4428f1a411a4819b885dfb29d29d28f4">데일리 스크럼</a></li>
 <li><a class="n-link" href="#seoul_bike/n/4428f1a411a481f2b3c0cf1bd31ffaca">회의록</a></li>
