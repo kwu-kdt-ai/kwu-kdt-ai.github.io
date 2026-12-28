@@ -32145,7 +32145,7 @@ case 1:return A.j(p.at(-1),r)}})
 return A.l($async$a5y,r)},
 bo1(a){var s=B.d.b3(a),r=A.aV("\\.\\s+",!0,!1)
 s=A.bH(s,r,"\n")
-return A.aYf(A.bH(s,".",""),A.aV("(\uae4c\uc9c0|\uc5d0\uac8c) ",!0,!1),new A.aPl(),null)},
+return A.bH(s,".","")},
 vF:function vF(a,b,c,d){var _=this
 _.c=a
 _.d=b
