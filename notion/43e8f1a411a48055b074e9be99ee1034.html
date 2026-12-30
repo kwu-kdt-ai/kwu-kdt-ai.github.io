@@ -1,56 +1,56 @@
 
-<h2>실험 흐름</h2>
+<h2>1️⃣ 실험 흐름</h2>
 <pre class="mermaid">flowchart LR
-  A["베이스라인&lt;br&gt;bike_demand_prediction_baseline"] --&gt; B["모델 튜닝&lt;br&gt;bike_demand_prediction_tuning"]
-  B --&gt; C["앙상블 학습&lt;br&gt;bike_demand_prediction_ensemble"]
-  C --&gt; D["챔피언 모델&lt;br&gt;서비스 예측에 사용"]</pre>
-<h2>실험 이름</h2>
-<div class="n-tw"><table class="n-table"><thead><tr><th>단계</th><th>실험 이름</th></tr></thead><tbody><tr><td>베이스라인</td><td><code>bike_demand_prediction_baseline</code></td></tr><tr><td>모델 튜닝</td><td><code>bike_demand_prediction_tuning</code></td></tr><tr><td>앙상블 학습</td><td><code>bike_demand_prediction_ensemble</code></td></tr></tbody></table></div>
-<h2>실행 이름 및 태그</h2>
+  A["베이스라인&lt;br&gt;&lt;small&gt;bike_demand_prediction_baseline"] --&gt; B["모델 튜닝&lt;br&gt;&lt;small&gt;bike_demand_prediction_tuning"]
+  B --&gt; C["앙상블 학습&lt;br&gt;&lt;small&gt;bike_demand_prediction_ensemble"]
+  C --&gt; D["챔피언 모델&lt;br&gt;&lt;small&gt;서비스 예측에 사용"]</pre>
+<h2>2️⃣ 실험 이름</h2>
+<div class="n-tw"><table class="n-table"><thead><tr><th>단계</th><th>실험 이름</th></tr></thead><tbody><tr><th>베이스라인</th><td><code>bike_demand_prediction_baseline</code></td></tr><tr><th>모델 튜닝</th><td><code>bike_demand_prediction_tuning</code></td></tr><tr><th>앙상블 학습</th><td><code>bike_demand_prediction_ensemble</code></td></tr></tbody></table></div>
+<h2>3️⃣ 실행 이름 및 태그</h2>
 <ul>
-<li>실행 이름: <code>{model_name}_{target_name}</code> 형식 (예: <code>LinearRegression_general_rent_cnt</code>)</li>
+<li>실행 이름은 <code>{model_name}_{target_name}</code> 형식 (예: <code>LinearRegression_general_rent_cnt</code>)</li>
 </ul>
 <div class="n-tw"><table class="n-table"><thead><tr><th>태그</th><th>기록 내용</th><th>예시</th></tr></thead><tbody><tr><td><code>target</code></td><td>예측하려는 타깃 변수명</td><td>  • <code>general_rent_cnt</code><br/>  • <code>sprout_rent_cnt</code><br/>  • <code>general_rtn_cnt</code><br/>  • <code>sprout_rtn_cnt</code></td></tr><tr><td><code>model</code></td><td>사용한 개별 모델명 또는 앙상블 기법명</td><td>  • <code>MultiOutputRegressor</code><br/>  • <code>LinearRegression</code>, <code>Ridge</code>, <code>Lasso</code>, <code>ElasticNet</code><br/>  • <code>RandomForest</code>, <code>GradientBoosting</code><br/>  • <code>LightGBM</code>, <code>XGBoost</code></td></tr><tr><td><code>author</code></td><td>작성자 이름</td><td><code>장수연</code></td></tr><tr><td><code>run_date</code></td><td>실행 시작 날짜와 시간 (<code>YYYY-MM-DD HH:MM</code>)</td><td><code>2026-01-01 00:00</code></td></tr></tbody></table></div>
-<h2>파라미터 및 지표 기록</h2>
+<h2>4️⃣ 파라미터 및 지표 기록</h2>
 <ul>
-<li>파라미터
+<li><b>파라미터</b>
 <ul>
 <li>Optuna로 찾은 최적 하이퍼파라미터(<code>best_params</code>) 딕셔너리를 순회하며 모두 기록</li>
 </ul>
 </li>
-<li>평가 지표
+<li><b>평가 지표</b>
 <ul>
 <li>사용자 정의 함수 <code>evaluate_regr</code>로 산출한 <code>rmsle</code>, <code>rmse</code>, <code>mae</code> 세 지표를 한 번에 기록</li>
 </ul>
 </li>
 </ul>
-<h2>Supabase 아티팩트 저장</h2>
+<h2>5️⃣ Supabase 아티팩트 저장</h2>
 <ol>
 <li>학습을 마친 모델을 Scikit-learn API 형식에 맞춰 피클 파일로 업로드</li>
 <li>Matplotlib으로 그린 피처 중요도 차트 등을 로컬에 <code>.png</code>로 임시 저장</li>
 <li>임시 이미지를 Supabase(MLflow 아티팩트)에 올린 직후 <code>os.remove</code>로 로컬 파일 삭제</li>
 </ol>
-<h2>실험 기록</h2>
+<h2>6️⃣ 실험 기록</h2>
 <pre class="mermaid">flowchart LR
-  A["1️⃣ 튜닝 준비&lt;br&gt;진행 프로세스"] --&gt; B["2️⃣ 1차 튜닝 및 파생 변수&lt;br&gt;07.14 ~ 07.16"]
-  B --&gt; C["3️⃣ 2차 튜닝&lt;br&gt;베이스 모델 4종, 07.18"]
-  C --&gt; D["4️⃣ 앙상블&lt;br&gt;07.18 ~ 07.26 보팅과 스태킹 완료"]
-  D --&gt; E["5️⃣ 최종 검증&lt;br&gt;07.26 테스트 데이터 평가"]</pre>
-<h3>튜닝 준비 및 하이퍼파라미터 튜닝</h3>
+  A["1️⃣ 튜닝 준비&lt;br&gt;&lt;small&gt;진행 프로세스&lt;/small&gt;"] --&gt; B["2️⃣ 1차 튜닝 및 파생 변수&lt;br&gt;&lt;small&gt;07.14 ~ 07.16&lt;/small&gt;"]
+  B --&gt; C["3️⃣ 2차 튜닝&lt;br&gt;&lt;small&gt;07.18&lt;br&gt;베이스 모델 4종&lt;/small&gt;"]
+  C --&gt; D["4️⃣ 앙상블&lt;br&gt;&lt;small&gt;07.18 ~ 07.26&lt;br&gt;보팅과 스태킹 완료&lt;/small&gt;"]
+  D --&gt; E["5️⃣ 최종 검증&lt;br&gt;&lt;small&gt;07.26&lt;br&gt;테스트 데이터 평가&lt;/small&gt;"]</pre>
+<h3>🔷 튜닝 준비 및 하이퍼파라미터 튜닝</h3>
 <p><a class="n-page" href="#seoul_bike/n/43e8f1a411a4808ea2ccee25b5169f5e">파라미터 튜닝 진행 프로세스</a></p>
 <p><a class="n-page" href="#seoul_bike/n/43e8f1a411a480958334c7453156858b">모델 하이퍼파라미터 튜닝(1)</a></p>
 <p><a class="n-page" href="#seoul_bike/n/43e8f1a411a4800b85bafde3d2f2d707">모델 하이퍼파라미터 튜닝(2)</a></p>
 <div class="n-db" data-ds="4428f1a411a4817a80e8000bfd4bb672"><div class="n-db-t">튜닝 기록</div></div>
-<h3>파생 변수</h3>
+<h3>🔷 파생 변수</h3>
 <p><a class="n-page" href="#seoul_bike/n/43e8f1a411a480dfab4bd56435c44f15">파생 변수</a></p>
 <div class="n-db" data-ds="4428f1a411a481e09b1f000be7f594ce"><div class="n-db-t">파생 변수 실험</div></div>
-<h3>베이스 모델</h3>
+<h3>🔷 베이스 모델</h3>
 <p><a class="n-page" href="#seoul_bike/n/43e8f1a411a48047924efcb979736036">LightGBM</a></p>
 <p><a class="n-page" href="#seoul_bike/n/43e8f1a411a4807193a0e810051d052a">XGBoost</a></p>
 <p><a class="n-page" href="#seoul_bike/n/43e8f1a411a4804e8db9c2dcda0edc35">RandomForest</a></p>
 <p><a class="n-page" href="#seoul_bike/n/43e8f1a411a480429812cc5d0cfa9cd7">선형 모델 (Ridge, Lasso, ElasticNet)</a></p>
-<h3>앙상블</h3>
+<h3>🔷 앙상블</h3>
 <p><a class="n-page" href="#seoul_bike/n/43e8f1a411a48083ba6dfaa13e678ec4">메타 모델 Ridge</a></p>
 <p><a class="n-page" href="#seoul_bike/n/43e8f1a411a480a58d4ad0befab77a7a">앙상블 파이프라인 구축</a></p>
-<h3>최종 검증</h3>
+<h3>🔷 최종 검증</h3>
 <p><a class="n-page" href="#seoul_bike/n/43e8f1a411a480d48fd8f07c55bee46e">최종 모델 결정 및 테스트 데이터 검증</a></p>
